@@ -478,3 +478,4 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 .callout{margin:28px 0;padding:18px 20px;border-left:4px solid var(--red,#E02A3C);background:#faf6f2;border-radius:10px}.callout a{font-weight:800;white-space:nowrap}
 
 .prose .tblw{overflow-x:auto;margin:16px 0 8px}.prose .tblw table{width:100%;border-collapse:collapse;min-width:520px}.prose .tblw thead th{background:#f6f3f1;width:auto}
+.prose .pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:18px 0}.prose .pgal figure{margin:0}.prose .pgal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px}.prose .pgal figcaption{font-size:12.5px;color:#6b6b70;margin-top:5px;line-height:1.35}

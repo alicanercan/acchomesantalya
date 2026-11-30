@@ -89,6 +89,9 @@ export const PAGES = {
 <ul class="ticks cols2"><li>Etik, şeffaf ve güvenilir bir çalışma ortamı</li><li>Ofis içi mentorluk ve saha eğitimi</li><li>Koşulsuz bilgi ve portföy paylaşımı</li><li>Her iş ortağına profesyonel fotoğraf, drone, video ve kişisel marka desteği</li></ul>
 <h2>ACC Plaza’dan kareler</h2>
 {{OFFICE}}
+<h2>Basında ACC HOMES</h2>
+<p>Antalya’nın 2004’ten bu yana yayımlanan dergisi <b>Female</b>, “Güncel Haber” sayfasında ACC HOMES’a “Güvenle Şekillenen Yatırımlar” başlığıyla yer verdi. Haberde Yeşilbahçe’deki ofisimiz, satıştan kiralamaya, proje geliştirmeden yatırım danışmanlığına uzanan hizmetlerimiz ve güven odaklı çalışma anlayışımız anlatılıyor.</p>
+<figure class="pressfig"><img src="/img/sosyal/basinda-female-antalya-2026.webp" alt="Female dergisi, Güncel Haber: Güvenle Şekillenen Yatırımlar, ACC Homes" width="680" height="560" loading="lazy"><figcaption>Female dergisi, “Güncel Haber” sayfası, 2026</figcaption></figure>
 <h2>Nasıl çalışırız</h2>
 <div class="cards3">
 <div><h3>Veriye dayalı fiyat</h3><p>Her mülkü emsal satışlar, bölge verisi ve piyasa analiziyle değerlendiririz. Gerçekçi fiyat, mülkün daha hızlı satılmasını sağlar.</p></div>
@@ -124,6 +127,9 @@ export const PAGES = {
 <ul class="ticks cols2"><li>An ethical, transparent and trustworthy workplace</li><li>In-office mentoring and field training</li><li>Unconditional sharing of knowledge and listings</li><li>Professional photo, drone, video and personal-branding support for every partner</li></ul>
 <h2>Inside ACC Plaza</h2>
 {{OFFICE}}
+<h2>ACC HOMES in the press</h2>
+<p><b>Female</b>, a magazine published in Antalya since 2004, featured ACC HOMES on its news page under the headline “Investments shaped with trust”. The article describes our office in Yeşilbahçe, our services from sales and lettings to project development and investment advisory, and our trust-based approach.</p>
+<figure class="pressfig"><img src="/img/sosyal/basinda-female-antalya-2026.webp" alt="Female magazine news page: Investments shaped with trust, ACC Homes" width="680" height="560" loading="lazy"><figcaption>Female magazine, news page, 2026</figcaption></figure>
 <h2>How we work</h2>
 <div class="cards3">
 <div><h3>Data-driven pricing</h3><p>Every property is assessed against comparable sales and local market data. A realistic price sells faster.</p></div>
@@ -153,6 +159,9 @@ export const PAGES = {
 {{STATS}}
 <h2>ACC Plaza</h2>
 {{OFFICE}}
+<h2>ACC HOMES в прессе</h2>
+<p>Журнал <b>Female</b>, выходящий в Анталии с 2004 года, рассказал об ACC HOMES в новостном разделе под заголовком «Инвестиции, построенные на доверии». В материале — наш офис в Ешильбахче, услуги от продажи и аренды до девелопмента и инвестиционного консалтинга и подход, основанный на доверии.</p>
+<figure class="pressfig"><img src="/img/sosyal/basinda-female-antalya-2026.webp" alt="Журнал Female, новостной раздел: Инвестиции, построенные на доверии, ACC Homes" width="680" height="560" loading="lazy"><figcaption>Журнал Female, новостной раздел, 2026</figcaption></figure>
 <h2>Как мы работаем</h2>
 <div class="cards3">
 <div><h3>Цена на основе данных</h3><p>Каждый объект оценивается по сопоставимым продажам и данным рынка.</p></div>

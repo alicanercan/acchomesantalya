@@ -11,7 +11,7 @@ export const STAFF_PHOTOS = {
   'Okan Akgün': '2026/10/acc-homes-ofis-yoneticisi-okan-akgun-780x780.webp',
   // Şimdilik gizli: 'Melissa Enriquez Sedita': '2026/09/melissa-enriquez-sedita-gayrimenkul-danismani-acc-homes-780x780.webp',
   'Naz Bensu Taşbaş': '2026/09/bensu-tasbas-sosyal-medya-uzmani-acc-homes-780x780.webp',
-  'Derya Plyatner': '2026/09/derya-plyatner-grafik-tasarim-uzmani-acc-homes-780x780.webp',
+  'Derya Plyatner': 'local/derya-plyatner-grafik-tasarim-uzmani-acc-homes-780x780.webp',
   'Zeynep Çarıkçı': 'local/zeynep-carikci-ofis-servis-acc-homes-780x780.webp',
   'Kamil Bey': '2026/01/kamil-office-boy-acc-homes-780x780.webp',
 };
@@ -51,7 +51,7 @@ export const PARTNERS = [
   { name: 'Esra Zerdali', photo: '2026/09/esra-zerdali-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Evren Oral', photo: null, langs: [] },
   { name: 'Gülçin Öztorun', photo: 'local/gulcin-oztorun-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
-  { name: 'Mehtap İlknur Özyurt', photo: null, langs: [] },
+  { name: 'Mehtap İlknur Özyurt', photo: 'local/mehtap-ilknur-ozyurt-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Naciye Dertlioğlu', photo: 'local/naciye-dertlioglu-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Hande Han', photo: null, langs: [] },
   { name: 'Fatmagül Özkanlı', photo: null, langs: [] },

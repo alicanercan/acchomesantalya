@@ -725,6 +725,9 @@ const BLOG_COVERS = {
   'antalya-gayrimenkul-yatirimi-arsa-mi-ev-mi': 'yatirim-arsa-mi-ev-mi',
   'antalya-ev-alirken-dikkat-edilmesi-gerekenler': 'antalya-ev-alirken-dikkat',
   'antalle-ozel-davet-dosemealti-villa-projesi': 'antalle-ozel-davet',
+  'antalya-konut-piyasasi-kasim-2026': 'antalya-konut-piyasasi-kasim-2026',
+  'altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026': 'altin-doviz-fon-gayrimenkul',
+  'tapuda-guvenli-odeme-sistemi-2026': 'tapuda-guvenli-odeme',
 };
 const withCover = (p) => (!BLOG_COVERS[p.slug] ? p : { ...p, cover: `/img/blog/${BLOG_COVERS[p.slug]}-600.webp`, coverL: `/img/blog/${BLOG_COVERS[p.slug]}.webp`, coverH: p.slug === 'kira-artis-orani' ? 640 : 675 });
 const ALLPOSTS = [...BLOG_POSTS, ...POSTS.map((p) => ({ ...p, cat: BLOG.catOf[p.slug] || 'rehber' }))].map(withCover)

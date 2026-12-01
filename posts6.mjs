@@ -10,8 +10,8 @@ export const POSTS6 = [
     slug: 'antalya-avm-rehberi', cat: 'bolge', date: '2026-11-20', icon: '🛍️',
     tr: {
       title: 'Antalya AVM Rehberi 2026: Alışveriş Merkezleri ve Yakın Semtler',
-      seo: 'Antalya AVM Rehberi 2026: Alışveriş Merkezleri ve Yakın Semtler',
-      desc: 'Antalya’nın alışveriş merkezleri ilçe ilçe: MarkAntalya, TerraCity, Mall of Antalya, ÖzdilekPark, 5M Migros, Erasta, Deepo ve daha fazlası; konumlar ve yakın konut bölgeleri.',
+      seo: 'Antalya AVM’ler 2026: Alışveriş Merkezleri Listesi ve Konumları',
+      desc: 'Antalya’daki AVM’ler ilçe ilçe: MarkAntalya, TerraCity, Mall of Antalya, ÖzdilekPark, 5M Migros, Erasta, Deepo ve daha fazlası; konumlar ve yakın konut bölgeleri.',
       html: `
 <p>Antalya’da ev seçerken alışverişe, sinemaya ve günlük ihtiyaçlara yakınlık, özellikle aileler için belirleyici ölçütlerden biri. Bu rehberde şehrin başlıca alışveriş merkezlerini konumlarıyla ve çevresindeki konut bölgeleriyle birlikte derledik. Sıralamayı, Google’da Antalya’dan yapılan aramalara göre belirledik.</p>
 <h2>1. ÖzdilekPark Antalya (Kepez)</h2>

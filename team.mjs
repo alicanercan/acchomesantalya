@@ -1,7 +1,7 @@
 // Ekip ve iş ortakları — kaynak: Ekip Bakiye Takip (Kasım 2026) + Caner'in notları.
 // Fotoğraflar eski WordPress sitesinden derleme sırasında indirilir (dist/ekip/), sonra repoya alınacak.
 // Kaynak: Caner'in 16.11.2026 tam ekip listesi (47 kişi + Kamil).
-// [EKSİK] fotoğraf: Burak Özel, Evren Oral. (local/… fotoğraflar static/img/ekip/kisi/ klasöründe)
+// [EKSİK] fotoğraf: Burak Özel. (local/… fotoğraflar static/img/ekip/kisi/ klasöründe)
 export const PHOTO_BASE = 'https://acchomesantalya.com/wp-content/uploads/';
 
 // Yönetim ve destek ekibi fotoğrafları (content.mjs TEAM sırasıyla eşleşir, isimle)
@@ -49,12 +49,12 @@ export const PARTNERS = [
   { name: 'Burak Özel', photo: null, langs: [] },
   { name: 'Cüneyt Tartıcı', photo: '2026/09/cuneyt-tartici-gayrimenkul-danismani-acc-homes-780x780.webp', langs: ['tr', 'en'] },
   { name: 'Esra Zerdali', photo: '2026/09/esra-zerdali-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
-  { name: 'Evren Oral', photo: null, langs: [] },
+  { name: 'Evren Oral', photo: 'local/evren-oral-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Gülçin Öztorun', photo: 'local/gulcin-oztorun-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Mehtap İlknur Özyurt', photo: 'local/mehtap-ilknur-ozyurt-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Naciye Dertlioğlu', photo: 'local/naciye-dertlioglu-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
-  { name: 'Hande Han', photo: null, langs: [] },
-  { name: 'Fatmagül Özkanlı', photo: null, langs: [] },
+  { name: 'Hande Han', photo: 'local/hande-han-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
+  { name: 'Fatmagül Özkanlı', photo: 'local/fatmagul-ozkanli-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Gonca Altıntaş', photo: 'local/gonca-altintas-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Hülya Kızışar', photo: 'local/hulya-kizisar-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Koray Solmaz', photo: 'local/koray-solmaz-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },

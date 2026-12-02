@@ -369,3 +369,36 @@ var shown=false,last;
 (function () { function bgs() { document.querySelectorAll('[data-bgs]').forEach(function (el) { var m = el.getAttribute('data-bgsm'); el.style.backgroundImage = (m && matchMedia('(max-width:700px)').matches) ? m : el.getAttribute('data-bgs'); el.removeAttribute('data-bgsm'); el.removeAttribute('data-bgs'); }); }
   addEventListener('load', function () { setTimeout(bgs, 100); }); setTimeout(bgs, 1500);
   var sl = document.querySelector('.slides'); if (sl) ['scroll', 'pointerdown', 'touchstart'].forEach(function (e) { sl.addEventListener(e, bgs, { once: true, passive: true }); }); })();
+
+// Paylaşan iş ortağı (?g=<profil id>): ilanı paylaşan iş ortağının adı, fotoğrafı ve telefonu gösterilir (02.12.2026).
+// Oturum boyunca hatırlanır; ziyaretçi sitede gezinse de aynı iş ortağıyla iletişimde kalır.
+(function () {
+  var m = location.search.match(/[?&]g=([0-9a-f-]{36})/i); var id = m ? m[1].toLowerCase() : null;
+  try { if (id) sessionStorage.setItem('acc_g', id); else id = sessionStorage.getItem('acc_g'); } catch (e) {}
+  if (!id) return;
+  var kutu = document.querySelector('.box.agent'); var akt = document.querySelector('.mp-act');
+  if (!kutu && !akt) return;
+  var uygula = function (d) {
+    if (!d || !d.telefon) return;
+    var tel = String(d.telefon).replace(/[^\d+]/g, ''); if (tel.charAt(0) !== '+') tel = '+90' + tel.replace(/^0/, '');
+    var dig = tel.replace(/\D/g, '').replace(/^90/, ''); var telYaz = dig.length === 10 ? '0' + dig.slice(0, 3) + ' ' + dig.slice(3, 6) + ' ' + dig.slice(6, 8) + ' ' + dig.slice(8) : tel;
+    var foto = String(d.foto || '').replace(/^\/site-kisi\//, '/img/ekip/kisi/').replace(/^\/site-ekip\//, '/ekip/');
+    var wa = function (a) { var q = (a.getAttribute('href') || '').split('?')[1] || ''; a.setAttribute('href', 'https://wa.me/' + tel.replace('+', '') + (q ? '?' + q : '')); };
+    if (kutu) {
+      var b = kutu.querySelector('b'); if (b) b.textContent = d.ad;
+      var s = kutu.querySelector('small'); if (s) s.textContent = d.unvan || '';
+      var t = kutu.querySelector('a[href^="tel:"]'); if (t) { t.setAttribute('href', 'tel:' + tel); t.textContent = telYaz; }
+      var img = kutu.querySelector('img'), mav = kutu.querySelector('.mav');
+      if (foto) { if (img) { img.src = foto; img.alt = d.ad; } else if (mav) { var yeni = document.createElement('img'); yeni.src = foto; yeni.alt = d.ad; mav.replaceWith(yeni); } }
+      else if (img) { var sp = document.createElement('span'); sp.className = 'mav'; sp.textContent = d.ad.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join(''); img.replaceWith(sp); }
+      Array.prototype.forEach.call(kutu.querySelectorAll('a[href*="wa.me/"]'), wa);
+    }
+    if (akt) { Array.prototype.forEach.call(akt.querySelectorAll('a[href*="wa.me/"]'), wa); Array.prototype.forEach.call(akt.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute('href', 'tel:' + tel); }); }
+  };
+  var onb = null; try { onb = JSON.parse(sessionStorage.getItem('acc_g_v') || 'null'); } catch (e) {}
+  if (onb && onb.id === id) { uygula(onb.d); return; }
+  fetch('https://vqsocwdfmvpgdpxkcubz.supabase.co/rest/v1/rpc/site_paylasan', { method: 'POST', headers: { apikey: 'sb_publishable_Fv0kalSrYIRLNjCoER1y2Q_31N9fJ_z', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id }) })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) { var d = rows && rows[0]; if (!d) return; try { sessionStorage.setItem('acc_g_v', JSON.stringify({ id: id, d: d })); } catch (e) {} uygula(d); })
+    .catch(function () {});
+})();

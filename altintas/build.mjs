@@ -7,6 +7,15 @@ import { fileURLToPath } from 'node:url';
 import { enSpan } from '../en-span.mjs';
 import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
+import { LAND2, LP, LSEG as LPSEG, EXT, INTENT2 } from './lead-pages.mjs';
+// Arama odaklı başlık genişletmeleri (02.12.2026)
+LAND.splice(LAND.findIndex((L) => L.k === 'l_k11'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_s'));
+LAND.splice(LAND.findIndex((L) => L.k === 'l_ticari'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_k'));
+for (const L of LAND) {
+  if (L.k === 'l_villa') L.h = { tr: 'Altıntaş satılık villa ve müstakil ev', en: 'Villas and detached houses for sale in Altıntaş', ru: 'Виллы и частные дома на продажу в Алтынташе' };
+  if (L.k === 'l_arsa') L.h = { tr: 'Altıntaş satılık arsa, tarla ve kat karşılığı', en: 'Land, fields and joint ventures in Altıntaş', ru: 'Участки, земля и совместная застройка в Алтынташе' };
+  if (L.k === 'l_ticari') L.h = { tr: 'Altıntaş satılık ve kiralık dükkân, ofis ve işyeri', en: 'Shops, offices and commercial property in Altıntaş', ru: 'Магазины, офисы и коммерческая недвижимость в Алтынташе' };
+}
 import { callPop, newsBand } from '../callpop.mjs';
 import { featL, valL, missingFeat } from './feat-i18n.mjs';
 import { fotoAyna } from '../foto-ayna.mjs';
@@ -41,6 +50,7 @@ const SEG = {
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
 for (const L of LAND) SEG[L.k] = L.seg;
+Object.assign(SEG, LPSEG);
 const url = (lang, k) => (SEG[k][lang] ? `${BASE[lang]}/${SEG[k][lang]}/` : `${BASE[lang]}/`);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sitemap = [];
@@ -152,7 +162,7 @@ const T = {
   tr: {
     locale: 'tr_TR', newsT: 'Bölge haberleri', newsL: 'Altıntaş, Ermenek ve Kemerağzı’nda imar, tapu, altyapı ve piyasaya dair doğrulanmış gelişmeler ve ACC HOMES yorumu.', newsTitle: 'Altıntaş Bölge Haberleri: İmar, Tapu, Altyapı | ACC HOMES', newsDesc: 'Aksu Altıntaş bölge haberleri: parselasyon iptali ve tapu şerhleri, imar, altyapı ve konut piyasası gelişmeleri.', read: 'Haberi oku', srcT: 'Kaynaklar', guideT: 'Altıntaş’ı sahadan tanıyın', guideL: 'Konum, projeler, kira talebi, altyapı ve imar: Altıntaş, Ermenek ve Kemerağzı rehberimiz.', guideBtn: 'Bölge rehberini oku', dirT: 'Altıntaş’taki projeler ve müteahhitler', dirL: 'Bölgede gidip geldiğimiz, takip ettiğimiz projeler ve inşaat firmaları. Yetkili olduğumuz projeler işaretlidir; diğer projelerde de ikinci el ve projeden satış için bize ulaşabilirsiniz.', auth: 'Yetkili ofis', firmT: 'Bölgede çalışan inşaat firmaları', landT: 'Arsanız ya da dükkânınız mı var?', landL: 'Altıntaş’ta arsanızı kat karşılığı değerlendirmek için müteahhit ağımızla buluşturuyor; ana yol üzerindeki bütçe dostu dükkânların satış ve kiralamasını yönetiyoruz.', rentOutT: 'Dairenizi kiraya mı vereceksiniz?', rentOutL: 'Altıntaş’ta kiralık daireler çok hızlı kiralanıyor. Doğru fiyat ve güvenilir kiracı için ilanınızı biz hazırlayalım.', freeExp: 'Ücretsiz ekspertiz', brand: 'Altıntaş Satılık Daire', by: 'ACC HOMES Altıntaş',
     nav: { ermenek: 'Ermenek', kemeragzi: 'Kemerağzı', sale: 'Satılık', rent: 'Kiralık', projects: 'Projeler', guide: 'Bölge rehberi', news: 'Haberler', sell: 'Evinizi satın', contact: 'İletişim' },
-    homeTitle: 'Altıntaş Satılık Daire | Antalya Aksu Altıntaş Emlak · ACC HOMES', homeDesc: 'Antalya Aksu Altıntaş’ta satılık ve kiralık daireler, yetkili projeler ve bölge rehberi. Altıntaş satış ofisimiz ve ACC HOMES güvencesiyle.',
+    homeTitle: 'Altıntaş Satılık Daire, Kiralık Daire ve Emlak Ofisi | ACC HOMES', homeDesc: 'Antalya Aksu Altıntaş’ta satılık ve kiralık daireler, yetkili projeler ve bölge rehberi. Altıntaş satış ofisimiz ve ACC HOMES güvencesiyle.',
     h1: 'Altıntaş’ta satılık ve kiralık daireler', lead: 'Antalya’nın en hızlı büyüyen konut bölgesi Altıntaş’ta güncel ilanlar, yetkili projeler ve sahadan bilgi. Altıntaş satış ofisimiz ve ACC HOMES ekibiyle alımdan tapuya kadar yanınızdayız.',
     ctaSale: 'Satılık ilanlar', ctaWa: 'WhatsApp ile sor', statSale: 'satılık ilan', statRent: 'kiralık ilan', statProj: 'yetkili proje', statG: 'Google yorumu (ACC HOMES Altıntaş)',
     saleT: 'Altıntaş satılık daire ilanları', saleL: 'Altıntaş ve Aksu’daki satılık daire, villa ve arsa ilanlarımız. Mahalle, oda, fiyat ve özelliğe göre soldan filtreleyin.',
@@ -164,7 +174,7 @@ const T = {
     whyT: 'Neden Altıntaş', why: [['Havalimanına ve Lara’ya yakın', 'Antalya Havalimanı, Lara sahili ve Kundu’ya kısa mesafe; sık seyahat edenler ve yabancı alıcılar için pratik bir konum.'], ['Yeni ve site içi konut', 'Bölgedeki konut stoğunun büyük bölümü havuzlu, güvenlikli, otoparklı yeni sitelerden oluşur.'], ['Kira talebi', '1+1 ve 2+1 dairelerde havalimanı, turizm ve sağlık çalışanlarından gelen sürekli kira talebi.'], ['Gelişen altyapı', 'Yeni yollar, okullar ve ticari alanlarla bölge her yıl biraz daha şehirle bütünleşiyor.']],
     guide: 'Ayrıntılı Altıntaş rehberi', guideUrl: `${MAIN}/altintas-rehberi/`,
     sellT: 'Altıntaş’ta evinizi mi satıyorsunuz?', sellL: 'Altıntaş’ta satılan ve satıştaki emsallerle fiyatlıyor, profesyonel çekim ve yerli-yabancı alıcı ağımızla satıyoruz.', sellBtn: 'Ücretsiz değerleme isteyin',
-    sellTitle: 'Altıntaş’ta Evinizi Satın | Ücretsiz Değerleme · ACC HOMES', sellDesc: 'Antalya Aksu Altıntaş’ta dairenizi, villanızı ya da dükkânınızı satmak mı istiyorsunuz? Emsal analizli değerleme, profesyonel tanıtım ve geniş alıcı ağı.',
+    sellTitle: 'Altıntaş’ta Evimi Satmak İstiyorum: Ücretsiz Değerleme | ACC HOMES', sellDesc: 'Antalya Aksu Altıntaş’ta dairenizi, villanızı ya da dükkânınızı satmak mı istiyorsunuz? Emsal analizli değerleme, profesyonel tanıtım ve geniş alıcı ağı.',
     sellH: 'Altıntaş’ta evinizi doğru fiyata satalım', sellLead: 'Altıntaş’ta hangi sitenin, hangi cephenin, hangi katın ne ettiğini sahadan biliyoruz. Mülkünüzü yerinde görüp emsallerle değerlendiriyor, profesyonel çekim, ACC HOMES ve portallardaki ilanlar ve 12 dilde alıcı ağımızla satışa çıkarıyoruz.',
     steps: [['Yerinde görüşme', 'Mülkü görüyor, beklentinizi ve takviminizi dinliyoruz.'], ['Emsal analizi', 'Altıntaş’taki satılan ve satıştaki benzer dairelerle yazılı fiyat önerisi.'], ['Tanıtım', 'Profesyonel fotoğraf ve video, TR-EN-RU ilan metinleri, ACC HOMES ve portallar.'], ['Satış ve tapu', 'Gösterimler, pazarlık, sözleşme ve tapu devri birlikte.']],
     saleTitle: 'Altıntaş Satılık Daire İlanları | Antalya Aksu · ACC HOMES', saleDesc: 'Antalya Aksu Altıntaş’ta satılık daire, villa ve arsa ilanları: güncel fiyatlar, site içi havuzlu daireler ve yetkili projeler.',
@@ -181,7 +191,7 @@ const T = {
   en: {
     locale: 'en_US', newsT: 'Area news', newsL: 'Verified developments on zoning, title deeds, infrastructure and the market in Altıntaş, Ermenek and Kemerağzı, with ACC HOMES commentary.', newsTitle: 'Altıntaş Area News: Zoning, Title Deeds, Infrastructure | ACC HOMES', newsDesc: 'Altıntaş area news: parcellation annulment and title deed annotations, zoning, infrastructure and housing market updates.', read: 'Read', srcT: 'Sources', guideT: 'Know Altıntaş from the ground', guideL: 'Location, projects, rental demand, infrastructure and zoning: our guide to Altıntaş, Ermenek and Kemerağzı.', guideBtn: 'Read the area guide', dirT: 'Projects and developers in Altıntaş', dirL: 'Projects and builders we follow in the area. Our authorised projects are marked; contact us for resale and off-plan units in other projects too.', auth: 'Authorised', firmT: 'Developers active in the area', landT: 'Own land or a shop?', landL: 'We introduce landowners to developers for flat-for-land deals and manage sales and lettings of affordable shops on the main roads.', rentOutT: 'Letting your apartment?', rentOutL: 'Rentals move fast in Altıntaş. Let us price and market your flat and find a reliable tenant.', freeExp: 'Free valuation', brand: 'Altıntaş Apartments', by: 'ACC HOMES Altıntaş',
     nav: { ermenek: 'Ermenek', kemeragzi: 'Kemerağzı', sale: 'For sale', rent: 'For rent', projects: 'Projects', guide: 'Area guide', news: 'News', sell: 'Sell', contact: 'Contact' },
-    homeTitle: 'Apartments for Sale in Altıntaş, Antalya | ACC HOMES', homeDesc: 'Apartments for sale and rent in Altıntaş, Aksu, Antalya: current listings, authorised projects and a local area guide from ACC HOMES.',
+    homeTitle: 'Altıntaş Property for Sale & Rent, Real Estate Office | ACC HOMES', homeDesc: 'Apartments for sale and rent in Altıntaş, Aksu, Antalya: current listings, authorised projects and a local area guide from ACC HOMES.',
     h1: 'Apartments for sale and rent in Altıntaş', lead: 'Current listings, authorised projects and on-the-ground insight in Altıntaş, Antalya’s fastest-growing residential area. Our Altıntaş sales office and the ACC HOMES team are with you from viewing to title deed.',
     ctaSale: 'Homes for sale', ctaWa: 'Ask on WhatsApp', statSale: 'for sale', statRent: 'for rent', statProj: 'authorised projects', statG: 'Google reviews (ACC HOMES Altıntaş)',
     saleT: 'Altıntaş apartments for sale', saleL: 'Our apartments, villas and land for sale in Altıntaş and Aksu. Filter by neighbourhood, rooms, price and features.',
@@ -193,7 +203,7 @@ const T = {
     whyT: 'Why Altıntaş', why: [['Close to the airport and Lara', 'A short drive to Antalya Airport, the Lara coast and Kundu; practical for frequent travellers and foreign buyers.'], ['New, gated housing', 'Most of the area’s stock is new complexes with pools, security and parking.'], ['Rental demand', 'Steady demand for 1+1 and 2+1 flats from airport, tourism and healthcare workers.'], ['Growing infrastructure', 'New roads, schools and retail bring the area closer to the city every year.']],
     guide: 'Full Altıntaş guide', guideUrl: `${MAIN}/en/altintas-guide/`,
     sellT: 'Selling a home in Altıntaş?', sellL: 'We price against Altıntaş comparables and sell with professional photography and our local and international buyer network.', sellBtn: 'Request a free valuation',
-    sellTitle: 'Sell Your Home in Altıntaş, Antalya | Free Valuation · ACC HOMES', sellDesc: 'Selling an apartment, villa or shop in Altıntaş, Antalya? Comparable-based valuation, professional marketing and a wide buyer network.',
+    sellTitle: 'Sell My Home in Altıntaş, Antalya: Free Valuation | ACC HOMES', sellDesc: 'Selling an apartment, villa or shop in Altıntaş, Antalya? Comparable-based valuation, professional marketing and a wide buyer network.',
     sellH: 'Let’s sell your Altıntaş home at the right price', sellLead: 'We know what each complex, aspect and floor is worth in Altıntaş. We see your property, assess it against comparables and market it with professional photography, ACC HOMES and portal listings and our buyer network in 12 languages.',
     steps: [['On-site meeting', 'We see the property and listen to your expectations and timeline.'], ['Comparables analysis', 'A written price recommendation based on similar Altıntaş sales and listings.'], ['Marketing', 'Professional photos and video, TR-EN-RU listing copy, ACC HOMES and portals.'], ['Sale and title deed', 'Viewings, negotiation, contract and title deed transfer together.']],
     saleTitle: 'Altıntaş Apartments for Sale | Aksu, Antalya · ACC HOMES', saleDesc: 'Apartments, villas and land for sale in Altıntaş, Aksu, Antalya: current prices, gated complexes with pools and authorised projects.',
@@ -240,9 +250,9 @@ const T = {
 const KVKK = { tr: `${MAIN}/kvkk-aydinlatma-metni/`, en: `${MAIN}/en/privacy-notice/`, ru: `${MAIN}/ru/privacy-notice/` };
 const PROJ_URL = (lang, slug) => (slug === 'antalle-concept-houses' && lang !== 'tr' ? `${MAIN}/${lang}/${lang === 'en' ? 'projects' : 'proekty'}/${slug}/` : `${MAIN}/projeler/${slug}/`);
 const KW = {
-  tr: 'Altıntaş satılık daire, Altıntaş kiralık daire, Aksu Altıntaş satılık daire, Altıntaş emlakçı, Altıntaş emlak ofisi, Ermenek satılık daire, Kemerağzı satılık daire, Antalya Altıntaş satılık, Altıntaş 2+1 satılık, Altıntaş 1+1 kiralık, Altıntaş projeleri, Altıntaş müteahhit, Altıntaş parselasyon iptali, Altıntaş tapu şerhi, 40’lık yol, Kırklık Yol, Kardeş Kentler Caddesi, havalimanına yakın satılık daire, Altıntaş satılık dükkan, Altıntaş arsa kat karşılığı, Prime Lara, Falez Manzara, Park Yaşam Antalya, Desire Antalya, Metro Nirvana, ACC HOMES',
-  en: 'Altintas apartments for sale, Altıntaş Antalya property, Ermenek Antalya apartments, Kemeragzi apartments, apartments near Antalya airport, Altintas new projects, Altintas off-plan, apartments for rent Altintas, Altintas real estate agent, Aksu Antalya apartments, Prime Lara, Falez Manzara',
-  ru: 'квартиры Алтынташ, квартиры возле аэропорта Анталии, Эрменек Анталия, Кемерагзы, новостройки Алтынташ, Алтынташ Анталия купить квартиру, аренда квартир Алтынташ, недвижимость Аксу Анталия, Prime Lara',
+  tr: 'Altıntaş satılık daire, Altıntaş kiralık daire, Aksu Altıntaş satılık daire, Altıntaş emlakçı, Altıntaş emlak ofisi, Ermenek satılık daire, Kemerağzı satılık daire, Antalya Altıntaş satılık, Altıntaş 2+1 satılık, Altıntaş 1+1 kiralık, Altıntaş projeleri, Altıntaş müteahhit, Altıntaş parselasyon iptali, Altıntaş tapu şerhi, 40’lık yol, Kırklık Yol, Kardeş Kentler Caddesi, havalimanına yakın satılık daire, Altıntaş satılık dükkan, Altıntaş arsa kat karşılığı, Prime Lara, Falez Manzara, Park Yaşam Antalya, Desire Antalya, Metro Nirvana, ACC HOMES, Altıntaş satılık dükkan, Altıntaş Kardeş Kentler Caddesi satılık dükkan ofis, Altıntaş satılık arsa, Altıntaş kat karşılığı, Altıntaş satılık tarla, Altıntaş satılık proje, Altıntaş topraktan daire, Altıntaş taksitli daire, Altıntaş daireler, Altıntaş havuzlu site, Altıntaş havuzlu site kiralık, Altıntaş güvenlikli site kiralık, Altıntaş havuzlu site satılık, Altıntaş sitede satılık ev, Altıntaş müstakil villa, Altıntaş satılık villa, Altıntaş güvenilir emlakçı',
+  en: 'Altintas apartments for sale, Altıntaş Antalya property, Ermenek Antalya apartments, Kemeragzi apartments, apartments near Antalya airport, Altintas new projects, Altintas off-plan, apartments for rent Altintas, Altintas real estate agent, Aksu Antalya apartments, Prime Lara, Falez Manzara, Altıntaş property for sale, Altıntaş real estate office, Aksu Altıntaş real estate agent, Aksu Altıntaş realtor, Altıntaş villa for sale, Altıntaş shop for sale, Altıntaş land for sale',
+  ru: 'квартиры Алтынташ, квартиры возле аэропорта Анталии, Эрменек Анталия, Кемерагзы, новостройки Алтынташ, Алтынташ Анталия купить квартиру, аренда квартир Алтынташ, недвижимость Аксу Анталия, Prime Lara, риелтор Алтынташ, агентство недвижимости Алтынташ, вилла Алтынташ, коммерческая недвижимость Алтынташ, участок Алтынташ, новостройки в рассрочку Алтынташ',
 };
 
 // ---------- parçalar ----------
@@ -296,7 +306,7 @@ const hsearch = (lang) => { const h = HS[lang]; const mahs = [...new Set(AREA.ma
 const faqHtml = (title, items) => items.length ? `<section class="sec"><div class="wrap narrow"><h2>${title}</h2>${items.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>` : '';
 const faqLdOf = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const homeSeo = (lang) => { const H = HOMESEO[lang]; return `<section class="sec seoblk"><div class="wrap narrow"><h2>${H.h}</h2>${H.secs.map(([h, x]) => `<h3>${h}</h3><p>${x}</p>`).join('')}</div></section>`; };
-const popBand = (lang) => { const t = T[lang]; const links = [[url(lang, 'sale'), t.saleT, SALE.length], [url(lang, 'rent'), t.rentT, RENT.length], ...LIVE.map((L) => [url(lang, L.k), L.h[lang], L.k === 'l_yab' ? 0 : L.list.length]), [url(lang, 'ermenek'), t.nav.ermenek, 0], [url(lang, 'kemeragzi'), t.nav.kemeragzi, 0], [url(lang, 'projects'), t.nav.projects, 0], [url(lang, 'guide'), t.nav.guide, 0], [url(lang, 'news'), t.newsT, 0], [url(lang, 'sell'), t.freeExp, 0]];
+const popBand = (lang) => { const t = T[lang]; const links = [[url(lang, 'sale'), t.saleT, SALE.length], [url(lang, 'rent'), t.rentT, RENT.length], ...LIVE.map((L) => [url(lang, L.k), L.h[lang], L.k === 'l_yab' ? 0 : L.list.length]), [url(lang, 'ermenek'), t.nav.ermenek, 0], [url(lang, 'kemeragzi'), t.nav.kemeragzi, 0], [url(lang, 'projects'), t.nav.projects, 0], [url(lang, 'guide'), t.nav.guide, 0], [url(lang, 'news'), t.newsT, 0], [url(lang, 'sell'), t.freeExp, 0], ...['agent', 'buy', 'landlord', 'offplan'].map((k) => [url(lang, k), LP[k][lang].h1, 0])];
   return `<section class="popb"><div class="wrap"><p class="fh">${POP[lang]}</p><p class="popl">${links.map(([u, x, n]) => `<a href="${u}">${esc(x)}${n ? ` <i>${n}</i>` : ''}</a>`).join('')}</p></div></section>`; };
 const igrid = (list, lang, n) => `<div class="lg">${list.slice(0, n).map((l) => card(l, lang)).join('')}</div>`;
 function form(lang, topic = 0) {
@@ -320,9 +330,9 @@ const ORG = (lang) => ({ '@context': 'https://schema.org', '@type': 'RealEstateA
 const crumbs = (lang, key) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: T[lang].brand, item: DOMAIN + url(lang, 'home') }, ...(key === 'home' ? [] : [{ '@type': 'ListItem', position: 2, name: T[lang].nav[key] || LAND.find((L) => L.k === key)?.h[lang] || key, item: DOMAIN + url(lang, key) }])] });
 const itemList = (list, lang) => ({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.slice(0, 30).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: (l.url[lang].startsWith('/') ? DOMAIN : '') + l.url[lang], name: l.baslik[lang] })) });
 
-function head({ lang, title, desc, canon, alt, ld, img }) {
+function head({ lang, title, desc, canon, alt, ld, img, kw }) {
   const t = T[lang];
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="keywords" content="${esc(KW[lang])}"><link rel="canonical" href="${DOMAIN}${canon}">${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${alt[l]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${DOMAIN}${alt.tr}"><meta name="robots" content="index,follow,max-image-preview:large">
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="keywords" content="${esc(kw ? kw + ', ' + KW[lang] : KW[lang])}"><link rel="canonical" href="${DOMAIN}${canon}">${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${alt[l]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${DOMAIN}${alt.tr}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${t.brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${DOMAIN}${canon}"><meta property="og:image" content="${esc(img || `${MAIN}/img/primelara/hero.webp`)}"><meta property="og:locale" content="${t.locale}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#E02A3C">
 <link rel="icon" href="/favicon.ico?v=acc2" sizes="any"><link rel="icon" href="/favicon-32.png?v=acc2" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.svg?v=acc2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=acc2"><link rel="shortcut icon" href="/favicon.ico?v=acc2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=${CSSV}">
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')}</head>`;
@@ -339,7 +349,7 @@ function header(lang, alt, cur) {
 function footer(lang) {
   const t = T[lang];
   return `${newsBand({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'home') + '?bulten=1' })}${popBand(lang)}<footer class="ft"><div class="wrap fg"><div><a class="acclogo flogo" href="${url(lang, 'home')}" aria-label="ACC ALTINTAŞ"><img src="/acc-kirmizi.svg" alt="ACC" width="62" height="44"><span class="lg-v">ALTINTAŞ</span></a><p class="muted">${t.foot}</p></div>
-<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a></div>
+<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}</div>
 <div><p class="fh">${t.other}</p><a href="${MAIN}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC HOMES</a><a href="${VILLAS}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS</a><a href="https://alicanercan.com${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">Ali Caner Can</a><a href="${t.guideUrl}" target="_blank" rel="noopener">${t.guide}</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate</span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
@@ -353,9 +363,9 @@ sel.onchange=()=>{cur=sel.value;try{localStorage.setItem('cur',cur)}catch(e){}go
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});document.querySelectorAll('.rv').forEach(x=>io.observe(x))})();</script>`;
 }
 function write(rel, html) { const f = path.join(OUT, rel, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html.replace(/<img (?!referrerpolicy)/g, '<img referrerpolicy="no-referrer" ')); }
-function page({ lang, key, title, desc, ld = [], body }) {
+function page({ lang, key, title, desc, ld = [], body, kw }) {
   const canon = url(lang, key); const alt = Object.fromEntries(LANGS.map((l) => [l, url(l, key)]));
-  write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld })}<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}</body></html>`));
+  write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld, kw })}<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}</body></html>`));
   sitemap.push([canon, alt]);
 }
 const phero = (e, h, l) => `<section class="phero"><div class="wrap"><p class="eyebrow">${e}</p><h1>${h}</h1><p class="lead">${l}</p></div></section>`;
@@ -380,7 +390,7 @@ for (const lang of LANGS) {
   const t = T[lang];
   page({ lang, key: 'home', title: t.homeTitle, desc: t.homeDesc, ld: [ORG(lang), { '@context': 'https://schema.org', '@type': 'WebSite', name: t.brand, url: DOMAIN + url(lang, 'home'), inLanguage: lang }, itemList(SALE, lang), faqLdOf([...T[lang].faq, ...dataFaq(SALE, lang, TODAY(lang), fmtTL)])], body: `
 <section class="hero3"><img src="${MAIN}/img/primelara/hero.webp" alt="${esc(t.h1)}" fetchpriority="high"><div class="wrap hc3"><p class="eyebrow">${t.by} · Aksu / Antalya</p><h1>${t.h1}</h1><p class="hl3">${t.lead}</p></div>${hsearch(lang)}</section>
-<section class="wrap intentsec"><div class="intents">${INTENT[lang].map(([k, l], n) => `<a class="intent" href="${url(lang, k)}${n === 2 ? '#form' : ''}"><i>${INTENT_ICO[n]}</i><span>${l}</span></a>`).join('')}</div></section>
+<section class="wrap intentsec"><div class="intents">${INTENT2[lang].map(([k, l], n) => `<a class="intent" href="${url(lang, k)}${k === 'sell' ? '#form' : ''}"><i>${INTENT_ICO[n % 3]}</i><span>${l}</span></a>`).join('')}</div></section>
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec" id="ilanlar"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2><p class="lead">${t.saleL}</p></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}</div></section>
 ${projBlock(lang)}
@@ -421,6 +431,45 @@ ${reviews(lang)}` });
   page({ lang, key: 'sell', title: t.sellTitle, desc: t.sellDesc, ld: [crumbs(lang, 'sell'), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Real estate sales', name: t.sellTitle, provider: { '@id': `${DOMAIN}/#org` }, areaServed: { '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' } }], body: `${phero(t.nav.sell, t.sellH, t.sellLead)}
 <section class="sec tight"><div class="wrap narrow"><ol class="tl">${t.steps.map(([h, p], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
 <section class="sec bg2"><div class="wrap two"><div><h2>${t.sellBtn}</h2><p class="lead">${t.sellL}</p></div>${form(lang, 2)}</div></section>${landBand(lang)}${reviews(lang)}` });
+  // Niyet sayfaları (02.12.2026)
+  const lpFaqT = { tr: 'Sık sorulan sorular', en: 'Frequently asked questions', ru: 'Частые вопросы' }[lang];
+  const steps = (h, arr) => `<section class="sec bg2"><div class="wrap narrow"><h2>${h}</h2><ol class="tl">${arr.map(([a, b], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ol></div></section>`;
+  const formSec = (h, topic) => `<section class="sec" id="form"><div class="wrap two"><div><h2>${h}</h2><p class="lead">${{ tr: 'Formu doldurun ya da WhatsApp’tan yazın; aynı gün dönüş yapıyoruz.', en: 'Fill in the form or message us on WhatsApp; we reply the same day.', ru: 'Заполните форму или напишите в WhatsApp; ответим в тот же день.' }[lang]}</p></div>${form(lang, topic)}</div></section>`;
+  { const q = LP.agent[lang]; const cnt = (k) => (k === 'sale' ? SALE.length : k === 'rent' ? RENT.length : (LAND.find((L) => L.k === k)?.list || []).length);
+    const svc = q.svc.filter(([, k]) => SEG[k] && (!k.startsWith('l_') || LIVE.some((L) => L.k === k)));
+    page({ lang, key: 'agent', title: q.title, desc: q.desc, kw: q.kw, ld: [ORG(lang), crumbs(lang, 'agent'), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
+<section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
+<section class="sec"><div class="wrap"><h2>${q.svcT}</h2><p class="qk">${svc.map(([n, k]) => { const c = cnt(k); return `<a class="btn ghost sm" href="${url(lang, k)}${k === 'sell' ? '#form' : ''}">${n}${c ? ` (${c})` : ''} →</a>`; }).join('')}</p></div></section>
+<section class="sec bg2"><div class="wrap narrow"><h2>${q.trustT}</h2><ol class="tl">${q.trust.map(([a, b, x], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${a}</h3><p>${b}${x ? ` <a href="${EXT[x][lang]}" target="_blank" rel="noopener">→</a>` : ''}</p></div></li>`).join('')}</ol></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 6)}</div></section>
+<section class="sec"><div class="wrap map"><iframe src="https://www.google.com/maps?cid=15609211507457388653&output=embed" loading="lazy" title="ACC HOMES Altıntaş" style="width:100%;height:340px;border:0;border-radius:14px"></iframe></div></section>
+${formSec(q.h1, 0)}
+${faqHtml(lpFaqT, q.faq)}
+${reviews(lang)}` }); }
+  { const q = LP.buy[lang]; const links = q.links.filter(([, k]) => !k.startsWith('l_') || LIVE.some((L) => L.k === k));
+    page({ lang, key: 'buy', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'buy'), itemList(SALE, lang), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
+<section class="sec"><div class="wrap"><h2>${q.linksT}</h2><p class="qk">${links.map(([n, k]) => `<a class="btn ghost sm" href="${url(lang, k)}">${n} →</a>`).join('')}</p></div></section>
+${steps(q.stepsT, q.steps)}
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}<p class="qk"><a href="${EXT.check[lang]}" target="_blank" rel="noopener">${{ tr: 'Ev alırken dikkat edilecekler', en: 'What to check before buying', ru: 'Что проверить перед покупкой' }[lang]} →</a><a href="${url(lang, 'guide')}">${t.nav.guide} →</a></p></div></section>
+${formSec(q.h1, 0)}
+${faqHtml(lpFaqT, q.faq)}
+${reviews(lang)}` }); }
+  { const q = LP.landlord[lang];
+    page({ lang, key: 'landlord', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'landlord'), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Residential letting', name: q.title, provider: { '@id': `${DOMAIN}/#org` }, areaServed: { '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' } }, faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
+${steps(q.stepsT, q.steps)}
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.rentT}</h2></div><a class="all" href="${url(lang, 'rent')}">${t.all} (${RENT.length}) →</a></div>${igrid(RENT, lang, 6)}<p class="qk"><a href="${EXT.kira[lang]}" target="_blank" rel="noopener">${{ tr: 'Güncel kira artış oranı', en: 'Current rent increase rate', ru: 'Текущий предел повышения аренды' }[lang]} →</a></p></div></section>
+${formSec(q.h1, 3)}
+${faqHtml(lpFaqT, q.faq)}
+${reviews(lang)}` }); }
+  { const q = LP.offplan[lang];
+    page({ lang, key: 'offplan', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'offplan'), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
+${projBlock(lang)}
+${steps(q.stepsT, q.steps)}
+<section class="sec"><div class="wrap"><p class="qk"><a href="${url(lang, 'projects')}">${t.nav.projects} →</a><a href="${EXT.offplanBlog[lang]}" target="_blank" rel="noopener">${{ tr: 'Topraktan ve lansman fiyatıyla daire almak: rehber', en: 'Buying off-plan and at launch prices: a guide', ru: 'Покупка на этапе строительства: гид' }[lang]} →</a></p></div></section>
+${formSec(q.h1, 4)}
+${faqHtml(lpFaqT, q.faq)}
+${reviews(lang)}` }); }
+
   page({ lang, key: 'contact', title: t.contactTitle, desc: t.contactDesc, ld: [crumbs(lang, 'contact'), ORG(lang)], body: `${phero(t.nav.contact, t.contactH, t.contactL)}
 <section class="sec tight"><div class="wrap two"><div><div class="cinfo"><a class="ci" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}<span><b>WhatsApp</b>${PHONE.text}</span></a><a class="ci" href="tel:${PHONE.raw}">${ICO.ph}<span><b>${t.form.phone}</b>${PHONE.text}</span></a><a class="ci" href="${IG}" target="_blank" rel="noopener">${ICO.ig}<span><b>Instagram</b>@acc.altintas.realestate</span></a></div>
 <h3 class="mt">${t.offT}</h3>${t.off.map(([h, p]) => `<p><b>${h}</b><br>${p}</p>`).join('')}</div>${form(lang)}</div></section>

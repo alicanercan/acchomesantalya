@@ -262,3 +262,129 @@ export const INVEST = {
     ],
   },
 };
+
+// ---------- lüks konut / villa uzmanı (02.12.2026) ----------
+const VIL = 'https://accvillas.com';
+export const SU2 = {
+  villas: { tr: `${VIL}/satilik-villalar/`, en: `${VIL}/en/villas-for-sale/`, ru: `${VIL}/ru/villy-na-prodazhu/` },
+  vval: { tr: `${VIL}/villa-degerleme/`, en: `${VIL}/en/villa-valuation/`, ru: `${VIL}/ru/otsenka-villy/` },
+  villaVsFlat: blog('antalyada-villa-mi-daire-mi'),
+  villaSell: blog('antalya-villanizi-satmak-rehberi'),
+  lara: blog('lara-mahalleleri-rehberi'),
+  fener: blog('muratpasa-fener-sirinyali-bahcelievler-yatirim-rehberi'),
+};
+
+export const LUX = {
+  tr: {
+    nav: 'Lüks konut ve villa uzmanı',
+    title: 'Antalya Lüks Konut ve Villa Uzmanı Emlakçı | Ali Caner Can',
+    desc: 'Antalya’da villa, deniz manzaralı daire ve lüks konut alım satımında Ali Caner Can: ACC VILLAS kurucusu, emsalli fiyat, gizlilik ve yerli-yabancı alıcı ağı.',
+    kw: 'lüks konut uzmanı Antalya, lüks emlak danışmanı Antalya, villa uzmanı Antalya, villa satan emlakçı Antalya, en iyi villa emlakçısı Antalya, değerli konut uzmanı, prestijli emlakçı Antalya, lüks emlakçı Antalya, deniz manzaralı emlakçı Antalya, deniz manzaralı satılık daire Antalya, satılık lüks villa Antalya, satılık lüks konut Antalya, Lara lüks konut, Konyaaltı villa',
+    e: 'Lüks konut · villa · deniz manzaralı mülkler',
+    h1: 'Antalya’da lüks konut ve villa uzmanınız',
+    lead: 'Havuzlu villalar, deniz manzaralı daireler, site içi rezidanslar ve değerli müstakil evler. Bu segmentte alıcı da satıcı da azdır; fiyat, gizlilik ve sunum her şeydir. ACC VILLAS’ı bu yüzden kurdum ve bu işleri bizzat yürütüyorum.',
+    cta: 'Özel görüşme planla', cta2: 'Satılık villalar',
+    svcT: 'Lüks segmentte kimle çalışıyorum', svc: [
+      ['Villa ve lüks konut alıcıları', 'İhtiyacınızı dinleyip yalnızca gerçekten uyan mülkleri gösteriyorum. İlana çıkmamış, sadece seçili alıcılara açılan seçenekler de var.', 'Satılık villalar', 'villas'],
+      ['Villasını ya da değerli evini satanlar', 'Emsal analizli yazılı fiyat, drone ve video çekimi, üç dilde sunum ve isterseniz ilana çıkmadan özel satış.', 'Satış sürecim', 'luxsell'],
+      ['Yabancı alıcı ve yatırımcılar', 'Antalya dışından ve yurt dışından gelen alıcılar için online gösterim, anadilde süreç ve tapuya kadar takip.', 'Yatırım danışmanlığı', 'invest'],
+      ['Değerleme isteyen mülk sahipleri', 'Villanızın bugünkü piyasa değerini bölge verisi ve benzer satışlarla yazılı olarak çıkarıyorum.', 'Ücretsiz villa değerleme', 'vval'],
+    ],
+    typesT: 'Uzmanlık alanlarım', types: ['Havuzlu villalar ve villa projeleri (Döşemealtı, Konyaaltı, Lara, Belek)', 'Deniz manzaralı daireler: Fener, Şirinyalı ve falez hattı, Lara, Konyaaltı', 'Site içi lüks rezidanslar ve geniş aile daireleri', 'Arsa içinde büyük müstakil evler', 'Tarihi ve tescilli yapılar, butik oteller'],
+    chT: 'Lüks emlak danışmanında aramanız gereken altı şey', chL: '“En iyi villa emlakçısı” bir unvan değil; şu altı sorunun cevabıdır. Benim cevaplarım yanlarında.',
+    ch: [
+      ['Gizlilik', 'Mülkünüzü isterseniz ilana çıkarmadan, yalnızca doğrulanmış alıcılara sunuyorum; bilgileriniz paylaşılmaz.'],
+      ['Doğru fiyat', 'Üst segmentte emsal azdır. Satılan ve bekleyen benzer mülkleri, bölgenin seyrini ve mülkün farkını birlikte okuyup yazılı fiyat aralığı veriyorum.'],
+      ['Sunum kalitesi', 'Profesyonel fotoğraf, drone, video ve mülke özel sayfa. Değerli bir mülk ilk görüntüde fiyatını hak etmeli.'],
+      ['Alıcı ağı', 'ACC HOMES ve ACC VILLAS’ın yerli ve yabancı alıcı listesi, 12 dilde hizmet veren ekip ve üç dilde yayın.'],
+      ['Hukuki titizlik', 'Tapu kaydı, imar, iskan, şerh ve ipotek kontrolü; gerekirse avukatla birlikte.'],
+      ['Kişisel ilgi', 'Lüks segmentteki her işi bizzat yürütüyorum; gösterimlere ve tapuya kendim geliyorum.'],
+    ],
+    faqT: 'Sık sorulan sorular', faq: [
+      ['Antalya’da lüks konut nerede?', 'Deniz manzaralı daireler için Fener, Şirinyalı, Lara ve Konyaaltı; havuzlu villalar için Döşemealtı, Konyaaltı’nın yüksek kesimleri, Lara ve Belek öne çıkar. Seçim yaşam tarzına ve bütçeye göre değişir.'],
+      ['Villamı ilana çıkarmadan satabilir miyim?', 'Evet. İsterseniz mülkünüzü yalnızca seçilmiş ve doğrulanmış alıcılara sunuyoruz; fotoğraflar ve adres herkese açılmaz.'],
+      ['Villamın değeri ne kadar?', 'Mülkü yerinde görüp bölgedeki benzer satışlarla karşılaştırarak yazılı bir fiyat aralığı hazırlıyorum. ACC VILLAS üzerinden ücretsiz ön değerleme de isteyebilirsiniz.'],
+      ['Yabancı alıcılara villa satıyor musunuz?', 'Evet. İngilizce görüşüyorum, ekip 12 dilde hizmet veriyor; yabancı alıcının vergi numarası, ekspertiz ve tapu sürecini yönetiyoruz.'],
+      ['Villa mı, deniz manzaralı daire mi?', 'Villa alan ve mahremiyet, daire ise şehir içi konum, manzara ve bakım kolaylığı sunar. Kararı rehberimizde karşılaştırdık; sizin önceliğinize göre birlikte netleştiriyoruz.'],
+    ],
+    moreT: 'Okumaya devam edin', more: [['Villa mı daire mi?', 'villaVsFlat'], ['Villanızı satmak: rehber', 'villaSell'], ['Lara mahalleleri', 'lara'], ['Fener, Şirinyalı ve Bahçelievler', 'fener']],
+    formT: 'Özel bir görüşmeyle başlayalım', formL: 'Aradığınız ya da sattığınız mülkü kısaca yazın; aynı gün dönüş yaparım.',
+  },
+  en: {
+    nav: 'Luxury & villa specialist',
+    title: 'Luxury Realtor & Villa Specialist in Antalya | Ali Caner Can',
+    desc: 'Luxury real estate in Antalya with Ali Caner Can, founder of ACC VILLAS: villas, sea-view homes and residences, priced with comparables, sold with discretion.',
+    kw: 'luxury real estate Antalya, luxury realtor Antalya, luxury real estate agent Antalya, luxury property Antalya, luxury villas for sale Antalya, villa specialist Antalya, sea view property Antalya, sea view apartment Antalya, high-end property agent Turkey, prestige property Antalya',
+    e: 'Luxury homes · villas · sea-view property',
+    h1: 'Your luxury real estate agent and villa specialist in Antalya',
+    lead: 'Pool villas, sea-view apartments, residences in gated communities and high-value detached homes. In this segment buyers and sellers are few; price, discretion and presentation are everything. That is why I founded ACC VILLAS and handle these deals personally.',
+    cta: 'Book a private meeting', cta2: 'Villas for sale',
+    svcT: 'Who I work with in the luxury segment', svc: [
+      ['Villa and luxury home buyers', 'I listen first and show only properties that truly fit, including off-market options shared with selected buyers.', 'Villas for sale', 'villas'],
+      ['Owners selling a villa or high-value home', 'A written, comparable-based price, drone and video, presentation in three languages and, if you prefer, an off-market sale.', 'How I sell', 'luxsell'],
+      ['Foreign buyers and investors', 'Online viewings, the process in your language and follow-up through to the title deed.', 'Investment advisory', 'invest'],
+      ['Owners who want a valuation', 'Today’s market value of your villa, in writing, based on local data and similar sales.', 'Free villa valuation', 'vval'],
+    ],
+    typesT: 'What I specialise in', types: ['Pool villas and villa projects (Döşemealtı, Konyaaltı, Lara, Belek)', 'Sea-view apartments: Fener, Şirinyalı and the cliffs, Lara, Konyaaltı', 'Luxury residences in gated communities and large family apartments', 'Large detached houses on their own land', 'Historic and listed buildings, boutique hotels'],
+    chT: 'Six things to look for in a luxury real estate agent', chL: '“Best villa agent” is not a title; it is the answer to these six questions. My answers are next to each one.',
+    ch: [
+      ['Discretion', 'If you wish, your property is shown off-market to verified buyers only; your details stay private.'],
+      ['The right price', 'Comparables are scarce at the top end. I read sold and active similar properties, local trends and what sets your home apart to give a written price range.'],
+      ['Presentation', 'Professional photography, drone, video and a dedicated property page. A high-value home should earn its price at first sight.'],
+      ['Buyer network', 'The local and international buyer lists of ACC HOMES and ACC VILLAS, a team serving in 12 languages and listings in three.'],
+      ['Legal rigour', 'Title deed, zoning, occupancy permit, annotations and mortgages checked, with a lawyer where needed.'],
+      ['Personal attention', 'I run every luxury deal myself and attend viewings and title deed day in person.'],
+    ],
+    faqT: 'Frequently asked questions', faq: [
+      ['Where are the luxury homes in Antalya?', 'For sea-view apartments, Fener, Şirinyalı, Lara and Konyaaltı; for pool villas, Döşemealtı, the upper parts of Konyaaltı, Lara and Belek. The right choice depends on lifestyle and budget.'],
+      ['Can I sell my villa without a public listing?', 'Yes. We can present your property to selected, verified buyers only, without publishing photos or the address.'],
+      ['What is my villa worth?', 'I see the property in person and compare it with similar sales nearby to prepare a written price range. You can also request a free preliminary valuation on ACC VILLAS.'],
+      ['Do you sell villas to foreign buyers?', 'Yes. I work in English and the team serves 12 languages; we manage the foreign buyer’s tax number, valuation report and title deed process.'],
+      ['A villa or a sea-view apartment?', 'A villa offers space and privacy; an apartment offers a central location, the view and easier upkeep. Our guide compares both, and we decide together based on your priorities.'],
+    ],
+    moreT: 'Keep reading', more: [['Villa or apartment?', 'villaVsFlat'], ['Selling your villa: a guide', 'villaSell'], ['Lara neighbourhoods', 'lara'], ['Fener, Şirinyalı and Bahçelievler', 'fener']],
+    formT: 'Let’s start with a private conversation', formL: 'Tell me briefly what you are buying or selling; I reply the same day.',
+  },
+  ru: {
+    nav: 'Элитная недвижимость и виллы',
+    title: 'Элитная недвижимость и виллы в Анталии: риелтор | Али Джанер Джан',
+    desc: 'Элитная недвижимость в Анталии с Али Джанер Джаном, основателем ACC VILLAS: виллы, квартиры с видом на море и резиденции. Цена по аналогам, конфиденциальность.',
+    kw: 'элитная недвижимость Анталия, риелтор элитной недвижимости Анталия, люксовая недвижимость Анталия, виллы класса люкс Анталия, купить виллу в Анталии, квартира с видом на море Анталия, специалист по виллам Анталия, премиальная недвижимость Турция',
+    e: 'Элитное жильё · виллы · вид на море',
+    h1: 'Риелтор элитной недвижимости и специалист по виллам в Анталии',
+    lead: 'Виллы с бассейном, квартиры с видом на море, резиденции в закрытых комплексах и ценные частные дома. В этом сегменте мало и покупателей, и продавцов; цена, конфиденциальность и подача решают всё. Поэтому я основал ACC VILLAS и веду эти сделки лично.',
+    cta: 'Личная встреча', cta2: 'Виллы на продажу',
+    svcT: 'С кем я работаю в сегменте люкс', svc: [
+      ['Покупатели вилл и элитного жилья', 'Сначала слушаю, затем показываю только подходящие объекты, включая закрытые предложения для избранных покупателей.', 'Виллы на продажу', 'villas'],
+      ['Владельцы, продающие виллу', 'Письменная оценка по аналогам, дрон и видео, подача на трёх языках и, по желанию, закрытая продажа без объявлений.', 'Как я продаю', 'luxsell'],
+      ['Иностранные покупатели и инвесторы', 'Онлайн-показы, сопровождение на понятном языке и контроль до оформления тапу.', 'Инвестиции', 'invest'],
+      ['Владельцы, которым нужна оценка', 'Текущая рыночная стоимость вашей виллы — письменно, по данным района и аналогичным сделкам.', 'Бесплатная оценка виллы', 'vval'],
+    ],
+    typesT: 'Моя специализация', types: ['Виллы с бассейном и проекты вилл (Дёшемеалты, Коньяалты, Лара, Белек)', 'Квартиры с видом на море: Фенер, Ширинъялы и линия скал, Лара, Коньяалты', 'Элитные резиденции в закрытых комплексах', 'Большие частные дома с участком', 'Исторические здания и бутик-отели'],
+    chT: 'Шесть качеств риелтора элитной недвижимости', chL: '«Лучший риелтор по виллам» — это не звание, а ответы на шесть вопросов. Мои ответы рядом.',
+    ch: [
+      ['Конфиденциальность', 'По желанию объект показывается только проверенным покупателям без публичных объявлений.'],
+      ['Правильная цена', 'В верхнем сегменте мало аналогов. Я анализирую проданные и продающиеся объекты, динамику района и особенности дома и даю письменный диапазон цены.'],
+      ['Подача', 'Профессиональные фото, дрон, видео и отдельная страница объекта.'],
+      ['База покупателей', 'Местные и иностранные покупатели ACC HOMES и ACC VILLAS, команда на 12 языках и публикации на трёх.'],
+      ['Юридическая точность', 'Проверка тапу, градостроительного статуса, искана, обременений и ипотеки, при необходимости с юристом.'],
+      ['Личное участие', 'Каждую сделку в сегменте люкс веду сам, лично присутствую на показах и при оформлении тапу.'],
+    ],
+    faqT: 'Частые вопросы', faq: [
+      ['Где в Анталии элитное жильё?', 'Квартиры с видом на море — Фенер, Ширинъялы, Лара и Коньяалты; виллы с бассейном — Дёшемеалты, верхняя часть Коньяалты, Лара и Белек. Выбор зависит от образа жизни и бюджета.'],
+      ['Можно продать виллу без объявлений?', 'Да. Мы можем показать объект только отобранным и проверенным покупателям, без публикации фото и адреса.'],
+      ['Сколько стоит моя вилла?', 'Я осматриваю объект и сравниваю с аналогичными сделками в районе, затем готовлю письменный диапазон цены. Бесплатную предварительную оценку можно заказать на ACC VILLAS.'],
+      ['Вы продаёте виллы иностранцам?', 'Да. Я говорю по-английски, команда работает на 12 языках; налоговый номер, оценку и оформление тапу берём на себя.'],
+      ['Вилла или квартира с видом на море?', 'Вилла — это пространство и приватность, квартира — центральное расположение, вид и простота обслуживания. Сравнение — в нашем гиде, решение принимаем вместе.'],
+    ],
+    moreT: 'Читать дальше', more: [['Вилла или квартира?', 'villaVsFlat'], ['Как продать виллу', 'villaSell'], ['Районы Лары', 'lara'], ['Фенер, Ширинъялы, Бахчелиэвлер', 'fener']],
+    formT: 'Начнём с личного разговора', formL: 'Коротко опишите, что вы покупаете или продаёте; отвечу в тот же день.',
+  },
+};
+
+// ---------- yönettiğim siteler ----------
+export const SITES = {
+  tr: { e: 'Sitelerim ve portföylerim', t: 'Yönettiğim siteler', l: 'ACC HOMES, ACC VILLAS ve Altıntaş Satılık Daire sitelerini ben kurdum ve yönetiyorum. Portföylerimiz bu sitelerde aynı arama (SEO) ve sunum standardıyla, Türkçe, İngilizce ve Rusça yayınlanıyor; mülkünüz yalnızca ilan portallarında değil Google aramalarında da görünür.', s: [['acchomesantalya.com', 'ACC HOMES’un ana sitesi: tüm satılık ve kiralık portföy, yetkili projeler, bölge ve alıcı rehberleri, ACC NEWS.', 'https://acchomesantalya.com/'], ['accvillas.com', 'Yalnızca villa ve büyük müstakil evler: satılık villalar, villa değerleme, villa projeleri ve villa yaşamı rehberleri.', 'https://accvillas.com/'], ['altintassatilikdaire.com', 'Antalya’nın en hızlı büyüyen konut bölgesi Altıntaş’a odaklı site: satılık ve kiralık daireler, projeler, bölge rehberi.', 'https://altintassatilikdaire.com/']] },
+  en: { e: 'My websites and listings', t: 'The websites I run', l: 'I founded and run the ACC HOMES, ACC VILLAS and Altıntaş Satılık Daire websites. Our listings are published there to the same search (SEO) and presentation standard, in Turkish, English and Russian, so your property is found on Google, not only on listing portals.', s: [['acchomesantalya.com', 'The main ACC HOMES site: every property for sale and rent, authorised projects, area and buyer guides, ACC NEWS.', 'https://acchomesantalya.com/en/'], ['accvillas.com', 'Villas and large detached homes only: villas for sale, villa valuation, villa projects and villa living guides.', 'https://accvillas.com/en/'], ['altintassatilikdaire.com', 'Focused on Altıntaş, Antalya’s fastest-growing residential area: apartments for sale and rent, projects, area guide.', 'https://altintassatilikdaire.com/en/']] },
+  ru: { e: 'Мои сайты и объекты', t: 'Сайты, которыми я управляю', l: 'Я основал и веду сайты ACC HOMES, ACC VILLAS и Altıntaş Satılık Daire. Наши объекты публикуются там по единому стандарту поиска (SEO) и подачи, на турецком, английском и русском, поэтому вашу недвижимость находят в Google, а не только на порталах.', s: [['acchomesantalya.com', 'Основной сайт ACC HOMES: все объекты на продажу и в аренду, проекты, гиды по районам и для покупателей, ACC NEWS.', 'https://acchomesantalya.com/ru/'], ['accvillas.com', 'Только виллы и большие частные дома: продажа, оценка, проекты вилл и гиды.', 'https://accvillas.com/ru/'], ['altintassatilikdaire.com', 'Сайт об Алтынташе — самом быстрорастущем жилом районе Анталии: квартиры на продажу и в аренду, проекты, гид по району.', 'https://altintassatilikdaire.com/ru/']] },
+};

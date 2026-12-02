@@ -1,6 +1,6 @@
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
-import { SU, AGENT, INVEST } from './seo-pages.mjs';
+import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
 // Çalıştır: node signature/build.mjs  →  signature/dist
@@ -50,6 +50,7 @@ const SEG = {
   gallery: { tr: 'galeri', en: 'gallery', ru: 'galereya' },
   luxsell: { tr: 'villa-ve-luks-konut-satisi', en: 'sell-luxury-property-antalya', ru: 'prodazha-vill-i-elitnoj-nedvizhimosti' },
   advisory: { tr: 'danismanlik', en: 'advisory', ru: 'konsultacii' },
+  luxury: { tr: 'antalya-luks-konut-ve-villa-uzmani', en: 'luxury-real-estate-agent-antalya', ru: 'elitnaya-nedvizhimost-antalii' },
   agent: { tr: 'antalya-gayrimenkul-danismani', en: 'real-estate-agent-antalya', ru: 'rieltor-v-antalii' },
   invest: { tr: 'antalya-gayrimenkul-yatirim-danismani', en: 'property-investment-consultant-antalya', ru: 'investicii-v-nedvizhimost-antalii' },
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
@@ -378,7 +379,8 @@ const luxBody = (lang) => { const x = LX[lang], t = T[lang];
 <section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
 <section class="sec"><div class="wrap"><h2>${x.whyT}</h2><div class="vals">${x.why.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
 <section class="sec bg2"><div class="wrap narrow"><h2>${x.howT}</h2><ol class="tl">${x.how.map(([h, p], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
-<section class="sec"><div class="wrap career"><div><h2>${x.typesT}</h2><ul class="ticks">${x.types.map((y) => `<li>${y}</li>`).join('')}</ul><h3>${x.moreT}</h3><p class="qk">${x.more.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p></div><div class="fld lxf">${FIELD.slice(0, 2).map(([n, c]) => `<figure class="rv"><img src="/img/${n}-600.webp" alt="${esc(c[lang])} – Ali Caner Can" loading="lazy" width="600" height="1067"><figcaption>${c[lang]}</figcaption></figure>`).join('')}</div></div></section>
+<section class="sec"><div class="wrap career"><div><h2>${x.typesT}</h2><ul class="ticks">${x.types.map((y) => `<li>${y}</li>`).join('')}</ul><h3>${x.moreT}</h3><p class="qk">${x.more.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} →</a>`).join('')}<a href="${url(lang, 'luxury')}">${LUX[lang].nav} →</a></p></div><div class="fld lxf">${FIELD.slice(0, 2).map(([n, c]) => `<figure class="rv"><img src="/img/${n}-600.webp" alt="${esc(c[lang])} – Ali Caner Can" loading="lazy" width="600" height="1067"><figcaption>${c[lang]}</figcaption></figure>`).join('')}</div></div></section>
+${sitesBlock(lang)}
 ${areasBlock(lang)}
 <section class="sec bg2" id="satis-formu"><div class="wrap two"><div><h2>${x.cta}</h2><p class="lead">${x.lead.split('. ')[0]}.</p><p class="soc">${SOCIAL.map(([k, n, h, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} ${h}">${ICO[k]}</a>`).join('')}</p></div>${form(lang, 'gorusme-talebi', url(lang, 'luxsell'), 1)}</div></section>
 <section class="sec"><div class="wrap narrow"><h2>${x.faqT}</h2>${x.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
@@ -403,7 +405,9 @@ const PKW = {
 };
 
 const AG = AGENT(G);
-for (const l of LANGS) { T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; }
+for (const l of LANGS) { T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; }
+PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw]));
+for (const l of LANGS) PKW.luxsell[l] += ', ' + LUX[l].kw;
 PKW.agent = Object.fromEntries(LANGS.map((l) => [l, AG[l].kw]));
 PKW.invest = Object.fromEntries(LANGS.map((l) => [l, INVEST[l].kw]));
 KW.tr = 'Ali Caner Can, Antalya emlak brokerı, Antalya gayrimenkul danışmanı, Antalya emlakçı, Antalya broker, ACC HOMES, Antalya satılık daire, Antalya kiralık daire, Antalya gayrimenkul yatırımı';
@@ -441,7 +445,7 @@ function footer(lang) {
   return `<section class="ctaband"><div class="wrap cb"><div><h2>${t.ctaT}</h2><p>${t.ctaL}</p></div><div class="cbb"><a class="btn" href="${url(lang, 'contact')}#randevu">${t.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div></section>
 <section class="nl"><div class="wrap nlg"><div><h2>${t.nlT}</h2><p>${t.nlL}</p></div><form class="nlf" method="POST" action="/form.php"><input type="hidden" name="form-name" value="bulten"><input type="hidden" name="_next" value="${url(lang, 'home')}?bulten=1"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="alicanercan.com"><p class="hpf"><input name="bot" tabindex="-1" autocomplete="off"></p><div class="nlrow"><input name="eposta" type="email" required placeholder="${t.form.email} *" autocomplete="email" aria-label="${t.form.email}"><button class="btn" type="submit">${t.nlBtn}</button></div><label class="chk"><input type="checkbox" name="kvkk_onay" value="evet" required> <span>${t.form.consent} <a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.form.kvkk}</a> *</span></label><p class="okmsg nlok" hidden>${t.nlOk}</p></form></div></section>
 <footer class="ft"><div class="wrap fg"><div><img class="flogo" src="/img/logo-acc-ali-caner-can.webp" alt="ACC · Ali Caner Can" width="520" height="46" loading="lazy"><p class="muted">${t.footNote}</p><p class="soc">${SOCIAL.map(([k, n, , u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ICO[k]}</a>`).join('')}</p></div>
-<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
+<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
 <div><p class="fh">ACC</p><a href="${ACC.home[lang]}" target="_blank" rel="noopener">ACC HOMES</a><a href="${ACC.villas[lang]}" target="_blank" rel="noopener">ACC VILLAS</a><a href="${ACC.antalle[lang]}" target="_blank" rel="noopener">Antalle Concept Houses</a><a href="${ACC.news[lang]}" target="_blank" rel="noopener">ACC NEWS</a><a href="https://www.instagram.com/acchomesantalya/" target="_blank" rel="noopener">Instagram @acchomesantalya</a><a href="https://www.instagram.com/acc.villas/" target="_blank" rel="noopener">Instagram @acc.villas</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${G.url}" target="_blank" rel="noopener">${t.office}</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} Ali Caner Can</span><span><a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.privacy}</a></span></div></footer>
@@ -544,8 +548,9 @@ const agentBody = (lang) => { const q = AG[lang], t = T[lang];
 <section class="sec"><div class="wrap"><div class="sh"><div><h2>${q.svcT}</h2><p class="lead">${q.svcL}</p></div></div>${svcCards(lang)}</div></section>
 <section class="sec bg2"><div class="wrap narrow"><h2>${q.chT}</h2><p class="lead">${q.chL}</p><ol class="tl">${q.ch.map(([h, p, k, l], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}${k ? ` <a href="${SU[k][lang]}" target="_blank" rel="noopener">${l} →</a>` : ''}</p></div></li>`).join('')}</ol></div></section>
 <section class="sec"><div class="wrap"><h2>${q.difT}</h2><div class="vals">${q.dif.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+${sitesBlock(lang)}
 ${areasBlock(lang)}
-<section class="sec bg2" id="gorusme"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${q.formL}</p><h3>${q.moreT}</h3><p class="qk">${q.more.map(([n, k]) => `<a href="${SU[k][lang]}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p><p class="qk"><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a><a href="${url(lang, 'luxsell')}">${t.nav.luxsell} →</a></p></div>${form(lang, 'gorusme-talebi', url(lang, 'agent'))}</div></section>
+<section class="sec bg2" id="gorusme"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${q.formL}</p><h3>${q.moreT}</h3><p class="qk">${q.more.map(([n, k]) => `<a href="${SU[k][lang]}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p><p class="qk"><a href="${url(lang, 'luxury')}">${LUX[lang].nav} →</a><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a><a href="${url(lang, 'luxsell')}">${t.nav.luxsell} →</a></p></div>${form(lang, 'gorusme-talebi', url(lang, 'agent'))}</div></section>
 ${faqHtml(q)}
 ${reviews(lang)}`; };
 const investBody = (lang) => { const q = INVEST[lang], t = T[lang];
@@ -557,11 +562,27 @@ const investBody = (lang) => { const q = INVEST[lang], t = T[lang];
 ${faqHtml(q)}
 ${reviews(lang)}`; };
 
+const sitesBlock = (lang) => { const x = SITES[lang]; return `<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow">${x.e}</p><h2>${x.t}</h2><p class="lead">${x.l}</p></div></div><div class="now">${x.s.map(([h, p, u], i) => `<a class="nc rv" href="${u}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${h} →</span></a>`).join('')}</div></div></section>`; };
+const sitesLd = (lang) => SITES[lang].s.map(([h, p, u]) => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: h, url: u, description: p, inLanguage: ['tr', 'en', 'ru'], author: { '@id': `${DOMAIN}/#person` }, publisher: { '@type': 'RealEstateAgent', name: 'ACC HOMES International Real Estate', url: ACC.home[lang], founder: { '@id': `${DOMAIN}/#person` } } }));
+const luxHref = (lang, k) => (k === 'invest' || k === 'luxsell' ? url(lang, k) : (SU2[k] || SU[k])[lang]);
+const luxuryBody = (lang) => { const q = LUX[lang], t = T[lang];
+  return `<section class="phero lx"><div class="wrap ag"><div><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#ozel-gorusme">${q.cta}</a><a class="btn ghost" href="${SU2.villas[lang]}" target="_blank" rel="noopener">${q.cta2} →</a></div></div><img src="/img/satilik-daire-konyaalti-liman-ali-caner-can-1200.webp" alt="${esc(q.h1)} – Ali Caner Can" width="1080" height="1920" fetchpriority="high"></div></section>
+<section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${q.svcT}</h2></div></div><div class="now">${q.svc.map(([h, p, l, k], i) => { const int = k === 'invest' || k === 'luxsell'; return `<a class="nc rv" href="${luxHref(lang, k)}"${int ? '' : ' target="_blank" rel="noopener"'}><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`; }).join('')}</div></div></section>
+<section class="sec bg2"><div class="wrap career"><div><h2>${q.typesT}</h2><ul class="ticks">${q.types.map((y) => `<li>${y}</li>`).join('')}</ul></div><div class="fld lxf">${FIELD.slice(0, 2).map(([n, c]) => `<figure class="rv"><img src="/img/${n}-600.webp" alt="${esc(c[lang])} – Ali Caner Can" loading="lazy" width="600" height="1067"><figcaption>${c[lang]}</figcaption></figure>`).join('')}</div></div></section>
+<section class="sec"><div class="wrap narrow"><h2>${q.chT}</h2><p class="lead">${q.chL}</p><ol class="tl">${q.ch.map(([h, p], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
+${portfolio(lang)}
+${sitesBlock(lang)}
+${areasBlock(lang)}
+<section class="sec bg2" id="ozel-gorusme"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${q.formL}</p><h3>${q.moreT}</h3><p class="qk">${q.more.map(([n, k]) => `<a href="${SU2[k][lang]}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p></div>${form(lang, 'gorusme-talebi', url(lang, 'luxury'))}</div></section>
+${faqHtml(q)}
+${reviews(lang)}`; };
+
 // ---------- sayfalar ----------
 for (const lang of LANGS) {
   const t = T[lang];
   // Ana sayfa
-  page({ lang, key: 'home', title: t.homeTitle, desc: t.homeDesc, ld: [PERSON(lang), { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@id': `${DOMAIN}/#person` }, url: DOMAIN + url(lang, 'home'), inLanguage: lang }, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ali Caner Can', url: DOMAIN + '/', inLanguage: ['tr', 'en', 'ru'] }], type: 'profile', body: `
+  page({ lang, key: 'home', title: t.homeTitle, desc: t.homeDesc, ld: [PERSON(lang), { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@id': `${DOMAIN}/#person` }, url: DOMAIN + url(lang, 'home'), inLanguage: lang }, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ali Caner Can', url: DOMAIN + '/', inLanguage: ['tr', 'en', 'ru'] }, ...sitesLd(lang)], type: 'profile', body: `
 <section class="hero"><div class="wrap hg"><div class="ht"><p class="eyebrow">${t.eyebrow}</p><h1>${t.h1}</h1><p class="lead">${t.lead}</p><div class="ctas"><a class="btn" href="${url(lang, 'contact')}">${t.cta}</a><a class="btn ghost" href="${url(lang, 'insights')}">${t.ctaRead}</a></div>
 <p class="soc">${SOCIAL.map(([k, n, h, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} ${h}">${ICO[k]}</a>`).join('')}</p></div>
 <div class="hp"><img src="/img/ali-caner-can-portre-cut.webp" alt="Ali Caner Can" width="852" height="930" fetchpriority="high"><span class="badge"><b>ACC</b> HOMES</span></div></div></section>
@@ -573,6 +594,7 @@ ${homeSvc(lang)}
 <section class="sec bg2"><div class="wrap"><div class="sh"><div><p class="eyebrow">02</p><h2>${t.insT}</h2><p class="lead">${t.insL}</p></div><a class="all" href="${url(lang, 'insights')}">${t.all} →</a></div>
 <div class="posts">${POSTS.slice(0, 3).map((p) => postCard(p, lang)).join('')}</div></div></section>
 ${portfolio(lang)}
+${sitesBlock(lang)}
 ${sellBand(lang)}
 ${areasBlock(lang)}
 <section class="sec"><div class="wrap career"><div><p class="eyebrow">03</p><h2>${t.careerT}</h2><p class="lead">${t.careerL}</p><a class="all" href="${url(lang, 'about')}">${t.nav.about} →</a></div>${careerLogos}</div></section>
@@ -611,10 +633,12 @@ ${reviews(lang)}` });
 
   // Danışmanlık
   page({ lang, key: 'advisory', title: t.advTitle, desc: t.advDesc, ld: [crumbs(lang, 'advisory'), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Real estate advisory', provider: { '@id': `${DOMAIN}/#person` }, areaServed: 'Antalya', url: DOMAIN + url(lang, 'advisory') }], body: `
-<section class="phero sm"><div class="wrap"><p class="eyebrow">${t.nav.advisory}</p><h1>${t.advH}</h1><p class="lead">${t.advLead}</p><p class="qk"><a href="${url(lang, 'agent')}">${AG[lang].nav} →</a><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a></p></div></section>
+<section class="phero sm"><div class="wrap"><p class="eyebrow">${t.nav.advisory}</p><h1>${t.advH}</h1><p class="lead">${t.advLead}</p><p class="qk"><a href="${url(lang, 'agent')}">${AG[lang].nav} →</a><a href="${url(lang, 'luxury')}">${LUX[lang].nav} →</a><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a></p></div></section>
 <section class="sec"><div class="wrap"><div class="now">${t.adv.map(([h, p, k, l], i) => `<a class="nc rv" href="${ACC[k][lang]}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div></div></section>
 <section class="sec bg2"><div class="wrap"><h2>${t.valT}</h2><div class="vals">${t.vals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>` });
 
+  // Arama odaklı: lüks konut / villa uzmanı / luxury realtor
+  page({ lang, key: 'luxury', title: LUX[lang].title, desc: LUX[lang].desc, ld: [PERSON(lang), crumbs(lang, 'luxury'), svcLd(lang, 'luxury', LUX[lang], lang === 'tr' ? 'Lüks konut ve villa emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора элитной недвижимости и вилл' : 'Luxury real estate and villa brokerage'), faqLd(LUX[lang]), ...sitesLd(lang)], body: luxuryBody(lang) });
   // Arama odaklı: emlak brokerı / real estate agent / риелтор
   page({ lang, key: 'agent', title: AG[lang].title, desc: AG[lang].desc, ld: [PERSON(lang), crumbs(lang, 'agent'), svcLd(lang, 'agent', AG[lang], lang === 'tr' ? 'Emlak brokerlığı ve gayrimenkul danışmanlığı' : lang === 'ru' ? 'Услуги риелтора и брокера недвижимости' : 'Real estate agent and broker services'), faqLd(AG[lang])], body: agentBody(lang) });
   // Arama odaklı: yatırım danışmanlığı

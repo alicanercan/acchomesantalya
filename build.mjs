@@ -665,7 +665,8 @@ function brokerGallery(lang) {
   return `<h2>${bT(BROKER.ui.gallery, lang)}</h2><div class="sgal">${items}</div>`;
 }
 const AGENT_LINK = { tr: ['Antalya emlak brokerı ve gayrimenkul danışmanı', 'https://alicanercan.com/antalya-gayrimenkul-danismani/'], ru: ['Риелтор в Анталии', 'https://alicanercan.com/ru/rieltor-v-antalii/'], en: ['Real estate agent in Antalya', 'https://alicanercan.com/en/real-estate-agent-antalya/'] };
-const brokerLinks = (lang) => { const [an, au] = AGENT_LINK[lang] || AGENT_LINK.en; return `<h3>${bT(BROKER.ui.links, lang)}</h3><ul class="chips blinks"><li><a href="${au}" target="_blank" rel="noopener">${an} ↗</a></li>${BROKER.links.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n} ↗</a></li>`).join('')}</ul>`; };
+const LUX_LINK = { tr: ['Lüks konut ve villa uzmanı', 'https://alicanercan.com/antalya-luks-konut-ve-villa-uzmani/'], ru: ['Элитная недвижимость и виллы', 'https://alicanercan.com/ru/elitnaya-nedvizhimost-antalii/'], en: ['Luxury real estate agent in Antalya', 'https://alicanercan.com/en/luxury-real-estate-agent-antalya/'] };
+const brokerLinks = (lang) => { const [an, au] = AGENT_LINK[lang] || AGENT_LINK.en; const [ln, lu] = LUX_LINK[lang] || LUX_LINK.en; return `<h3>${bT(BROKER.ui.links, lang)}</h3><ul class="chips blinks"><li><a href="${au}" target="_blank" rel="noopener">${an} ↗</a></li><li><a href="${lu}" target="_blank" rel="noopener">${ln} ↗</a></li>${BROKER.links.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n} ↗</a></li>`).join('')}</ul>`; };
 function brokerBlock(lang) {
   const h = BROKER.home;
   const img = SITE.brokerPhoto ? `<img src="${SITE.brokerPhoto}" alt="Ali Caner Can, Broker & Owner – ACC HOMES" loading="lazy" width="600" height="655">` : '<span class="mav big">AC</span>';

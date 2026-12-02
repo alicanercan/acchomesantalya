@@ -1,5 +1,6 @@
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
+import { SU, AGENT, INVEST } from './seo-pages.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
 // Çalıştır: node signature/build.mjs  →  signature/dist
@@ -49,6 +50,8 @@ const SEG = {
   gallery: { tr: 'galeri', en: 'gallery', ru: 'galereya' },
   luxsell: { tr: 'villa-ve-luks-konut-satisi', en: 'sell-luxury-property-antalya', ru: 'prodazha-vill-i-elitnoj-nedvizhimosti' },
   advisory: { tr: 'danismanlik', en: 'advisory', ru: 'konsultacii' },
+  agent: { tr: 'antalya-gayrimenkul-danismani', en: 'real-estate-agent-antalya', ru: 'rieltor-v-antalii' },
+  invest: { tr: 'antalya-gayrimenkul-yatirim-danismani', en: 'property-investment-consultant-antalya', ru: 'investicii-v-nedvizhimost-antalii' },
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
 const BASE = { tr: '', en: '/en', ru: '/ru' };
@@ -98,8 +101,8 @@ const T = {
   tr: {
     locale: 'tr_TR', nav: { about: 'Hakkımda', insights: 'Yazılar', stage: 'Sahne ve medya', gallery: 'Galeri', luxsell: 'Villa ve lüks konut satışı', advisory: 'Danışmanlık', contact: 'İletişim' },
     role: 'Broker & Kurucu, ACC HOMES', call: 'Ara', mqL: 'Çalıştığım ve birlikte ürettiğim markalar', nlT: 'ACC NEWS bültenine abone olun', nlL: 'Antalya gayrimenkul gündemi, piyasa analizlerim ve yeni projeler; haftada bir e-posta.', nlBtn: 'Abone ol', nlOk: 'Teşekkürler, bültene kaydoldunuz.', mapT: 'ACC Plaza’da görüşelim', addr: 'Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa / Antalya', dirBtn: 'Yol tarifi al', cta: 'Görüşme planla', ctaRead: 'Yazılarımı okuyun', wa: 'WhatsApp’tan yazın',
-    homeTitle: 'Ali Caner Can | Antalya Villa ve Lüks Konut Brokerı, ACC HOMES',
-    homeDesc: 'Ali Caner Can: ACC HOMES ve ACC VILLAS kurucusu, makine mühendisi. Antalya’da villa, lüks konut ve değerli mülk satışında sahada, veriye dayalı ve şeffaf broker.',
+    homeTitle: 'Ali Caner Can | Antalya Emlak Brokerı ve Gayrimenkul Danışmanı',
+    homeDesc: 'Ali Caner Can: ACC HOMES kurucusu, Antalya emlak brokerı. Ev almak, satmak, kiralamak ve yatırımda veriye dayalı, şeffaf ve İngilizce de konuşan broker.',
     eyebrow: 'Broker & Kurucu · ACC HOMES International Real Estate',
     h1: 'Ali Caner Can',
     lead: 'Makine mühendisi, Nestlé ve Kraft Heinz gibi şirketlerde yetişmiş bir satış yöneticisi. 2024’ten bu yana ACC HOMES ile Antalya’da gayrimenkulü veriyle, şeffaflıkla ve sahada anlatıyorum.',
@@ -157,8 +160,8 @@ const T = {
   en: {
     locale: 'en_US', nav: { about: 'About', insights: 'Insights', stage: 'Speaking & media', gallery: 'Gallery', luxsell: 'Selling luxury property', advisory: 'Advisory', contact: 'Contact' },
     role: 'Broker & Founder, ACC HOMES', call: 'Call', mqL: 'Brands I have worked with and built with', nlT: 'Subscribe to the ACC NEWS bulletin', nlL: 'The Antalya property agenda, my market analysis and new projects; one e-mail a week.', nlBtn: 'Subscribe', nlOk: 'Thank you, you are subscribed.', mapT: 'Meet me at ACC Plaza', addr: 'Yeşilbahçe, Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya', dirBtn: 'Get directions', cta: 'Book a meeting', ctaRead: 'Read my insights', wa: 'Message on WhatsApp',
-    homeTitle: 'Ali Caner Can | Antalya Villa & Luxury Property Broker, ACC HOMES',
-    homeDesc: 'Ali Caner Can: founder of ACC HOMES and ACC VILLAS, mechanical engineer. A hands-on, data-driven broker for villas, luxury homes and high-value property in Antalya.',
+    homeTitle: 'Ali Caner Can | Real Estate Broker & Realtor in Antalya',
+    homeDesc: 'Ali Caner Can, founder of ACC HOMES: an English-speaking real estate broker in Antalya. Buy, sell, rent or invest with data, transparency and on-site support.',
     eyebrow: 'Broker & Founder · ACC HOMES International Real Estate',
     h1: 'Ali Caner Can',
     lead: 'A mechanical engineer and sales manager trained at companies like Nestlé and Kraft Heinz. Since 2024, through ACC HOMES, I explain Antalya real estate with data, transparency and time in the field.',
@@ -216,8 +219,8 @@ const T = {
   ru: {
     locale: 'ru_RU', nav: { about: 'Обо мне', insights: 'Статьи', stage: 'Выступления', gallery: 'Галерея', luxsell: 'Продажа вилл и элитной недвижимости', advisory: 'Консультации', contact: 'Контакты' },
     role: 'Брокер и основатель ACC HOMES', call: 'Позвонить', mqL: 'Бренды, с которыми я работал и работаю', nlT: 'Подпишитесь на бюллетень ACC NEWS', nlL: 'Повестка рынка Анталии, моя аналитика и новые проекты; одно письмо в неделю.', nlBtn: 'Подписаться', nlOk: 'Спасибо, вы подписаны.', mapT: 'Встретимся в ACC Plaza', addr: 'Ешильбахче, бульвар Портакал Чичеги, 36/B, Муратпаша, Анталия', dirBtn: 'Проложить маршрут', cta: 'Назначить встречу', ctaRead: 'Читать статьи', wa: 'Написать в WhatsApp',
-    homeTitle: 'Али Джанер Джан | Брокер вилл и элитной недвижимости, Анталия',
-    homeDesc: 'Али Джанер Джан: основатель ACC HOMES и ACC VILLAS, инженер-механик. Брокер вилл, элитного жилья и ценной недвижимости в Анталии — лично на объектах.',
+    homeTitle: 'Али Джанер Джан | Риелтор и брокер недвижимости в Анталии',
+    homeDesc: 'Али Джанер Джан, основатель ACC HOMES: риелтор и брокер недвижимости в Анталии. Покупка, продажа, аренда и инвестиции — по данным, открыто и лично на объектах.',
     eyebrow: 'Брокер и основатель · ACC HOMES International Real Estate',
     h1: 'Али Джанер Джан',
     lead: 'Инженер-механик и руководитель продаж с опытом в Nestlé и Kraft Heinz. С 2024 года вместе с ACC HOMES рассказываю о недвижимости Анталии на основе данных, открыто и по опыту работы на объектах.',
@@ -399,6 +402,14 @@ const PKW = {
   contact: { tr: 'Ali Caner Can iletişim, emlak randevu Antalya, ACC Plaza', en: 'contact Ali Caner Can, book a meeting with a realtor Antalya, ACC Plaza', ru: 'контакты Али Джанер Джан, встреча с риелтором Анталия' },
 };
 
+const AG = AGENT(G);
+for (const l of LANGS) { T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; }
+PKW.agent = Object.fromEntries(LANGS.map((l) => [l, AG[l].kw]));
+PKW.invest = Object.fromEntries(LANGS.map((l) => [l, INVEST[l].kw]));
+KW.tr = 'Ali Caner Can, Antalya emlak brokerı, Antalya gayrimenkul danışmanı, Antalya emlakçı, Antalya broker, ACC HOMES, Antalya satılık daire, Antalya kiralık daire, Antalya gayrimenkul yatırımı';
+KW.en = 'Ali Caner Can, real estate agent in Antalya, real estate broker in Antalya, realtor in Antalya, English speaking realtor Antalya, ACC HOMES, Antalya real estate consultant, property in Antalya';
+KW.ru = 'Али Джанер Джан, Ali Caner Can, риелтор в Анталии, агент по недвижимости Анталия, брокер недвижимости Анталия, ACC HOMES, недвижимость в Анталии';
+
 // ---------- şablon ----------
 const RTLX = (s) => s;
 function head({ lang, title, desc, canon, alt, ld = [], image, type = 'website', kw }) {
@@ -430,7 +441,7 @@ function footer(lang) {
   return `<section class="ctaband"><div class="wrap cb"><div><h2>${t.ctaT}</h2><p>${t.ctaL}</p></div><div class="cbb"><a class="btn" href="${url(lang, 'contact')}#randevu">${t.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div></section>
 <section class="nl"><div class="wrap nlg"><div><h2>${t.nlT}</h2><p>${t.nlL}</p></div><form class="nlf" method="POST" action="/form.php"><input type="hidden" name="form-name" value="bulten"><input type="hidden" name="_next" value="${url(lang, 'home')}?bulten=1"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="alicanercan.com"><p class="hpf"><input name="bot" tabindex="-1" autocomplete="off"></p><div class="nlrow"><input name="eposta" type="email" required placeholder="${t.form.email} *" autocomplete="email" aria-label="${t.form.email}"><button class="btn" type="submit">${t.nlBtn}</button></div><label class="chk"><input type="checkbox" name="kvkk_onay" value="evet" required> <span>${t.form.consent} <a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.form.kvkk}</a> *</span></label><p class="okmsg nlok" hidden>${t.nlOk}</p></form></div></section>
 <footer class="ft"><div class="wrap fg"><div><img class="flogo" src="/img/logo-acc-ali-caner-can.webp" alt="ACC · Ali Caner Can" width="520" height="46" loading="lazy"><p class="muted">${t.footNote}</p><p class="soc">${SOCIAL.map(([k, n, , u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ICO[k]}</a>`).join('')}</p></div>
-<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a></div>
+<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
 <div><p class="fh">ACC</p><a href="${ACC.home[lang]}" target="_blank" rel="noopener">ACC HOMES</a><a href="${ACC.villas[lang]}" target="_blank" rel="noopener">ACC VILLAS</a><a href="${ACC.antalle[lang]}" target="_blank" rel="noopener">Antalle Concept Houses</a><a href="${ACC.news[lang]}" target="_blank" rel="noopener">ACC NEWS</a><a href="https://www.instagram.com/acchomesantalya/" target="_blank" rel="noopener">Instagram @acchomesantalya</a><a href="https://www.instagram.com/acc.villas/" target="_blank" rel="noopener">Instagram @acc.villas</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${G.url}" target="_blank" rel="noopener">${t.office}</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} Ali Caner Can</span><span><a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.privacy}</a></span></div></footer>
@@ -452,7 +463,9 @@ const PERSON = (lang) => ({
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Yıldız Teknik Üniversitesi' }, { '@type': 'HighSchool', name: 'Kuleli Askeri Lisesi' }],
   memberOf: { '@type': 'Organization', name: 'ANTİAD, Antalya İş İnsanları Derneği' },
   award: ['Realty World MES 2022 ciro ödülü'],
-  knowsLanguage: ['tr', 'en'], knowsAbout: ['Antalya real estate', 'Real estate investment', 'Property marketing', 'Sales leadership'],
+  knowsLanguage: ['tr', 'en'], knowsAbout: ['Antalya real estate', 'Real estate brokerage', 'Residential sales and rentals', 'Real estate investment', 'Villa and luxury property', 'Foreign buyers in Türkiye', 'Property marketing', 'Sales leadership'],
+  hasOccupation: { '@type': 'Occupation', name: lang === 'tr' ? 'Emlak brokerı / gayrimenkul danışmanı' : lang === 'ru' ? 'Риелтор, брокер недвижимости' : 'Real estate broker / real estate agent', occupationLocation: { '@type': 'City', name: 'Antalya' }, skills: 'Buying, selling, renting and investment property in Antalya' },
+  areaServed: { '@type': 'City', name: 'Antalya' },
   sameAs: [...SOCIAL.map((s) => s[3]), `${MAIN}/ali-caner-can/`, `${VILLAS}/kurucu-ali-caner-can/`],
 });
 
@@ -513,6 +526,37 @@ const followBlock = (lang) => `<section class="sec"><div class="wrap"><div class
 <div class="fol">${FOLLOW.map(([k, n, h, u, d]) => `<a class="fo f-${k} rv" href="${u}" target="_blank" rel="noopener"><i>${ICO[k]}</i><span><b>${n}</b><em>${h}</em><small>${d[lang]}</small></span><span class="fgo">${T[lang].followBtn} →</span></a>`).join('')}</div></div></section>`;
 const careerLogos = `<div class="logos">${['nestle', 'kraft-heinz', 'reckitt', 'hasbro'].map((n) => `<img src="/img/logo-${n}.webp" alt="${n.replace('-', ' ')}" loading="lazy">`).join('')}<span class="lt">BOSCH</span><a class="lt li" href="https://www.linkedin.com/in/alicanercantherealtor/" target="_blank" rel="noopener">LinkedIn →</a></div>`;
 
+// ---------- arama odaklı sayfalar (agent / invest) ----------
+const HB = {
+  tr: ['Antalya emlak brokerı', 'Antalya’da ev alın, satın, kiralayın ya da yatırım yapın', 'Antalya’da bir gayrimenkul danışmanı ya da emlak brokerı arıyorsanız, dört ihtiyacın dördünde de sürecin sorumlusu benim. Önce ne istediğinizi konuşalım.', 'Nasıl çalıştığımı inceleyin'],
+  en: ['Real estate broker in Antalya', 'Buy, sell, rent or invest in Antalya', 'Looking for a real estate agent or broker in Antalya who speaks English? Whatever you need, I am accountable for the whole process. Let’s start with what you want.', 'See how I work'],
+  ru: ['Риелтор в Анталии', 'Купить, продать, арендовать или инвестировать в Анталии', 'Ищете риелтора или брокера недвижимости в Анталии? В любой из четырёх задач за весь процесс отвечаю я. Начнём с того, что вам нужно.', 'Как я работаю'],
+};
+const svcHref = (lang, k) => (k === 'invest' ? url(lang, 'invest') : SU[k][lang]);
+const svcCards = (lang) => `<div class="now">${AG[lang].svc.map(([h, p, l, k], i) => `<a class="nc rv" href="${svcHref(lang, k)}"${k === 'invest' ? '' : ' target="_blank" rel="noopener"'}><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div>`;
+const homeSvc = (lang) => { const [e, h, l, c] = HB[lang]; return `<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow">${e}</p><h2>${h}</h2><p class="lead">${l}</p></div><a class="all" href="${url(lang, 'agent')}">${c} →</a></div>${svcCards(lang)}</div></section>`; };
+const faqHtml = (q) => `<section class="sec"><div class="wrap narrow"><h2>${q.faqT}</h2>${q.faq.map(([a, b]) => `<details class="faq"><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></section>`;
+const faqLd = (q) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.faq.map(([a, b]) => ({ '@type': 'Question', name: a, acceptedAnswer: { '@type': 'Answer', text: b } })) });
+const svcLd = (lang, key, q, type) => ({ '@context': 'https://schema.org', '@type': 'Service', serviceType: type, name: q.title, description: q.desc, url: DOMAIN + url(lang, key), provider: { '@id': `${DOMAIN}/#person` }, brand: { '@type': 'RealEstateAgent', name: 'ACC HOMES International Real Estate', url: ACC.home[lang] }, areaServed: { '@type': 'City', name: 'Antalya', containedInPlace: { '@type': 'Country', name: 'Türkiye' } }, availableLanguage: ['Turkish', 'English', 'Russian'] });
+const agentBody = (lang) => { const q = AG[lang], t = T[lang];
+  return `<section class="phero lx"><div class="wrap ag"><div><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#gorusme">${q.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div><img src="/img/ali-caner-can-acc-homes-portre-1200.webp" alt="${esc(q.e)} – Ali Caner Can" width="1200" height="1697" fetchpriority="high"></div></section>
+<section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${q.svcT}</h2><p class="lead">${q.svcL}</p></div></div>${svcCards(lang)}</div></section>
+<section class="sec bg2"><div class="wrap narrow"><h2>${q.chT}</h2><p class="lead">${q.chL}</p><ol class="tl">${q.ch.map(([h, p, k, l], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}${k ? ` <a href="${SU[k][lang]}" target="_blank" rel="noopener">${l} →</a>` : ''}</p></div></li>`).join('')}</ol></div></section>
+<section class="sec"><div class="wrap"><h2>${q.difT}</h2><div class="vals">${q.dif.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+${areasBlock(lang)}
+<section class="sec bg2" id="gorusme"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${q.formL}</p><h3>${q.moreT}</h3><p class="qk">${q.more.map(([n, k]) => `<a href="${SU[k][lang]}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p><p class="qk"><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a><a href="${url(lang, 'luxsell')}">${t.nav.luxsell} →</a></p></div>${form(lang, 'gorusme-talebi', url(lang, 'agent'))}</div></section>
+${faqHtml(q)}
+${reviews(lang)}`; };
+const investBody = (lang) => { const q = INVEST[lang], t = T[lang];
+  return `<section class="phero lx"><div class="wrap ag"><div><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#yatirim-gorusmesi">${q.cta}</a><a class="btn ghost" href="${url(lang, 'agent')}">${AG[lang].nav} →</a></div></div><img src="/img/ali-caner-can-portre-siyah.webp" alt="${esc(q.e)} – Ali Caner Can" width="1160" height="1456" fetchpriority="high"></div></section>
+<section class="sec"><div class="wrap"><h2>${q.goalT}</h2><div class="vals">${q.goals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section class="sec bg2"><div class="wrap narrow"><h2>${q.howT}</h2><ol class="tl">${q.how.map(([h, p], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
+<section class="sec"><div class="wrap career"><div><h2>${q.notT}</h2><ul class="ticks">${q.not.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h2>${q.guT}</h2><p class="qk">${q.gu.map(([n, k]) => `<a href="${SU[k][lang]}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p></div></div></section>
+<section class="sec bg2" id="yatirim-gorusmesi"><div class="wrap two"><div><h2>${q.cta}</h2><p class="lead">${q.lead.split('. ')[0]}.</p></div>${form(lang, 'gorusme-talebi', url(lang, 'invest'), 2)}</div></section>
+${faqHtml(q)}
+${reviews(lang)}`; };
+
 // ---------- sayfalar ----------
 for (const lang of LANGS) {
   const t = T[lang];
@@ -523,6 +567,7 @@ for (const lang of LANGS) {
 <div class="hp"><img src="/img/ali-caner-can-portre-cut.webp" alt="Ali Caner Can" width="852" height="930" fetchpriority="high"><span class="badge"><b>ACC</b> HOMES</span></div></div></section>
 <section class="mq" aria-label="${t.mqL}"><p class="mqt">${t.mqL}</p><div class="mqv"><div class="mqr">${[0, 1].map((r) => MQ.map((m) => (m[0] === 'img' ? `<img src="/img/${m[1]}.webp" alt="${m[2]}" loading="lazy"${r ? ' aria-hidden="true"' : ''}>` : `<span${r ? ' aria-hidden="true"' : ''}>${m[1]}</span>`)).join('')).join('')}</div></div></section>
 <section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+${homeSvc(lang)}
 <section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow">01</p><h2>${t.nowT}</h2><p class="lead">${t.nowL}</p></div></div>
 <div class="now">${t.now.map(([h, p, k, l], i) => `<a class="nc rv" href="${ACC[k][lang]}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div></div></section>
 <section class="sec bg2"><div class="wrap"><div class="sh"><div><p class="eyebrow">02</p><h2>${t.insT}</h2><p class="lead">${t.insL}</p></div><a class="all" href="${url(lang, 'insights')}">${t.all} →</a></div>
@@ -566,9 +611,14 @@ ${reviews(lang)}` });
 
   // Danışmanlık
   page({ lang, key: 'advisory', title: t.advTitle, desc: t.advDesc, ld: [crumbs(lang, 'advisory'), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Real estate advisory', provider: { '@id': `${DOMAIN}/#person` }, areaServed: 'Antalya', url: DOMAIN + url(lang, 'advisory') }], body: `
-<section class="phero sm"><div class="wrap"><p class="eyebrow">${t.nav.advisory}</p><h1>${t.advH}</h1><p class="lead">${t.advLead}</p></div></section>
+<section class="phero sm"><div class="wrap"><p class="eyebrow">${t.nav.advisory}</p><h1>${t.advH}</h1><p class="lead">${t.advLead}</p><p class="qk"><a href="${url(lang, 'agent')}">${AG[lang].nav} →</a><a href="${url(lang, 'invest')}">${INVEST[lang].nav} →</a></p></div></section>
 <section class="sec"><div class="wrap"><div class="now">${t.adv.map(([h, p, k, l], i) => `<a class="nc rv" href="${ACC[k][lang]}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div></div></section>
 <section class="sec bg2"><div class="wrap"><h2>${t.valT}</h2><div class="vals">${t.vals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>` });
+
+  // Arama odaklı: emlak brokerı / real estate agent / риелтор
+  page({ lang, key: 'agent', title: AG[lang].title, desc: AG[lang].desc, ld: [PERSON(lang), crumbs(lang, 'agent'), svcLd(lang, 'agent', AG[lang], lang === 'tr' ? 'Emlak brokerlığı ve gayrimenkul danışmanlığı' : lang === 'ru' ? 'Услуги риелтора и брокера недвижимости' : 'Real estate agent and broker services'), faqLd(AG[lang])], body: agentBody(lang) });
+  // Arama odaklı: yatırım danışmanlığı
+  page({ lang, key: 'invest', title: INVEST[lang].title, desc: INVEST[lang].desc, ld: [crumbs(lang, 'invest'), svcLd(lang, 'invest', INVEST[lang], lang === 'tr' ? 'Gayrimenkul yatırım danışmanlığı' : lang === 'ru' ? 'Консультации по инвестициям в недвижимость' : 'Real estate investment consulting'), faqLd(INVEST[lang])], body: investBody(lang) });
 
   // İletişim
   page({ lang, key: 'contact', title: t.contactTitle, desc: t.contactDesc, ld: [PERSON(lang), crumbs(lang, 'contact'), { '@context': 'https://schema.org', '@type': 'ContactPage', url: DOMAIN + url(lang, 'contact'), about: { '@id': `${DOMAIN}/#person` } }], body: `
@@ -614,6 +664,6 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /wp-admin/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
 const HTTPS_ON = process.env.FORCE_HTTPS === '1';
 // eski WordPress adresleri → yeni sayfalar (eski site İngilizceydi)
-const OLD = [['about', '/en/about/'], ['services(/.*)?', '/en/advisory/'], ['projects', '/en/'], ['blog', '/en/insights/'], ['post', '/en/insights/'], ['contact', '/en/contact/'], ['the-making-of-antalyas-best-real-estate-advisor-how-ali-caner-can-is-redefining-property-investment', '/en/about/']];
+const OLD = [['about', '/en/about/'], ['services(/.*)?', '/en/advisory/'], ['projects', '/en/'], ['blog', '/en/insights/'], ['post', '/en/insights/'], ['contact', '/en/contact/'], ['the-making-of-antalyas-best-real-estate-advisor-how-ali-caner-can-is-redefining-property-investment', '/en/real-estate-agent-antalya/']];
 fs.writeFileSync(path.join(OUT, '.htaccess'), `DirectoryIndex index.html\nRewriteEngine On\n${HTTPS_ON ? 'RewriteCond %{HTTPS} off [OR]\n' : ''}RewriteCond %{HTTP_HOST} ^www\\. [NC]\nRewriteRule ^ ${HTTPS_ON ? 'https' : 'http'}://alicanercan.com%{REQUEST_URI} [L,R=301]\n${OLD.map(([a, b]) => `RewriteRule ^${a}/?$ ${b} [L,R=301]`).join('\n')}\nRewriteRule ^(xmlrpc\\.php|wp-login\\.php|wp-json(/.*)?|feed/?|wp-content/uploads/.*\\.php)$ - [F,L]\nErrorDocument 404 /404.html\nOptions -Indexes\nServerSignature Off\n<FilesMatch "(^\\.|\\.(md|mjs|json|log|csv|bak|sql|sh|ini|env)$)">\nRequire all denied\n</FilesMatch>\n<Files "wp-config.php">\nRequire all denied\n</Files>\n<IfModule mod_headers.c>\nHeader always set X-Content-Type-Options "nosniff"\nHeader always set X-Frame-Options "SAMEORIGIN"\nHeader always set Referrer-Policy "strict-origin-when-cross-origin"\nHeader always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"\nHeader always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'; upgrade-insecure-requests"\n${HTTPS_ON ? 'Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"\n' : ''}Header unset X-Powered-By\n</IfModule>\n<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 30 days"\nExpiresByType text/css "access plus 7 days"\n</IfModule>\n`);
 console.log(`OK — ${sitemap.length} sayfa`);

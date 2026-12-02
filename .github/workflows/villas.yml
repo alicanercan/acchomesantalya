@@ -53,3 +53,19 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+      - name: IndexNow (Bing, Yandex, Seznam, Naver) bildir
+        if: env.FTP_SERVER != ''
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          xml = open('villas/dist/sitemap.xml', encoding='utf8').read()
+          urls = sorted(set(re.findall(r'<loc>([^<]+)</loc>', xml)))
+          body = json.dumps({'host': 'accvillas.com', 'key': 'bce6e7ff5be86f02c0542bf9ccc4c154', 'keyLocation': 'https://accvillas.com/bce6e7ff5be86f02c0542bf9ccc4c154.txt', 'urlList': urls}).encode()
+          for ep in ('https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow'):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(ep, data=body, headers={'Content-Type': 'application/json; charset=utf-8'}), timeout=20)
+                  print(ep, r.status, len(urls), 'URL')
+              except Exception as e:
+                  print(ep, 'hata:', e)
+          PY

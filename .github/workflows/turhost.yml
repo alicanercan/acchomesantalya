@@ -107,3 +107,13 @@ jobs:
               except Exception as e:
                   print(ep, 'hata:', e)
           PY
+      - name: www yönlendirme kontrolü (döngü olursa uyar)
+        continue-on-error: true
+        run: |
+          sleep 20
+          for u in https://www.acchomesantalya.com/hakkimizda/ http://www.acchomesantalya.com/ https://acchomesantalya.com/ http://acchomesantalya.com/; do
+            out=$(curl -s -o /dev/null -L --max-redirs 5 -w '%{http_code} %{num_redirects} %{url_effective}' "$u" || echo "HATA")
+            echo "$u -> $out"
+            case "$out" in 200*acchomesantalya.com/*) ;; *) echo "::error::Yönlendirme sorunu: $u -> $out";; esac
+            case "$out" in *www.*) echo "::error::www hâlâ yayında: $u";; esac
+          done

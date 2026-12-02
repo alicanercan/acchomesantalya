@@ -1459,7 +1459,10 @@ AddType application/manifest+json .webmanifest
 AddType text/plain .txt
 <IfModule mod_rewrite.c>
 RewriteEngine On
-# HTTPS (alan adı yönlendirmesi sunucu tarafında yapılıyor; burada ayrıca yapılmaz)
+# www → www'suz, tek adımda https (03.12.2026). Ana alan adı www'ye yönlenmediği için döngü yok; yayın sonrası iş akışı kontrol eder.
+RewriteCond %{HTTP_HOST} ^www\\.acchomesantalya\\.com$ [NC]
+RewriteRule ^(.*)$ https://acchomesantalya.com/$1 [R=301,L,NE]
+# HTTPS
 RewriteCond %{SERVER_PORT} ^80$
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,NE]

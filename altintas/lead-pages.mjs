@@ -18,8 +18,8 @@ export const LSEG = {
 };
 
 // Ek liste sayfaları (seo-pages LAND'e eklenir)
-const hasPool = (l) => (l.row?.ozellikler || []).some((o) => /havuz/i.test(o)) || /havuz/i.test(JSON.stringify(l.etiketler || []));
-const gated = (l) => l.row?.site === 'Evet' || (l.row?.ozellikler || []).some((o) => /güvenlik/i.test(o));
+const hasPool = (l) => /havuz/i.test(JSON.stringify(l.row || {})) || /havuz/i.test(JSON.stringify(l.etiketler || []));
+const gated = (l) => ['Evet', 'evet', true].includes(l.row?.site) || /güvenlik|site içerisinde|site içinde/i.test(JSON.stringify(l.row || {}));
 const flat = (l) => l.emlakTipi === 'konut' && !/villa|müstakil/i.test(l.altTip || '');
 export const LAND2 = [
   { k: 'l_havuz_s', f: (l) => l.tip === 'Satılık' && flat(l) && (hasPool(l) || gated(l)),

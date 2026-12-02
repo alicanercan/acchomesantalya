@@ -12,6 +12,7 @@ import { ANTALLE_SEO } from './antalle-seo.mjs';
 import { DAVET_AKTIF, davetSection, davetTx } from './antalle-davet.mjs';
 import { PRIVACY } from './privacy.mjs';
 import { PAGES2, P2X, p2Html } from './pages2.mjs';
+import { PAGES3 } from './ofis-seo.mjs';
 import { AREA_GUIDES } from './areas.mjs';
 import { MAHALLELER } from './mahalleler.mjs';
 import { EMLAK_TIPLERI, KATEGORILER, ALT_EN, TUR_TO_TIP, ILCELER, ODALAR, BINA_YASI, SECMELI, TX, KONUT_TIPI } from './taxonomy.mjs';
@@ -243,7 +244,7 @@ const T = {
 
 Object.assign(T, T_EXTRA);
 extend({ PAGES, PLAZA, TIMELINE, LANGS_SPOKEN, TEAM, GUIDE_SEG, GUIDE_TITLE, GUIDE_LEAD, SITE, T, LANG_NAMES, PARTNER_ROLE, SWORN_ROLE });
-PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2);
+PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2, PAGES3);
 for (const [lng, d] of [...Object.entries(P2X), ...PACKS.filter((p) => p.p2).map((p) => [p.code, p.p2])]) for (const k of ['sell', 'viewing', 'licences']) if (d[k]) PAGES[k][lng] = p2Html(k, d[k]);
 const GL = (lang) => (lang === 'tr' || lang === 'en' ? lang : 'en'); // rehber makaleleri dili
 
@@ -370,6 +371,7 @@ function footer(lang) {
   return `${nlBand(lang)}<footer class="foot"><div class="wrap fcols">
 ${col(s('popSearches', lang), pop.map(([n, q]) => [n, url(lang, 'list') + q]))}
 ${col(s('popAreas', lang), [...AREA_GUIDES.map((a) => [a.ilce, aUrl(GL(lang), a)]), [s('areasTitle', lang) + ' →', url(lang, 'areas')]])}
+${['tr', 'en', 'ru'].includes(lang) ? col(nv('agentAntalya'), ['agentAntalya', 'buyAntalya', 'letAntalya', 'luxAntalya', ...Object.keys(PAGES).filter((k) => k.startsWith('emlakci_'))].map((k) => [nv(k), url(lang, k)])) : ''}
 ${col(GUIDE_TITLE[lang], GUIDES.map((g) => [gC(g, L).title, gUrl(L, g)]))}
 ${col(t.company, [[nv('about'), url(lang, 'about')], [nv('broker'), url(lang, 'broker')], [nv('team'), url(lang, 'team')], [t.revTitle, url(lang, 'reviews')], [nv('licences'), url(lang, 'licences')], [EVENTS.nav[lang] || EVENTS.nav.en, url(lang, 'events')], [nv('join'), url(lang, 'join')]])}
 ${col(s('usefulLinks', lang), [...(NEWS_LANGS.includes(lang) && NEWS.length ? [['ACC NEWS', newsUrl(lang)]] : []), [nv('services'), url(lang, 'services')], [nv('sell'), url(lang, 'sell')], [nv('viewing'), url(lang, 'viewing')], [s('dlPageTitle', lang), url(lang, 'downloads')], [t.projects, url(lang, 'projects')], [t.blog, url(lang, 'blog')], [t.nav.contact, url(lang, 'contact')]])}
@@ -700,6 +702,7 @@ function pageCorporate(key, lang) {
   const body = `<section class="wrap sec narrow page">${hero}<nav class="crumbs"><a href="${home(lang)}">${T[lang].nav.home}</a> / <span>${esc(P.nav[lang] || P.nav.en)}</span></nav>
 <h1>${esc(c.title)}</h1><p class="sub">${esc(c.lead)}</p>${fill(key === 'about' && !c.html.includes('{{FOUNDER}}') ? c.html.replace('{{STATS}}', '{{STATS}}\n{{FOUNDER}}') : key === 'broker' && !c.html.includes('{{BROKER_STATS}}') ? c.html.replace('</div></div>', '</div></div>\n{{BROKER_STATS}}').replace('<div class="ctas">', '{{BROKER_GALLERY}}\n{{BROKER_LINKS}}\n<div class="ctas">') : c.html, lang)}</section>${key === 'about' ? reviewsBlock(lang) : ''}`;
   const schema = key === 'broker' ? [{ '@context': 'https://schema.org', '@type': 'Person', name: 'Ali Caner Can', jobTitle: 'Broker & Owner', description: c.desc, url: SITE.domain + url(lang, key), image: SITE.brokerPhoto ? SITE.domain + SITE.brokerPhoto : undefined, birthPlace: 'Antalya', worksFor: { '@type': 'RealEstateAgent', name: SITE.brand, url: SITE.domain }, alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Yıldız Teknik Üniversitesi' }, { '@type': 'HighSchool', name: 'Kuleli Askeri Lisesi' }, { '@type': 'EducationalOrganization', name: 'Antalya Başöğretmen Atatürk İlköğretim Okulu' }], knowsLanguage: ['tr', 'en'], memberOf: [{ '@type': 'Organization', name: 'Antalya İş İnsanları Derneği (ANTİAD)' }], sameAs: BROKER.links.map(([, u]) => u) }] : [];
+  if (c.faq) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
   write(path.join(url(lang, key), 'index.html'), layout({ lang, title: `${c.title} | ACC HOMES`, desc: c.desc, canonical: url(lang, key), alternates: alts(key), body, schema, ogImage: key === 'broker' && SITE.brokerPhoto ? SITE.brokerPhoto : '/img/acc-plaza-og.jpg' }));
 }
 const postFor = (p, lang) => p[lang] || p.en || p.tr;

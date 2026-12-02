@@ -1,6 +1,9 @@
 // Sayfa bazlı SEO başlık ve açıklama iyileştirmeleri (canonical yol → [başlık, açıklama]).
 // Başlıklar ~60 karakter, açıklamalar 120–160 karakter; anahtar kelime başta.
 export const SEO_META = {
+  '/evinizi-satin/': ['Antalya’da Evimi Satmak İstiyorum: Ücretsiz Değerleme | ACC HOMES', 'Antalya’da evinizi satmak mı istiyorsunuz? Emsal analizli ücretsiz değerleme, profesyonel çekim, 12 dilde yerli ve yabancı alıcı ağı ve tapuya kadar yazılı süreç.'],
+  '/en/sell-your-property/': ['Sell My Property in Antalya: Free Valuation | ACC HOMES', 'Selling a home in Antalya? A free comparable-based valuation, professional marketing, local and international buyers in 12 languages and a written process to the title deed.'],
+  '/ru/prodat-nedvizhimost/': ['Продать недвижимость в Анталии: бесплатная оценка | ACC HOMES', 'Хотите продать квартиру или виллу в Анталии? Бесплатная оценка по аналогам, профессиональный маркетинг, покупатели на 12 языках и письменный процесс до тапу.'],
   '/projeler/': ['Antalya Konut Projeleri: Altıntaş, Döşemealtı, Muratpaşa | ACC HOMES', 'ACC HOMES’un yetkili satış ofisi olduğu Antalya konut ve villa projeleri: Prime Lara Altıntaş, Antalle Concept Houses Döşemealtı ve daha fazlası.'],
   '/en/projects/': ['New Build Projects in Antalya: Altıntaş, Döşemealtı | ACC HOMES', 'New apartment and villa projects in Antalya where ACC HOMES is the authorised sales office: Prime Lara in Altıntaş, Antalle Concept Houses in Döşemealtı and more.'],
   '/musteri-yorumlari/': ['Müşteri Yorumları: Google’da 4,9 Puan | ACC HOMES Antalya', 'ACC HOMES müşterilerinin Google’daki gerçek yorumları. Antalya’da ev alan, satan ve kiralayan müşterilerimizin deneyimleri.'],

@@ -20,6 +20,7 @@ import { REGRET_POST } from './content9.mjs';
 import { ANTALLE_DAVET_POST } from './content10.mjs';
 import { DOSEMEALTI_AVM_POST } from './content11.mjs';
 import { SEG3, NAV3, STATS, REG_EXTRA, MANAVGAT, REG_FAQ, SVC, POSTS, JOURNAL } from './content3.mjs';
+import { fotoAyna } from '../foto-ayna.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const OUT = path.join(HERE, 'dist');
@@ -190,6 +191,8 @@ try {
 rows = rows.filter((x) => x.tip !== 'Kat karşılığı');
 // Kendi fotoğrafı olmayan ilanlarda Sahibinden görselleri kullanılır (Caner kararı, 22.11.2026); kendi fotoğraf varsa önce onlar
 for (const v of rows) { const f = v.foto || []; const own = f.filter((x) => !/shbdn\.com|sahibinden/i.test(x)); v.foto = own.length ? own : f; }
+const AYNA = await fotoAyna(rows.flatMap((v) => v.foto || []), { cacheDir: path.join(ROOT, '.foto-cache'), domain: DOMAIN });
+for (const v of rows) v.foto = (v.foto || []).map(AYNA.url);
 const stripTeam = (txt, name) => {
   const pats = ['iş ortağ', 'danışman', 'partner', 'партн', 'консультант', ...(name ? [name, name.split(' ').slice(-1)[0]] : [])].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const re = new RegExp(`[^.!?\\n]*(${pats.join('|')})[^.!?\\n]*[.!?]?[ \\t]*`, 'giu');
@@ -391,7 +394,7 @@ ${cols.length ? `<fieldset><legend>${F.feat}</legend>${cols.map((c) => `<label c
 const listHead = (lang, n) => { const F = FL[lang]; return `<div class="ltop"><button type="button" class="fopen"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${F.open}</button><p class="lcount"><b>${n}</b> ${F.show}</p><label class="lsort">${F.sort}<select name="sort">${F.s.map((x, i) => `<option value="${i}">${x}</option>`).join('')}</select></label></div>`; };
 
 // ---------- sayfalar ----------
-fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); AYNA.copyTo(OUT);
 const HERO = `${MAIN}/img/banner/villa-d-1920.webp`; const HERO_M = `${MAIN}/img/banner/villa-m-1080.webp`;
 const sitemap = [];
 const projects = [...new Set(VILLAS.map((v) => v.proje).filter(Boolean))];

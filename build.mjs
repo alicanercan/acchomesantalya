@@ -26,6 +26,7 @@ GUIDES.find((g) => g.slug === 'ev-aldiktan-sonra-pisman-olmamak').loc = REGRET_L
 import { SEO_META } from './seo-meta.mjs';
 import { T_EXTRA, S, s, SEGS, LOCALE, RTL, extend, PACKS } from './i18n.mjs';
 import { STAFF_PHOTOS, PARTNERS, PHOTO_BASE, LANG_NAMES, PARTNER_ROLE, SWORN_ROLE } from './team.mjs';
+import { fotoAyna } from './foto-ayna.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, 'dist');
@@ -88,6 +89,8 @@ for (const l of LISTINGS) {
   const et = EMLAK_TIPLERI.find((e) => e.k === l.emlakTipi);
   l.altTip = l.altTip || (et && et.alt.includes(l.tur) ? l.tur : (l.emlakTipi === 'konut' ? 'Daire' : ''));
 }
+const AYNA = await fotoAyna(LISTINGS.flatMap((l) => l.foto || []), { cacheDir: path.join(ROOT, '.foto-cache'), domain: SITE.domain });
+for (const l of LISTINGS) l.foto = (l.foto || []).map(AYNA.url);
 const PREVIEW = LISTINGS.filter((l) => l.durum === 'Onay Bekliyor').map((l) => ({ ...l, _preview: true })); // onay için gizli önizleme: listelerde ve site haritasında yok, noindex
 LISTINGS = LISTINGS.filter((l) => ['Yayında', 'Opsiyonlu', 'Satıldı'].includes(l.durum));
 // "🛋️ Eşyalı" etiketi panelin eşya alanından otomatik gelir (24.11.2026: Sahibinden'den gelen eşyalı ilanlar etiket filtresinde görünmüyordu)
@@ -1392,6 +1395,7 @@ async function fetchFonts() {
 
 // ---------- üretim ----------
 fs.rmSync(OUT, { recursive: true, force: true });
+AYNA.copyTo(OUT);
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 await fetchIgImages();

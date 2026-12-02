@@ -9,6 +9,7 @@ import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
 import { callPop, newsBand } from '../callpop.mjs';
 import { featL, valL, missingFeat } from './feat-i18n.mjs';
+import { fotoAyna } from '../foto-ayna.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -115,6 +116,7 @@ try {
   if (fs.existsSync(c)) { OWN = JSON.parse(fs.readFileSync(c, 'utf8')); console.warn('Altıntaş ilanları önbellekten:', e.message); }
   else console.warn('Altıntaş ilanları okunamadı, ana site dizini kullanılıyor:', e.message);
 }
+if (OWN) { const AY = await fotoAyna(OWN.flatMap((v) => v.foto || []), { cacheDir: path.join(HERE, '..', '.foto-cache'), domain: DOMAIN }); for (const v of OWN) v.foto = (v.foto || []).map(AY.url); AY.copyTo(OUT); }
 const IDXBY = Object.fromEntries(IDX.ilanlar.map((l) => [l.id, l]));
 const ownRow = (v) => {
   const f = (v.foto || []).filter(Boolean); const mine = f.filter((x) => !/shbdn\.com|sahibinden/i.test(x)); const fotos = mine.length ? mine : f;

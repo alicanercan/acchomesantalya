@@ -722,7 +722,7 @@ const php = fs.readFileSync(path.join(ROOT, 'server/form.php'), 'utf8')
   .replace("'From: ACC HOMES Web <'", "'From: ACC VILLAS Web <'")
   // addon alan adı eski PHP sürümüyle çalışabilir: PHP 8 fonksiyonları için yedek
   // bu hostingde mail() kapalı: yoksa atla, talep yine panele düşer
-  .replace("$sent = @mail(", "$sent = function_exists('mail') && @mail(")
+  .replace("$spam ? false : @mail(", "$spam ? false : function_exists('mail') && @mail(")
   .replace('declare(strict_types=1);', "declare(strict_types=1);\nif (!function_exists('str_starts_with')) { function str_starts_with($h, $n) { return strncmp((string)$h, (string)$n, strlen((string)$n)) === 0; } }\nif (!function_exists('str_contains')) { function str_contains($h, $n) { return $n === '' || strpos((string)$h, (string)$n) !== false; } }");
 const php2 = php
   .replace("$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';", "$ip = $_SERVER['REMOTE_ADDR'] ?? '';")

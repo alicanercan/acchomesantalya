@@ -671,7 +671,7 @@ for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192
 const php = fs.readFileSync(path.join(ROOT, 'server/form.php'), 'utf8')
   .replace("'bulten'];", "'bulten', 'gorusme-talebi', 'konusmaci-davet'];")
   .replace("'From: ACC HOMES Web <'", "'From: Ali Caner Can Web <'")
-  .replace("$sent = @mail(", "$sent = function_exists('mail') && @mail(")
+  .replace("$spam ? false : @mail(", "$spam ? false : function_exists('mail') && @mail(")
   .replace("$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';", "$ip = $_SERVER['REMOTE_ADDR'] ?? '';")
   .replace("$next = (string)($_POST['_next'] ?? '/');", "$next = (string)($_POST['_next'] ?? '/');\n$org = (string)($_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '');\nif ($org !== '' && !preg_match('~^https?://([a-z0-9-]+\\.)?(alicanercan\\.com|acchomesantalya\\.com)(/|$)~i', $org)) { header('Location: /', true, 303); exit; }\nif (count($_POST) > 40) back($next);")
   .replace("fputcsv($fh, [", "fputcsv($fh, array_map(fn($c) => preg_match('/^[=+\\-@\\t\\r]/', (string)$c) ? \"'\" . $c : $c, [")

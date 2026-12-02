@@ -434,7 +434,7 @@ if (fs.existsSync(path.join(HERE, 'static'))) fs.cpSync(path.join(HERE, 'static'
 const php = fs.readFileSync(path.join(ROOT, 'server/form.php'), 'utf8')
   .replace("'bulten'];", "'bulten', 'altintas-talep'];")
   .replace("'From: ACC HOMES Web <'", "'From: ACC HOMES Altintas <'")
-  .replace("$sent = @mail(", "$sent = function_exists('mail') && @mail(")
+  .replace("$spam ? false : @mail(", "$spam ? false : function_exists('mail') && @mail(")
   .replace("$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';", "$ip = $_SERVER['REMOTE_ADDR'] ?? '';")
   .replace("$next = (string)($_POST['_next'] ?? '/');", "$next = (string)($_POST['_next'] ?? '/');\n$org = (string)($_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '');\nif ($org !== '' && !preg_match('~^https?://([a-z0-9-]+\\.)?(altintassatilikdaire\\.com|acchomesantalya\\.com)(/|$)~i', $org)) { header('Location: /', true, 303); exit; }");
 fs.writeFileSync(path.join(OUT, 'form.php'), php);

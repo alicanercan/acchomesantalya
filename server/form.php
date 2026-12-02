@@ -60,7 +60,11 @@ $headers = [
 $reply = $rows['email'] ?? $rows['eposta'] ?? '';
 if ($reply && filter_var($reply, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $reply;
 
-$sent = @mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . FROM);
+// spam süzgeci (panel tarafındaki site_form_spam_mi ile aynı kalıplar): spam'e mail atılmaz, panele "Spam" olarak düşer
+$spamMetin = mb_strtolower(($rows['mesaj'] ?? $rows['message'] ?? $rows['not'] ?? '') . ' ' . ($rows['ad'] ?? '') . ' ' . $reply);
+$spam = (bool)preg_match('~(search index|search engine|submit your (site|website)|domainsubmit|domain submit|search results|seo (service|services|expert|package)|backlink|rank (your|on) (site|website|google)|first page of google|web ?design (service|services|company)|marketing services|crypto|bitcoin|casino|viagra|cialis|loan offer|dear sir/madam|unsubscribe|whatsapp marketing|lead generation)~u', $spamMetin)
+  || (bool)preg_match('~@(search|domain|seo|submit)[-.]~', mb_strtolower($reply));
+$sent = $spam ? false : @mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . FROM);
 
 // ACC HOMES Panel'e kayıt (Yönetim → Site formları). Anahtar herkese açık publishable anahtardır; yalnız ekleme yapabilir.
 $tel = trim(($rows['ulke_kodu'] ?? '') . ' ' . ($rows['telefon'] ?? ''));
@@ -77,6 +81,6 @@ if ($ch) {
 // yedek kayıt (web kökü dışında; tarayıcıdan erişilemez)
 if (!is_dir(LOG_DIR)) @mkdir(LOG_DIR, 0700, true);
 $fh = @fopen(LOG_DIR . '/' . date('Y-m') . '.csv', 'a');
-if ($fh) { fputcsv($fh, [date('c'), $form, $sent ? 'mail-ok' : 'mail-HATA', $panelOk ? 'panel-ok' : 'panel-HATA', json_encode($rows, JSON_UNESCAPED_UNICODE), $page]); fclose($fh); }
+if ($fh) { fputcsv($fh, [date('c'), $form, $spam ? 'SPAM' : ($sent ? 'mail-ok' : 'mail-HATA'), $panelOk ? 'panel-ok' : 'panel-HATA', json_encode($rows, JSON_UNESCAPED_UNICODE), $page]); fclose($fh); }
 
 back($next);

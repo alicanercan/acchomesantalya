@@ -20,6 +20,27 @@ export const MAHALLELER = ['Altıntaş', 'Ermenek', 'Kemerağzı'];
 
 export const NEWS = [
   {
+    date: '2026-12-03', slug: 'aralik-2026-kira-artis-orani-altintas',
+    tr: { t: 'Aralık 2026 kira artış oranı %31,13: Altıntaş’ta ev sahibi ve kiracı için hesaplama', s: 'TÜİK Kasım verisiyle Aralık’ta yenilenen kiralarda yasal üst sınır %31,13 oldu. Altıntaş’ta örnek hesap ve pratik notlar.',
+      html: `<p>TÜİK’in 3 Aralık 2026’da açıkladığı Kasım enflasyonuyla <b>Aralık 2026 kira artış oranı %31,13</b> oldu (Kasım’da %31,23). Aralık’ta yenilenen konut ve çatılı iş yeri kiralarında uygulanabilecek en yüksek artış bu orandır.</p>
+<h2>Altıntaş’ta örnek hesap</h2><ul class="ticks"><li>18.000 TL kira → en fazla 23.603,40 TL</li><li>22.000 TL kira → en fazla 28.848,60 TL</li><li>28.000 TL kira → en fazla 36.716,40 TL</li></ul>
+<p>Hesap basit: mevcut kira × 0,3113, bulunan tutar kiraya eklenir. Bu bir üst sınırdır; taraflar daha düşük bir artışta anlaşabilir. Beş yılı dolan kira ilişkilerinde kira emsallere göre yeniden belirlenebilir.</p>
+<h2>Altıntaş için iki not</h2><ul class="ticks"><li><b>Yeni siteler ve havalimanı yakınlığı</b> bölgede kiralık talebini canlı tutuyor; artış yapmadan önce aynı sitedeki ve çevredeki benzer dairelerin güncel kiralarına bakmak en sağlıklısı.</li><li><b>Havuzlu, güvenlikli sitelerde</b> aidat da kiracının toplam maliyetine eklendiği için, makul bir artış iyi kiracıyı tutmanın en kolay yolu.</li></ul>
+<p>Kendi tutarınızı <a href="https://acchomesantalya.com/blog/kira-artis-orani/">kira artış oranı hesaplama aracıyla</a> bulabilir, Antalya geneli rehber için <a href="https://acchomesantalya.com/blog/aralik-2026-kira-artis-orani-antalya/">ACC HOMES yazımızı</a> okuyabilirsiniz. Altıntaş’ta evinizi kiraya vermek isterseniz ev sahibinden kiralama komisyonu almadan kiracı buluyor, sözleşme ve teslimi yürütüyoruz.</p>
+<p class="note">Bilgilendirme amaçlıdır, hukuki görüş değildir. Kaynak: TÜİK Kasım 2026 TÜFE (03.12.2026).</p>`,
+      src: [['Cumhuriyet: Aralık ayı kira artış oranı belli oldu (03.12.2026)', 'https://www.cumhuriyet.com.tr/ekonomi/aralik-ayi-kira-artis-orani-belli-oldu-tuik-kasim-ayi-enflasyon-verilerini-acikladi-2561331'], ['Ulusal: Aralık 2026 kira artış oranı (03.12.2026)', 'https://www.ulusal.com.tr/gundem/aralik-2026-kira-artis-orani-belli-oldu-tuik-kasim-enflasyonunu-acikladi-15105884']] },
+    en: { t: 'December 2026 rent increase cap is 31.13%: examples for Altıntaş', s: 'Turkey’s legal rent cap for leases renewed in December 2026 is 31.13%. Worked examples and notes for landlords and tenants in Altıntaş.',
+      html: `<p>With November inflation published by TurkStat on 3 December 2026, the <b>rent increase cap for December 2026 is 31.13%</b> (November: 31.23%).</p>
+<h2>Examples in Altıntaş</h2><ul class="ticks"><li>TRY 18,000 → at most TRY 23,603.40</li><li>TRY 22,000 → at most TRY 28,848.60</li><li>TRY 28,000 → at most TRY 36,716.40</li></ul>
+<p>This is a cap; the parties can agree on less. Check comparable rents in the same complex before setting a new figure. Use the <a href="https://acchomesantalya.com/en/blog/kira-artis-orani/">rent increase calculator</a> or read our <a href="https://acchomesantalya.com/en/blog/aralik-2026-kira-artis-orani-antalya/">Antalya guide</a>. Letting your flat in Altıntaş? We find tenants without charging landlords a letting commission.</p>
+<p class="note">General information, not legal advice. Source: TurkStat CPI November 2026.</p>`, src: null },
+    ru: { t: 'Повышение аренды в декабре 2026 — 31,13%: примеры для Алтынташа', s: 'Предел повышения аренды для договоров, продлеваемых в декабре 2026 года, — 31,13%. Примеры расчёта для Алтынташа.',
+      html: `<p>По данным TÜİK от 3 декабря 2026 года <b>предел повышения аренды в декабре 2026 года — 31,13%</b> (в ноябре — 31,23%).</p>
+<h2>Примеры для Алтынташа</h2><ul class="ticks"><li>18 000 TL → не более 23 603,40 TL</li><li>22 000 TL → не более 28 848,60 TL</li><li>28 000 TL → не более 36 716,40 TL</li></ul>
+<p>Это верхний предел; стороны могут договориться о меньшем. Подробнее — в нашем <a href="https://acchomesantalya.com/ru/blog/aralik-2026-kira-artis-orani-antalya/">гиде по Анталии</a>. Сдаёте квартиру в Алтынташе? Находим арендатора без комиссии с владельца.</p>
+<p class="note">Информационный материал, не юридическая консультация. Источник: TÜİK, ИПЦ ноябрь 2026.</p>`, src: null },
+  },
+  {
     date: '2026-11-30', slug: 'tapuda-guvenli-odeme-sistemi-altintas',
     tr: { t: 'Tapuda Güvenli Ödeme Sistemi: Altıntaş’ta alıcı ve satıcı rehberi', s: 'Güvenli Ödeme Sistemi 1 Aralık 2026’da isteğe bağlı başladı. Altıntaş’ta ev alıp satanlar için işleyiş, bankalar ve dikkat edilecekler.',
       html: `<p>Ticaret Bakanlığı’nın taşınmaz satışları için geliştirdiği Güvenli Ödeme Sistemi 1 Aralık 2026’da kullanıma açıldı. Bakanlığın 30 Kasım duyurusuna göre sistem <b>ilk aşamada isteğe bağlı</b>; zorunlu kullanım için yeni bir tarih açıklanmadı. Altıntaş’ta hem yeni projelerden hem ikinci el dairelerden yoğun alım-satım yapıldığı için bu değişiklik bölgedeki alıcı ve satıcıları doğrudan ilgilendiriyor.</p>

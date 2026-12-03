@@ -314,7 +314,7 @@ const megaNav = (lang) => {
   const M = MN[lang]; const it = (k) => `<a href="${url(lang, k)}"><b>${M.t[k] || navL(lang, k)}</b><small>${M.d[k] || ''}</small></a>`;
   const grp = (label, keys, cls = '') => `<div class="dd mdd"><button type="button" aria-expanded="false">${label}<i></i></button><div class="ddm mpanel ${cls}">${keys.map(it).join('')}</div></div>`;
   const regs = `<div class="dd mdd"><button type="button" aria-expanded="false">${M.regions}<i></i></button><div class="ddm mpanel mreg">${REG.map((r) => `<a href="${url(lang, 'regions', r.k)}"><b>${r.n[lang]}</b></a>`).join('')}<a class="mall" href="${url(lang, 'regions')}"><b>${M.allReg} →</b></a></div></div>`;
-  return `<nav class="mnav">${grp(M.villas, ['list', 'rent', 'projects', 'sites'])}${regs}<a class="mhl" href="${url(lang, 'antalle')}">Antalle Concept Houses</a>${grp(M.owners, ['sell', 'value', 'marketing', 'openhouse'])}${grp(M.guide, ['guide', 'living', 'journal'])}${grp(M.about, ['founder', 'services', 'contact'])}</nav>`;
+  return `<nav class="mnav">${grp(M.villas, ['list', 'rent', 'projects', 'sites'])}${regs}<a class="mhl" href="${url(lang, 'antalle')}">Antalle Concept Houses</a><a class="mhl" href="${url(lang, 'gv')}">Golden Visa</a>${grp(M.owners, ['sell', 'value', 'marketing', 'openhouse'])}${grp(M.guide, ['guide', 'living', 'journal'])}${grp(M.about, ['founder', 'services', 'contact'])}</nav>`;
 };
 const NAVK = ['list', 'rent', 'antalle', 'regions', 'living', 'journal'];
 const NAVM0 = ['projects'];

@@ -1,3 +1,4 @@
+import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
@@ -426,7 +427,7 @@ function head({ lang, title, desc, canon, alt, ld = [], image, type = 'website',
   const t = T[lang];
   const og = image || `${DOMAIN}/og-alicanercan.jpg`;
   const altLinks = alt ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${alt[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${DOMAIN}${alt.tr}">` : '';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">${gaHead()}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${DOMAIN}${canon}">${altLinks}
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="author" content="Ali Caner Can"><meta name="keywords" content="${esc(kw || KW[lang])}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Ali Caner Can"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${DOMAIN}${canon}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ali Caner Can, ${esc(T[lang].role)}"><meta property="og:locale" content="${t.locale}">${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${T[l].locale}">`).join('')}
@@ -460,7 +461,7 @@ function footer(lang) {
 }
 function page({ lang, key, title, desc, ld = [], body, image, type }) {
   const alt = alts(key); const canon = url(lang, key);
-  let html = `<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${callPop({ lang, site: 'alicanercan.com', kvkk: ACC.kvkk[lang], next: url(lang, 'contact') + '?ok=1', personal: true })}</body></html>`;
+  let html = `<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${callPop({ lang, site: 'alicanercan.com', kvkk: ACC.kvkk[lang], next: url(lang, 'contact') + '?ok=1', personal: true })}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`;
   write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld, image, type, kw: `${PKW[key][lang]}, ${KW[lang]}` })}${html}`));
   sitemap.push([canon, alt]);
 }
@@ -691,7 +692,7 @@ if (!php.includes("'gorusme-talebi'") || !php.includes('HTTP_ORIGIN') || !php.in
 fs.writeFileSync(path.join(OUT, 'form.php'), php);
 
 // 404
-fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Ali Caner Can', desc: 'Aradığınız sayfa taşınmış olabilir.', canon: '/404.html' }).replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex')}<body>${header('tr', null)}<main><section class="phero sm"><div class="wrap"><p class="eyebrow">404</p><h1>${T.tr.n404}</h1><p class="lead">Page not found · Страница не найдена</p><div class="ctas"><a class="btn" href="/">Ana sayfa</a><a class="btn ghost" href="/en/">Home</a><a class="btn ghost" href="/ru/">Главная</a></div></div></section></main>${footer('tr')}</body></html>`);
+fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Ali Caner Can', desc: 'Aradığınız sayfa taşınmış olabilir.', canon: '/404.html' }).replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex')}<body>${header('tr', null)}<main><section class="phero sm"><div class="wrap"><p class="eyebrow">404</p><h1>${T.tr.n404}</h1><p class="lead">Page not found · Страница не найдена</p><div class="ctas"><a class="btn" href="/">Ana sayfa</a><a class="btn ghost" href="/en/">Home</a><a class="btn ghost" href="/ru/">Главная</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`);
 
 // sitemap, robots, .htaccess
 const today = new Date().toISOString().slice(0, 10);

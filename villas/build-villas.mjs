@@ -1,3 +1,4 @@
+import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 // ACC VILLAS (accvillas.com) — ACC HOMES'un Antalya villa sitesi.
@@ -335,7 +336,7 @@ function layout({ lang, title, desc, canon, alts, body, ld = [], image, offer = 
   const ogImg = image || `${DOMAIN}/og-accvillas${lang === 'tr' ? '' : '-' + lang}.jpg`;
   const altLinks = alts ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${DOMAIN}${alts[l]}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${DOMAIN}${alts.en}">` : '';
   const langSw = alts ? LANGS.map((l) => `<a href="${alts[l]}"${l === lang ? ' class="on"' : ''}>${l.toUpperCase()}</a>`).join('') : '';
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${DOMAIN}${canon}">${altLinks}
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8">${gaHead()}<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${DOMAIN}${canon}">${altLinks}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${DOMAIN}${canon}"><meta property="og:type" content="${ogType}"><meta property="og:site_name" content="ACC VILLAS"><meta property="og:locale" content="${{ tr: 'tr_TR', en: 'en_GB', ru: 'ru_RU' }[lang]}">${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${{ tr: 'tr_TR', en: 'en_GB', ru: 'ru_RU' }[l]}">`).join('')}<meta property="og:image" content="${esc(ogImg)}">${image ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(ogImg)}"><meta name="keywords" content="${esc(kws)}"><meta name="author" content="ACC VILLAS · ${CEO.name}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="application-name" content="ACC VILLAS"><meta name="apple-mobile-web-app-title" content="ACC VILLAS"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Anton&family=Great+Vibes&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=${VER}">
 ${[ORG, ...(canon === url(lang) ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ACC VILLAS', alternateName: 'ACC VILLAS by ACC HOMES', url: DOMAIN + url(lang), inLanguage: lang, publisher: { '@type': 'Organization', name: 'ACC HOMES International Real Estate', url: MAIN } }] : []), ...ld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('')}</head><body>
@@ -378,7 +379,7 @@ var els=document.querySelectorAll('main .sec>*,main .band .wrap>*,.card,.cat,.re
 document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(location.href);b.textContent=b.dataset.copy}catch(e){}}});
 var sf=document.querySelector('.search');if(sf){sf.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){sf.querySelectorAll('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});sf.t.value=b.dataset.t;}});sf.onsubmit=function(e){e.preventDefault();var r=sf.r.value,t=sf.t.value;location.href=sf.dataset[t]+(r&&t!=='proj'?'?r='+r:'');};}
 </script>
-</body></html>`;
+${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`;
 }
 const VER = Date.now().toString(36);
 // acchomesantalya.com görselleri hotlink korumalı: referrer göndermeden yükle

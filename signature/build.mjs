@@ -2,6 +2,7 @@ import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
+import { luxCluster } from '../luxury-seo.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
@@ -105,7 +106,7 @@ const T = {
   tr: {
     locale: 'tr_TR', nav: { about: 'Hakkımda', insights: 'Yazılar', stage: 'Sahne ve medya', gallery: 'Galeri', luxsell: 'Villa ve lüks konut satışı', advisory: 'Danışmanlık', contact: 'İletişim' },
     role: 'Broker & Kurucu, ACC HOMES', call: 'Ara', mqL: 'Çalıştığım ve birlikte ürettiğim markalar', nlT: 'ACC NEWS bültenine abone olun', nlL: 'Antalya gayrimenkul gündemi, piyasa analizlerim ve yeni projeler; haftada bir e-posta.', nlBtn: 'Abone ol', nlOk: 'Teşekkürler, bültene kaydoldunuz.', mapT: 'ACC Plaza’da görüşelim', addr: 'Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa / Antalya', dirBtn: 'Yol tarifi al', cta: 'Görüşme planla', ctaRead: 'Yazılarımı okuyun', wa: 'WhatsApp’tan yazın',
-    homeTitle: 'Ali Caner Can | Antalya Emlak Brokerı ve Gayrimenkul Danışmanı',
+    homeTitle: 'Ali Caner Can | Antalya Emlak Brokerı ve Lüks Gayrimenkul Danışmanı',
     homeDesc: 'Ali Caner Can: ACC HOMES kurucusu, Antalya emlak brokerı. Ev almak, satmak, kiralamak ve yatırımda veriye dayalı, şeffaf ve İngilizce de konuşan broker.',
     eyebrow: 'Broker & Kurucu · ACC HOMES International Real Estate',
     h1: 'Ali Caner Can',
@@ -164,7 +165,7 @@ const T = {
   en: {
     locale: 'en_US', nav: { about: 'About', insights: 'Insights', stage: 'Speaking & media', gallery: 'Gallery', luxsell: 'Selling luxury property', advisory: 'Advisory', contact: 'Contact' },
     role: 'Broker & Founder, ACC HOMES', call: 'Call', mqL: 'Brands I have worked with and built with', nlT: 'Subscribe to the ACC NEWS bulletin', nlL: 'The Antalya property agenda, my market analysis and new projects; one e-mail a week.', nlBtn: 'Subscribe', nlOk: 'Thank you, you are subscribed.', mapT: 'Meet me at ACC Plaza', addr: 'Yeşilbahçe, Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya', dirBtn: 'Get directions', cta: 'Book a meeting', ctaRead: 'Read my insights', wa: 'Message on WhatsApp',
-    homeTitle: 'Ali Caner Can | Real Estate Broker & Realtor in Antalya',
+    homeTitle: 'Ali Caner Can | Real Estate Broker & Luxury Realtor in Antalya',
     homeDesc: 'Ali Caner Can, founder of ACC HOMES: an English-speaking real estate broker in Antalya. Buy, sell, rent or invest with data, transparency and on-site support.',
     eyebrow: 'Broker & Founder · ACC HOMES International Real Estate',
     h1: 'Ali Caner Can',
@@ -223,7 +224,7 @@ const T = {
   ru: {
     locale: 'ru_RU', nav: { about: 'Обо мне', insights: 'Статьи', stage: 'Выступления', gallery: 'Галерея', luxsell: 'Продажа вилл и элитной недвижимости', advisory: 'Консультации', contact: 'Контакты' },
     role: 'Брокер и основатель ACC HOMES', call: 'Позвонить', mqL: 'Бренды, с которыми я работал и работаю', nlT: 'Подпишитесь на бюллетень ACC NEWS', nlL: 'Повестка рынка Анталии, моя аналитика и новые проекты; одно письмо в неделю.', nlBtn: 'Подписаться', nlOk: 'Спасибо, вы подписаны.', mapT: 'Встретимся в ACC Plaza', addr: 'Ешильбахче, бульвар Портакал Чичеги, 36/B, Муратпаша, Анталия', dirBtn: 'Проложить маршрут', cta: 'Назначить встречу', ctaRead: 'Читать статьи', wa: 'Написать в WhatsApp',
-    homeTitle: 'Али Джанер Джан | Риелтор и брокер недвижимости в Анталии',
+    homeTitle: 'Али Джанер Джан | Риелтор элитной недвижимости в Анталии',
     homeDesc: 'Али Джанер Джан, основатель ACC HOMES: риелтор и брокер недвижимости в Анталии. Покупка, продажа, аренда и инвестиции — по данным, открыто и лично на объектах.',
     eyebrow: 'Брокер и основатель · ACC HOMES International Real Estate',
     h1: 'Али Джанер Джан',
@@ -410,7 +411,7 @@ const PKW = {
 const AG = AGENT(G);
 for (const l of LANGS) { T[l].nav.gv = { tr: 'Golden Visa danışmanı', en: 'Golden Visa advisor', ru: 'Золотая виза' }[l]; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; }
 PKW.gv = { tr: 'antalya golden visa, türk vatandaşlığı gayrimenkul, yatırımla vatandaşlık danışmanı, oturum izni antalya, yunanistan golden visa, dubai golden visa', en: 'golden visa antalya, turkey golden visa, turkish citizenship by investment advisor, residence permit antalya, greece golden visa, dubai golden visa', ru: 'золотая виза анталия, гражданство турции за инвестиции, внж турции, золотая виза греции, золотая виза оаэ' };
-PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw]));
+PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw + ({ tr: ', lüks gayrimenkul antalya, lüks daire, lüks villa, luxury real estate antalya', en: ', luxury real estate antalya, luxury homes antalya, luxury apartments antalya, luxury villas antalya, luxury property turkey', ru: ', элитная недвижимость анталия, элитные квартиры, элитные виллы' }[l])]));
 for (const l of LANGS) PKW.luxsell[l] += ', ' + LUX[l].kw;
 PKW.agent = Object.fromEntries(LANGS.map((l) => [l, AG[l].kw]));
 PKW.invest = Object.fromEntries(LANGS.map((l) => [l, INVEST[l].kw]));
@@ -643,7 +644,7 @@ ${reviews(lang)}` });
 <section class="sec bg2"><div class="wrap"><h2>${t.valT}</h2><div class="vals">${t.vals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>` });
 
   // Arama odaklı: lüks konut / villa uzmanı / luxury realtor
-  page({ lang, key: 'luxury', title: LUX[lang].title, desc: LUX[lang].desc, ld: [PERSON(lang), crumbs(lang, 'luxury'), svcLd(lang, 'luxury', LUX[lang], lang === 'tr' ? 'Lüks konut ve villa emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора элитной недвижимости и вилл' : 'Luxury real estate and villa brokerage'), faqLd(LUX[lang]), ...sitesLd(lang)], body: luxuryBody(lang) });
+  page({ lang, key: 'luxury', title: LUX[lang].title, desc: LUX[lang].desc, ld: [PERSON(lang), crumbs(lang, 'luxury'), svcLd(lang, 'luxury', LUX[lang], lang === 'tr' ? 'Lüks konut ve villa emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора элитной недвижимости и вилл' : 'Luxury real estate and villa brokerage'), faqLd(LUX[lang]), ...sitesLd(lang)], body: luxuryBody(lang) + `<section class="sec"><div class="wrap narrow"><h2>${{ tr: 'Antalya lüks gayrimenkul: daire, rezidans ve villa', en: 'Luxury real estate in Antalya: apartments, residences and villas', ru: 'Элитная недвижимость Анталии: квартиры, резиденции, виллы' }[lang]}</h2>${luxCluster(lang, 'https://alicanercan.com')}</div></section>` });
   // ACC GLOBAL: Golden Visa danışmanı
   { const g = GV_SITE.signature[lang];
     page({ lang, key: 'gv', title: g.title, desc: g.desc, ld: [PERSON(lang), crumbs(lang, 'gv'), faqLd({ faq: gvSiteFaq(lang) })], body: `<section class="phero sm"><div class="wrap"><p class="eyebrow">ACC GLOBAL · Golden Visa</p><h1>${g.h1}</h1><p class="lead">${g.desc}</p></div></section>

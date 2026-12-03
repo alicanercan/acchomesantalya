@@ -23,6 +23,7 @@ import { SEG3, NAV3, STATS, REG_EXTRA, MANAVGAT, REG_FAQ, SVC, POSTS, JOURNAL } 
 import { fotoAyna } from '../foto-ayna.mjs';
 import { SEG12, OSELL, OLET, U12 } from './content12.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp, gvAbs } from '../golden-visa.mjs';
+import { VLUX, VLUX_FAQ, luxCluster } from '../luxury-seo.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -84,7 +85,7 @@ const T = {
     livCats: ['Mobilya ve tasarım', 'Mimarlık ve iç mimari', 'Akıllı ev ve elektronik', 'Peyzaj ve havuz', 'Güvenlik', 'Sanat ve dekor'], livAsk: 'Villanız için teklif isteyin',
     enneT: 'Mobilya ve tasarım çözüm ortağımız', enneP: 'ENNE, 1999’dan bu yana çağdaş tasarım üzerine çalışan, iF Design ödüllü ve Salone del Mobile Milano’da yer alan bir Türk mobilya markasıdır. Özellikle özel villa projelerinde öne çıkan ENNE’nin Antalya’daki temsilcisi ENNE Antalya, ACC VILLAS’ın mobilya ve tasarım çözüm ortağıdır.',
     livTitle: 'Villa Yaşamı: Mobilya, İç Mimari ve VIP Hizmetler | ACC VILLAS', livDesc: 'Antalya’da villanız için mobilya, iç mimari, akıllı ev, peyzaj ve güvenlik çözümleri. Mobilya ve tasarım çözüm ortağımız ENNE Antalya.', nav: { list: 'Satılık', rent: 'Kiralık', projects: 'Projeler', regions: 'Bölgeler', sell: 'Villanızı Satın' },
-    homeTitle: 'Antalya Satılık Villa | Yalnızca Villa · ACC VILLAS',
+    homeTitle: 'Antalya Satılık Villa ve Lüks Villa | Yalnızca Villa · ACC VILLAS',
     homeDesc: 'Antalya’da yalnızca villa ile çalışan uzman ekip: satılık ve kiralık villalar, villa projeleri ve ücretsiz değerleme. Konyaaltı, Döşemealtı, Lara, Belek, Kaş ve Alanya’da seçkin villalar; alımdan tapuya VIP hizmet.',
     h1: 'Antalya’nın seçkin villaları', sub: 'Satılık ve kiralık villalar, villa projeleri ve alımdan tapuya kadar baştan sona VIP hizmet. Siz karar verin, gerisini biz halledelim.',
     s: { region: 'Bölge', any: 'Tüm bölgeler', type: 'İşlem', sale: 'Satılık', rent: 'Kiralık', go: 'Villaları göster' },
@@ -115,7 +116,7 @@ const T = {
     livCats: ['Furniture and design', 'Architecture and interiors', 'Smart home and electronics', 'Landscaping and pools', 'Security', 'Art and décor'], livAsk: 'Request a proposal for your villa',
     enneT: 'Our furniture and design partner', enneP: 'ENNE is a Turkish furniture brand working in contemporary design since 1999, with iF Design awards and a presence at Salone del Mobile Milano, and is known in particular for private villa projects. ENNE Antalya, the brand’s representative in Antalya, is the furniture and design partner of ACC VILLAS.',
     livTitle: 'Villa Living: Furniture, Interiors and VIP Services | ACC VILLAS', livDesc: 'Furniture, interior design, smart home, landscaping and security for your villa in Antalya. Our furniture and design partner: ENNE Antalya.', nav: { list: 'For sale', rent: 'For rent', projects: 'Projects', regions: 'Areas', sell: 'Sell your villa' },
-    homeTitle: 'Villas for Sale in Antalya | Villa-Only Specialists · ACC VILLAS',
+    homeTitle: 'Luxury Villas for Sale in Antalya | Villa-Only Specialists · ACC VILLAS',
     homeDesc: 'Antalya’s villa-only real estate specialists: villas for sale and rent, villa developments and free valuation. Konyaaltı, Döşemealtı, Lara, Belek, Kaş and Alanya, with VIP service from viewing to title deed.',
     h1: 'Antalya’s finest villas', sub: 'Villas for sale and rent, new villa developments and end-to-end VIP service through to the title deed. You decide; we take care of everything else.',
     s: { region: 'Area', any: 'All areas', type: 'Looking to', sale: 'Buy', rent: 'Rent', go: 'Show villas' },
@@ -146,7 +147,7 @@ const T = {
     livCats: ['Мебель и дизайн', 'Архитектура и интерьер', 'Умный дом и электроника', 'Ландшафт и бассейны', 'Безопасность', 'Искусство и декор'], livAsk: 'Запросить предложение для вашей виллы',
     enneT: 'Наш партнёр по мебели и дизайну', enneP: 'ENNE — турецкий мебельный бренд, работающий в современном дизайне с 1999 года, лауреат iF Design и участник Salone del Mobile в Милане, особенно известный проектами частных вилл. ENNE Antalya, представитель бренда в Анталии, — партнёр ACC VILLAS по мебели и дизайну.',
     livTitle: 'Жизнь в вилле: мебель, интерьер и VIP-услуги | ACC VILLAS', livDesc: 'Мебель, дизайн интерьера, умный дом, ландшафт и безопасность для вашей виллы в Анталии. Наш партнёр по мебели и дизайну — ENNE Antalya.', nav: { list: 'Продажа', rent: 'Аренда', projects: 'Проекты', regions: 'Районы', sell: 'Продать виллу' },
-    homeTitle: 'Купить виллу в Анталии, Турция | Только виллы · ACC VILLAS',
+    homeTitle: 'Купить виллу в Анталии: элитные виллы | Только виллы · ACC VILLAS',
     homeDesc: 'Агентство в Анталии, работающее только с виллами: виллы на продажу и в аренду, проекты вилл и бесплатная оценка. Коньяалты, Дёшемеалты, Лара, Белек, Каш и Аланья — VIP-сопровождение до получения тапу.',
     h1: 'Лучшие виллы Анталии', sub: 'Виллы на продажу и в аренду, новые проекты и VIP-сопровождение до получения тапу. Вы принимаете решение — всё остальное мы берём на себя.',
     s: { region: 'Район', any: 'Все районы', type: 'Цель', sale: 'Купить', rent: 'Арендовать', go: 'Показать виллы' },
@@ -172,7 +173,7 @@ const T = {
     regPage: { title: 'Районы вилл Анталии | ACC VILLAS', desc: 'Жизнь в вилле и виллы на продажу: Коньяалты, Дёшемеалты, Лара–Кунду, Алтынташ, Кепез–Дуаджи, Белек, Кемер, Каш–Калкан и Аланья.' },
   },
 };
-for (const l of ['tr', 'en', 'ru']) Object.assign(SEG[l], SEG2[l], SEG3[l], SEG4[l], SEG7[l], SEG8[l], SEG12[l], { gv: GV_SITE.villas.path[l].split('/').filter(Boolean).pop() });
+for (const l of ['tr', 'en', 'ru']) Object.assign(SEG[l], SEG2[l], SEG3[l], SEG4[l], SEG7[l], SEG8[l], SEG12[l], { gv: GV_SITE.villas.path[l].split('/').filter(Boolean).pop() }, Object.fromEntries(VLUX.map((x) => [x.k, x.seg[l]])));
 const KVKK = { tr: '/kvkk-aydinlatma-metni/', en: '/en/privacy-notice/', ru: '/ru/politika-konfidencialnosti/' };
 
 // ---------- veri ----------
@@ -435,7 +436,7 @@ for (const lang of LANGS) {
 <div><p class="fh">${X[lang].popCols[0]}</p>${REG.filter((r) => regCount(r)).map((r) => `<a href="${url(lang, 'regions', r.k)}">${t.regionH(r.n[lang])}</a>`).join('')}<a href="${url(lang, 'regions')}">${t.nav.regions} →</a></div>
 <div><p class="fh">${X[lang].popCols[1]}</p>${COL.map((c) => `<a href="${url(lang, 'list')}?c=${c.k}">${c.n[lang]}</a>`).join('')}<a href="${url(lang, 'rent')}">${t.rentT}</a></div>
 <div><p class="fh">${X[lang].popCols[2]}</p><a href="${url(lang, 'antalle')}">Antalle Concept Houses</a>${SITES.filter((x) => !x.own).slice(0, 7).map((x) => `<a href="${url(lang, 'sites', x.s)}">${x.n}</a>`).join('')}<a href="${url(lang, 'sites')}">${SITES_UI[lang].nav} →</a><a href="${url(lang, 'projects')}">${t.projT} →</a></div>
-<div><p class="fh">${X[lang].popCols[3]}</p><a href="${url(lang, 'agency')}">${U12[lang].agH}</a><a href="${url(lang, 'gv')}">Golden Visa ${lang === 'tr' ? 'villa' : lang === 'ru' ? '— виллы' : 'villas'}</a><a href="${url(lang, 'prices')}">${U12[lang].prH}</a><a href="${url(lang, 'letout')}">${U12[lang].letH}</a>${OSELL.map((o) => `<a href="${url(lang, 'sell', o.k)}">${U12[lang].sellH(o)}</a>`).join('')}<a href="${url(lang, 'value')}">${t.valueT}</a><a href="${url(lang, 'sell')}">${t.nav.sell}</a><a href="${url(lang, 'openhouse')}">${X[lang].oh.nav}</a><a href="${url(lang, 'living')}">${t.livT}</a><a href="${url(lang, 'founder')}">${CEO.name}</a><a href="${url(lang, 'services')}">${NAV3[lang].services}</a>${POSTS.map((p) => `<a href="${url(lang, 'journal', lang === 'tr' ? p.slug : lang === 'en' ? p.slugEn : p.slugRu)}">${p[lang].t}</a>`).join('')}</div>
+<div><p class="fh">${X[lang].popCols[3]}</p><a href="${url(lang, 'agency')}">${U12[lang].agH}</a>${VLUX.map((X) => `<a href="${url(lang, X.k)}">${X.h1[lang]}</a>`).join('')}<a href="${url(lang, 'gv')}">Golden Visa ${lang === 'tr' ? 'villa' : lang === 'ru' ? '— виллы' : 'villas'}</a><a href="${url(lang, 'prices')}">${U12[lang].prH}</a><a href="${url(lang, 'letout')}">${U12[lang].letH}</a>${OSELL.map((o) => `<a href="${url(lang, 'sell', o.k)}">${U12[lang].sellH(o)}</a>`).join('')}<a href="${url(lang, 'value')}">${t.valueT}</a><a href="${url(lang, 'sell')}">${t.nav.sell}</a><a href="${url(lang, 'openhouse')}">${X[lang].oh.nav}</a><a href="${url(lang, 'living')}">${t.livT}</a><a href="${url(lang, 'founder')}">${CEO.name}</a><a href="${url(lang, 'services')}">${NAV3[lang].services}</a>${POSTS.map((p) => `<a href="${url(lang, 'journal', lang === 'tr' ? p.slug : lang === 'en' ? p.slugEn : p.slugRu)}">${p[lang].t}</a>`).join('')}</div>
 </div></section>` }));
   sitemap.push(url(lang));
 
@@ -645,6 +646,15 @@ ${faqSec(u.agFaq)}` }));
 <section class="rhero"><div class="wrap"><p class="eyebrow dark">ACC GLOBAL · Golden Visa</p><h1>${g.h1}</h1></div></section>
 <section class="wrap sec narrow">${gvSiteBody('villas', lang, gvFormPhp(lang, link + '?ok=1', 'accvillas.com'))}</section>
 <section class="wrap sec"><div class="sh"><h2>${lang === 'tr' ? 'Satılık villalar' : lang === 'ru' ? 'Виллы на продажу' : 'Villas for sale'}</h2><a href="${url(lang, 'list')}">${t.all} →</a></div><div class="grid">${VILLAS.filter((v) => !v.kiralik && !v.satildi).slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>` }));
+      sitemap.push(link); }
+    for (const X of VLUX) { const link = url(lang, X.k); const fq = VLUX_FAQ[lang]; const pv = (v) => Number(ptry(v)) || 0;
+      let list = VILLAS.filter((v) => !v.kiralik && !v.satildi && X.filter(v)).sort((a, b) => pv(b) - pv(a)); if (list.length < 3) list = VILLAS.filter((v) => !v.kiralik && !v.satildi).sort((a, b) => pv(b) - pv(a));
+      write(BASE[lang] + '/' + SEG[lang][X.k], layout({ lang, title: X.title[lang], desc: X.desc[lang].slice(0, 160), canon: link, alts: allAlts(X.k), ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: X.h1[lang], description: X.desc[lang], inLanguage: lang, url: DOMAIN + link, publisher: { '@type': 'Organization', name: 'ACC VILLAS', url: DOMAIN } }, faqLd(fq)], body: `
+<section class="rhero"><div class="wrap"><p class="eyebrow dark">Luxury Villas · ACC VILLAS</p><h1>${X.h1[lang]}</h1><p class="lead">${X.p[lang]}</p></div></section>
+<section class="wrap sec"><div class="grid">${list.slice(0, 12).map((x) => card(x, lang)).join('')}</div><p><a href="${url(lang, 'list')}">${t.all} →</a></p></section>
+<section class="wrap sec narrow"><h2>${lang === 'tr' ? 'Antalya’da lüks gayrimenkul' : lang === 'ru' ? 'Элитная недвижимость Анталии' : 'Luxury real estate in Antalya'}</h2>${luxCluster(lang, 'https://accvillas.com')}</section>
+<section class="wrap sec two"><div><h2>${X.h1[lang]}</h2><p class="lead">${X.desc[lang]}</p></div><aside class="box">${broker(lang)}${form(lang, 'villa-talep', link)}</aside></section>
+${faqSec(fq)}` }));
       sitemap.push(link); }
   }
 

@@ -15,6 +15,7 @@ import { PAGES2, P2X, p2Html } from './pages2.mjs';
 import { PAGES3 } from './ofis-seo.mjs';
 import { yerliHtml } from './yerli-marka.mjs';
 import { PAGES4, gvForm } from './golden-visa.mjs';
+import { PAGES5, LUX_KEYS, luxCluster } from './luxury-seo.mjs';
 import { AREA_GUIDES } from './areas.mjs';
 import { MAHALLELER } from './mahalleler.mjs';
 import { EMLAK_TIPLERI, KATEGORILER, ALT_EN, TUR_TO_TIP, ILCELER, ODALAR, BINA_YASI, SECMELI, TX, KONUT_TIPI } from './taxonomy.mjs';
@@ -147,7 +148,7 @@ const T = {
     projects: 'Projeler', projectsLead: 'ACC HOMES’un yetkili satış ofisi olduğu projeler', projectsCta: 'Projeyi incele',
     company: 'Kurumsal', blog: 'Blog', blogLead: 'Antalya gayrimenkul piyasası, bölgeler ve yatırım üzerine rehberler ve analizler', readMore: 'Devamını oku', menu: 'Menü',
     gReviews: (n) => `${n} Google yorumu`, readReviews: 'Yorumları oku', igFollow: 'Instagram’da takip edin', mapTitle: 'Ofisimiz haritada', directions: 'Yol tarifi al', trustTitle: 'Müşterilerimiz bizi anlatıyor',
-    homeTitle: 'Antalya Emlak Ofisi: Satılık ve Kiralık Daire, Villa | ACC HOMES',
+    homeTitle: 'Antalya Emlak Ofisi: Satılık Daire, Villa ve Lüks Konut | ACC HOMES',
     metaHome: 'Antalya emlak ofisi ACC HOMES: ACC Plaza’da 50 iş ortağı, 12 dilde hizmet. Satılık ve kiralık daire, villa ve yetkili projeler; ücretsiz değerleme.',
   },
   en: {
@@ -193,7 +194,7 @@ const T = {
     projects: 'Projects', projectsLead: 'Developments for which ACC HOMES is the authorised sales office (pages in Turkish)', projectsCta: 'View project',
     company: 'Company', blog: 'Blog', blogLead: 'Guides and insights on the Antalya property market, its districts and investment', readMore: 'Read more', menu: 'Menu',
     gReviews: (n) => `${n} Google reviews`, readReviews: 'Read reviews', igFollow: 'Follow us on Instagram', mapTitle: 'Find our office', directions: 'Get directions', trustTitle: 'What our clients say',
-    homeTitle: 'Antalya Real Estate Agency: Homes & Villas for Sale | ACC HOMES',
+    homeTitle: 'Antalya Real Estate Agency: Luxury Homes & Villas for Sale | ACC HOMES',
     metaHome: 'Antalya real estate agents at ACC Plaza: 50 partners, 12 languages. Apartments, villas and new projects for sale and rent, with free online viewings.',
   },
   ru: {
@@ -239,14 +240,15 @@ const T = {
     projects: 'Проекты', projectsLead: 'Проекты, официальным офисом продаж которых является ACC HOMES (на турецком)', projectsCta: 'Подробнее',
     company: 'О компании', blog: 'Блог', blogLead: 'Гиды и аналитика по рынку недвижимости Анталии (на английском)', readMore: 'Читать', menu: 'Меню',
     gReviews: (n) => `${n} отзывов в Google`, readReviews: 'Читать отзывы', igFollow: 'Мы в Instagram', mapTitle: 'Наш офис на карте', directions: 'Проложить маршрут', trustTitle: 'Отзывы наших клиентов',
-    homeTitle: 'Агентство недвижимости в Анталии: квартиры и виллы | ACC HOMES',
+    homeTitle: 'Агентство недвижимости в Анталии: квартиры, виллы, элитное жильё | ACC HOMES',
     metaHome: 'ACC HOMES — агентство недвижимости в Анталии: квартиры, виллы и новостройки на продажу и в аренду. 50 партнёров, 12 языков, онлайн-показ.',
   },
 };
 
 Object.assign(T, T_EXTRA);
 extend({ PAGES, PLAZA, TIMELINE, LANGS_SPOKEN, TEAM, GUIDE_SEG, GUIDE_TITLE, GUIDE_LEAD, SITE, T, LANG_NAMES, PARTNER_ROLE, SWORN_ROLE });
-PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2, PAGES3, PAGES4);
+PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2, PAGES3, PAGES4, PAGES5);
+for (const l of ['tr', 'en', 'ru']) PAGES.luxAntalya[l].html += `<h2>${{ tr: 'Lüks gayrimenkul rehberi', en: 'Luxury real estate in Antalya', ru: 'Элитная недвижимость Анталии' }[l]}</h2>${luxCluster(l)}`;
 for (const [lng, d] of [...Object.entries(P2X), ...PACKS.filter((p) => p.p2).map((p) => [p.code, p.p2])]) for (const k of ['sell', 'viewing', 'licences']) if (d[k]) PAGES[k][lng] = p2Html(k, d[k]);
 const GL = (lang) => (lang === 'tr' || lang === 'en' ? lang : 'en'); // rehber makaleleri dili
 
@@ -374,6 +376,7 @@ function footer(lang) {
 ${col(s('popSearches', lang), pop.map(([n, q]) => [n, url(lang, 'list') + q]))}
 ${col(s('popAreas', lang), [...AREA_GUIDES.map((a) => [a.ilce, aUrl(GL(lang), a)]), [s('areasTitle', lang) + ' →', url(lang, 'areas')]])}
 ${['tr', 'en', 'ru'].includes(lang) ? col(nv('agentAntalya'), ['agentAntalya', 'buyAntalya', 'letAntalya', 'luxAntalya', ...Object.keys(PAGES).filter((k) => k.startsWith('emlakci_'))].map((k) => [nv(k), url(lang, k)])) : ''}
+${['tr', 'en', 'ru'].includes(lang) ? col({ tr: 'Lüks konut', en: 'Luxury real estate', ru: 'Элитная недвижимость' }[lang], ['luxAntalya', ...LUX_KEYS].map((k) => [nv(k), url(lang, k)])) : ''}
 ${['tr', 'en', 'ru'].includes(lang) ? col('ACC GLOBAL', ['gv_hub', 'gv_tr', 'gv_gr', 'gv_eu', 'gv_uae', 'gv_plan'].map((k) => [nv(k), url(lang, k)])) : ''}
 ${col(GUIDE_TITLE[lang], GUIDES.map((g) => [gC(g, L).title, gUrl(L, g)]))}
 ${col(t.company, [[nv('about'), url(lang, 'about')], [nv('broker'), url(lang, 'broker')], [nv('team'), url(lang, 'team')], [t.revTitle, url(lang, 'reviews')], [nv('licences'), url(lang, 'licences')], [EVENTS.nav[lang] || EVENTS.nav.en, url(lang, 'events')], [nv('join'), url(lang, 'join')]])}

@@ -22,6 +22,7 @@ import { DOSEMEALTI_AVM_POST } from './content11.mjs';
 import { SEG3, NAV3, STATS, REG_EXTRA, MANAVGAT, REG_FAQ, SVC, POSTS, JOURNAL } from './content3.mjs';
 import { fotoAyna } from '../foto-ayna.mjs';
 import { SEG12, OSELL, OLET, U12 } from './content12.mjs';
+import { yerliHtml } from '../yerli-marka.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const OUT = path.join(HERE, 'dist');
@@ -631,6 +632,7 @@ ${faqSec(u.prFaq)}` }));
     { const link = url(lang, 'agency'); const founderLux = { tr: 'https://alicanercan.com/antalya-luks-konut-ve-villa-uzmani/', ru: 'https://alicanercan.com/ru/elitnaya-nedvizhimost-antalii/' }[lang] || 'https://alicanercan.com/en/luxury-real-estate-agent-antalya/';
       write(BASE[lang] + '/' + SEG[lang].agency, layout({ lang, title: u.agT, desc: u.agD.slice(0, 160), canon: link, alts: allAlts('agency'), ld: [{ '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'ACC VILLAS', url: DOMAIN + link, description: u.agD, telephone: PHONE.raw, areaServed: { '@type': 'City', name: 'Antalya' }, parentOrganization: { '@type': 'Organization', name: 'ACC HOMES International Real Estate', url: MAIN }, founder: { '@type': 'Person', name: CEO.name, url: founderLux }, aggregateRating: { '@type': 'AggregateRating', ratingValue: 4.9, reviewCount: 475 } }, faqLd(u.agFaq)], body: `
 <section class="rhero"><div class="wrap"><p class="eyebrow dark">${u.agE}</p><h1>${u.agH}</h1><p class="lead">${u.agLead}</p></div></section>
+<section class="wrap sec">${yerliHtml(lang, 'ticks')}</section>
 <section class="wrap sec"><h2>${u.agChT}</h2><p class="lead">${u.agChL}</p><div class="rhow">${u.agCh.map(([h, p], i) => `<div><b>0${i + 1}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>
 <section class="wrap sec"><h2>${u.agSvcT}</h2><p class="mh">${Object.entries(u.svcLinks).map(([k, n]) => `<a href="${url(lang, k)}">${n}</a>`).join(' · ')}</p><p class="mh">${OSELL.map((x) => `<a href="${url(lang, 'sell', x.k)}">${u.sellH(x)}</a>`).join(' · ')}</p><p class="mh"><a href="${founderLux}" target="_blank" rel="noopener">${u.founderL} →</a></p></section>
 <section class="wrap sec"><div class="sh"><h2>${u.svcLinks.list}</h2><a href="${url(lang, 'list')}">${t.all} →</a></div><div class="grid">${VILLAS.filter((v) => !v.kiralik && !v.satildi).slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>

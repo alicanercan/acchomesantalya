@@ -1,6 +1,7 @@
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
+import { yerliHtml } from '../yerli-marka.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
 // Çalıştır: node signature/build.mjs  →  signature/dist
@@ -610,6 +611,7 @@ ${reviews(lang)}` });
 <section class="phero"><div class="wrap ag"><div><p class="eyebrow">${t.nav.about}</p><h1>${t.aboutH}</h1><p class="lead">${t.aboutLead}</p></div><img src="/img/ali-caner-can-acc-homes-portre-1200.webp" alt="Ali Caner Can – ACC HOMES Broker" width="1200" height="1697" fetchpriority="high"></div></section>
 <section class="sec"><div class="wrap narrow"><h2>${t.tlT}</h2><ol class="tl">${t.tl.map(([y, h, p]) => `<li class="rv"><span class="ty">${y}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
 <section class="sec"><div class="wrap first"><img class="rv" src="/img/ali-caner-can-ilk-portfoy-realty-world-1200.webp" alt="${esc(AB[lang][0])} – Ali Caner Can" loading="lazy" width="1200" height="1500"><div><p class="eyebrow">Realty World MES</p><h2>${AB[lang][0]}</h2><p class="lead">${AB[lang][1]}</p></div></div></section>
+<section class="sec"><div class="wrap narrow">${yerliHtml(lang, 'ticks')}</div></section>
 <section class="sec bg2"><div class="wrap"><h2>${t.valT}</h2><div class="vals">${t.vals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap career"><div><h2>${t.careerT}</h2><p class="lead">${t.careerL}</p><h3>${t.alsoT}</h3><ul class="ticks">${t.also.map((x) => `<li>${x}</li>`).join('')}</ul></div>${careerLogos}</div></section>
 <section class="sec bg2"><div class="wrap"><div class="gal g3">${['realty-world-mes-2022-ciro-odulu', 'antiad-antalya-is-insanlari-dernegi', 'danube-global-ortaklik-sunum'].map((n) => galCard(GAL.find((g) => g[0] === n) || [n, { tr: 'Ali Caner Can', en: 'Ali Caner Can', ru: 'Али Джанер Джан' }], lang)).join('')}</div></div></section>` });

@@ -8,6 +8,7 @@ import { enSpan } from '../en-span.mjs';
 import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
 import { LAND2, LP, LSEG as LPSEG, EXT, INTENT2 } from './lead-pages.mjs';
+import { yerliHtml } from '../yerli-marka.mjs';
 // Arama odaklı başlık genişletmeleri (02.12.2026)
 LAND.splice(LAND.findIndex((L) => L.k === 'l_k11'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_s'));
 LAND.splice(LAND.findIndex((L) => L.k === 'l_ticari'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_k'));
@@ -440,6 +441,7 @@ ${reviews(lang)}` });
     page({ lang, key: 'agent', title: q.title, desc: q.desc, kw: q.kw, ld: [ORG(lang), crumbs(lang, 'agent'), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec"><div class="wrap"><h2>${q.svcT}</h2><p class="qk">${svc.map(([n, k]) => { const c = cnt(k); return `<a class="btn ghost sm" href="${url(lang, k)}${k === 'sell' ? '#form' : ''}">${n}${c ? ` (${c})` : ''} →</a>`; }).join('')}</p></div></section>
+<section class="sec"><div class="wrap narrow">${yerliHtml(lang, 'ticks')}</div></section>
 <section class="sec bg2"><div class="wrap narrow"><h2>${q.trustT}</h2><ol class="tl">${q.trust.map(([a, b, x], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${a}</h3><p>${b}${x ? ` <a href="${EXT[x][lang]}" target="_blank" rel="noopener">→</a>` : ''}</p></div></li>`).join('')}</ol></div></section>
 <section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 6)}</div></section>
 <section class="sec"><div class="wrap map"><iframe src="https://www.google.com/maps?cid=15609211507457388653&output=embed" loading="lazy" title="ACC HOMES Altıntaş" style="width:100%;height:340px;border:0;border-radius:14px"></iframe></div></section>

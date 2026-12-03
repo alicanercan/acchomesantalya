@@ -1,6 +1,10 @@
 // Sayfa bazlı SEO başlık ve açıklama iyileştirmeleri (canonical yol → [başlık, açıklama]).
 // Başlıklar ~60 karakter, açıklamalar 120–160 karakter; anahtar kelime başta.
 export const SEO_META = {
+  '/golden-visa/': ['Antalya Golden Visa ve Türk Vatandaşlığı | ACC HOMES', 'ACC GLOBAL: 400.000 USD gayrimenkulle Türk vatandaşlığı, oturum izni, Yunanistan ve Avrupa Golden Visa, Dubai. Antalya’dan şeffaf planlama, ücretsiz ön görüşme.'],
+  '/en/golden-visa/': ['Golden Visa & Turkish Citizenship from Antalya | ACC HOMES', 'ACC GLOBAL: Turkish citizenship from USD 400,000, residence permits, Greece and European Golden Visas, Dubai. Transparent planning from Antalya, free consultation.'],
+  '/avrupa-golden-visa-programlari/': ['Avrupa Golden Visa Programları 2026 | ACC HOMES', 'Avrupa Golden Visa karşılaştırması: Yunanistan, Portekiz, Macaristan, Kıbrıs, İtalya, Malta; İspanya kapandı. Tutarlar, gayrimenkul yolu ve vatandaşlık süreleri.'],
+  '/en/european-golden-visa-programs/': ['European Golden Visa Programmes 2026 | ACC HOMES', 'European Golden Visa comparison: Greece, Portugal, Hungary, Cyprus, Italy, Malta; Spain has closed. Amounts, real estate routes and time to citizenship.'],
   '/evinizi-satin/': ['Antalya’da Evimi Satmak İstiyorum: Ücretsiz Değerleme | ACC HOMES', 'Antalya’da evinizi satmak mı istiyorsunuz? Emsal analizli ücretsiz değerleme, profesyonel çekim, 12 dilde yerli ve yabancı alıcı ağı ve tapuya kadar yazılı süreç.'],
   '/en/sell-your-property/': ['Sell My Property in Antalya: Free Valuation | ACC HOMES', 'Selling a home in Antalya? A free comparable-based valuation, professional marketing, local and international buyers in 12 languages and a written process to the title deed.'],
   '/ru/prodat-nedvizhimost/': ['Продать недвижимость в Анталии: бесплатная оценка | ACC HOMES', 'Хотите продать квартиру или виллу в Анталии? Бесплатная оценка по аналогам, профессиональный маркетинг, покупатели на 12 языках и письменный процесс до тапу.'],

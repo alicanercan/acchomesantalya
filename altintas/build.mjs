@@ -9,6 +9,7 @@ import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
 import { LAND2, LP, LSEG as LPSEG, EXT, INTENT2 } from './lead-pages.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
+import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 // Arama odaklı başlık genişletmeleri (02.12.2026)
 LAND.splice(LAND.findIndex((L) => L.k === 'l_k11'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_s'));
 LAND.splice(LAND.findIndex((L) => L.k === 'l_ticari'), 0, ...LAND2.filter((L) => L.k === 'l_havuz_k'));
@@ -51,7 +52,7 @@ const SEG = {
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
 for (const L of LAND) SEG[L.k] = L.seg;
-Object.assign(SEG, LPSEG);
+Object.assign(SEG, LPSEG, { gv: Object.fromEntries(Object.entries(GV_SITE.altintas.path).map(([l, x]) => [l, x.split('/').filter(Boolean).pop()])) });
 const url = (lang, k) => (SEG[k][lang] ? `${BASE[lang]}/${SEG[k][lang]}/` : `${BASE[lang]}/`);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sitemap = [];
@@ -350,7 +351,7 @@ function header(lang, alt, cur) {
 function footer(lang) {
   const t = T[lang];
   return `${newsBand({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'home') + '?bulten=1' })}${popBand(lang)}<footer class="ft"><div class="wrap fg"><div><a class="acclogo flogo" href="${url(lang, 'home')}" aria-label="ACC ALTINTAŞ"><img src="/acc-kirmizi.svg" alt="ACC" width="62" height="44"><span class="lg-v">ALTINTAŞ</span></a><p class="muted">${t.foot}</p></div>
-<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}</div>
+<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'gv')}">Golden Visa</a></div>
 <div><p class="fh">${t.other}</p><a href="${MAIN}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC HOMES</a><a href="${VILLAS}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS</a><a href="https://alicanercan.com${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">Ali Caner Can</a><a href="${t.guideUrl}" target="_blank" rel="noopener">${t.guide}</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate</span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
@@ -448,6 +449,10 @@ ${reviews(lang)}` });
 ${formSec(q.h1, 0)}
 ${faqHtml(lpFaqT, q.faq)}
 ${reviews(lang)}` }); }
+  { const g = GV_SITE.altintas[lang];
+    page({ lang, key: 'gv', title: g.title, desc: g.desc, ld: [ORG(lang), faqLdOf(gvSiteFaq(lang))], body: `${phero('ACC GLOBAL · Golden Visa', g.h1, g.desc)}
+<section class="sec"><div class="wrap narrow">${gvSiteBody('altintas', lang, gvFormPhp(lang, url(lang, 'gv') + '?ok=1', 'altintassatilikdaire.com'))}</div></section>
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 6)}</div></section>` }); }
   { const q = LP.buy[lang]; const links = q.links.filter(([, k]) => !k.startsWith('l_') || LIVE.some((L) => L.k === k));
     page({ lang, key: 'buy', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'buy'), itemList(SALE, lang), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
 <section class="sec"><div class="wrap"><h2>${q.linksT}</h2><p class="qk">${links.map(([n, k]) => `<a class="btn ghost sm" href="${url(lang, k)}">${n} →</a>`).join('')}</p></div></section>

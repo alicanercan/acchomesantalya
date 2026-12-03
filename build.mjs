@@ -14,6 +14,7 @@ import { PRIVACY } from './privacy.mjs';
 import { PAGES2, P2X, p2Html } from './pages2.mjs';
 import { PAGES3 } from './ofis-seo.mjs';
 import { yerliHtml } from './yerli-marka.mjs';
+import { PAGES4, gvForm } from './golden-visa.mjs';
 import { AREA_GUIDES } from './areas.mjs';
 import { MAHALLELER } from './mahalleler.mjs';
 import { EMLAK_TIPLERI, KATEGORILER, ALT_EN, TUR_TO_TIP, ILCELER, ODALAR, BINA_YASI, SECMELI, TX, KONUT_TIPI } from './taxonomy.mjs';
@@ -245,7 +246,7 @@ const T = {
 
 Object.assign(T, T_EXTRA);
 extend({ PAGES, PLAZA, TIMELINE, LANGS_SPOKEN, TEAM, GUIDE_SEG, GUIDE_TITLE, GUIDE_LEAD, SITE, T, LANG_NAMES, PARTNER_ROLE, SWORN_ROLE });
-PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2, PAGES3);
+PAGES.privacy = PRIVACY; Object.assign(PAGES, PAGES2, PAGES3, PAGES4);
 for (const [lng, d] of [...Object.entries(P2X), ...PACKS.filter((p) => p.p2).map((p) => [p.code, p.p2])]) for (const k of ['sell', 'viewing', 'licences']) if (d[k]) PAGES[k][lng] = p2Html(k, d[k]);
 const GL = (lang) => (lang === 'tr' || lang === 'en' ? lang : 'en'); // rehber makaleleri dili
 
@@ -373,6 +374,7 @@ function footer(lang) {
 ${col(s('popSearches', lang), pop.map(([n, q]) => [n, url(lang, 'list') + q]))}
 ${col(s('popAreas', lang), [...AREA_GUIDES.map((a) => [a.ilce, aUrl(GL(lang), a)]), [s('areasTitle', lang) + ' →', url(lang, 'areas')]])}
 ${['tr', 'en', 'ru'].includes(lang) ? col(nv('agentAntalya'), ['agentAntalya', 'buyAntalya', 'letAntalya', 'luxAntalya', ...Object.keys(PAGES).filter((k) => k.startsWith('emlakci_'))].map((k) => [nv(k), url(lang, k)])) : ''}
+${['tr', 'en', 'ru'].includes(lang) ? col('ACC GLOBAL', ['gv_hub', 'gv_tr', 'gv_gr', 'gv_eu', 'gv_uae', 'gv_plan'].map((k) => [nv(k), url(lang, k)])) : ''}
 ${col(GUIDE_TITLE[lang], GUIDES.map((g) => [gC(g, L).title, gUrl(L, g)]))}
 ${col(t.company, [[nv('about'), url(lang, 'about')], [nv('broker'), url(lang, 'broker')], [nv('team'), url(lang, 'team')], [t.revTitle, url(lang, 'reviews')], [nv('licences'), url(lang, 'licences')], [EVENTS.nav[lang] || EVENTS.nav.en, url(lang, 'events')], [nv('join'), url(lang, 'join')]])}
 ${col(s('usefulLinks', lang), [...(NEWS_LANGS.includes(lang) && NEWS.length ? [['ACC NEWS', newsUrl(lang)]] : []), [nv('services'), url(lang, 'services')], [nv('sell'), url(lang, 'sell')], [nv('viewing'), url(lang, 'viewing')], [s('dlPageTitle', lang), url(lang, 'downloads')], [t.projects, url(lang, 'projects')], [t.blog, url(lang, 'blog')], [t.nav.contact, url(lang, 'contact')]])}
@@ -637,7 +639,7 @@ function fill(html, lang) {
   const langs = `<ul class="chips">${LANGS_SPOKEN[lang].map((l) => `<li>${l}</li>`).join('')}</ul>`;
   const waJoin = waLink(s('waJoin', lang));
   return html.replace(/\{\{URL:(\w+)\}\}/g, (_, k) => (k === 'list' || k === 'contact' || k === 'guide' ? url(lang, k) : url(lang, k)))
-    .replaceAll('{{TIMELINE}}', roadmap(lang)).replaceAll('{{FOUNDER}}', founderBlock(lang)).replaceAll('{{YERLI}}', yerliHtml(lang)).replaceAll('{{STATS}}', stats).replaceAll('{{OFFICE}}', officeGallery(8)).replaceAll('{{TEAMPHOTOS}}', `<figure class="tmain"><img src="/img/ekip/ekip-acc-plaza-2026.webp" alt="ACC HOMES ekibi ACC Plaza önünde, Kasım 2026" width="1080" height="680"><figcaption>${s('teamCap', lang)}</figcaption></figure>` + '<div class="tpair"><img src="/img/ekip/ekip-eylul-2026.webp" alt="ACC HOMES ekibi, Eylül 2026: Tek Takım. Tek Vizyon. Tek Rekor." loading="lazy" width="800" height="1000"><img src="/img/ekip/ekip-maket-2026.webp" alt="ACC HOMES ekibi ACC Plaza’da proje maketi önünde" loading="lazy" decoding="async" width="1200" height="675"></div><div class="tphotos"><img src="/img/ekip/ekip-acc.webp" alt="ACC HOMES ekibi" loading="lazy" width="1600" height="533"><img src="/img/ekip/ekip-antalle.webp" alt="ACC HOMES ekibi Antalle Concept Houses açılışında" loading="lazy" width="1600" height="533"></div>').replaceAll('{{TEAM}}', team).replaceAll('{{PARTNERS}}', partners).replaceAll('{{LANGS}}', langs)
+    .replaceAll('{{TIMELINE}}', roadmap(lang)).replaceAll('{{FOUNDER}}', founderBlock(lang)).replaceAll('{{YERLI}}', yerliHtml(lang)).replaceAll('{{GVFORM}}', gvForm(lang, `${url(lang, 'contact')}?ok=1`, 'acchomesantalya')).replaceAll('{{STATS}}', stats).replaceAll('{{OFFICE}}', officeGallery(8)).replaceAll('{{TEAMPHOTOS}}', `<figure class="tmain"><img src="/img/ekip/ekip-acc-plaza-2026.webp" alt="ACC HOMES ekibi ACC Plaza önünde, Kasım 2026" width="1080" height="680"><figcaption>${s('teamCap', lang)}</figcaption></figure>` + '<div class="tpair"><img src="/img/ekip/ekip-eylul-2026.webp" alt="ACC HOMES ekibi, Eylül 2026: Tek Takım. Tek Vizyon. Tek Rekor." loading="lazy" width="800" height="1000"><img src="/img/ekip/ekip-maket-2026.webp" alt="ACC HOMES ekibi ACC Plaza’da proje maketi önünde" loading="lazy" decoding="async" width="1200" height="675"></div><div class="tphotos"><img src="/img/ekip/ekip-acc.webp" alt="ACC HOMES ekibi" loading="lazy" width="1600" height="533"><img src="/img/ekip/ekip-antalle.webp" alt="ACC HOMES ekibi Antalle Concept Houses açılışında" loading="lazy" width="1600" height="533"></div>').replaceAll('{{TEAM}}', team).replaceAll('{{PARTNERS}}', partners).replaceAll('{{LANGS}}', langs)
     .replaceAll('{{WA_JOIN}}', waJoin).replaceAll('{{WA}}', waLink(t.waGeneral)).replaceAll('{{TEL}}', `tel:${SITE.phoneRaw}`)
     .replaceAll('{{MAPS}}', SITE.google.mapsUrl).replaceAll('{{IG}}', SITE.instagram.url).replaceAll('{{IG_CANER}}', 'https://www.instagram.com/alicanercan.therealtor/')
     .replaceAll('{{RATING}}', `${fmtRating(lang)} ★ · ${t.gReviews(nf.format(SITE.google.reviews))}`).replaceAll('{{SELLFORM}}', sellForm(lang)).replaceAll('{{REVIEWS}}', nf.format(SITE.google.reviews))

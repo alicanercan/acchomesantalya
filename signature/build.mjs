@@ -1,6 +1,7 @@
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
+import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
@@ -51,6 +52,7 @@ const SEG = {
   gallery: { tr: 'galeri', en: 'gallery', ru: 'galereya' },
   luxsell: { tr: 'villa-ve-luks-konut-satisi', en: 'sell-luxury-property-antalya', ru: 'prodazha-vill-i-elitnoj-nedvizhimosti' },
   advisory: { tr: 'danismanlik', en: 'advisory', ru: 'konsultacii' },
+  gv: Object.fromEntries(Object.entries(GV_SITE.signature.path).map(([l, x]) => [l, x.split('/').filter(Boolean).pop()])),
   luxury: { tr: 'antalya-luks-konut-ve-villa-uzmani', en: 'luxury-real-estate-agent-antalya', ru: 'elitnaya-nedvizhimost-antalii' },
   agent: { tr: 'antalya-gayrimenkul-danismani', en: 'real-estate-agent-antalya', ru: 'rieltor-v-antalii' },
   invest: { tr: 'antalya-gayrimenkul-yatirim-danismani', en: 'property-investment-consultant-antalya', ru: 'investicii-v-nedvizhimost-antalii' },
@@ -406,7 +408,8 @@ const PKW = {
 };
 
 const AG = AGENT(G);
-for (const l of LANGS) { T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; }
+for (const l of LANGS) { T[l].nav.gv = { tr: 'Golden Visa danışmanı', en: 'Golden Visa advisor', ru: 'Золотая виза' }[l]; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; }
+PKW.gv = { tr: 'antalya golden visa, türk vatandaşlığı gayrimenkul, yatırımla vatandaşlık danışmanı, oturum izni antalya, yunanistan golden visa, dubai golden visa', en: 'golden visa antalya, turkey golden visa, turkish citizenship by investment advisor, residence permit antalya, greece golden visa, dubai golden visa', ru: 'золотая виза анталия, гражданство турции за инвестиции, внж турции, золотая виза греции, золотая виза оаэ' };
 PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw]));
 for (const l of LANGS) PKW.luxsell[l] += ', ' + LUX[l].kw;
 PKW.agent = Object.fromEntries(LANGS.map((l) => [l, AG[l].kw]));
@@ -446,7 +449,7 @@ function footer(lang) {
   return `<section class="ctaband"><div class="wrap cb"><div><h2>${t.ctaT}</h2><p>${t.ctaL}</p></div><div class="cbb"><a class="btn" href="${url(lang, 'contact')}#randevu">${t.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div></section>
 <section class="nl"><div class="wrap nlg"><div><h2>${t.nlT}</h2><p>${t.nlL}</p></div><form class="nlf" method="POST" action="/form.php"><input type="hidden" name="form-name" value="bulten"><input type="hidden" name="_next" value="${url(lang, 'home')}?bulten=1"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="alicanercan.com"><p class="hpf"><input name="bot" tabindex="-1" autocomplete="off"></p><div class="nlrow"><input name="eposta" type="email" required placeholder="${t.form.email} *" autocomplete="email" aria-label="${t.form.email}"><button class="btn" type="submit">${t.nlBtn}</button></div><label class="chk"><input type="checkbox" name="kvkk_onay" value="evet" required> <span>${t.form.consent} <a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.form.kvkk}</a> *</span></label><p class="okmsg nlok" hidden>${t.nlOk}</p></form></div></section>
 <footer class="ft"><div class="wrap fg"><div><img class="flogo" src="/img/logo-acc-ali-caner-can.webp" alt="ACC · Ali Caner Can" width="520" height="46" loading="lazy"><p class="muted">${t.footNote}</p><p class="soc">${SOCIAL.map(([k, n, , u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ICO[k]}</a>`).join('')}</p></div>
-<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
+<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'gv')}">${t.nav.gv}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
 <div><p class="fh">ACC</p><a href="${ACC.home[lang]}" target="_blank" rel="noopener">ACC HOMES</a><a href="${ACC.villas[lang]}" target="_blank" rel="noopener">ACC VILLAS</a><a href="${ACC.antalle[lang]}" target="_blank" rel="noopener">Antalle Concept Houses</a><a href="${ACC.news[lang]}" target="_blank" rel="noopener">ACC NEWS</a><a href="https://www.instagram.com/acchomesantalya/" target="_blank" rel="noopener">Instagram @acchomesantalya</a><a href="https://www.instagram.com/acc.villas/" target="_blank" rel="noopener">Instagram @acc.villas</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${G.url}" target="_blank" rel="noopener">${t.office}</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} Ali Caner Can</span><span><a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.privacy}</a></span></div></footer>
@@ -641,6 +644,10 @@ ${reviews(lang)}` });
 
   // Arama odaklı: lüks konut / villa uzmanı / luxury realtor
   page({ lang, key: 'luxury', title: LUX[lang].title, desc: LUX[lang].desc, ld: [PERSON(lang), crumbs(lang, 'luxury'), svcLd(lang, 'luxury', LUX[lang], lang === 'tr' ? 'Lüks konut ve villa emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора элитной недвижимости и вилл' : 'Luxury real estate and villa brokerage'), faqLd(LUX[lang]), ...sitesLd(lang)], body: luxuryBody(lang) });
+  // ACC GLOBAL: Golden Visa danışmanı
+  { const g = GV_SITE.signature[lang];
+    page({ lang, key: 'gv', title: g.title, desc: g.desc, ld: [PERSON(lang), crumbs(lang, 'gv'), faqLd({ faq: gvSiteFaq(lang) })], body: `<section class="phero sm"><div class="wrap"><p class="eyebrow">ACC GLOBAL · Golden Visa</p><h1>${g.h1}</h1><p class="lead">${g.desc}</p></div></section>
+<section class="sec"><div class="wrap narrow">${gvSiteBody('signature', lang, gvFormPhp(lang, url(lang, 'gv') + '?ok=1', 'alicanercan.com'))}</div></section>` }); }
   // Arama odaklı: emlak brokerı / real estate agent / риелтор
   page({ lang, key: 'agent', title: AG[lang].title, desc: AG[lang].desc, ld: [PERSON(lang), crumbs(lang, 'agent'), svcLd(lang, 'agent', AG[lang], lang === 'tr' ? 'Emlak brokerlığı ve gayrimenkul danışmanlığı' : lang === 'ru' ? 'Услуги риелтора и брокера недвижимости' : 'Real estate agent and broker services'), faqLd(AG[lang])], body: agentBody(lang) });
   // Arama odaklı: yatırım danışmanlığı

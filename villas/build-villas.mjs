@@ -22,6 +22,7 @@ import { DOSEMEALTI_AVM_POST } from './content11.mjs';
 import { SEG3, NAV3, STATS, REG_EXTRA, MANAVGAT, REG_FAQ, SVC, POSTS, JOURNAL } from './content3.mjs';
 import { fotoAyna } from '../foto-ayna.mjs';
 import { SEG12, OSELL, OLET, U12 } from './content12.mjs';
+import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp, gvAbs } from '../golden-visa.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -171,7 +172,7 @@ const T = {
     regPage: { title: 'Районы вилл Анталии | ACC VILLAS', desc: 'Жизнь в вилле и виллы на продажу: Коньяалты, Дёшемеалты, Лара–Кунду, Алтынташ, Кепез–Дуаджи, Белек, Кемер, Каш–Калкан и Аланья.' },
   },
 };
-for (const l of ['tr', 'en', 'ru']) Object.assign(SEG[l], SEG2[l], SEG3[l], SEG4[l], SEG7[l], SEG8[l], SEG12[l]);
+for (const l of ['tr', 'en', 'ru']) Object.assign(SEG[l], SEG2[l], SEG3[l], SEG4[l], SEG7[l], SEG8[l], SEG12[l], { gv: GV_SITE.villas.path[l].split('/').filter(Boolean).pop() });
 const KVKK = { tr: '/kvkk-aydinlatma-metni/', en: '/en/privacy-notice/', ru: '/ru/politika-konfidencialnosti/' };
 
 // ---------- veri ----------
@@ -434,7 +435,7 @@ for (const lang of LANGS) {
 <div><p class="fh">${X[lang].popCols[0]}</p>${REG.filter((r) => regCount(r)).map((r) => `<a href="${url(lang, 'regions', r.k)}">${t.regionH(r.n[lang])}</a>`).join('')}<a href="${url(lang, 'regions')}">${t.nav.regions} →</a></div>
 <div><p class="fh">${X[lang].popCols[1]}</p>${COL.map((c) => `<a href="${url(lang, 'list')}?c=${c.k}">${c.n[lang]}</a>`).join('')}<a href="${url(lang, 'rent')}">${t.rentT}</a></div>
 <div><p class="fh">${X[lang].popCols[2]}</p><a href="${url(lang, 'antalle')}">Antalle Concept Houses</a>${SITES.filter((x) => !x.own).slice(0, 7).map((x) => `<a href="${url(lang, 'sites', x.s)}">${x.n}</a>`).join('')}<a href="${url(lang, 'sites')}">${SITES_UI[lang].nav} →</a><a href="${url(lang, 'projects')}">${t.projT} →</a></div>
-<div><p class="fh">${X[lang].popCols[3]}</p><a href="${url(lang, 'agency')}">${U12[lang].agH}</a><a href="${url(lang, 'prices')}">${U12[lang].prH}</a><a href="${url(lang, 'letout')}">${U12[lang].letH}</a>${OSELL.map((o) => `<a href="${url(lang, 'sell', o.k)}">${U12[lang].sellH(o)}</a>`).join('')}<a href="${url(lang, 'value')}">${t.valueT}</a><a href="${url(lang, 'sell')}">${t.nav.sell}</a><a href="${url(lang, 'openhouse')}">${X[lang].oh.nav}</a><a href="${url(lang, 'living')}">${t.livT}</a><a href="${url(lang, 'founder')}">${CEO.name}</a><a href="${url(lang, 'services')}">${NAV3[lang].services}</a>${POSTS.map((p) => `<a href="${url(lang, 'journal', lang === 'tr' ? p.slug : lang === 'en' ? p.slugEn : p.slugRu)}">${p[lang].t}</a>`).join('')}</div>
+<div><p class="fh">${X[lang].popCols[3]}</p><a href="${url(lang, 'agency')}">${U12[lang].agH}</a><a href="${url(lang, 'gv')}">Golden Visa ${lang === 'tr' ? 'villa' : lang === 'ru' ? '— виллы' : 'villas'}</a><a href="${url(lang, 'prices')}">${U12[lang].prH}</a><a href="${url(lang, 'letout')}">${U12[lang].letH}</a>${OSELL.map((o) => `<a href="${url(lang, 'sell', o.k)}">${U12[lang].sellH(o)}</a>`).join('')}<a href="${url(lang, 'value')}">${t.valueT}</a><a href="${url(lang, 'sell')}">${t.nav.sell}</a><a href="${url(lang, 'openhouse')}">${X[lang].oh.nav}</a><a href="${url(lang, 'living')}">${t.livT}</a><a href="${url(lang, 'founder')}">${CEO.name}</a><a href="${url(lang, 'services')}">${NAV3[lang].services}</a>${POSTS.map((p) => `<a href="${url(lang, 'journal', lang === 'tr' ? p.slug : lang === 'en' ? p.slugEn : p.slugRu)}">${p[lang].t}</a>`).join('')}</div>
 </div></section>` }));
   sitemap.push(url(lang));
 
@@ -638,6 +639,12 @@ ${faqSec(u.prFaq)}` }));
 <section class="wrap sec"><div class="sh"><h2>${u.svcLinks.list}</h2><a href="${url(lang, 'list')}">${t.all} →</a></div><div class="grid">${VILLAS.filter((v) => !v.kiralik && !v.satildi).slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>
 <section class="wrap sec two"><div><h2>${u.agH}</h2><p class="lead">${u.agLead}</p></div><aside class="box">${broker(lang)}${form(lang, 'villa-talep', link)}</aside></section>
 ${faqSec(u.agFaq)}` }));
+      sitemap.push(link); }
+    { const link = url(lang, 'gv'); const g = GV_SITE.villas[lang]; const fq = gvSiteFaq(lang);
+      write(BASE[lang] + '/' + SEG[lang].gv, layout({ lang, title: g.title, desc: g.desc.slice(0, 160), canon: link, alts: allAlts('gv'), ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: lang, dateModified: new Date().toISOString().slice(0, 10), publisher: { '@type': 'Organization', name: 'ACC VILLAS', url: DOMAIN }, isPartOf: { '@type': 'WebSite', url: gvAbs('gv_hub', lang) } }, faqLd(fq)], body: `
+<section class="rhero"><div class="wrap"><p class="eyebrow dark">ACC GLOBAL · Golden Visa</p><h1>${g.h1}</h1></div></section>
+<section class="wrap sec narrow">${gvSiteBody('villas', lang, gvFormPhp(lang, link + '?ok=1', 'accvillas.com'))}</section>
+<section class="wrap sec"><div class="sh"><h2>${lang === 'tr' ? 'Satılık villalar' : lang === 'ru' ? 'Виллы на продажу' : 'Villas for sale'}</h2><a href="${url(lang, 'list')}">${t.all} →</a></div><div class="grid">${VILLAS.filter((v) => !v.kiralik && !v.satildi).slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>` }));
       sitemap.push(link); }
   }
 

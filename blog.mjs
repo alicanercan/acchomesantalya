@@ -57,9 +57,9 @@ export const BLOG = {
 // TÜFE 12 aylık ortalama (kira artış üst sınırı). [ay, oran]
 export const RENT = [
   ['2025-12', 35.91], ['2026-01', 34.88], ['2026-02', 33.98], ['2026-03', 33.39], ['2026-04', 32.82], ['2026-05', 32.43],
-  ['2026-06', 32.24], ['2026-07', 32.03], ['2026-08', 31.90], ['2026-09', 31.79], ['2026-10', 31.49], ['2026-11', 31.23],
+  ['2026-06', 32.24], ['2026-07', 32.03], ['2026-08', 31.90], ['2026-09', 31.79], ['2026-10', 31.49], ['2026-11', 31.23], ['2026-12', 31.13],
 ];
-export const RENT_NEXT = { date: '2026-12-03', month: '2026-12' }; // TÜİK Kasım enflasyonu açıklanınca Aralık oranı belli olur
+export const RENT_NEXT = { date: '2027-01-04', month: '2027-01' }; // TÜİK Aralık enflasyonu (3 Ocak Pazar → 4 Ocak 2027 Pzt, TÜİK takviminden teyit) açıklanınca Ocak oranı belli olur
 
 // TÜİK konut satışları. [ay, Antalya toplam, Antalya yabancı, Türkiye toplam, Türkiye yabancı] (bilinmeyen: null)
 export const SALES = [

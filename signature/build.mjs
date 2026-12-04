@@ -1,4 +1,5 @@
 import { hitScript } from '../hit-counter.mjs';
+import { KIRA, kiraBlock } from '../kiralama.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
@@ -60,6 +61,7 @@ const SEG = {
   luxury: { tr: 'antalya-luks-konut-ve-villa-uzmani', en: 'luxury-real-estate-agent-antalya', ru: 'elitnaya-nedvizhimost-antalii' },
   agent: { tr: 'antalya-gayrimenkul-danismani', en: 'real-estate-agent-antalya', ru: 'rieltor-v-antalii' },
   invest: { tr: 'antalya-gayrimenkul-yatirim-danismani', en: 'property-investment-consultant-antalya', ru: 'investicii-v-nedvizhimost-antalii' },
+  letting: { tr: 'antalyada-evimi-kiraya-vermek', en: 'letting-agent-antalya', ru: 'sdat-kvartiru-v-antalii' },
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
 const BASE = { tr: '', en: '/en', ru: '/ru' };
@@ -400,6 +402,14 @@ const KW = {
   en: 'Ali Caner Can, Antalya real estate broker, Antalya realtor, ACC HOMES, ACC VILLAS, property in Antalya, villas for sale Antalya, Antalya real estate investment',
   ru: 'Али Джанер Джан, Ali Caner Can, риелтор Анталия, брокер недвижимости Анталия, ACC HOMES, ACC VILLAS, недвижимость в Анталии, купить виллу в Анталии',
 };
+
+// ---------- Ev sahiplerine kiralama (04.12.2026) ----------
+const LET = {
+  tr: { nav: 'Evimi kiraya vermek', title: 'Antalya’da Evimi Kiraya Vermek: Kiralama Profesyoneliniz | Ali Caner Can', desc: 'Kiralık daireniz boş mu bekliyor? Antalya’da ev sahibinden komisyon almadan kiralıyoruz: profesyonel çekim, kiracı ön elemesi, sözleşme, teslim ve isteğe bağlı kira yönetimi.', e: 'Antalya’da ev sahiplerine', h1: 'Kiralık daireniz boş mu bekliyor?', lead: 'Doğru tanıtım, doğru kiracı ve teslimden sonra da yanınızda bir ekip. ACC HOMES’un kurucusu olarak kiralama sürecinizin sorumluluğunu ben alıyorum.', formT: 'Dairenizi birlikte değerlendirelim', more: [['ACC HOMES kiralama hizmeti', 'https://acchomesantalya.com/antalyada-evimi-kiraya-vermek/'], ['Altıntaş’ta kiraya vermek', 'https://altintassatilikdaire.com/altintasta-evimi-kiraya-vermek/'], ['Villamı kiraya vermek', 'https://accvillas.com/villami-kiraya-ver/'], ['Kira artış oranı', 'https://acchomesantalya.com/blog/kira-artis-orani/']], faqT: 'Sık sorulan sorular' },
+  en: { nav: 'Let your property', title: 'Letting Agent in Antalya: Rent Out Your Property | Ali Caner Can', desc: 'Is your rental sitting empty? We let homes in Antalya with no landlord commission: professional photos, tenant screening, lease, handover and optional property management.', e: 'For landlords in Antalya', h1: 'Is your rental sitting empty?', lead: 'The right marketing, the right tenant and a team that stays with you after handover. As founder of ACC HOMES, I take responsibility for your letting.', formT: 'Let’s look at your property together', more: [['ACC HOMES letting service', 'https://acchomesantalya.com/en/let-your-property-in-antalya/'], ['Letting in Altıntaş', 'https://altintassatilikdaire.com/en/letting-your-home-in-altintas/'], ['Let your villa', 'https://accvillas.com/en/let-your-villa/'], ['Rent increase cap', 'https://acchomesantalya.com/en/blog/kira-artis-orani/']], faqT: 'Frequently asked questions' },
+  ru: { nav: 'Сдать квартиру', title: 'Сдать квартиру в Анталии: специалист по аренде | Али Джанер Джан', desc: 'Квартира стоит пустой? Сдаём жильё в Анталии без комиссии для владельца: съёмка, проверка арендатора, договор, передача и управление по желанию.', e: 'Владельцам в Анталии', h1: 'Ваша квартира стоит пустой?', lead: 'Правильная подача, правильный арендатор и команда рядом после заселения. Как основатель ACC HOMES, я отвечаю за вашу сдачу.', formT: 'Оценим вашу квартиру вместе', more: [['Аренда в ACC HOMES', 'https://acchomesantalya.com/ru/sdat-nedvizhimost-v-antalii/'], ['Сдать в Алтынташе', 'https://altintassatilikdaire.com/ru/sdat-kvartiru-v-altyntashe/'], ['Сдать виллу', 'https://accvillas.com/ru/sdat-villu/'], ['Индексация аренды', 'https://acchomesantalya.com/ru/blog/kira-artis-orani/']], faqT: 'Частые вопросы' },
+};
+for (const l of ['tr', 'en', 'ru']) LET[l].faq = [[{ tr: 'Ev sahibinden komisyon alıyor musunuz?', en: 'Do you charge landlords a fee?', ru: 'Берёте ли комиссию с владельца?' }[l], KIRA[l].noFee], ...KIRA[l].faq];
 const PKW = {
   luxsell: { tr: 'deniz manzaralı evimi kim satar, lüks deniz manzaralı ev satmak, Lara emlakçı, Fener emlakçı, Şirinyalı emlakçı, Konyaaltı emlakçı, Antalya villa satmak, villamı satmak istiyorum, lüks konut satışı Antalya, lüks villa emlakçısı, değerli mülk satışı, büyük müstakil ev satmak, Antalya villa değerleme, lüks emlak brokerı Antalya', en: 'sell villa Antalya, sell luxury property Antalya, luxury real estate broker Antalya, sell my house in Antalya, villa valuation Antalya, high-end property agent Turkey', ru: 'продать виллу в Анталии, продать элитную недвижимость Анталия, брокер элитной недвижимости Анталия, оценка виллы Анталия' },
   gallery: { tr: 'Antalya emlak danışmanı fotoğrafları, tapu teslimi Antalya, anahtar teslimi, Antalya emlakçı, Antalya satılık daire, Antalya satılık villa, gayrimenkul brokerı', en: 'Antalya realtor photos, property handover Antalya, title deed handover Turkey, Antalya real estate agent, homes for sale Antalya', ru: 'риелтор Анталия фото, передача ключей Анталия, тапу, агент по недвижимости Анталия, недвижимость в Анталии' },
@@ -412,7 +422,8 @@ const PKW = {
 };
 
 const AG = AGENT(G);
-for (const l of LANGS) { T[l].nav.gv = 'Golden Visa'; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; }
+for (const l of LANGS) { T[l].nav.gv = 'Golden Visa'; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; T[l].nav.letting = LET[l].nav; }
+PKW.letting = Object.fromEntries(LANGS.map((l) => [l, KIRA[l].kw]));
 PKW.gv = { tr: 'antalya golden visa, türk vatandaşlığı gayrimenkul, yatırımla vatandaşlık danışmanı, oturum izni antalya, yunanistan golden visa, dubai golden visa', en: 'golden visa antalya, turkey golden visa, turkish citizenship by investment advisor, residence permit antalya, greece golden visa, dubai golden visa', ru: 'золотая виза анталия, гражданство турции за инвестиции, внж турции, золотая виза греции, золотая виза оаэ' };
 PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw + ({ tr: ', lüks gayrimenkul antalya, lüks daire, lüks villa, luxury real estate antalya', en: ', luxury real estate antalya, luxury homes antalya, luxury apartments antalya, luxury villas antalya, luxury property turkey', ru: ', элитная недвижимость анталия, элитные квартиры, элитные виллы' }[l])]));
 for (const l of LANGS) PKW.luxsell[l] += ', ' + LUX[l].kw;
@@ -453,7 +464,7 @@ function footer(lang) {
   return `<section class="ctaband"><div class="wrap cb"><div><h2>${t.ctaT}</h2><p>${t.ctaL}</p></div><div class="cbb"><a class="btn" href="${url(lang, 'contact')}#randevu">${t.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div></section>
 <section class="nl"><div class="wrap nlg"><div><h2>${t.nlT}</h2><p>${t.nlL}</p></div><form class="nlf" method="POST" action="/form.php"><input type="hidden" name="form-name" value="bulten"><input type="hidden" name="_next" value="${url(lang, 'home')}?bulten=1"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="alicanercan.com"><p class="hpf"><input name="bot" tabindex="-1" autocomplete="off"></p><div class="nlrow"><input name="eposta" type="email" required placeholder="${t.form.email} *" autocomplete="email" aria-label="${t.form.email}"><button class="btn" type="submit">${t.nlBtn}</button></div><label class="chk"><input type="checkbox" name="kvkk_onay" value="evet" required> <span>${t.form.consent} <a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.form.kvkk}</a> *</span></label><p class="okmsg nlok" hidden>${t.nlOk}</p></form></div></section>
 <footer class="ft"><div class="wrap fg"><div><img class="flogo" src="/img/logo-acc-ali-caner-can.webp" alt="ACC · Ali Caner Can" width="520" height="46" loading="lazy"><p class="muted">${t.footNote}</p><p class="soc">${SOCIAL.map(([k, n, , u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ICO[k]}</a>`).join('')}</p></div>
-<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a></div>
+<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a><a href="${url(lang, 'letting')}">${t.nav.letting}</a></div>
 <div><p class="fh">ACC</p><a href="${ACC.home[lang]}" target="_blank" rel="noopener">ACC HOMES</a><a href="${ACC.villas[lang]}" target="_blank" rel="noopener">ACC VILLAS</a><a href="${ACC.antalle[lang]}" target="_blank" rel="noopener">Antalle Concept Houses</a><a href="${ACC.news[lang]}" target="_blank" rel="noopener">ACC NEWS</a><a href="https://www.instagram.com/acchomesantalya/" target="_blank" rel="noopener">Instagram @acchomesantalya</a><a href="https://www.instagram.com/acc.villas/" target="_blank" rel="noopener">Instagram @acc.villas</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${G.url}" target="_blank" rel="noopener">${t.office}</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} Ali Caner Can</span><span><a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.privacy}</a></span></div></footer>
@@ -655,6 +666,12 @@ ${reviews(lang)}` });
   // Arama odaklı: emlak brokerı / real estate agent / риелтор
   page({ lang, key: 'agent', title: AG[lang].title, desc: AG[lang].desc, ld: [PERSON(lang), crumbs(lang, 'agent'), svcLd(lang, 'agent', AG[lang], lang === 'tr' ? 'Emlak brokerlığı ve gayrimenkul danışmanlığı' : lang === 'ru' ? 'Услуги риелтора и брокера недвижимости' : 'Real estate agent and broker services'), faqLd(AG[lang])], body: agentBody(lang) });
   // Arama odaklı: yatırım danışmanlığı
+  { const q = LET[lang];
+    page({ lang, key: 'letting', title: q.title, desc: q.desc, ld: [PERSON(lang), crumbs(lang, 'letting'), svcLd(lang, 'letting', q, lang === 'tr' ? 'Konut kiralama ve kira yönetimi' : lang === 'ru' ? 'Сдача жилья в аренду и управление' : 'Residential letting and property management'), faqLd(q)], body: `<section class="phero sm"><div class="wrap"><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#kiralama">${q.formT}</a></div></div></section>
+<section class="sec"><div class="wrap narrow">${kiraBlock(lang)}</div></section>
+<section class="sec bg2" id="kiralama"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${KIRA[lang].noFee}</p><p class="qk">${q.more.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p></div>${form(lang, 'kiralama', url(lang, 'letting'))}</div></section>
+${faqHtml(q)}
+${reviews(lang)}` }); }
   page({ lang, key: 'invest', title: INVEST[lang].title, desc: INVEST[lang].desc, ld: [crumbs(lang, 'invest'), svcLd(lang, 'invest', INVEST[lang], lang === 'tr' ? 'Gayrimenkul yatırım danışmanlığı' : lang === 'ru' ? 'Консультации по инвестициям в недвижимость' : 'Real estate investment consulting'), faqLd(INVEST[lang])], body: investBody(lang) });
 
   // İletişim

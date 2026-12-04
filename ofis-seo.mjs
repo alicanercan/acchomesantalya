@@ -7,6 +7,7 @@ const ALT = 'https://altintassatilikdaire.com';
 const ACN = 'https://alicanercan.com';
 const det = (faq) => faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
 const L3 = (tr, en, ru) => ({ tr, en, ru });
+import { KIRA, kiraBlock } from './kiralama.mjs';
 
 // İlçe sayfaları
 const D = [
@@ -172,26 +173,33 @@ buyAntalya.ru.html = `<ol><li><b>Цель:</b> жить, сдавать или �
 const letAntalya = {
   seg: { tr: 'antalyada-evimi-kiraya-vermek', en: 'let-your-property-in-antalya', ru: 'sdat-nedvizhimost-v-antalii' },
   nav: { tr: 'Evimi kiraya vermek', en: 'Let your property', ru: 'Сдать недвижимость' },
-  tr: { title: 'Antalya’da Evimi Kiraya Vermek İstiyorum: Komisyonsuz', desc: 'Antalya’da kiralık eviniz mi var? Ev sahibinden kiralama komisyonu almıyoruz: kira emsali, ilan, kiracı görüşmeleri, sözleşme ve teslim tutanağı.', lead: 'Doğru kira, güvenilir kiracı, yazılı sözleşme. Ev sahibinden komisyon yok.',
+  tr: { title: 'Antalya’da Evimi Kiraya Vermek İstiyorum: Komisyonsuz Kiralama', desc: 'Kiralık daireniz boş mu bekliyor? Antalya’da ev sahibinden komisyon almadan kiralıyoruz: profesyonel çekim, kiracı ön elemesi, sözleşme, teslim ve isteğe bağlı kira yönetimi.', lead: 'Kiralık daireniz boş mu bekliyor? Doğru tanıtım, doğru kiracı ve teslimden sonra da yanınızda bir ekip. Ev sahibinden komisyon yok.',
     faq: [['Ev sahibinden komisyon alıyor musunuz?', NOCOM.tr], ['Mülk yönetimi hizmetiniz var mı?', 'Var; ayrı ve isteğe bağlı bir hizmet, ihtiyacınıza göre teklif hazırlıyoruz.'], ['Kira artışı ne kadar olabilir?', 'Konut kiralarında yıllık artış yasal olarak TÜFE’nin 12 aylık ortalamasıyla sınırlı.'], ['Evimi günlük kiraya verebilir miyim?', 'Turizm amaçlı kısa dönem kiralama için Kültür ve Turizm Bakanlığı’ndan izin gerekir; koşulları birlikte kontrol ediyoruz.']] },
-  en: { title: 'Let Your Property in Antalya: No Landlord Fee', desc: 'Have a home to let in Antalya? We charge landlords no letting commission: rental comparables, listing, tenant meetings, lease and handover report.', lead: 'The right rent, a reliable tenant, a written lease. No landlord commission.',
+  en: { title: 'Let Your Property in Antalya: No Landlord Fee, Full Management', desc: 'Is your rental sitting empty? We let homes in Antalya with no landlord commission: professional photos, tenant screening, lease, handover and optional property management.', lead: 'Is your rental sitting empty? The right marketing, the right tenant and a team that stays with you after handover. No landlord commission.',
     faq: [['Do you charge landlords a fee?', NOCOM.en], ['Do you offer property management?', 'Yes, as a separate, optional service quoted to your needs.'], ['How much can the rent increase?', 'For residential leases the yearly increase is legally capped at the 12-month average CPI.'], ['Can I let my home short term?', 'Short-term tourist letting requires a permit from the Ministry of Culture and Tourism; we check the conditions with you.']] },
-  ru: { title: 'Сдать недвижимость в Анталии: без комиссии для владельца', desc: 'Хотите сдать квартиру в Анталии? С владельцев комиссию не берём: оценка аренды, объявление, встречи с арендаторами, договор и акт передачи.', lead: 'Правильная ставка, надёжный арендатор, письменный договор. Без комиссии для владельца.',
+  ru: { title: 'Сдать квартиру в Анталии: без комиссии, с управлением', desc: 'Квартира стоит пустой? Сдаём жильё в Анталии без комиссии для владельца: профессиональная съёмка, проверка арендатора, договор, передача и управление по желанию.', lead: 'Квартира стоит пустой? Правильная подача, правильный арендатор и команда рядом после заселения. Без комиссии для владельца.',
     faq: [['Берёте ли комиссию с владельца?', NOCOM.ru], ['Есть ли управление недвижимостью?', 'Да, отдельная услуга по желанию.'], ['На сколько можно повысить аренду?', 'Ежегодное повышение ограничено законом средним ИПЦ за 12 месяцев.'], ['Можно сдавать посуточно?', 'Для краткосрочной туристической аренды нужно разрешение Министерства культуры и туризма; проверяем условия вместе.']] },
 };
-letAntalya.tr.html = `<ol><li><b>Kira emsali:</b> bölgedeki gerçek kiralarla doğru bedel.</li><li><b>Çekim ve ilan:</b> sitelerimiz ve portallarda, üç dilde.</li><li><b>Kiracı görüşmeleri</b> ve gösterimler.</li><li><b>Sözleşme:</b> kira sözleşmesi, depozito, teslim tutanağı.</li><li><b>Kira dönemi:</b> yıllık artış ve yenileme hatırlatması.</li></ol>
+for (const l of ['tr', 'en', 'ru']) letAntalya[l].faq.push(...KIRA[l].faq);
+letAntalya.tr.html = `${kiraBlock('tr')}
+<h2>Adım adım kiralama</h2><ol><li><b>Kira emsali:</b> bölgedeki gerçek kiralarla doğru bedel.</li><li><b>Çekim ve ilan:</b> sitelerimiz ve portallarda, üç dilde.</li><li><b>Kiracı görüşmeleri</b> ve gösterimler.</li><li><b>Sözleşme:</b> kira sözleşmesi, depozito, teslim tutanağı.</li><li><b>Kira dönemi:</b> yıllık artış ve yenileme hatırlatması.</li></ol>
 <p>Villanız varsa: <a href="${VIL}/villami-kiraya-ver/" target="_blank" rel="noopener">ACC VILLAS villa kiralama →</a> · Altıntaş’ta: <a href="${ALT}/altintasta-evimi-kiraya-vermek/" target="_blank" rel="noopener">altintassatilikdaire.com →</a></p>
 <h2>İlçe ilçe</h2><p>${distLinks('tr')}</p>
+{{KIRAFORM}}
 <h2>Sık sorulan sorular</h2>${det(letAntalya.tr.faq)}
 <div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">İletişim</a></div>`;
-letAntalya.en.html = `<ol><li><b>Rental comparables:</b> the right rent from real local rents.</li><li><b>Photos and listing:</b> on our sites and portals, in three languages.</li><li><b>Tenant meetings</b> and viewings.</li><li><b>Lease:</b> contract, deposit, handover report.</li><li><b>During the tenancy:</b> yearly increase and renewal reminders.</li></ol>
+letAntalya.en.html = `${kiraBlock('en')}
+<h2>Step by step</h2><ol><li><b>Rental comparables:</b> the right rent from real local rents.</li><li><b>Photos and listing:</b> on our sites and portals, in three languages.</li><li><b>Tenant meetings</b> and viewings.</li><li><b>Lease:</b> contract, deposit, handover report.</li><li><b>During the tenancy:</b> yearly increase and renewal reminders.</li></ol>
 <p>Have a villa? <a href="${VIL}/en/let-your-villa/" target="_blank" rel="noopener">ACC VILLAS villa letting →</a> · In Altıntaş: <a href="${ALT}/en/letting-your-home-in-altintas/" target="_blank" rel="noopener">altintassatilikdaire.com →</a></p>
 <h2>By district</h2><p>${distLinks('en')}</p>
+{{KIRAFORM}}
 <h2>Frequently asked questions</h2>${det(letAntalya.en.faq)}
 <div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">Contact</a></div>`;
-letAntalya.ru.html = `<ol><li><b>Оценка аренды</b> по реальным ставкам района.</li><li><b>Съёмка и объявление</b> на трёх языках.</li><li><b>Встречи с арендаторами</b> и показы.</li><li><b>Договор,</b> депозит и акт передачи.</li><li><b>Период аренды:</b> индексация и продление.</li></ol>
+letAntalya.ru.html = `${kiraBlock('ru')}
+<h2>Пошагово</h2><ol><li><b>Оценка аренды</b> по реальным ставкам района.</li><li><b>Съёмка и объявление</b> на трёх языках.</li><li><b>Встречи с арендаторами</b> и показы.</li><li><b>Договор,</b> депозит и акт передачи.</li><li><b>Период аренды:</b> индексация и продление.</li></ol>
 <p>Есть вилла? <a href="${VIL}/ru/sdat-villu/" target="_blank" rel="noopener">ACC VILLAS — сдать виллу →</a> · В Алтынташе: <a href="${ALT}/ru/sdat-kvartiru-v-altyntashe/" target="_blank" rel="noopener">altintassatilikdaire.com →</a></p>
 <h2>По районам</h2><p>${distLinks('ru')}</p>
+{{KIRAFORM}}
 <h2>Частые вопросы</h2>${det(letAntalya.ru.faq)}
 <div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">Контакты</a></div>`;
 

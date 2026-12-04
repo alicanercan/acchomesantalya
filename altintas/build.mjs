@@ -1,6 +1,7 @@
 // altintassatilikdaire.com — ACC HOMES Altıntaş: Antalya Aksu Altıntaş'a özel satılık/kiralık daire ve proje sitesi (TR/EN/RU).
 // İlanlar acchomesantalya.com/ilan-index.json'dan derlemede çekilir; ilan detayları ACC HOMES'ta (tek kaynak, kopya içerik yok).
 // Çalıştır: node altintas/build.mjs  →  altintas/dist
+import { kiraBlock } from '../kiralama.mjs';
 import { hitScript } from '../hit-counter.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import fs from 'node:fs';
@@ -475,6 +476,7 @@ ${reviews(lang)}` }); }
   { const q = LP.landlord[lang];
     page({ lang, key: 'landlord', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'landlord'), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Residential letting', name: q.title, provider: { '@id': `${DOMAIN}/#org` }, areaServed: { '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' } }, faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
 ${steps(q.stepsT, q.steps)}
+<section class="sec kira"><div class="wrap narrow">${kiraBlock(lang)}</div></section>
 <section class="sec"><div class="wrap"><div class="sh"><div><h2>${t.rentT}</h2></div><a class="all" href="${url(lang, 'rent')}">${t.all} (${RENT.length}) →</a></div>${igrid(RENT, lang, 6)}<p class="qk"><a href="${EXT.kira[lang]}" target="_blank" rel="noopener">${{ tr: 'Güncel kira artış oranı', en: 'Current rent increase rate', ru: 'Текущий предел повышения аренды' }[lang]} →</a></p></div></section>
 ${formSec(q.h1, 3)}
 ${faqHtml(lpFaqT, q.faq)}

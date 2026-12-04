@@ -1,4 +1,5 @@
 import { hitScript } from '../hit-counter.mjs';
+import { kiraBlock, KIRA } from '../kiralama.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
@@ -595,7 +596,8 @@ ${similar.length ? `<section class="wrap sec"><div class="sh"><h2>${DL.sim}</h2>
 <section class="wrap sec two"><div><h1>${vp.h1}</h1><p class="lead">${t.valueP}</p><ol class="steps">${sp.steps.slice(1).map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div><aside class="box">${broker(lang)}<h2>${t.valueT}</h2>${form(lang, 'villa-degerleme', url(lang, 'value'), `<input name="konum" placeholder="${t.form.addr} *" required><input name="metrekare" placeholder="${t.form.size}">`)}</aside></section>` }));
   sitemap.push(url(lang, 'value'));
 
-  // ---------- niyet sayfaları (02.12.2026): bölgeye göre satış, kiraya verme, fiyatlar, villa emlak ofisi ----------
+  const villaKira = (lang) => { const r = { tr: [['Kiralık daireniz boş mu bekliyor?', 'Villanız boş mu bekliyor?'], ['Kiralık dairenizi de satılık gibi', 'Kiralık villanızı da satılık gibi'], ['daireyi', 'villayı'], ['Kiralık dairenizi bugün', 'Villanızı bugün'], ['Dairenizi yerinde', 'Villanızı yerinde']], en: [], ru: [['квартиру', 'виллу'], ['Квартира', 'Вилла'], ['квартиры', 'виллы']] }[lang] || []; let h = kiraBlock(lang, { h: 'h3' }); for (const [a, b] of r) h = h.split(a).join(b); return h; };
+// ---------- niyet sayfaları (02.12.2026): bölgeye göre satış, kiraya verme, fiyatlar, villa emlak ofisi ----------
   { const u = U12[lang]; const OF = { tr: 'Mülk sahibi', en: 'Owner', ru: 'Владелец' }[lang];
     const faqSec = (items) => `<section class="band"><div class="wrap"><h2>${u.faqT}</h2><div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
     const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -612,7 +614,7 @@ ${faqSec(faq)}` }));
     }
     // kiraya verme: genel + bölgeler
     const letBody = (h, lead, link, o) => { const list = (o ? inReg(o) : VILLAS.filter((v) => !v.satildi)).filter((v) => v.kiralik);
-      return `<section class="wrap sec two"><div><p class="eyebrow dark">${OF}</p><h1>${h}</h1><p class="lead">${lead}</p>${o ? `<p class="lead">${o.p[lang]}</p>` : ''}<ol class="steps">${u.letSteps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><p class="mh"><a href="${url(lang, 'rent')}">${u.rentList} →</a></p></div><aside class="box">${broker(lang)}<h2>${h}</h2>${form(lang, 'villa-talep', link, `<input type="hidden" name="talep" value="villa kiraya verme${o ? ' · ' + o.n.tr : ''}"><input name="konum" placeholder="${t.form.addr}">`)}</aside></section>
+      return `<section class="wrap sec two"><div><p class="eyebrow dark">${OF}</p><h1>${h}</h1><p class="lead">${lead}</p>${o ? `<p class="lead">${o.p[lang]}</p>` : ''}<ol class="steps">${u.letSteps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><div class="kira">${villaKira(lang)}</div><p class="mh"><a href="${url(lang, 'rent')}">${u.rentList} →</a></p></div><aside class="box">${broker(lang)}<h2>${h}</h2>${form(lang, 'villa-talep', link, `<input type="hidden" name="talep" value="villa kiraya verme${o ? ' · ' + o.n.tr : ''}"><input name="konum" placeholder="${t.form.addr}">`)}</aside></section>
 ${list.length ? `<section class="wrap sec"><div class="sh"><h2>${u.rentList}</h2><a href="${url(lang, 'rent')}">${t.all} →</a></div><div class="grid">${list.slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>` : ''}
 <section class="wrap sec"><h2>${u.letOthers}</h2><p class="mh">${OLET.map((k) => OSELL.find((x) => x.k === k)).map((x) => `<a href="${url(lang, 'letout', x.k)}">${u.letRH(x)}</a>`).join(' · ')}</p></section>
 ${faqSec(u.letFaq)}`; };

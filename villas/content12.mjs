@@ -109,3 +109,7 @@ export const U12 = {
     faqT: 'Частые вопросы', svcLinks: { list: 'Виллы на продажу', rent: 'Виллы в аренду', sell: 'Продать виллу', value: 'Бесплатная оценка', letout: 'Сдать виллу', prices: 'Цены на виллы', regions: 'Районы' },
   },
 };
+
+// Ev sahibi kiralama (04.12.2026): ortak SSS
+import { KIRA as _K } from '../kiralama.mjs';
+for (const l of ['tr', 'en', 'ru']) if (U12[l] && Array.isArray(U12[l].letFaq)) U12[l].letFaq.push(..._K[l].faq.map(([q, a]) => [q.replace('Daire', 'Villa').replace('daire', 'villa'), a]));

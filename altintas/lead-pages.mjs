@@ -1,3 +1,4 @@
+import { KIRA } from '../kiralama.mjs';
 // Altıntaş: niyet (lead) odaklı açılış sayfaları — 02.12.2026
 // emlakçı / emlak ofisi / real estate agent / риелтор · ev almak · evimi kiraya vermek · topraktan ve taksitli daire
 // Kurallar: ekip adı yok, getiri/fiyat artışı vaadi yok, ödeme planı rakamı yok (projeye göre yazılı), uydurma rakam yok.
@@ -267,3 +268,9 @@ export const INTENT2 = {
   en: [['buy', 'I want to buy in Altıntaş'], ['sell', 'I want to sell my home'], ['rent', 'I am looking to rent'], ['landlord', 'I have a home to let'], ['offplan', 'Off-plan / payment plan'], ['agent', 'Our local office']],
   ru: [['buy', 'Хочу купить в Алтынташе'], ['sell', 'Хочу продать квартиру'], ['rent', 'Ищу аренду'], ['landlord', 'Хочу сдать квартиру'], ['offplan', 'Новостройки и рассрочка'], ['agent', 'Наш офис']],
 };
+
+// Ev sahibi kiralama hizmeti (04.12.2026, carousel ile hizalı): ek SSS + anahtar kelimeler
+for (const l of ['tr', 'en', 'ru']) { LP.landlord[l].faq.push(...KIRA[l].faq); LP.landlord[l].kw += ', ' + KIRA[l].kw; }
+LP.landlord.tr.lead = 'Kiralık daireniz boş mu bekliyor? Altıntaş’ta kiralık daireler hızlı kiralanıyor; önemli olan doğru fiyat ve güvenilir kiracı. Ev sahibinden kiralama komisyonu almıyoruz; fotoğraf ve ilan masraflarını da biz karşılıyoruz.';
+LP.landlord.en.lead = 'Is your rental sitting empty? Homes in Altıntaş let quickly; what matters is the right rent and a reliable tenant. We charge landlords no letting commission, and we cover photos and listing costs.';
+LP.landlord.ru.lead = 'Квартира стоит пустой? В Алтынташе жильё сдаётся быстро; главное — правильная ставка и надёжный арендатор. С владельцев комиссию не берём, фото и объявления оплачиваем сами.';

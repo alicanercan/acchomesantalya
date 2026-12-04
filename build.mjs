@@ -1,3 +1,4 @@
+import { hitScript } from './hit-counter.mjs';
 import { enSpan } from './en-span.mjs';
 // ACC HOMES — altintassatilikdaire.com statik site üreticisi
 // Bağımlılık yok: Netlify'da "node build.mjs" ile çalışır, çıktı dist/ klasörüne yazılır.
@@ -480,7 +481,7 @@ ${footer(lang)}
 ${callPopup(lang)}
 ${stickyBar(lang)}
 <script src="/assets/app.js?v=${VER}" defer></script>${consentBanner(lang)}<nav class="mbar" aria-label="Mobil">${[[home(lang), '🏠', GL(lang) === 'tr' ? 'Keşfet' : 'Explore'], [url(lang, 'list'), '🔍', GL(lang) === 'tr' ? 'İlanlar' : 'Listings'], [`tel:${SITE.phoneRaw}`, '📞', GL(lang) === 'tr' ? 'Ara' : 'Call'], [waLink(t.waGeneral), '💬', 'WhatsApp'], [url(lang, 'team'), '👥', GL(lang) === 'tr' ? 'Ekibimiz' : 'Our team']].map(([u, i, n]) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><span>${i}</span>${n}</a>`).join('')}</nav>
-</body></html>`);
+${hitScript()}</body></html>`);
 }
 
 // ---------- bileşenler ----------
@@ -1433,7 +1434,7 @@ if (DAVET_AKTIF) {
   write('/antalle-davet/index.html', `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Antalle Özel Davet · 28–29 Kasım · Yerinizi ayırın</title><meta name="description" content="ENNE Mobilya ile döşenmiş örnek villa ve daire, özel kokteyl ve canlı akustik trio. 28–29 Kasım, Altınkale / Döşemealtı.">
 <meta property="og:type" content="website"><meta property="og:title" content="Antalle Özel Davet · 28–29 Kasım"><meta property="og:description" content="Yerinizi ayırın · Gün boyu 10:00–18:00 · Özel kokteyl 14:00–17:00 · Altınkale, Döşemealtı"><meta property="og:image" content="${SITE.domain}/img/antalle/antalle-davetlisiniz.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:url" content="${SITE.domain}/antalle-davet/">
-<link rel="canonical" href="${SITE.domain}${hedef}"><meta http-equiv="refresh" content="0;url=${hedef}#davet"></head><body><script>location.replace(${JSON.stringify(hedef)}+location.search+'#davet')</script><p><a href="${hedef}#davet">Antalle Özel Davet</a></p></body></html>`);
+<link rel="canonical" href="${SITE.domain}${hedef}"><meta http-equiv="refresh" content="0;url=${hedef}#davet"></head><body><script>location.replace(${JSON.stringify(hedef)}+location.search+'#davet')</script><p><a href="${hedef}#davet">Antalle Özel Davet</a></p>${hitScript()}</body></html>`);
 }
 for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); } }
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };

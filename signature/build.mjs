@@ -1,3 +1,4 @@
+import { hitScript } from '../hit-counter.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
@@ -461,7 +462,7 @@ function footer(lang) {
 }
 function page({ lang, key, title, desc, ld = [], body, image, type }) {
   const alt = alts(key); const canon = url(lang, key);
-  let html = `<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${callPop({ lang, site: 'alicanercan.com', kvkk: ACC.kvkk[lang], next: url(lang, 'contact') + '?ok=1', personal: true })}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`;
+  let html = `<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${callPop({ lang, site: 'alicanercan.com', kvkk: ACC.kvkk[lang], next: url(lang, 'contact') + '?ok=1', personal: true })}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`;
   write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld, image, type, kw: `${PKW[key][lang]}, ${KW[lang]}` })}${html}`));
   sitemap.push([canon, alt]);
 }
@@ -692,7 +693,7 @@ if (!php.includes("'gorusme-talebi'") || !php.includes('HTTP_ORIGIN') || !php.in
 fs.writeFileSync(path.join(OUT, 'form.php'), php);
 
 // 404
-fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Ali Caner Can', desc: 'Aradığınız sayfa taşınmış olabilir.', canon: '/404.html' }).replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex')}<body>${header('tr', null)}<main><section class="phero sm"><div class="wrap"><p class="eyebrow">404</p><h1>${T.tr.n404}</h1><p class="lead">Page not found · Страница не найдена</p><div class="ctas"><a class="btn" href="/">Ana sayfa</a><a class="btn ghost" href="/en/">Home</a><a class="btn ghost" href="/ru/">Главная</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`);
+fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Ali Caner Can', desc: 'Aradığınız sayfa taşınmış olabilir.', canon: '/404.html' }).replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex')}<body>${header('tr', null)}<main><section class="phero sm"><div class="wrap"><p class="eyebrow">404</p><h1>${T.tr.n404}</h1><p class="lead">Page not found · Страница не найдена</p><div class="ctas"><a class="btn" href="/">Ana sayfa</a><a class="btn ghost" href="/en/">Home</a><a class="btn ghost" href="/ru/">Главная</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`);
 
 // sitemap, robots, .htaccess
 const today = new Date().toISOString().slice(0, 10);

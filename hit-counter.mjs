@@ -1,0 +1,8 @@
+// Çerezsiz ziyaret sayacı (4 site): IP, çerez, kimlik yok. Supabase site_hit RPC'sine günlük toplam olarak yazar.
+// Panel: site_ziyaret_gunluk / site_ziyaret_ozet. sessionStorage yalnız "oturumun ilk sayfası mı" için (kişisel veri değil).
+const URL_ = 'https://vqsocwdfmvpgdpxkcubz.supabase.co/rest/v1/rpc/site_hit';
+const KEY = 'sb_publishable_Fv0kalSrYIRLNjCoER1y2Q_31N9fJ_z';
+export const hitScript = () => `<script>(function(){try{if(navigator.webdriver||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;var h=location.hostname.replace(/^www\\./,'');var q=new URLSearchParams(location.search),u=q.get('utm_source'),r='',k;try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,''):''}catch(e){}
+if(u)k=u.toLowerCase();else if(!r||r===h)k='doğrudan';else if(/google\\./.test(r))k='google';else if(/yandex\\./.test(r))k='yandex';else if(/bing\\.|msn\\./.test(r))k='bing';else if(/chatgpt|openai/.test(r))k='chatgpt';else if(/perplexity/.test(r))k='perplexity';else if(/instagram/.test(r))k='instagram';else if(/facebook|fb\\./.test(r))k='facebook';else if(/whatsapp|wa\\.me/.test(r))k='whatsapp';else if(/linkedin|lnkd/.test(r))k='linkedin';else if(/youtube|youtu\\.be/.test(r))k='youtube';else if(/sahibinden/.test(r))k='sahibinden';else k=r;
+var g=0;try{var sk=sessionStorage.getItem('acc_s');if(!sk){sessionStorage.setItem('acc_s',k);g=1}else if(r===h||!r){k=sk}}catch(e){}
+fetch('${URL_}',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'${KEY}',Authorization:'Bearer ${KEY}'},body:JSON.stringify({p_site:h,p_sayfa:location.pathname,p_kaynak:k,p_giris:!!g})}).catch(function(){})}catch(e){}})();</script>`;

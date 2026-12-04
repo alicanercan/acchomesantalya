@@ -1,3 +1,4 @@
+import { hitScript } from '../hit-counter.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
@@ -379,7 +380,7 @@ var els=document.querySelectorAll('main .sec>*,main .band .wrap>*,.card,.cat,.re
 document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(location.href);b.textContent=b.dataset.copy}catch(e){}}});
 var sf=document.querySelector('.search');if(sf){sf.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){sf.querySelectorAll('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});sf.t.value=b.dataset.t;}});sf.onsubmit=function(e){e.preventDefault();var r=sf.r.value,t=sf.t.value;location.href=sf.dataset[t]+(r&&t!=='proj'?'?r='+r:'');};}
 </script>
-${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`;
+${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`;
 }
 const VER = Date.now().toString(36);
 // acchomesantalya.com görselleri hotlink korumalı: referrer göndermeden yükle

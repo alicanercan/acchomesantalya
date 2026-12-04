@@ -1,6 +1,7 @@
 // altintassatilikdaire.com — ACC HOMES Altıntaş: Antalya Aksu Altıntaş'a özel satılık/kiralık daire ve proje sitesi (TR/EN/RU).
 // İlanlar acchomesantalya.com/ilan-index.json'dan derlemede çekilir; ilan detayları ACC HOMES'ta (tek kaynak, kopya içerik yok).
 // Çalıştır: node altintas/build.mjs  →  altintas/dist
+import { hitScript } from '../hit-counter.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -370,7 +371,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function write(rel, html) { const f = path.join(OUT, rel, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html.replace(/<img (?!referrerpolicy)/g, '<img referrerpolicy="no-referrer" ')); }
 function page({ lang, key, title, desc, ld = [], body, kw }) {
   const canon = url(lang, key); const alt = Object.fromEntries(LANGS.map((l) => [l, url(l, key)]));
-  write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld, kw })}<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`));
+  write(canon.slice(1), enSpan(`${head({ lang, title, desc, canon, alt, ld, kw })}<body>${header(lang, alt, key)}<main>${body}</main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`));
   sitemap.push([canon, alt]);
 }
 const phero = (e, h, l) => `<section class="phero"><div class="wrap"><p class="eyebrow">${e}</p><h1>${h}</h1><p class="lead">${l}</p></div></section>`;
@@ -422,7 +423,7 @@ ${reviews(lang)}` });
   for (const n of NEWS) {
     const c = n[lang]; const canon = newsUrl(lang, n); const alt = Object.fromEntries(LANGS.map((l) => [l, newsUrl(l, n)])); const src = n.tr.src || [];
     const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: c.t, description: c.s, datePublished: n.date, dateModified: n.date, inLanguage: lang, author: { '@type': 'Person', name: 'Ali Caner Can', url: 'https://alicanercan.com/' }, publisher: { '@id': `${DOMAIN}/#org`, '@type': 'Organization', name: 'ACC HOMES Altıntaş' }, mainEntityOfPage: DOMAIN + canon, image: `${MAIN}/img/primelara/hero.webp` }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.brand, item: DOMAIN + url(lang, 'home') }, { '@type': 'ListItem', position: 2, name: t.newsT, item: DOMAIN + url(lang, 'news') }, { '@type': 'ListItem', position: 3, name: c.t, item: DOMAIN + canon }] }];
-    write(canon.slice(1), enSpan(`${head({ lang, title: `${c.t} | ACC HOMES Altıntaş`.slice(0, 110), desc: c.s, canon, alt, ld })}<body>${header(lang, alt, 'news')}<main><section class="phero"><div class="wrap narrow"><p class="eyebrow">${t.newsT} · ${fdate(n.date, lang)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.s)}</p></div></section><section class="sec tight"><div class="wrap narrow prose">${c.html}${src.length ? `<h2>${t.srcT}</h2><ul class="srcs">${src.map(([a, u]) => `<li><a href="${u}" target="_blank" rel="noopener nofollow">${esc(a)}</a></li>`).join('')}</ul>` : ''}<div class="ctas"><a class="btn" href="${url(lang, 'contact')}">${t.nav.contact} →</a><a class="btn ghost" href="${url(lang, 'guide')}">${t.nav.guide}</a></div></div></section></main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`));
+    write(canon.slice(1), enSpan(`${head({ lang, title: `${c.t} | ACC HOMES Altıntaş`.slice(0, 110), desc: c.s, canon, alt, ld })}<body>${header(lang, alt, 'news')}<main><section class="phero"><div class="wrap narrow"><p class="eyebrow">${t.newsT} · ${fdate(n.date, lang)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.s)}</p></div></section><section class="sec tight"><div class="wrap narrow prose">${c.html}${src.length ? `<h2>${t.srcT}</h2><ul class="srcs">${src.map(([a, u]) => `<li><a href="${u}" target="_blank" rel="noopener nofollow">${esc(a)}</a></li>`).join('')}</ul>` : ''}<div class="ctas"><a class="btn" href="${url(lang, 'contact')}">${t.nav.contact} →</a><a class="btn ghost" href="${url(lang, 'guide')}">${t.nav.guide}</a></div></div></section></main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`));
     sitemap.push([canon, alt]);
   }
 
@@ -534,7 +535,7 @@ ${sim.length ? `<section class="sec bg2"><div class="wrap"><h2>${d.sim}</h2><div
 <script>(()=>{const g=document.querySelector('[data-gal]');if(!g)return;const m=g.querySelector('.gm img'),n=g.querySelector('.gn'),b=[...g.querySelectorAll('.gt button')],s=b.map(x=>x.querySelector('img').src);let i=0;const go=k=>{if(!s.length)return;i=(k+s.length)%s.length;m.src=s[i];n.textContent=(i+1)+' / '+s.length;b.forEach((x,j)=>x.classList.toggle('on',j===i));b[i].scrollIntoView({block:'nearest',inline:'center'})};b.forEach((x,j)=>x.onclick=()=>go(j));const p=g.querySelector('.gp'),x=g.querySelector('.gx');p&&(p.onclick=()=>go(i-1));x&&(x.onclick=()=>go(i+1));let t0=null;m.addEventListener('touchstart',e=>t0=e.touches[0].clientX,{passive:true});m.addEventListener('touchend',e=>{if(t0===null)return;const dx=e.changedTouches[0].clientX-t0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));t0=null})})();</script>`;
     const alt = l.url;
     const desc = `${P[0]} ${P[1] || ''}`.replace(/\s+/g, ' ').slice(0, 155);
-    write(canon.slice(1), enSpan(`${head({ lang, title: `${title} | ${l.id} | ACC HOMES Altıntaş`.slice(0, 110), desc, canon, alt, ld, img: l.fotos[0] })}<body>${header(lang, alt, listKey)}<main>${body}</main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`));
+    write(canon.slice(1), enSpan(`${head({ lang, title: `${title} | ${l.id} | ACC HOMES Altıntaş`.slice(0, 110), desc, canon, alt, ld, img: l.fotos[0] })}<body>${header(lang, alt, listKey)}<main>${body}</main>${footer(lang)}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`));
     sitemap.push([canon, alt]);
   }
 }
@@ -542,7 +543,7 @@ ${sim.length ? `<section class="sec bg2"><div class="wrap"><h2>${d.sim}</h2><div
 console.log(`İlan sayfaları: ${AREA.filter((x) => x.own).length} ilan × 3 dil`);
 
 // 404, sitemap, robots, .htaccess
-fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Altıntaş Satılık Daire', desc: '', canon: '/404', alt: { tr: '/', en: '/en/', ru: '/ru/' }, ld: [] }).replace('index,follow,max-image-preview:large', 'noindex')}<body>${header('tr', { tr: '/', en: '/en/', ru: '/ru/' }, '')}<main><section class="phero"><div class="wrap"><h1>Sayfa bulunamadı</h1><p class="lead">Aradığınız sayfa taşınmış olabilir. Altıntaş’taki güncel ilanlara göz atın.</p><div class="ctas"><a class="btn" href="/satilik-daireler/">Satılık daireler →</a><a class="btn ghost" href="/">Ana sayfa</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}</body></html>`);
+fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Altıntaş Satılık Daire', desc: '', canon: '/404', alt: { tr: '/', en: '/en/', ru: '/ru/' }, ld: [] }).replace('index,follow,max-image-preview:large', 'noindex')}<body>${header('tr', { tr: '/', en: '/en/', ru: '/ru/' }, '')}<main><section class="phero"><div class="wrap"><h1>Sayfa bulunamadı</h1><p class="lead">Aradığınız sayfa taşınmış olabilir. Altıntaş’taki güncel ilanlara göz atın.</p><div class="ctas"><a class="btn" href="/satilik-daireler/">Satılık daireler →</a><a class="btn ghost" href="/">Ana sayfa</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`);
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.map(([u, a]) => `<url><loc>${DOMAIN}${u}</loc><lastmod>${today}</lastmod>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${DOMAIN}${a[l]}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /wp-admin/\nSitemap: ${DOMAIN}/sitemap.xml\n`);

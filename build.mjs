@@ -150,7 +150,7 @@ const T = {
     company: 'Kurumsal', blog: 'Blog', blogLead: 'Antalya gayrimenkul piyasası, bölgeler ve yatırım üzerine rehberler ve analizler', readMore: 'Devamını oku', menu: 'Menü',
     gReviews: (n) => `${n} Google yorumu`, readReviews: 'Yorumları oku', igFollow: 'Instagram’da takip edin', mapTitle: 'Ofisimiz haritada', directions: 'Yol tarifi al', trustTitle: 'Müşterilerimiz bizi anlatıyor',
     homeTitle: 'Antalya Emlak Ofisi: Satılık Daire, Villa ve Lüks Konut | ACC HOMES',
-    metaHome: 'Antalya emlak ofisi ACC HOMES: ACC Plaza’da 50 iş ortağı, 12 dilde hizmet. Satılık ve kiralık daire, villa ve yetkili projeler; ücretsiz değerleme.',
+    metaHome: 'Antalya emlak ofisi ACC HOMES | Real Estate Agency: 50 iş ortağı, 12 dilde hizmet. Satılık ve kiralık daire, villa, lüks konut. English-speaking realtors.',
   },
   en: {
     htmlLang: 'en', locale: 'en_GB',
@@ -460,7 +460,7 @@ function crumbSchema(body, title, canonical) {
 function layout({ lang, title, desc, canonical, alternates, body, schema = [], ogImage, noindex, ogType, published }) {
   if (SEO_META[canonical]) [title, desc] = SEO_META[canonical];
   const t = T[lang];
-  const alt = alternates ? Object.entries(alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE.domain}${u}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE.domain}${alternates.tr}">` : '';
+  const alt = alternates ? Object.entries(alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE.domain}${u}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE.domain}${alternates.en || alternates.tr}">` : '';
   const langSwitch = alternates ? LANGS.map((l) => `<a href="${alternates[l] || (alternates.tr && alternates.tr.startsWith('/alici-rehberi') ? url(l, 'buyersguide') : home(l))}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') : '';
   return (RTL.has(lang) ? (h) => h.replaceAll('→', '←') : (h) => h)(`<!doctype html><html lang="${t.htmlLang}"${RTL.has(lang) ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${noindex ? '<meta name="robots" content="noindex">' : ''}<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE.domain}${canonical}">${alt}

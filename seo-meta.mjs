@@ -1,6 +1,7 @@
 // Sayfa bazlı SEO başlık ve açıklama iyileştirmeleri (canonical yol → [başlık, açıklama]).
 // Başlıklar ~60 karakter, açıklamalar 120–160 karakter; anahtar kelime başta.
 export const SEO_META = {
+  '/en/blog/altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026/': ['Gold vs House Prices in Turkey 2026: Gold, FX or Property? | ACC HOMES', 'Gold vs house prices in Turkey: 12 months of official data comparing gold, dollars, funds, deposits and real estate, with a real estate vs gold chart.'],
   '/golden-visa/': ['Antalya Golden Visa ve Türk Vatandaşlığı | ACC HOMES', 'ACC GLOBAL: 400.000 USD gayrimenkulle Türk vatandaşlığı, oturum izni, Yunanistan ve Avrupa Golden Visa, Dubai. Antalya’dan şeffaf planlama, ücretsiz ön görüşme.'],
   '/en/golden-visa/': ['Golden Visa & Turkish Citizenship from Antalya | ACC HOMES', 'ACC GLOBAL: Turkish citizenship from USD 400,000, residence permits, Greece and European Golden Visas, Dubai. Transparent planning from Antalya, free consultation.'],
   '/avrupa-golden-visa-programlari/': ['Avrupa Golden Visa Programları 2026 | ACC HOMES', 'Avrupa Golden Visa karşılaştırması: Yunanistan, Portekiz, Macaristan, Kıbrıs, İtalya, Malta; İspanya kapandı. Tutarlar, gayrimenkul yolu ve vatandaşlık süreleri.'],

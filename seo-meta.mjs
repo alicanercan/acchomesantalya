@@ -1,7 +1,7 @@
 // Sayfa bazlı SEO başlık ve açıklama iyileştirmeleri (canonical yol → [başlık, açıklama]).
 // Başlıklar ~60 karakter, açıklamalar 120–160 karakter; anahtar kelime başta.
 export const SEO_META = {
-  '/en/blog/altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026/': ['Gold vs House Prices in Turkey 2026: Gold, FX or Property? | ACC HOMES', 'Gold vs house prices in Turkey: 12 months of official data comparing gold, dollars, funds, deposits and real estate, with a real estate vs gold chart.'],
+  '/en/blog/altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026/': ['Gold vs Real Estate in Turkey 2026: Chart and House Prices | ACC HOMES', 'Gold vs real estate in Turkey: a chart of 2026 real returns, house prices measured in gold, and how dollars, funds and deposits compared. Official data.'],
   '/golden-visa/': ['Antalya Golden Visa ve Türk Vatandaşlığı | ACC HOMES', 'ACC GLOBAL: 400.000 USD gayrimenkulle Türk vatandaşlığı, oturum izni, Yunanistan ve Avrupa Golden Visa, Dubai. Antalya’dan şeffaf planlama, ücretsiz ön görüşme.'],
   '/en/golden-visa/': ['Golden Visa & Turkish Citizenship from Antalya | ACC HOMES', 'ACC GLOBAL: Turkish citizenship from USD 400,000, residence permits, Greece and European Golden Visas, Dubai. Transparent planning from Antalya, free consultation.'],
   '/avrupa-golden-visa-programlari/': ['Avrupa Golden Visa Programları 2026 | ACC HOMES', 'Avrupa Golden Visa karşılaştırması: Yunanistan, Portekiz, Macaristan, Kıbrıs, İtalya, Malta; İspanya kapandı. Tutarlar, gayrimenkul yolu ve vatandaşlık süreleri.'],
@@ -46,7 +46,7 @@ export const SEO_META = {
   '/bolge-rehberleri/serik-belek-kadriye/': ['Belek ve Kadriye Emlakçı: Satılık Ev Rehberi | ACC HOMES', 'Serik, Belek ve Kadriye bölge rehberi: golf, plajlar, villa ve daire seçenekleri, kısa dönem kiralama ve yatırım için bilmeniz gerekenler.'],
   '/en/area-guides/serik-belek-kadriye/': ['Buying Property in Belek & Kadriye, Antalya | ACC HOMES', 'Belek and Kadriye area guide: golf, beaches, villas and apartments, holiday lets and what investors should know before buying.'],
   '/altintas-rehberi/': ['Altıntaş Emlakçı: Satılık Daire, Kira ve Yatırım Rehberi | ACC HOMES', 'Antalya Altıntaş rehberi: havalimanı ve Lara’ya yakınlık, yeni projeler, 1+1 ve 2+1 kira talebi, fiyatları etkileyenler ve alırken kontrol listesi.'],
-  '/en/altintas-guide/': ['Altıntaş, Antalya: Apartments, Rentals & Investment | ACC HOMES', 'Altıntaş guide: close to the airport and Lara, new gated projects, rental demand for 1+1 and 2+1 flats, price drivers and a buyer’s checklist.'],
+  '/en/altintas-guide/': ['Real Estate in Altıntaş, Antalya: Property Guide | ACC HOMES', 'Real estate in Altıntaş, Antalya: new gated projects near Lara and the airport, rental demand for 1+1 and 2+1 flats, price drivers and a buyer’s checklist.'],
   '/iletisim/': ['İletişim: ACC Plaza, Yeşilbahçe, Muratpaşa / Antalya | ACC HOMES', 'ACC HOMES iletişim: ACC Plaza, Portakal Çiçeği Bulvarı No:36/B Yeşilbahçe, Muratpaşa/Antalya. Telefon, WhatsApp, e-posta ve yol tarifi.'],
   '/en/contact/': ['Contact ACC HOMES: ACC Plaza, Antalya Real Estate Agency', 'Contact ACC HOMES at ACC Plaza, Portakal Çiçeği Bulvarı No:36/B, Yeşilbahçe, Muratpaşa, Antalya. Phone, WhatsApp, email and directions.'],
   '/blog/': ['Antalya Emlak Blogu: Veri, Yatırım, Vatandaşlık | ACC HOMES', 'Antalya gayrimenkul piyasası için yatırımcı ve müteahhit odaklı analizler, güncel kira ve satış verileri, vatandaşlık ve ikamet gelişmeleri.'],

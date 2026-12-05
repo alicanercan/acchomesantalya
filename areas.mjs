@@ -82,7 +82,8 @@ export const AREA_GUIDES = [
       html: `<p>Aksu lies east of Lara and has become one of Antalya’s fastest-developing areas. Altıntaş in particular attracts local and international buyers with new-build homes in complexes with pools.</p>
 <h2>Key areas</h2><ul class="ticks"><li><b>Altıntaş:</b> the hub of new residential projects. From Prime Lara, for which ACC HOMES is the authorised sales office, Lara beaches are about 3 km and the airport about 5 km away.</li><li><b>Kundu:</b> the hotel zone and coastline, for buyers who want to be close to the sea.</li></ul>
 <h2>Lifestyle</h2><p>Close to the ancient city of Perge, the beaches and the airport, with new schools, shops and amenities developing alongside the area.</p>
-<h2>Who it suits</h2><p>Families who want a new build in a complex, frequent travellers and investors looking for capital growth.</p>`,
+<h2>Who it suits</h2><p>Families who want a new build in a complex, frequent travellers and investors looking for capital growth.</p>
+<p>For prices, rental demand and a buyer’s checklist, see our full guide to <a href="/en/altintas-guide/">real estate in Altıntaş</a>. For a wider view, read our <a href="/en/blog/antalyada-gayrimenkul-yatirimi-bolgeler-ve-stratejiler/">Antalya property investment guide</a>.</p>`,
     },
   },
   {

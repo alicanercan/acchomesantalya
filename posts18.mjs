@@ -82,11 +82,13 @@ ${SRC}`,
       ],
     },
     en: {
-      title: 'Turkey’s Title Deed Secure Payment System 2026: How It Works, Is It Mandatory, Which Banks?',
-      seo: 'Turkey Title Deed Secure Payment System: How It Works',
-      desc: 'Turkey’s secure payment system for property sales starts on 1 December 2026. Is it mandatory, which banks take part, how does it work step by step?',
+      title: 'Turkey Property Escrow 2026: The Title Deed Secure Payment System, How It Works and Which Banks',
+      seo: 'Antalya & Turkey Property Escrow: Secure Payment 2026',
+      desc: 'Turkey’s state property escrow for title deed sales starts 1 December 2026 in Antalya and nationwide. Is it mandatory, which banks, how does it work?',
       html: `
 <p class="lead"><b>Short answer:</b> The Secure Payment System (Güvenli Ödeme Sistemi) developed by Turkey’s Ministry of Trade can be used at the land registry from 1 December 2026. According to the Ministry’s announcement of 30 November, use is <b>optional in the first phase</b>; no date for mandatory use has been announced yet. The buyer’s money is blocked in a bank pool account until the title deed transfer is complete and is then released to the seller.</p>
+<h2>Is it an escrow?</h2>
+<p>In practice, yes. Buyers from abroad usually search for an <b>escrow</b> service when buying property in Antalya or elsewhere in Turkey. The Secure Payment System works like a state-backed escrow: a participating bank holds the buyer’s money in a blocked account and releases it to the seller only when the title deed is registered in the buyer’s name. Unlike a private escrow agent, it is run through the land registry and the banks, and the parties do not need to appoint a third party.</p>
 <h2>What is the Secure Payment System?</h2>
 <p>In Turkish property sales the price has traditionally been paid in cash or by bank transfer just before the title deed appointment, which created risks such as counterfeit money, short payment, a party walking away after signing, and fraud. The Secure Payment System makes the transfer of ownership at the land registry and the payment of the price happen <b>at the same time</b>. It is the property version of the system already used for second-hand vehicle sales at notaries.</p>
 <p>It was built by the Ministry of Trade together with the General Directorate of Land Registry and Cadastre (TKGM) and the Union of Chambers and Commodity Exchanges of Turkey (TOBB), which acts as the integrator.</p>
@@ -137,6 +139,7 @@ ${SRC}`,
 <h2>Sources</h2>
 ${SRC}`,
       faq: [
+        ['Is there a property escrow in Turkey?', 'Yes. From 1 December 2026 the Title Deed Secure Payment System works as a state-backed escrow: a participating bank blocks the buyer’s money and releases it to the seller once the title deed is transferred. Use is optional in the first phase.'],
         ['Is the secure payment system mandatory for property sales in Turkey?', 'According to the Ministry of Trade’s announcement of 30 November 2026, the system opens on 1 December 2026 but is optional in the first phase. No date for mandatory use has been announced yet.'],
         ['How does the secure payment system work?', 'The seller applies on Web Tapu and enters the bank, amount and IBAN; TKGM sends a reference number by SMS. The buyer pays from their bank with this number, the money is blocked in a pool account until the title deed transfer, and is then released to the seller.'],
         ['Which banks take part?', 'Ziraat Bankası, VakıfBank and Halkbank run the pool account. Buyers can also pay from Albaraka Türk, İş Bankası, Yapı Kredi, Burgan Bank, QNB, TEB and Vakıf Katılım.'],

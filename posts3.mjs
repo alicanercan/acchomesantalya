@@ -170,8 +170,8 @@ export const POSTS3 = [
 <p class="srcs"><b>Kaynak:</b> TÜİK Konut Satış İstatistikleri. Bu yazı genel bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</p>`,
     },
     en: {
-      title: 'Investing in Antalya Property: Which Area, Which Strategy?',
-      desc: 'Rental income, capital growth, a holiday home or citizenship: which Antalya area and property type fit your goal? A data-led roadmap.',
+      title: 'Antalya Property Investment 2026: Which Area, Which Strategy?',
+      desc: 'Antalya property investment in 2026: rental income, capital growth, a holiday home or citizenship. Which area and property type fit your goal?',
       html: `
 <p>Antalya is one of Türkiye’s most active housing markets. According to TurkStat, 6,704 homes changed hands in the province in September 2026 alone, and the city ranks near the top for sales to foreigners every month (see our <a href="{{URL:blog}}antalya-konut-satis-istatistikleri/">housing sales statistics</a> for current figures). But “investing in Antalya” is not a single decision. The right area starts with a clear goal.</p>
 <h2>1. Set your goal</h2>
@@ -183,7 +183,7 @@ export const POSTS3 = [
 </div>
 <h2>2. Read the areas against your goal</h2>
 <ul class="ticks">
-<li><b>Aksu–Altıntaş:</b> close to the airport and the Lara–Kundu hotel zone, with new gated projects and tenant demand from aviation and tourism staff. <a href="{{URL:areas}}aksu-altintas/">Area guide</a></li>
+<li><b>Aksu–Altıntaş:</b> close to the airport and the Lara–Kundu hotel zone, with new gated projects and tenant demand from aviation and tourism staff. <a href="{{URL:areas}}aksu-altintas/">Area guide</a> · <a href="/en/altintas-guide/">Real estate in Altıntaş</a></li>
 <li><b>Muratpaşa (Lara, Fener, Şirinyalı):</b> established, central and liquid; valued as much for steady demand as for upside. <a href="{{URL:blog}}muratpasa-fener-sirinyali-bahcelievler-yatirim-rehberi/">Neighbourhood guide</a></li>
 <li><b>Konyaaltı:</b> a long beach, parks and family life, with newer areas towards Hurma and Liman. <a href="{{URL:areas}}konyaalti/">Area guide</a></li>
 <li><b>Döşemealtı:</b> villas and garden living, a cooler climate and the value of land. <a href="{{URL:blog}}dosemealti-villa-yasami-ve-enerji/">Villa article</a></li>

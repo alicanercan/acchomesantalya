@@ -67,7 +67,7 @@ function panelIlan(v) {
     esya: v.esya || undefined, kullanim: v.kullanim || undefined, site: v.site || undefined, aidat: v.aidat ?? undefined, kredi: v.kredi || undefined, tapu: v.tapu || undefined,
     takas: v.takas || undefined, imar: v.imar || undefined, etiketler: (v.etiketler || []).filter((k) => k !== 'antalya-disi'), ozellikler: v.ozellikler || [],
     foto: (v.foto || []).map(ilanFoto), thumbs: false, baslik: bas, aciklama: ac, meta: e.meta || (bas.tr ? `${bas.tr}. ${ilkCumle}`.slice(0, 155) : undefined),
-    teklifAl: !!e.fiyat_gizli || undefined, harita: v.yaklasik_konum || undefined, konutTipi: (v.konut_tipi || []).length ? v.konut_tipi : undefined, tarih: trTarih(v.created_at), tekYetki: !!v.yetkili, eids: v.eids || undefined, sahibinden: v.sahibinden || undefined, danisman: panelDanisman(v), _panel: true };
+    teklifAl: !!e.fiyat_gizli || undefined, harita: v.yaklasik_konum || undefined, konutTipi: (v.konut_tipi || []).length ? v.konut_tipi : undefined, tarih: trTarih(v.created_at), tekYetki: !!v.yetkili, eids: v.eids ? String(v.eids).replace(/0703112/g, '0705041') : undefined, sahibinden: v.sahibinden || undefined, danisman: panelDanisman(v), _panel: true };
 }
 try {
   const r = await fetch(`${PANEL.url}/rest/v1/site_ilanlari?select=*`, { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) });

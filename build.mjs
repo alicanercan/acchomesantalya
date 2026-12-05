@@ -403,7 +403,6 @@ ${col(s('usefulLinks', lang), [...(NEWS_LANGS.includes(lang) && NEWS.length ? [[
 <a class="frating" href="${SITE.google.mapsUrl}" target="_blank" rel="noopener">${ICON_G}<b>${fmtRating(lang)}</b>${stars}<span>${t.gReviews(SITE.google.reviews)}</span></a></div>
 </div>
 <div class="wrap flangs">${LANGS.map((l) => `<a href="${home(l)}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${ENDONYM[l]}</a>`).join('')}</div>
-<div class="wrap freg"><b>${s('licence', lang)}</b> · ${SITE.licence.join(' · ')}</div>
 <div class="wrap copy">© 2024–${new Date().getFullYear()} ${esc(SITE.brand)} · ${t.rights} · ${trustLine(lang)} · ${['tr', 'en', 'ru'].includes(lang) ? `<a href="${TOOL_PATH.hub[lang]}">${{ tr: 'Hesaplama araçları', en: 'Property calculators', ru: 'Калькуляторы' }[lang]}</a> · ` : ''} <a href="${url(lang, 'privacy')}">${nv('privacy')}</a> · <button type="button" class="cbn-re">${CB[GL(lang)].reopen}</button></div></footer>`;
 }
 

@@ -80,6 +80,7 @@ export const PAGES = {
 <h2>Hikayemiz</h2>
 <p>ACC HOMES International Real Estate, mühendislik ve çok uluslu şirketlerde kurumsal satış geçmişine sahip Broker <a href="{{URL:broker}}">Ali Caner Can</a> tarafından 2024 yılında Antalya’da kuruldu. Çıkış noktamız basitti: Emlak sektörüne kurumsal dünyanın disiplinini, veriye dayalı fiyatlamayı ve gerçek bir müşteri deneyimini getirmek.</p>
 <p>Bugün Muratpaşa Yeşilbahçe’deki 1.000 m²’lik genel merkezimiz ACC Plaza’da, yaklaşık 50 iş ortağımız ve 12 dilde hizmet veren ekibimizle konut, villa, yeni proje, ticari mülk ve yatırım danışmanlığında hizmet veriyoruz.</p>
+{{FACTS}}
 {{YERLI}}
 {{STATS}}
 <h2>Kurucumuz</h2>
@@ -111,6 +112,13 @@ export const PAGES = {
 <h2>Yetkili projelerimiz</h2>
 <p>ACC HOMES, Ekiciler Grup’un Altıntaş’taki <b>Prime Lara</b> projesinin ve Döşemealtı Altınkale’deki <b>Antalle Concept Houses</b> projesinin yetkili satış ofisidir. Proje sahiplerine satış ofisi yönetimi, satış koordinasyonu ve 360° pazarlama hizmeti veriyoruz.</p>
 <div class="ctas"><a class="btn" href="{{URL:team}}">Ekibimizle tanışın</a><a class="btn ghost" href="{{URL:services}}">Hizmetlerimiz</a></div>`,
+      faq: [
+        ['ACC HOMES nedir?', 'ACC HOMES International Real Estate, 2024’te Broker Ali Caner Can tarafından Antalya’da kurulan kurumsal bir gayrimenkul ofisidir. Genel merkezi Muratpaşa Yeşilbahçe’deki ACC Plaza’dır; konut, villa ve ticari gayrimenkulde alım, satım ve kiralama hizmeti verir.'],
+        ['ACC HOMES’un taşınmaz ticareti yetki belgesi var mı?', 'Evet. ACC HOMES, Taşınmaz Ticareti Yetki Belgesi No 0705041 ile faaliyet gösterir.'],
+        ['ACC HOMES’un ofisleri nerede?', 'Genel merkez ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa / Antalya. Ayrıca Altıntaş’ta (Kardeş Kentler Caddesi) ve Döşemealtı Altınkale’de (5203 Sk. No:10, ACC VILLAS) ofisleri vardır.'],
+        ['ACC HOMES hangi dillerde hizmet veriyor?', 'Yaklaşık 50 iş ortağından oluşan ekip 12 dilde hizmet verir; yabancı alıcılara Türkçe, İngilizce, Rusça ve diğer dillerde tapuya kadar eşlik eder.'],
+        ['ACC HOMES villa satışı yapıyor mu?', 'Evet. Villa ve müstakil eve odaklanan ACC VILLAS (accvillas.com) ACC HOMES’un iştirakidir; Döşemealtı’ndaki ofis Antalle Concept Houses’ın yetkili satış ofisidir.'],
+      ],
     },
     en: {
       title: 'About Us', desc: 'ACC HOMES International Real Estate: a corporate real estate agency at ACC Plaza, Antalya, with 50 partners and service in 12 languages.',
@@ -119,6 +127,7 @@ export const PAGES = {
 <h2>Our story</h2>
 <p>ACC HOMES International Real Estate was founded in Antalya in 2024 by broker <a href="{{URL:broker}}">Ali Caner Can</a>, an engineer with a background in corporate sales at multinational companies. The idea was simple: bring corporate discipline, data-driven pricing and a genuine client experience to real estate.</p>
 <p>Today, from ACC Plaza, our 1,000 m² headquarters in Yeşilbahçe, Muratpaşa, around 50 partners serve clients in 12 languages across residential sales and rentals, villas, new developments, commercial property and investment advisory.</p>
+{{FACTS}}
 {{YERLI}}
 {{STATS}}
 <h2>Our founder</h2>
@@ -150,6 +159,13 @@ export const PAGES = {
 <h2>Authorised projects</h2>
 <p>ACC HOMES is the authorised sales office for Ekiciler Grup’s <b>Prime Lara</b> in Altıntaş and for <b>Antalle Concept Houses</b> in Döşemealtı Altınkale, managing the sales office, sales coordination and 360° marketing.</p>
 <div class="ctas"><a class="btn" href="{{URL:team}}">Meet the team</a><a class="btn ghost" href="{{URL:services}}">Our services</a></div>`,
+      faq: [
+        ['What is ACC HOMES?', 'ACC HOMES International Real Estate is a corporate real estate agency founded in Antalya, Türkiye, in 2024 by broker Ali Caner Can. Its head office is ACC Plaza in Yeşilbahçe, Muratpaşa, and it helps clients buy, sell and rent homes, villas and commercial property.'],
+        ['Is ACC HOMES a licensed real estate agency?', 'Yes. ACC HOMES operates under Real Estate Trading Authorisation Certificate No 0705041 issued in Türkiye.'],
+        ['Where are ACC HOMES offices?', 'The head office is ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya. There are also offices in Altıntaş (Kardeş Kentler Caddesi) and in Altınkale, Döşemealtı (5203 Sk. No:10, ACC VILLAS).'],
+        ['Does ACC HOMES speak English?', 'Yes. The team of around 50 partner agents serves clients in 12 languages, including English and Russian, and supports foreign buyers through to the title deed.'],
+        ['Does ACC HOMES sell villas in Antalya?', 'Yes. ACC VILLAS (accvillas.com), part of ACC HOMES, focuses on villas and detached houses; its Döşemealtı office is the authorised sales office of Antalle Concept Houses.'],
+      ],
     },
     ru: {
       title: 'О нас', desc: 'ACC HOMES International Real Estate — корпоративное агентство недвижимости в Анталии: 50 партнёров, обслуживание на 12 языках.',
@@ -158,6 +174,7 @@ export const PAGES = {
 <h2>Наша история</h2>
 <p>ACC HOMES International Real Estate основано в Анталии в 2024 году брокером <a href="{{URL:broker}}">Али Джанером Джаном</a> — инженером с опытом корпоративных продаж в международных компаниях. Наша цель — привнести в сферу недвижимости корпоративную дисциплину, ценообразование на основе данных и настоящий клиентский сервис.</p>
 <p>Сегодня в главном офисе ACC Plaza (1 000 м², Ешильбахче, Муратпаша) около 50 партнёров обслуживают клиентов на 12 языках: продажа и аренда жилья, виллы, новые проекты, коммерческая недвижимость и инвестиционный консалтинг.</p>
+{{FACTS}}
 {{YERLI}}
 {{STATS}}
 <h2>ACC Plaza</h2>
@@ -176,6 +193,13 @@ export const PAGES = {
 <h2>Проекты</h2>
 <p>ACC HOMES — официальный офис продаж проекта <b>Prime Lara</b> (Ekiciler Grup, Алтынташ) и <b>Antalle Concept Houses</b> (Дёшемеалты, Алтынкале).</p>
 <div class="ctas"><a class="btn" href="{{URL:team}}">Наша команда</a><a class="btn ghost" href="{{URL:services}}">Услуги</a></div>`,
+      faq: [
+        ['Что такое ACC HOMES?', 'ACC HOMES International Real Estate — агентство недвижимости, основанное в Анталии (Турция) в 2024 году брокером Али Джанером Джаном. Главный офис — ACC Plaza в Ешильбахче (Муратпаша). Покупка, продажа и аренда квартир, вилл и коммерческой недвижимости.'],
+        ['Есть ли у ACC HOMES лицензия?', 'Да. ACC HOMES работает на основании разрешения на торговлю недвижимостью № 0705041.'],
+        ['Где находятся офисы ACC HOMES?', 'Главный офис: ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya. Также офисы в Алтынташе (Kardeş Kentler Caddesi) и в Алтынкале, Дёшемеалты (5203 Sk. No:10, ACC VILLAS).'],
+        ['Говорят ли в ACC HOMES по-русски?', 'Да. Команда из около 50 партнёров работает на 12 языках, включая русский и английский, и сопровождает иностранных покупателей до получения тапу.'],
+        ['Продаёт ли ACC HOMES виллы?', 'Да. ACC VILLAS (accvillas.com), входящая в ACC HOMES, специализируется на виллах; офис в Дёшемеалты — официальный офис продаж Antalle Concept Houses.'],
+      ],
     },
   },
 

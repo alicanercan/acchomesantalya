@@ -8,6 +8,7 @@ import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 import { luxCluster } from '../luxury-seo.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
+import { robotsTxt, llmsTxt } from '../ai-seo.mjs';
 // alicanercan.com — Ali Caner Can kişisel "signature" sitesi (TR / EN / RU)
 // ACC HOMES ve ACC VILLAS ile aynı altyapı: statik HTML, Turhost'a FTP ile yüklenir.
 // Çalıştır: node signature/build.mjs  →  signature/dist
@@ -716,7 +717,8 @@ fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa
 // sitemap, robots, .htaccess
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.map(([u, a]) => `<url><loc>${DOMAIN}${u}</loc><lastmod>${today}</lastmod>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${DOMAIN}${a[l]}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /wp-admin/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt(DOMAIN, ['/wp-admin/']));
+fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsTxt({ title: 'Ali Caner Can · Broker, ACC HOMES International Real Estate (Antalya)', domain: DOMAIN, urls: sitemap.map(([u]) => u), summary: ['Ali Caner Can, Antalya’da ACC HOMES International Real Estate’in kurucusu ve brokerıdır. Yıldız Teknik Üniversitesi mühendislik mezunu; çok uluslu şirketlerde kurumsal satış geçmişi var. Lüks konut ve villa, yabancıya satış, yatırım ve gayrimenkul yoluyla vatandaşlık (golden visa) konularında çalışır; İngilizce hizmet verir.', 'Ali Caner Can is the founder and broker of ACC HOMES International Real Estate in Antalya, Türkiye. An engineering graduate of Yıldız Technical University with a corporate sales background at multinational companies, he works with luxury homes and villas, foreign buyers, property investment and Turkish citizenship by investment, in English and Turkish.'] }));
 const HTTPS_ON = process.env.FORCE_HTTPS === '1';
 // eski WordPress adresleri → yeni sayfalar (eski site İngilizceydi)
 const OLD = [['about', '/en/about/'], ['services(/.*)?', '/en/advisory/'], ['projects', '/en/'], ['blog', '/en/insights/'], ['post', '/en/insights/'], ['contact', '/en/contact/'], ['the-making-of-antalyas-best-real-estate-advisor-how-ali-caner-can-is-redefining-property-investment', '/en/real-estate-agent-antalya/']];

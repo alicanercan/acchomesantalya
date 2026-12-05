@@ -152,7 +152,7 @@ export const MURATPASA_VILLA_POST = {
       ['Fiyatlar bir bakışta (ilan verileri)', tb(['Bölge', 'Veri'], [['Muratpaşa satılık villa', '33 ilan; 9,5 – 120 milyon TL, ortalama yaklaşık 24,7 milyon TL (Ekim 2026)']]) + NOTE.tr],
       ['Mahalleler', ul(['<b>Ermenek:</b> Lara’ya yakın yamaçlarda, bir kısmı deniz manzaralı villalar ve site içi tripleksler.', '<b>Haşimişcan:</b> geniş parselli müstakil evler; şehir merkezine ve havalimanına kısa mesafe.', '<b>Çevre:</b> Lara sahili, Düden Şelalesi, alışveriş merkezleri ve okullar 10–15 dakika içinde.'])],
       ['Kime uygun?', ul(['Çocuklarının okul ve aktiviteleri şehirde olan aileler', 'Havalimanına yakın yaşamak isteyen sık seyahat edenler', 'Lara’nın sosyal hayatına yakın, ama bahçeli ev isteyenler'])],
-      ['Alırken dikkat', ul(['İmar planı ve ileride yoğunlaşma ihtimali: komşu parsellerde yeni yapılaşma manzarayı etkileyebilir.', 'Eski müstakil yapılarda ruhsat, iskân ve deprem dayanımı', 'Uçuş rotalarına yakınlık ve gürültü (yerinde farklı saatlerde gözlem)', 'Site villalarında yönetim planı ve aidat'])],
+      ['Alırken dikkat', ul(['İmar planı ve ileride yoğunlaşma ihtimali: komşu parsellerde yeni yapılaşma manzarayı etkileyebilir.', 'Eski müstakil yapılarda ruhsat, iskân ve deprem dayanımı', '<b>Uçak iniş-kalkış hattı:</b> bazı mahallelerdeki alanların üzerinden havalimanının iniş ve kalkış hattı geçebilir; almadan önce bunu kontrol etmekte fayda var.', 'Site villalarında yönetim planı ve aidat'])],
       ['ACC VILLAS', '<p>Muratpaşa ilanlarımız: <a href="/muratpasa-satilik-villa/">Muratpaşa satılık villalar</a>. Bölge rehberi: <a href="/bolgeler/muratpasa/">Muratpaşa</a> ve <a href="/bolgeler/lara-kundu/">Lara–Kundu</a>.</p>' + CHECK.tr],
       ['Sıkça sorulan sorular', faq([['Muratpaşa’da villa var mı?', 'Evet. Özellikle Ermenek ve Haşimişcan mahallelerinde şehir içinde bahçeli müstakil ev ve villa seçenekleri bulunuyor.'], ['Muratpaşa’da villa fiyatları ne kadar?', 'Ekim 2026 ilan verilerine göre 33 ilanda 9,5 milyon ile 120 milyon TL arasında, ortalama yaklaşık 24,7 milyon TL.']])],
       ['Kaynaklar', src([S_MUR])],
@@ -165,7 +165,7 @@ export const MURATPASA_VILLA_POST = {
     b: [
       ['Villa life in the city', '<p>In Ermenek and Haşimişcan, north-east Muratpaşa, you can have a garden villa 10–15 minutes from Lara beach, schools and the airport.</p>'],
       ['Prices', tb(['Area', 'Data'], [['Muratpaşa villas', '33 listings; TRY 9.5m–120m, average about TRY 24.7m (Oct 2026)']]) + NOTE.en],
-      ['Before you buy', ul(['Zoning and future density nearby', 'Permits and earthquake safety of older houses', 'Flight paths and noise', 'Complex rules and fees'])],
+      ['Before you buy', ul(['Zoning and future density nearby', 'Permits and earthquake safety of older houses', 'Some neighbourhoods may lie under the airport’s landing and take-off path; worth checking before you buy', 'Complex rules and fees'])],
       ['Sources', src([S_MUR])],
     ],
     end: 'Let us show you villas in Ermenek and Haşimişcan.',
@@ -175,7 +175,7 @@ export const MURATPASA_VILLA_POST = {
     d: 'Частные дома и виллы в черте города: Эрменек и Хашимишджан, рядом с Ларой и аэропортом.',
     b: [
       ['Цены', tb(['Район', 'Данные'], [['Муратпаша, виллы', '33 объявления; 9,5–120 млн TRY, в среднем ≈24,7 млн (октябрь 2026)']]) + NOTE.ru],
-      ['Проверить', ul(['Генплан и будущая застройка', 'Разрешения и сейсмостойкость', 'Шум от самолётов'])],
+      ['Проверить', ul(['Генплан и будущая застройка', 'Разрешения и сейсмостойкость', 'Над некоторыми районами может проходить траектория взлёта и посадки — стоит проверить'])],
     ],
     end: 'Покажем виллы в Эрменеке и Хашимишджане.',
   },
@@ -191,7 +191,7 @@ export const AKSU_VILLA_POST = {
       ['Neden Aksu?', '<p>Aksu, havalimanının hemen doğusunda, Lara ve Kundu sahiline yakın, son yıllarda Antalya’nın en hızlı gelişen ilçelerinden biri. <b>Altıntaş</b> yeni sitelerle hızla büyüyen bir yaşam merkezine dönüştü; <b>Kemerağzı</b> ise Kundu sahiline yakın, daha bahçeli ve sakin bir karaktere sahip. Kasım 2026 Emlakjet verilerine göre Aksu’nun ortalama konut ilan m² fiyatı yaklaşık 75,9 bin TL ile Antalya ortalamasının üzerinde; bunun ana nedeni Altıntaş’taki yeni ve havuzlu site stoku.</p>' + NOTE.tr],
       ['Mahalleler', ul(['<b>Altıntaş:</b> yeni havuzlu siteler, villa ve dubleks projeleri; havalimanına birkaç dakika, Lara’ya kısa mesafe.', '<b>Kemerağzı:</b> Kundu sahiline yakın, bahçeli müstakil evler ve küçük villa siteleri.', '<b>Çevre:</b> Perge antik kenti, Aksu çayı ve otel bölgesi.'])],
       ['Kime uygun?', ul(['Havalimanına yakın yaşamak isteyen sık seyahat edenler ve yabancı alıcılar', 'Yeni yapı ve modern site imkânları isteyen aileler', 'Lara–Kundu sahiline kısa mesafede bahçeli ev isteyenler'])],
-      ['Alırken dikkat', ul(['<b>Uçuş rotası ve gürültü:</b> havalimanına yakın mahallelerde farklı saatlerde yerinde gözlem yapın.', '<b>Yeni projelerde iskân ve teslim:</b> kat irtifakı ve iskân durumunu kontrol edin.', '<b>Taban suyu ve zemin:</b> ova ve çay yakınındaki parsellerde zemin etüdü önemli.', '<b>Altyapı:</b> hızlı gelişen bölgede yol, okul ve sağlık hizmetlerinin durumu.'])],
+      ['Alırken dikkat', ul(['<b>Uçak iniş-kalkış hattı:</b> bazı mahallelerdeki alanların üzerinden havalimanının iniş ve kalkış hattı geçebilir; almadan önce bunu kontrol etmekte fayda var.', '<b>Yeni projelerde iskân ve teslim:</b> kat irtifakı ve iskân durumunu kontrol edin.', '<b>Taban suyu ve zemin:</b> ova ve çay yakınındaki parsellerde zemin etüdü önemli.', '<b>Altyapı:</b> hızlı gelişen bölgede yol, okul ve sağlık hizmetlerinin durumu.'])],
       ['ACC HOMES’un Altıntaş deneyimi', '<p>ACC HOMES, Altıntaş’ta yetkili satıcısı olduğu projeler ve <a href="https://altintassatilikdaire.com/" target="_blank" rel="noopener">Altıntaş satılık daire</a> sitesiyle bölgeyi yakından tanıyor. Villa ilanlarımız: <a href="/altintas-aksu-satilik-villa/">Altıntaş ve Aksu satılık villalar</a>. Bölge rehberi: <a href="/bolgeler/altintas-aksu/">Altıntaş–Aksu</a>.</p>' + CHECK.tr],
       ['Sıkça sorulan sorular', faq([['Altıntaş havalimanına ne kadar uzak?', 'Altıntaş, Antalya Havalimanı’nın hemen doğusunda; araçla birkaç dakikalık mesafede.'], ['Aksu’da villa almak mantıklı mı?', 'Havalimanına ve sahile yakınlık ile yeni yapı stoku öne çıkıyor; gürültü, iskân ve zemin kontrolleri yapılmalı. Karar kişisel ihtiyaca göre verilmeli.'], ['Aksu’da konut fiyatları ne seviyede?', 'Kasım 2026 Emlakjet ilan verilerine göre ortalama m² yaklaşık 75,9 bin TL; bu ilan fiyatı ortalamasıdır.']])],
       ['Kaynaklar', src([S_EJ])],
@@ -203,7 +203,7 @@ export const AKSU_VILLA_POST = {
     d: 'Villas in Aksu, one of Antalya’s fastest-growing districts: Altıntaş and Kemerağzı, minutes from the airport and Kundu beach.',
     b: [
       ['Why Aksu', '<p>Just east of the airport, near Lara and Kundu. Altıntaş has grown fast with new gated complexes; Kemerağzı is quieter with garden homes near Kundu beach. Average asking price per m² for homes in Aksu was about TRY 75.9k in November 2026 (Emlakjet).</p>' + NOTE.en],
-      ['Before you buy', ul(['Flight paths and noise', 'Occupancy permits in new projects', 'Groundwater and soil', 'Roads, schools and services'])],
+      ['Before you buy', ul(['Some neighbourhoods may lie under the airport’s landing and take-off path; worth checking before you buy', 'Occupancy permits in new projects', 'Groundwater and soil', 'Roads, schools and services'])],
       ['Sources', src([S_EJ])],
     ],
     end: 'Ask us about villas in Altıntaş and Kemerağzı.',
@@ -213,7 +213,7 @@ export const AKSU_VILLA_POST = {
     d: 'Виллы в Аксу — одном из самых быстрорастущих районов Анталии: Алтынташ и Кемерагзы.',
     b: [
       ['Почему Аксу', '<p>К востоку от аэропорта, рядом с Ларой и Кунду. Средняя цена объявлений за м² ≈75,9 тыс. TRY (ноябрь 2026).</p>' + NOTE.ru],
-      ['Проверить', ul(['Шум от самолётов', 'Искан в новых проектах', 'Грунт и грунтовые воды'])],
+      ['Проверить', ul(['Над некоторыми районами может проходить траектория взлёта и посадки — стоит проверить', 'Искан в новых проектах', 'Грунт и грунтовые воды'])],
     ],
     end: 'Напишите нам.',
   },

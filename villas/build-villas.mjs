@@ -255,7 +255,9 @@ const genText = (v, lang) => {
 const trSlug = (x) => String(x || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\+/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const villaSlug = (v) => trSlug([v.ilce, v.mahalle, v.tip === 'Kiralık' ? 'kiralik' : 'satilik', v.oda, hasPool(v) ? 'havuzlu' : '', v.altTip === 'Müstakil Ev' ? 'mustakil-ev' : 'villa', v.id].filter(Boolean).join(' ')).replace(/-{2,}/g, '-');
 const isVilla = (v) => ['Villa', 'Müstakil Ev'].includes(v.altTip) || v.ekstra?.tur === 'Villa';
-const VILLAS = rows.filter((v) => (v._villa || isVilla(v)) && (v.foto || []).length && v.satis_durumu !== 'Pasif')
+// Antalya dışı ilanlar (ör. İzmir Karaburun-Mordoğan) panelde kalır, ACC VILLAS'ta yayınlanmaz (Caner, 05.12.2026)
+const NOT_ANTALYA = /karaburun|mordo[gğ]an|izmir/i;
+const VILLAS = rows.filter((v) => (v._villa || isVilla(v)) && (v.foto || []).length && v.satis_durumu !== 'Pasif' && !NOT_ANTALYA.test([v.il, v.ilce, v.mahalle].join(' ')))
   .map((v) => {
     const s = SEO[v.id] || {};
     const pick = (o, lang) => (o && (o[lang] || (lang !== 'tr' && o.en) || o.tr)) || '';

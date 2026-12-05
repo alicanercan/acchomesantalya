@@ -606,3 +606,4 @@ body{overflow-x:clip}
 .tblw{overflow-x:auto;margin:16px 0}.tblw table{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}.tblw th,.tblw td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.tblw thead th{background:#f6f3f1;font-weight:800}
 .srcs{font-size:14px;word-break:break-word}
 .art .note{font-size:13px;color:var(--mut);margin-top:12px}
+.rstock{margin:18px 0}.rstock img{width:100%;max-height:460px;object-fit:cover;border-radius:18px}.rstock figcaption{font-size:13px;color:var(--mut);margin-top:6px}

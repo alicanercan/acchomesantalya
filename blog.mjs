@@ -20,6 +20,7 @@ import { POSTS21 } from './posts21.mjs';
 import { POSTS22 } from './posts22.mjs';
 import { POSTS23 } from './posts23.mjs';
 import { POSTS24 } from './posts24.mjs';
+import { POSTS25 } from './posts25.mjs';
 // ACC HOMES Blog: yatırımcı, müteahhit ve Antalya odaklı yayın.
 // Kategoriler 12 dilde; yazı içerikleri TR/EN (diğer diller EN'e düşer).
 // AYLIK GÜNCELLEME: RENT dizisine yeni ayı, SALES dizisine yeni ayı ekleyin. Sayfa başlıkları ve tablolar kendiliğinden güncellenir.
@@ -320,4 +321,4 @@ BLOG_POSTS.push(
     },
   },
 );
-BLOG_POSTS.push(...POSTS3, ...POSTS4, ...POSTS5, ...POSTS6, ...POSTS7, ...POSTS8, ...POSTS9, ...POSTS10, ...POSTS11, ...POSTS12, ...POSTS13, ...POSTS14, ...POSTS15, ...POSTS16, ...POSTS17, ...POSTS18, ...POSTS19, ...POSTS20, ...POSTS21, ...POSTS22, ...POSTS23, ...POSTS24);
+BLOG_POSTS.push(...POSTS3, ...POSTS4, ...POSTS5, ...POSTS6, ...POSTS7, ...POSTS8, ...POSTS9, ...POSTS10, ...POSTS11, ...POSTS12, ...POSTS13, ...POSTS14, ...POSTS15, ...POSTS16, ...POSTS17, ...POSTS18, ...POSTS19, ...POSTS20, ...POSTS21, ...POSTS22, ...POSTS23, ...POSTS24, ...POSTS25);

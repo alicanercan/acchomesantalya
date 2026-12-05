@@ -75,6 +75,7 @@ export const AREA_GUIDES = [
       html: `<p>Aksu, Lara’nın doğusunda yer alır ve son yıllarda Antalya’nın en hızlı gelişen bölgelerinden biri hâline gelmiştir. Özellikle Altıntaş, havuzlu site projeleri ve yeni yapı konutlarıyla yerli ve yabancı alıcıların gündemindedir.</p>
 <h2>Öne çıkan bölgeler</h2><ul class="ticks"><li><b>Altıntaş:</b> Yeni konut projelerinin merkezi. ACC HOMES’un yetkili satış ofisi olduğu Prime Lara projesinden Lara plajlarına yaklaşık 3 km, havalimanına yaklaşık 5 km mesafe vardır. Havuzlu butik site <a href="/projeler/looks-plus-altintas/">Looks Plus Altıntaş</a>’ta swim-up daireler dahil 1+1’ler 4.950.000 TL’den satışta.</li><li><b>Kundu:</b> Otel bölgesi ve sahil; denize yakın konut arayanlar için.</li></ul>
 <h2>Yaşam</h2><p>Perge Antik Kenti, sahiller ve havalimanı yakınında; yeni okul, market ve sosyal alanlar bölgeyle birlikte gelişiyor.</p>
+<h2>İmar planı</h2><p>Altıntaş, Çalkaya Bölgesi Kentsel Dönüşüm ve Gelişim Proje Alanı’nın içindedir; 1/1000 uygulama imar planı yürürlükte, 2018 parselasyonu ise 2026’da yargı kararıyla iptal edildi. Harita, kent meydanı, alan kullanımları ve emsal için <a href="/blog/altintas-imar-plani-calkaya/">Altıntaş imar planı</a> yazımıza bakın.</p>
 <h2>Kimler için</h2><p>Yeni yapı ve site içi yaşam isteyen aileler, sık seyahat edenler ve değer artışı hedefleyen yatırımcılar için.</p>`,
     },
     en: {
@@ -82,6 +83,7 @@ export const AREA_GUIDES = [
       html: `<p>Aksu lies east of Lara and has become one of Antalya’s fastest-developing areas. Altıntaş in particular attracts local and international buyers with new-build homes in complexes with pools.</p>
 <h2>Key areas</h2><ul class="ticks"><li><b>Altıntaş:</b> the hub of new residential projects. From Prime Lara, for which ACC HOMES is the authorised sales office, Lara beaches are about 3 km and the airport about 5 km away.</li><li><b>Kundu:</b> the hotel zone and coastline, for buyers who want to be close to the sea.</li></ul>
 <h2>Lifestyle</h2><p>Close to the ancient city of Perge, the beaches and the airport, with new schools, shops and amenities developing alongside the area.</p>
+<h2>Zoning plan</h2><p>Altıntaş lies within the Çalkaya Urban Transformation and Development Area; its 1/1000 zoning plan is in force, while the 2018 parcellation was annulled by a court in 2026. See our <a href="/en/blog/altintas-imar-plani-calkaya/">Altıntaş zoning plan</a> article for the map and land uses.</p>
 <h2>Who it suits</h2><p>Families who want a new build in a complex, frequent travellers and investors looking for capital growth.</p>
 <p>For prices, rental demand and a buyer’s checklist, see our full guide to <a href="/en/altintas-guide/">real estate in Altıntaş</a>. For a wider view, read our <a href="/en/blog/antalyada-gayrimenkul-yatirimi-bolgeler-ve-stratejiler/">Antalya property investment guide</a>.</p>`,
     },

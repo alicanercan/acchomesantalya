@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enSpan } from '../en-span.mjs';
 import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
+import { IMAR } from './imar.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
 import { LAND2, LP, LSEG as LPSEG, EXT, INTENT2 } from './lead-pages.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
@@ -52,6 +53,7 @@ const SEG = {
   rent: { tr: 'kiralik-daireler', en: 'apartments-for-rent', ru: 'arenda-kvartir' },
   projects: { tr: 'projeler', en: 'projects', ru: 'proekty' },
   guide: { tr: 'bolge-rehberi', en: 'area-guide', ru: 'gid-po-rajonu' },
+  imar: IMAR.seg,
   ermenek: { tr: 'ermenek-satilik-daire', en: 'ermenek-apartments', ru: 'kvartiry-ermenek' },
   kemeragzi: { tr: 'kemeragzi-satilik-daire', en: 'kemeragzi-apartments', ru: 'kvartiry-kemeragzy' },
   news: { tr: 'bolge-haberleri', en: 'area-news', ru: 'novosti-rajona' },
@@ -336,7 +338,7 @@ const projBlock = (lang, full) => { const t = T[lang]; return `<section class="s
 const faqBlock = (lang) => `<section class="sec"><div class="wrap narrow"><h2>${T[lang].faqT}</h2>${T[lang].faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 const faqLd = (lang) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: T[lang].faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const ORG = (lang) => ({ '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': `${DOMAIN}/#org`, name: 'ACC HOMES Altıntaş', alternateName: 'ACC HOMES International Real Estate', url: DOMAIN + url(lang, 'home'), logo: `${MAIN}/img/logo/acc-homes-logo.png`, image: `${MAIN}/img/primelara/hero.webp`, telephone: PHONE.raw, areaServed: [{ '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' }, { '@type': 'City', name: 'Antalya' }], parentOrganization: { '@type': 'Organization', name: 'ACC HOMES International Real Estate', url: MAIN }, sameAs: [IG, MAIN, G.url], aggregateRating: { '@type': 'AggregateRating', ratingValue: G.rating, reviewCount: G.count } });
-const crumbs = (lang, key) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: T[lang].brand, item: DOMAIN + url(lang, 'home') }, ...(key === 'home' ? [] : [{ '@type': 'ListItem', position: 2, name: T[lang].nav[key] || LAND.find((L) => L.k === key)?.h[lang] || key, item: DOMAIN + url(lang, key) }])] });
+const crumbs = (lang, key) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: T[lang].brand, item: DOMAIN + url(lang, 'home') }, ...(key === 'home' ? [] : [{ '@type': 'ListItem', position: 2, name: T[lang].nav[key] || LAND.find((L) => L.k === key)?.h[lang] || (key === 'imar' ? IMAR[lang].h : key), item: DOMAIN + url(lang, key) }])] });
 const itemList = (list, lang) => ({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.slice(0, 30).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: (l.url[lang].startsWith('/') ? DOMAIN : '') + l.url[lang], name: l.baslik[lang] })) });
 
 function head({ lang, title, desc, canon, alt, ld, img, kw }) {
@@ -428,8 +430,12 @@ ${reviews(lang)}` });
 
   const G2 = GUIDE[lang];
   page({ lang, key: 'guide', title: G2.title, desc: G2.desc, ld: [crumbs(lang, 'guide'), { '@context': 'https://schema.org', '@type': 'Article', headline: G2.h, description: G2.desc, inLanguage: lang, author: { '@type': 'Person', name: 'Ali Caner Can', url: 'https://alicanercan.com/' }, publisher: { '@id': `${DOMAIN}/#org` }, about: { '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' }, dateModified: new Date().toISOString().slice(0, 10) }], body: `${phero(t.nav.guide, G2.h, G2.lead)}
-<section class="sec tight"><div class="wrap glay"><article class="prose">${G2.secs.map(([h, x]) => `<h2>${h}</h2>${x.replace(/\{\{NEWS\}\}/g, url(lang, 'news'))}`).join('')}<p class="sig">${lang === 'tr' ? 'Ali Caner Can ve ACC HOMES Altıntaş ekibinin saha deneyimleriyle hazırlanmıştır.' : lang === 'ru' ? 'Подготовлено Али Джанер Джаном и командой ACC HOMES Altıntaş.' : 'Written by Ali Caner Can and the ACC HOMES Altıntaş team from first-hand experience.'}</p></article>
+<section class="sec tight"><div class="wrap glay"><article class="prose">${G2.secs.map(([h, x]) => `<h2>${h}</h2>${x.replace(/\{\{NEWS\}\}/g, url(lang, 'news')).replace(/\{\{IMAR\}\}/g, url(lang, 'imar'))}`).join('')}<p class="sig">${lang === 'tr' ? 'Ali Caner Can ve ACC HOMES Altıntaş ekibinin saha deneyimleriyle hazırlanmıştır.' : lang === 'ru' ? 'Подготовлено Али Джанер Джаном и командой ACC HOMES Altıntaş.' : 'Written by Ali Caner Can and the ACC HOMES Altıntaş team from first-hand experience.'}</p></article>
 <aside class="gside"><b>${t.nav.sale}</b><a href="${url(lang, 'sale')}">${t.saleT} (${SALE.length})</a><a href="${url(lang, 'rent')}">${t.rentT} (${RENT.length})</a><b>${t.newsT}</b>${NEWS.slice(0, 3).map((x) => `<a href="${newsUrl(lang, x)}">${esc(x[lang].t)}</a>`).join('')}<b>${t.nav.sell}</b><a href="${url(lang, 'sell')}">${t.freeExp}</a></aside></div></section>${landBand(lang)}` });
+  { const I = IMAR[lang]; const fill = (x) => x.replace(/\{\{NEWS\}\}/g, url(lang, 'news')).replace(/\{\{PROJ\}\}/g, url(lang, 'projects'));
+    page({ lang, key: 'imar', title: I.title, desc: I.desc, ld: [crumbs(lang, 'imar'), { '@context': 'https://schema.org', '@type': 'Article', headline: I.h, description: I.desc, inLanguage: lang, image: 'https://acchomesantalya.com/img/altintas-imar/altintas-imar-plani-calkaya.webp', author: { '@type': 'Person', name: 'Ali Caner Can', url: 'https://alicanercan.com/' }, publisher: { '@id': `${DOMAIN}/#org` }, about: [{ '@type': 'Place', name: 'Altıntaş, Aksu, Antalya' }, { '@type': 'Place', name: 'Çalkaya, Aksu, Antalya' }], datePublished: '2026-12-05', dateModified: new Date().toISOString().slice(0, 10) }, faqLdOf(I.faq)], body: `${phero(lang === 'tr' ? 'İmar ve tapu' : lang === 'ru' ? 'Зонирование и тапу' : 'Zoning and title deeds', I.h, I.lead)}
+<section class="sec tight"><div class="wrap glay"><article class="prose">${fill(I.html)}<h2>${t.srcT}</h2><ul class="srcs">${IMAR.src.map(([a, u]) => `<li><a href="${u}" target="_blank" rel="noopener nofollow">${esc(a)}</a></li>`).join('')}</ul><div class="ctas"><a class="btn" href="${url(lang, 'contact')}">${t.nav.contact} →</a><a class="btn ghost" href="${url(lang, 'sale')}">${t.saleT} (${SALE.length})</a></div></article>
+<aside class="gside"><b>${t.nav.guide}</b><a href="${url(lang, 'guide')}">${GUIDE[lang].h}</a><b>${t.newsT}</b>${NEWS.slice(0, 3).map((x) => `<a href="${newsUrl(lang, x)}">${esc(x[lang].t)}</a>`).join('')}<b>${t.nav.sell}</b><a href="${url(lang, 'sell')}">${t.freeExp}</a></aside></div></section>${faqHtml(t.faqT, I.faq)}${sellBand(lang)}` }); }
   page({ lang, key: 'news', title: t.newsTitle, desc: t.newsDesc, ld: [crumbs(lang, 'news')], body: `${phero(t.by, t.newsT, t.newsL)}<section class="sec tight"><div class="wrap">${newsCards(lang, 50)}</div></section>` });
   for (const n of NEWS) {
     const c = n[lang]; const canon = newsUrl(lang, n); const alt = Object.fromEntries(LANGS.map((l) => [l, newsUrl(l, n)])); const src = n.tr.src || [];

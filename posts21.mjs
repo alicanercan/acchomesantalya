@@ -21,7 +21,7 @@ const TBL = {
 
 export const POSTS21 = [
   {
-    slug: 'aralik-2026-kira-artis-orani-antalya', cat: 'veri', date: '2026-12-03', icon: '🏠',
+    slug: 'aralik-2026-kira-artis-orani-antalya', cat: 'kiralama', date: '2026-12-03', icon: '🏠',
     tr: {
       title: 'Aralık 2026 Kira Artış Oranı %31,13: Antalya’da Ev Sahibi ve Kiracı Ne Yapmalı',
       seo: 'Aralık 2026 Kira Artış Oranı %31,13: Antalya Kira Zammı',

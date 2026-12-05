@@ -45,11 +45,25 @@ export const BLOG = {
     muteahhit: { icon: '🏗️', name: L12('Müteahhitler ve Projeler', 'Developers & Projects', 'Bauträger & Projekte', 'Застройщики и проекты', 'سازندگان و پروژه‌ها', 'Deweloperzy i projekty', 'Promoteurs et projets', 'Promotores y proyectos', 'Ontwikkelaars & projecten', 'Byggherrar & projekt', 'المطورون والمشاريع', '开发商与项目') },
     donusum: { icon: '🏗️', name: L12('Kentsel Dönüşüm', 'Urban Renewal', 'Stadterneuerung', 'Реновация и снос', 'نوسازی شهری', 'Rewitalizacja miejska', 'Rénovation urbaine', 'Renovación urbana', 'Stadsvernieuwing', 'Stadsförnyelse', 'التحول الحضري', '城市更新') },
     rehber: { icon: '🧭', name: L12('Alıcı ve Satıcı Rehberi', 'Buyer & Seller Guides', 'Ratgeber für Käufer & Verkäufer', 'Гид для покупателей и продавцов', 'راهنمای خریدار و فروشنده', 'Poradnik kupującego i sprzedającego', 'Guides acheteur et vendeur', 'Guías para compradores y vendedores', 'Gidsen voor kopers en verkopers', 'Guider för köpare och säljare', 'أدلة المشترين والبائعين', '买卖指南') },
+    hukuk: { icon: '⚖️', name: L12('Tapu ve Hukuk', 'Title Deeds & Law', 'Grundbuch & Recht', 'Тапу и право', 'سند و حقوق', 'Księgi wieczyste i prawo', 'Titres de propriété et droit', 'Escrituras y derecho', 'Eigendomsakte & recht', 'Lagfart & juridik', 'سندات الملكية والقانون', '地契与法律') },
+    vergi: { icon: '🧾', name: L12('Vergi ve Masraflar', 'Taxes & Costs', 'Steuern & Kosten', 'Налоги и расходы', 'مالیات و هزینه‌ها', 'Podatki i koszty', 'Impôts et frais', 'Impuestos y gastos', 'Belastingen & kosten', 'Skatter & kostnader', 'الضرائب والتكاليف', '税费与成本') },
+    kiralama: { icon: '🔑', name: L12('Kiralama ve Ev Sahipliği', 'Renting & Landlords', 'Vermietung', 'Аренда и арендодатели', 'اجاره و موجران', 'Najem i wynajmujący', 'Location et propriétaires', 'Alquiler y propietarios', 'Verhuur & verhuurders', 'Uthyrning & hyresvärdar', 'الإيجار والملاك', '租赁与房东') },
   },
+  // kategori sayfası adresleri (tr / diğer diller)
+  catSlug: { veri: ['piyasa-ve-veri', 'market-data'], yatirim: ['yatirim', 'investment'], vatandaslik: ['vatandaslik-ve-ikamet', 'citizenship-residency'], bolge: ['bolgeler', 'areas'], muteahhit: ['muteahhitler-ve-projeler', 'developers-projects'], donusum: ['kentsel-donusum', 'urban-renewal'], rehber: ['alici-ve-satici-rehberi', 'buyer-seller-guides'], hukuk: ['tapu-ve-hukuk', 'title-deeds-law'], vergi: ['vergi-ve-masraflar', 'taxes-costs'], kiralama: ['kiralama', 'renting'] },
+  // "Nereden başlamalı?" okuma rehberi: her yolculuk hangi kategorilerden beslenir
+  paths: [
+    { icon: '🏠', cats: ['rehber', 'hukuk', 'vergi'], t: L12('Ev alacağım', 'I’m buying', 'Ich kaufe', 'Покупаю', 'خرید می‌کنم', 'Kupuję', 'J’achète', 'Compro', 'Ik koop', 'Jag köper', 'أشتري', '我要买房') },
+    { icon: '🏷️', cats: ['rehber', 'vergi', 'veri'], t: L12('Evimi satacağım', 'I’m selling', 'Ich verkaufe', 'Продаю', 'می‌فروشم', 'Sprzedaję', 'Je vends', 'Vendo', 'Ik verkoop', 'Jag säljer', 'أبيع', '我要卖房') },
+    { icon: '🔑', cats: ['kiralama', 'vergi'], t: L12('Kiraya vereceğim', 'I’m letting', 'Ich vermiete', 'Сдаю в аренду', 'اجاره می‌دهم', 'Wynajmuję', 'Je loue', 'Alquilo', 'Ik verhuur', 'Jag hyr ut', 'أؤجر', '我要出租') },
+    { icon: '🌍', cats: ['vatandaslik', 'hukuk', 'bolge'], t: L12('Yabancı alıcıyım', 'I’m a foreign buyer', 'Ausländischer Käufer', 'Я иностранец', 'خریدار خارجی هستم', 'Kupujący z zagranicy', 'Acheteur étranger', 'Comprador extranjero', 'Buitenlandse koper', 'Utländsk köpare', 'مشترٍ أجنبي', '外国买家') },
+  ],
   ui: {
     all: L12('Tümü', 'All', 'Alle', 'Все', 'همه', 'Wszystkie', 'Tous', 'Todos', 'Alle', 'Alla', 'الكل', '全部'),
     updated: L12('Güncellendi', 'Updated', 'Aktualisiert', 'Обновлено', 'به‌روزرسانی', 'Zaktualizowano', 'Mis à jour', 'Actualizado', 'Bijgewerkt', 'Uppdaterad', 'تم التحديث', '更新于'),
     live: L12('Her ay güncellenir', 'Updated monthly', 'Monatlich aktualisiert', 'Обновляется ежемесячно', 'ماهانه به‌روز می‌شود', 'Aktualizowane co miesiąc', 'Mis à jour chaque mois', 'Se actualiza cada mes', 'Maandelijks bijgewerkt', 'Uppdateras varje månad', 'يُحدَّث شهريًا', '每月更新'),
+    start: L12('Nereden başlamalı?', 'Where to start', 'Wo anfangen?', 'С чего начать', 'از کجا شروع کنیم؟', 'Od czego zacząć', 'Par où commencer', 'Por dónde empezar', 'Waar te beginnen', 'Var börjar man', 'من أين تبدأ', '从哪里开始'),
+    allIn: L12('Tüm yazılar', 'All articles', 'Alle Artikel', 'Все статьи', 'همه مقالات', 'Wszystkie artykuły', 'Tous les articles', 'Todos los artículos', 'Alle artikelen', 'Alla artiklar', 'كل المقالات', '全部文章'),
     sources: L12('Kaynaklar', 'Sources', 'Quellen', 'Источники', 'منابع', 'Źródła', 'Sources', 'Fuentes', 'Bronnen', 'Källor', 'المصادر', '来源'),
   },
   // Mevcut yazıların kategorileri
@@ -164,7 +178,7 @@ ${T.inv}
 const lastRent = RENT[RENT.length - 1]; const lastSale = SALES[SALES.length - 1];
 export const BLOG_POSTS = [
   {
-    slug: 'kira-artis-orani', cat: 'veri', live: true, stat: { tr: pct(lastRent[1], 'tr'), en: pct(lastRent[1], 'en'), lab: { tr: `${monthName(lastRent[0], 'tr')} kira artış oranı`, en: `Rent cap, ${monthName(lastRent[0], 'en')}` } }, date: '2026-01-05', updated: '2026-11-03', icon: '🏷️',
+    slug: 'kira-artis-orani', cat: 'kiralama', live: true, stat: { tr: pct(lastRent[1], 'tr'), en: pct(lastRent[1], 'en'), lab: { tr: `${monthName(lastRent[0], 'tr')} kira artış oranı`, en: `Rent cap, ${monthName(lastRent[0], 'en')}` } }, date: '2026-01-05', updated: '2026-11-03', icon: '🏷️',
     tr: { title: `Kira Artış Oranı 2026 Ay Ay: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, desc: `2026 kira artış oranları: ${RENT.slice(-12).filter(([m]) => m.startsWith('2026')).reverse().slice(0, 6).map(([m, v]) => `${monthName(m, 'tr').replace(/ \d{4}$/, '')} ${pct(v, 'tr')}`).join(', ')}… Tüm aylar ve kira artışı hesaplama.`, html: rentHtml('tr') },
     en: { title: `Türkiye Rent Increase Cap ${monthName(lastRent[0], 'en')}: ${pct(lastRent[1], 'en')}`, desc: `The rent increase cap for ${monthName(lastRent[0], 'en')} is ${pct(lastRent[1], 'en')}. Monthly table, calculator and what landlords and tenants need to know.`, html: rentHtml('en') },
   },

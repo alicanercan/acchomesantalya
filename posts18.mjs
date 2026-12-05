@@ -17,7 +17,7 @@ const SRC = `<ol class="nsources">
 
 export const POSTS18 = [
   {
-    slug: 'tapuda-guvenli-odeme-sistemi-2026', cat: 'rehber', date: '2026-11-30', icon: '🔐',
+    slug: 'tapuda-guvenli-odeme-sistemi-2026', cat: 'hukuk', date: '2026-11-30', icon: '🔐',
     tr: {
       title: 'Tapuda Güvenli Ödeme Sistemi 2026: Nasıl İşliyor, Zorunlu mu, Hangi Bankalar Var?',
       seo: 'Tapuda Güvenli Ödeme Sistemi: Nasıl İşler, Zorunlu mu?',

@@ -8,7 +8,7 @@ const WA = (t) => `<a href="{{WA}}" target="_blank" rel="noopener">${t}</a>`;
 
 export const POSTS12 = [
   {
-    slug: 'antalya-evimi-kiraya-vermek-istiyorum', cat: 'rehber', date: '2026-11-25', icon: '🔑',
+    slug: 'antalya-evimi-kiraya-vermek-istiyorum', cat: 'kiralama', date: '2026-11-25', icon: '🔑',
     tr: {
       title: 'Antalya’da Evinizi Kiraya Vermek İstiyorsanız: Ev Sahibi Rehberi',
       seo: 'Antalya’da Evimi Kiraya Vermek İstiyorum: Ev Sahibi Rehberi',

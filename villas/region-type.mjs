@@ -99,7 +99,7 @@ const U = {
 // Türkçe bulunma eki: Kemer’de, Belek’te, Döşemealtı’nda değil — Döşemealtı’nda için n'li hal yok; ad + ’da/’de/’ta/’te
 const lo = (n) => { const w = n.split(/\s+/).pop(); const v = (w.toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['a']).pop(); const front = 'eiöü'.includes(v); const hard = /[pçtkfhsş]$/i.test(w); return `${n}’${hard ? 't' : 'd'}${front ? 'e' : 'a'}`; };
 export function rtPages(ctx) {
-  const { LANGS, REG, VILLAS, url, write, layout, card, filters, listHead, priceH, ptry, beds, hasPool, REG_LIFE, REG_EXTRA, REG_FAQ, sitemap, DOMAIN, BASE, PHONE, esc } = ctx;
+  const { LANGS, REG, VILLAS, url, write, layout, card, filters, listHead, priceH, ptry, beds, hasPool, REG_LIFE, REG_EXTRA, REG_FAQ, sitemap, DOMAIN, BASE, PHONE, esc, revBlock } = ctx;
   const nf = new Intl.NumberFormat('tr-TR');
   const made = {}; // made[type][regKey] = count
   for (const type of ['sale', 'rent']) {
@@ -150,6 +150,7 @@ ${type === 'sale' ? `<section class="wrap sec"><h2>${u.factorsH}</h2><div class=
 <section class="wrap sec"><h2>${u.buyH(n)}</h2><ul class="ticks">${u.buy.map((x) => `<li>${x}</li>`).join('')}</ul><h3>${u.forH}</h3><p>${u.forP} <a href="${url(lang, 'gv')}">${u.forL} →</a></p></section>`
   : `<section class="wrap sec"><h2>${u.rentH(n)}</h2><ul class="ticks">${u.rentL.map((x) => `<li>${x}</li>`).join('')}</ul></section>`}
 <section class="wrap sec"><h2>${u.procH}</h2><div class="rhow">${u.proc[type].map((h, i) => `<div><b>0${i + 1}</b><h3>${h}</h3></div>`).join('')}</div></section>
+${revBlock ? revBlock(lang, 3) : ''}
 <section class="wrap sec faq"><h2>${u.faqH}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><h2>${u.relH}</h2><p class="mh">${otherOk ? `<a href="${RT_PATH[type === 'sale' ? 'rent' : 'sale'][lang](r.k)}">${u.other[type](n)}</a>` : ''}<a href="${url(lang, 'regions', r.k)}">${u.guide(n)}</a>${near.map((x) => `<a href="${RT_PATH[type][lang](x.k)}">${u.near[type](x.n[lang])}</a>`).join('')}<a href="${url(lang, type === 'sale' ? 'list' : 'rent')}">${type === 'sale' ? (lang === 'tr' ? 'Tüm satılık villalar' : lang === 'ru' ? 'Все виллы на продажу' : 'All villas for sale') : (lang === 'tr' ? 'Tüm kiralık villalar' : lang === 'ru' ? 'Все виллы в аренду' : 'All villas for rent')}</a></p></section>
 <section class="wrap sec"><div class="rcta"><div><h2>${u.ctaH[type]}</h2><p>${u.ctaP[type]}</p></div><p class="acts"><a class="btn" href="https://wa.me/${PHONE.wa}">${u.ctaB[type][0]}</a><a class="btn ghost" href="${type === 'sale' ? url(lang, 'value') : url(lang, 'letout')}">${u.ctaB[type][1]}</a></p></div></section>`;

@@ -73,7 +73,7 @@ export const AREA_GUIDES = [
     tr: {
       title: 'Aksu ve Altıntaş Bölge Rehberi', short: 'Lara’nın doğusunda, havalimanına yakın ve en hızlı gelişen bölge: Altıntaş ve Kundu.',
       html: `<p>Aksu, Lara’nın doğusunda yer alır ve son yıllarda Antalya’nın en hızlı gelişen bölgelerinden biri hâline gelmiştir. Özellikle Altıntaş, havuzlu site projeleri ve yeni yapı konutlarıyla yerli ve yabancı alıcıların gündemindedir.</p>
-<h2>Öne çıkan bölgeler</h2><ul class="ticks"><li><b>Altıntaş:</b> Yeni konut projelerinin merkezi. ACC HOMES’un yetkili satış ofisi olduğu Prime Lara projesinden Lara plajlarına yaklaşık 3 km, havalimanına yaklaşık 5 km mesafe vardır.</li><li><b>Kundu:</b> Otel bölgesi ve sahil; denize yakın konut arayanlar için.</li></ul>
+<h2>Öne çıkan bölgeler</h2><ul class="ticks"><li><b>Altıntaş:</b> Yeni konut projelerinin merkezi. ACC HOMES’un yetkili satış ofisi olduğu Prime Lara projesinden Lara plajlarına yaklaşık 3 km, havalimanına yaklaşık 5 km mesafe vardır. Havuzlu butik site <a href="/projeler/looks-plus-altintas/">Looks Plus Altıntaş</a>’ta swim-up daireler dahil 1+1’ler 4.950.000 TL’den satışta.</li><li><b>Kundu:</b> Otel bölgesi ve sahil; denize yakın konut arayanlar için.</li></ul>
 <h2>Yaşam</h2><p>Perge Antik Kenti, sahiller ve havalimanı yakınında; yeni okul, market ve sosyal alanlar bölgeyle birlikte gelişiyor.</p>
 <h2>Kimler için</h2><p>Yeni yapı ve site içi yaşam isteyen aileler, sık seyahat edenler ve değer artışı hedefleyen yatırımcılar için.</p>`,
     },

@@ -223,7 +223,7 @@ export const LP = {
       faq: [
         ['Altıntaş’ta taksitli daire var mı?', 'Evet, birçok projede inşaat süresince peşinat ve taksitle ödeme imkânı var. Koşullar projeye ve satış dönemine göre değiştiği için güncel planı yazılı iletiyoruz.'],
         ['Topraktan almak riskli mi?', 'Fiyat avantajının karşılığında teslim, ruhsat ve firma riski taşır. Ruhsat, sözleşme ve müteahhit geçmişini birlikte kontrol ediyoruz.'],
-        ['Hangi projelerde yetkilisiniz?', 'Prime Lara ve Falez Manzara başta olmak üzere bölgedeki yetkili projelerimizi aşağıda görebilirsiniz.'],
+        ['Hangi projelerde yetkilisiniz?', 'Prime Lara, Falez Manzara ve Looks Plus başta olmak üzere bölgedeki yetkili projelerimizi aşağıda görebilirsiniz.'],
         ['Projeden aldığım daireyi teslimden önce satabilir miyim?', 'Sözleşmeye bağlı. Devir koşullarını ve masraflarını sözleşme aşamasında netleştirmenizi öneriyoruz.'],
       ] },
     en: { title: 'Off-Plan and Payment-Plan Apartments in Altıntaş, 2026 | ACC HOMES', desc: 'Off-plan, launch-price and payment-plan apartments in Altıntaş: authorised projects, payment plans, permit and delivery risk, what to check in the contract. Current plans in writing.',

@@ -10,7 +10,7 @@ export const PROJELER = [
   ['Beyoğlu Residence', 'İsmail Beyoğlu İnşaat'], ['Diamond City Suite', ''], ['Rüzgar Luxury serisi', 'Erta Yapı'], ['May Vision', 'May İnşaat'],
   ['Make', 'Mansion İnşaat'], ['DC Global projeleri', 'Mehmet Dicle'], ['Hill Garden', ''], ['Antoryum Residence', ''], ['Nova Port Residence', ''],
   ['Giza One', ''], ['Fly Port', ''], ['Larissa', ''], ['Casabella', ''], ['Naos', ''], ['Lotus', 'Lest Yapı'], ['Case Atamari', 'Develi İnşaat'],
-  ['My Garden', ''], ['The Viola', ''], ['Prelude', ''], ['TK 77', ''], ['Looks Plus', ''], ['Cadmus', ''], ['Agata Konakları', ''], ['Alaylı Sitesi', ''],
+  ['My Garden', ''], ['The Viola', ''], ['Prelude', ''], ['TK 77', ''], ['Looks Plus', 'Looks', 1], ['Cadmus', ''], ['Agata Konakları', ''], ['Alaylı Sitesi', ''],
   ['Demet Villas', ''], ['Butterfly', ''], ['Babylon', ''], ['Beyond All', ''], ['Coolest', ''], ['Ertan İşcan Villaları', 'Ertan İşcan'],
   ['Radisson Blu Hotel projesi', 'MK İnşaat'], ['Tema Roof projeleri', 'Tema'],
 ];

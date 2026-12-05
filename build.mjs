@@ -1,4 +1,5 @@
 import { COST } from './costs.mjs';
+import { villaHub } from './villa-hub.mjs';
 import { hitScript } from './hit-counter.mjs';
 import { toolPages, TOOL_PATH } from './tools.mjs';
 import { trustLine } from './trust.mjs';
@@ -1269,13 +1270,16 @@ function listPage(lang, ctx) {
   if (et) crumbs.push(kat ? `<a href="${catUrl(lang, et)}">${lab(et, lang)}</a>` : `<span>${lab(et, lang)}</span>`);
   if (et && kat) crumbs.push(alt ? `<a href="${catUrl(lang, et, kat)}">${lab(KATEGORILER[kat], lang)}</a>` : `<span>${lab(KATEGORILER[kat], lang)}</span>`);
   if (alt) crumbs.push(`<span>${esc(altLab(alt, lang))}</span>`);
+  const VH = et && et.k === 'konut' && kat === 'satilik' && alt === 'Villa' && ['tr', 'en'].includes(lang) ? villaHub(lang, { LISTINGS, tools: TOOL_PATH.hub[lang] }) : null;
   const body = `<section class="wrap sec lpage" data-ctx-et="${et ? et.k : ''}" data-ctx-kat="${kat || ''}" data-ctx-alt="${esc(alt || '')}"><nav class="crumbs">${crumbs.join(' / ')}</nav>
 <div class="lhead"><h1>${esc(h1)}</h1><span class="rcount" data-rcount>${x.results(list.length)}</span></div>${catNav(lang, ctx)}
 <div class="ltoolbar"><button type="button" class="btn ghost fopen" data-fopen>☰ ${x.filters}</button><label>${x.sort}<select name="sort" form="xf" data-sort><option value="new">${x.newest}</option><option value="asc">${x.priceAsc}</option><option value="desc">${x.priceDesc}</option><option value="m2">${x.m2Asc}</option></select></label></div>
-<div class="lsplit">${filterPanel(lang, ctx)}<div class="lres">${grid(list, lang)}<p class="none" data-none hidden>${x.none} <a href="${waLink(t.waGeneral)}" target="_blank" rel="noopener">WhatsApp →</a></p></div></div>${joinBlock(lang)}</section>`;
+<div class="lsplit">${filterPanel(lang, ctx)}<div class="lres">${grid(list, lang)}<p class="none" data-none hidden>${x.none} <a href="${waLink(t.waGeneral)}" target="_blank" rel="noopener">WhatsApp →</a></p></div></div>${VH ? VH.html : ''}${joinBlock(lang)}</section>`;
   const desc = GL(lang) === 'tr' ? `${h1}: ACC HOMES portföyünde fotoğraflı ve detaylı filtreli ilanlar. Fiyat, m², oda, bina yaşı ve konuma göre arayın; profesyonelimize hemen ulaşın.` : `${h1}: listings from ACC HOMES with photos and detailed filters by price, m², rooms, building age and location. Contact our consultants directly.`;
   const alternates = et ? { tr: catUrl('tr', et, kat, alt), en: catUrl('en', et, kat, alt) } : alts('list');
-  write(path.join(canon.split('?')[0], 'index.html'), layout({ lang, title: `${h1} | ACC HOMES`, desc: desc.slice(0, 158), canonical: canon, alternates, body, noindex: !list.length }));
+  const VT = VH ? (lang === 'tr' ? 'Antalya Satılık Villa İlanları, Fiyatlar ve Alım Süreci' : 'Villas for Sale in Antalya: Listings, Prices and Buying Process') : null;
+  const VD = VH ? (lang === 'tr' ? 'Antalya satılık villa ilanları: ACC HOMES portföyündeki havuzlu ve müstakil villalar, ilçe bazında fiyat aralıkları, tapu masrafı, kredi ve villa alım süreci.' : 'Villas for sale in Antalya from the ACC HOMES portfolio, asking prices by district, purchase costs, mortgages and the buying process.') : null;
+  write(path.join(canon.split('?')[0], 'index.html'), layout({ lang, title: `${VT || h1} | ACC HOMES`, desc: (VD || desc).slice(0, 158), canonical: canon, alternates, body, schema: VH ? [VH.ld] : [], noindex: !list.length && !VH }));
   return { url: canon, n: list.length };
 }
 function pageList(lang) {

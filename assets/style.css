@@ -485,3 +485,10 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 @media(max-width:900px){.bpaths{grid-template-columns:1fr 1fr}}@media(max-width:560px){.bpaths{grid-template-columns:1fr}}
 .bc-hukuk{background:linear-gradient(135deg,#f1f0f6,#dcd9ea)}.bc-vergi{background:linear-gradient(135deg,#f7f3e8,#ece2c6)}.bc-kiralama{background:linear-gradient(135deg,#edf6f6,#d2e9e8)}.bc-rehber{background:linear-gradient(135deg,#f5f1ee,#e6ddd6)}
 .tblw th,.tblw td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+/* Villa hedef sayfası ek içeriği (05.12.2026) */
+.vhub{margin-top:48px;max-width:960px}.vhub h2{margin-bottom:12px}.vhub h3{margin:28px 0 10px}.vhub p{line-height:1.65}
+.vhub .upd{color:#777;margin:-4px 0 0}.vhub table{width:100%;border-collapse:collapse;font-size:.95rem}.vhub th,.vhub td{padding:9px 10px;border-bottom:1px solid #e6e2dc;text-align:left;vertical-align:top}.vhub th{background:#f6f3ee;font-weight:600}
+.vsteps{padding-left:20px}.vsteps li{margin:8px 0;line-height:1.6}
+.vav{display:flex;gap:18px;align-items:center;justify-content:space-between;background:#f6f3ee;border-radius:14px;padding:18px 22px;margin:28px 0}.vav p{margin:4px 0 0}
+.vhub .faq details{border-bottom:1px solid #e6e2dc;padding:12px 0}.vhub .faq summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.vav{flex-direction:column;align-items:flex-start}}

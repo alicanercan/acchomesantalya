@@ -607,3 +607,5 @@ body{overflow-x:clip}
 .srcs{font-size:14px;word-break:break-word}
 .art .note{font-size:13px;color:var(--mut);margin-top:12px}
 .rstock{margin:18px 0}.rstock img{width:100%;max-height:460px;object-fit:cover;border-radius:18px}.rstock figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+/* İlçe tablosu (05.12.2026) */
+.hub .htbl{width:100%;border-collapse:collapse;font-size:.95rem}.hub .htbl th,.hub .htbl td{padding:9px 10px;border-bottom:1px solid #e6e2dc;text-align:left;vertical-align:top}.hub .htbl th{font-weight:600}.hub p{line-height:1.65;max-width:860px}.rmkt{margin-top:10px}

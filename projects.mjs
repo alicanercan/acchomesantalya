@@ -425,8 +425,8 @@ export const PROJECTS = [
     features: [['🏊', 'Açık yüzme havuzu'], ['👶', 'Çocuk havuzu'], ['🚘', 'İki katlı kapalı otopark'], ['💪', 'Fitness salonu'], ['🧖', 'Sauna ve buhar odası'], ['🎮', 'Oyun odası'], ['🛡️', '7/24 güvenlik ve konsiyerj'], ['⚡', 'Jeneratör'], ['❄️', 'Her odada Daikin klima'], ['♨️', 'Yerden ısıtma'], ['🍳', 'Teka ankastre set'], ['🪟', 'Elektrikli panjur, Winsa doğrama'], ['🚪', 'Çelik giriş kapısı']],
     phasesTitle: 'Daire Tipleri',
     phases: [
-      { tag: '1+1', name: '1+1 Daire', status: '~48 m² kullanım alanı', items: ['Salon + açık mutfak, yatak odası, banyo, balkon', 'Kiralama ve ilk yatırım için en çok aranan tip'], price: 'Güncel fiyat için arayın', hot: true },
-      { tag: '2+1', name: '2+1 Daire', status: '~76 m² kullanım alanı', items: ['Salon + mutfak, iki yatak odası', 'Aileler ve kalıcı oturum için'], price: 'Güncel fiyat için arayın' },
+      { tag: '1+1', name: '1+1 Daire', status: '~48 m² kullanım alanı', items: ['Salon + açık mutfak, yatak odası, banyo, balkon', 'Kiralama ve ilk yatırım için en çok aranan tip'], price: '6.000.000 TL’den', hot: true },
+      { tag: '2+1', name: '2+1 Daire', status: '~76 m² kullanım alanı', items: ['Salon + mutfak, iki yatak odası', 'Aileler ve kalıcı oturum için'], price: '9.000.000 TL’den' },
     ],
     devTitle: 'Ünallar Yapı × ACC HOMES',
     devText: 'Nest Premium, 1990’dan beri Antalya’da inşaat ve yapı malzemeleri alanında faaliyet gösteren Ünallar Yapı’nın Nest Grup markasıyla geliştirdiği bir konut projesidir; firmanın bölgedeki diğer projeleri arasında Oxium 1 ve 2, Heaven Life ve Lara Life Premium bulunur. ACC HOMES Altıntaş, projede daire seçimi, yerinde gösterim ve tapu süreçlerinde alıcılara danışmanlık verir; Altıntaş’taki diğer projeler ve ikinci el dairelerle karşılaştırmalı sunum yapar.',

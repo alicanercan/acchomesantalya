@@ -660,7 +660,7 @@ const factsBlock = (lang) => { const F = FACTS_L[lang] || FACTS_L.en; const r = 
 function fill(html, lang) {
   const t = T[lang];
   const nf = new Intl.NumberFormat(LOCALE[lang]);
-  const stats = `<div class="stats"><div><b>1.000 m²</b><span>ACC Plaza</span></div><div><b>~50</b><span>${s('partners', lang)}</span></div><div><b>10</b><span>${s('langsSvc', lang)}</span></div><div><b>${fmtRating(lang)} ★</b><span>${t.gReviews(nf.format(SITE.google.reviews))}</span></div></div>`;
+  const stats = `<div class="stats"><div><b>1.000 m²</b><span>ACC Plaza</span></div><div><b>~50</b><span>${s('partners', lang)}</span></div><div><b>12</b><span>${s('langsSvc', lang)}</span></div><div><b>${fmtRating(lang)} ★</b><span>${t.gReviews(nf.format(SITE.google.reviews))}</span></div></div>`;
   const ph = (f, w) => (TEAM_LOCAL[f] ? rimg(TEAM_LOCAL[f], w, 75) : null);
   const ilanLink = (ad) => { const n = (AGENT_ILAN.get(ad) || []).length; return n ? `<a class="milan" href="${url(lang, 'team', slugify(ad))}">${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'} →</a>` : ''; };
   const team = `<div class="team">${TEAM.map((p) => { const u = ph(STAFF_PHOTOS[p.name], 320); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${esc(p.role.tr)} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(p.initials)}</span>`}<b>${p.link ? `<a href="${url(lang, p.link)}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.role[lang] || p.role.en)}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
@@ -1593,6 +1593,8 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 }
 { const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en', 'ru'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
 const FALLBACK = new Set();
+// Elle çevrilip kontrol edilmiş ama içeriği çoğunlukla özgün dildeki yorumlar, adres ve isimlerden oluşan sayfalar (kelime benzerliği yanıltıcı)
+const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil))\/$/;
 {
   const words = (h) => { const m = h.match(/<main[\s\S]*?<\/main>/); const t = (m ? m[0] : h).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); return new Set(t.match(/[\p{L}\p{N}]{5,}/gu) || []); };
   const fileOf = (u) => path.join(OUT, u, 'index.html');
@@ -1604,7 +1606,7 @@ const FALLBACK = new Set();
       const ef = fileOf(m[1]); if (!fs.existsSync(ef)) continue;
       if (!enCache.has(ef)) enCache.set(ef, words(fs.readFileSync(ef, 'utf8')));
       const a = words(h); const b = enCache.get(ef); let same = 0; for (const w of a) if (b.has(w)) same++;
-      if (a.size && same / a.size > 0.72) FALLBACK.add(u);
+      if (a.size && same / a.size > 0.72 && !HUMAN_OK.test(u)) FALLBACK.add(u);
     }
   }
   // EN sayfası henüz çevrilmemişse (TR metne düşmüşse) o da noindex ve site haritası dışı

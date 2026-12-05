@@ -1,6 +1,7 @@
 // altintassatilikdaire.com — ACC HOMES Altıntaş: Antalya Aksu Altıntaş'a özel satılık/kiralık daire ve proje sitesi (TR/EN/RU).
 // İlanlar acchomesantalya.com/ilan-index.json'dan derlemede çekilir; ilan detayları ACC HOMES'ta (tek kaynak, kopya içerik yok).
 // Çalıştır: node altintas/build.mjs  →  altintas/dist
+import { toolPages, TOOL_PATH } from '../tools.mjs';
 import { trustLine } from '../trust.mjs';
 import { kiraBlock } from '../kiralama.mjs';
 import { hitScript } from '../hit-counter.mjs';
@@ -360,7 +361,7 @@ function footer(lang) {
 <div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'lux')}">${ALUX.h1[lang]}</a></div>
 <div><p class="fh">${t.other}</p><a href="${MAIN}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC HOMES</a><a href="${VILLAS}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS</a><a href="https://alicanercan.com${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">Ali Caner Can</a><a href="${t.guideUrl}" target="_blank" rel="noopener">${t.guide}</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div></div>
-<div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate · ${trustLine(lang)}</span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
+<div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate · ${trustLine(lang)} · <a href="${TOOL_PATH.hub[lang]}">${{ tr: 'Hesaplama araçları', en: 'Property calculators', ru: 'Калькуляторы' }[lang]}</a></span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
 ${callPop({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'contact') + '?ok=1' })}<div class="dock"><a class="d-call" href="tel:${PHONE.raw}">${ICO.ph} ${t.call}</a><a class="d-wa" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa} WhatsApp</a></div>
 <script>(()=>{const b=document.querySelector('.burger'),p=document.querySelector('.mpanel');b&&b.addEventListener('click',()=>{const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.gf').forEach(g=>{const bs=[...g.querySelectorAll('button')],cs=[...g.nextElementSibling.querySelectorAll('.lc')];bs.forEach(x=>x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));cs.forEach(c=>c.hidden=!(x.dataset.f==='*'||c.dataset.a===x.dataset.f))})});
@@ -548,6 +549,8 @@ console.log(`İlan sayfaları: ${AREA.filter((x) => x.own).length} ilan × 3 dil
 // 404, sitemap, robots, .htaccess
 fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Altıntaş Satılık Daire', desc: '', canon: '/404', alt: { tr: '/', en: '/en/', ru: '/ru/' }, ld: [] }).replace('index,follow,max-image-preview:large', 'noindex')}<body>${header('tr', { tr: '/', en: '/en/', ru: '/ru/' }, '')}<main><section class="phero"><div class="wrap"><h1>Sayfa bulunamadı</h1><p class="lead">Aradığınız sayfa taşınmış olabilir. Altıntaş’taki güncel ilanlara göz atın.</p><div class="ctas"><a class="btn" href="/satilik-daireler/">Satılık daireler →</a><a class="btn ghost" href="/">Ana sayfa</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr')}${hitScript()}</body></html>`);
 const today = new Date().toISOString().slice(0, 10);
+// Hesaplama araçları (05.12.2026)
+toolPages({ LANGS, DOMAIN, BASE, PHONE, esc, RATES: {}, brand: 'ACC ALTINTAŞ', emit: (lang, pth, o) => { write(pth.slice(1), enSpan(`${head({ lang, title: o.title, desc: o.desc, canon: pth, alt: o.alts, ld: o.ld })}<body>${header(lang, o.alts, null)}<main>${o.body}</main>${footer(lang)}${gaBanner(lang)}${hitScript()}</body></html>`)); sitemap.push([pth, o.alts]); } });
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.map(([u, a]) => `<url><loc>${DOMAIN}${u}</loc><lastmod>${today}</lastmod>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${DOMAIN}${a[l]}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /wp-admin/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
 // Eski WordPress adresleri → yeni sayfalar (301). Liste: altintas/eski-adresler.txt ("eski-yol yeni-yol", satır başına bir)

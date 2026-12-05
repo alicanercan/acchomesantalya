@@ -1,4 +1,5 @@
 import { hitScript } from './hit-counter.mjs';
+import { toolPages, TOOL_PATH } from './tools.mjs';
 import { trustLine } from './trust.mjs';
 import { enSpan } from './en-span.mjs';
 // ACC HOMES — altintassatilikdaire.com statik site üreticisi
@@ -395,7 +396,7 @@ ${col(s('usefulLinks', lang), [...(NEWS_LANGS.includes(lang) && NEWS.length ? [[
 </div>
 <div class="wrap flangs">${LANGS.map((l) => `<a href="${home(l)}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${ENDONYM[l]}</a>`).join('')}</div>
 <div class="wrap freg"><b>${s('licence', lang)}</b> · ${SITE.licence.join(' · ')}</div>
-<div class="wrap copy">© 2024–${new Date().getFullYear()} ${esc(SITE.brand)} · ${t.rights} · ${trustLine(lang)} · <a href="${url(lang, 'privacy')}">${nv('privacy')}</a> · <button type="button" class="cbn-re">${CB[GL(lang)].reopen}</button></div></footer>`;
+<div class="wrap copy">© 2024–${new Date().getFullYear()} ${esc(SITE.brand)} · ${t.rights} · ${trustLine(lang)} · ${['tr', 'en', 'ru'].includes(lang) ? `<a href="${TOOL_PATH.hub[lang]}">${{ tr: 'Hesaplama araçları', en: 'Property calculators', ru: 'Калькуляторы' }[lang]}</a> · ` : ''} <a href="${url(lang, 'privacy')}">${nv('privacy')}</a> · <button type="button" class="cbn-re">${CB[GL(lang)].reopen}</button></div></footer>`;
 }
 
 // ---------- sayfa iskeleti ----------
@@ -1567,6 +1568,8 @@ const FALLBACK = new Set();
 }
 const NOINDEX_PATHS = (u) => (!LISTINGS.length && LANGS.some((l) => u === url(l, 'list'))) || /\/(favorilerim|favourites|favoriten|izbrannoe|hazir)\//.test(u) || u.includes('/favor');
 urls.push(...LIST_URLS);
+// Hesaplama araçları (05.12.2026): TR/EN/RU
+toolPages({ LANGS: ['tr', 'en', 'ru'], DOMAIN: SITE.domain, BASE: { tr: '', en: '/en', ru: '/ru' }, PHONE: { wa: SITE.whatsapp }, esc, RATES: {}, brand: 'ACC HOMES', emit: (lang, pth, o) => { write(path.join(pth, 'index.html'), layout({ lang, title: o.title, desc: o.desc, canonical: pth, alternates: o.alts, body: o.body, schema: o.ld })); urls.push(pth); } });
 const SITEMAP_URLS = [...new Set(urls)].filter((u) => !FALLBACK.has(u) && !NOINDEX_PATHS(u));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${SITEMAP_URLS.map((u) => `<url><loc>${SITE.domain}${u}</loc></url>`).join('')}</urlset>`);
 // Diğer sitelerimiz (altintassatilikdaire.com vb.) için herkese açık ilan dizini: yalnız yayındaki ilanlar, kişisel veri yok

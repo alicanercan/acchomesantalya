@@ -1,6 +1,6 @@
 import { hitScript } from '../hit-counter.mjs';
 import { rtPages, rtLink } from './region-type.mjs';
-import { toolPages, TOOL_PATH } from './tools.mjs';
+import { toolPages, TOOL_PATH } from '../tools.mjs';
 import { trustLine } from '../trust.mjs';
 import { kiraBlock, KIRA } from '../kiralama.mjs';
 import { gaHead, gaBanner } from '../ga-consent.mjs';
@@ -431,7 +431,7 @@ const revBlock = (lang, n) => `<section class="band"><div class="wrap"><div clas
 const projects = [...new Set(VILLAS.map((v) => v.proje).filter(Boolean))];
 // Bölge × tip sayfaları (05.12.2026)
 const RT = rtPages({ LANGS, REG, VILLAS, url, write, layout, card, filters, listHead, priceH, ptry, beds, hasPool, REG_LIFE, REG_EXTRA, REG_FAQ, sitemap, DOMAIN, BASE, PHONE, esc, revBlock });
-toolPages({ LANGS, write, layout, sitemap, DOMAIN, BASE, PHONE, esc, RATES });
+toolPages({ LANGS, DOMAIN, BASE, PHONE, esc, RATES, emit: (lang, pth, o) => { write(pth.replace(/^\/|\/$/g, ''), layout({ lang, canon: pth, ...o })); sitemap.push(pth); } });
 for (const lang of LANGS) { const F = FAV_UI[lang]; write(FAV_PATH[lang].replace(/^\/|\/$/g, ''), layout({ lang, title: `${F.h1} | ACC VILLAS`, desc: F.lead, canon: FAV_PATH[lang], alts: FAV_PATH, robots: 'noindex,follow', body: `<section class="rhero"><div class="wrap"><h1>${F.h1}</h1><p class="lead">${F.lead}</p></div></section><section class="wrap sec"><p data-favempty>${F.empty}</p><div class="grid g3" data-favlist>${VILLAS.filter((v) => !v.satildi).map((v) => card(v, lang)).join('')}</div></section>` })); }
 
 for (const lang of LANGS) {

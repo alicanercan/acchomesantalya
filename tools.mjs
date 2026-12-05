@@ -1,9 +1,9 @@
-// ACC VILLAS — hesaplama araçları (05.12.2026). Rakip incelemesi sonrası; daha sade, kaynaklı ve 3 dilli.
+// Hesaplama araçları (05.12.2026) — ACC VILLAS, acchomesantalya.com ve altintassatilikdaire.com ortak. Rakip incelemesi sonrası; daha sade, kaynaklı ve 3 dilli.
 // Oranlar (2026): tapu harcı alıcı %2 + satıcı %2 (492 s. Harçlar K.); TKGM 2026 döner sermaye göstergesi 2.227 TL + ilave 307 TL (yöresel katsayıyla değişir);
 // değer artış kazancı istisnası 150.000 TL ve 2026 gelir vergisi tarifesi (332 seri no.lu GVGT); kira artışı TÜFE 12 aylık ortalama (TÜİK, RENT dizisi);
 // yatırım eşikleri: vatandaşlık 400.000 USD, gayrimenkul ile ikamet 200.000 USD (golden-visa.mjs ile aynı).
 // Kurallar: getiri/fiyat artışı vaadi yok; sonuçlar tahmindir, kesin tutar için tapu müdürlüğü / mali müşavir / avukat.
-import { RENT } from '../blog.mjs';
+import { RENT } from './blog.mjs';
 
 export const TOOL_PATH = {
   hub: { tr: '/araclar/', en: '/en/tools/', ru: '/ru/kalkulyatory/' },
@@ -106,29 +106,29 @@ if(k==='kira'){var r=n(d.rent),pc=parseFloat(d.m)/100;set(0,'%'+(pc*100).toFixed
 if(k==='gv'){var p=n(d.p),rate=n(d.rate)||R.USD||0,usd=d.cur==='USD'?p:d.cur==='EUR'?(R.USD?p*R.EUR/R.USD:0):(rate?p/rate:0);set(0,usd?f(usd,' USD'):'–');[400000,200000].forEach(function(th,i){set(i+1,!usd?'–':usd>=th?'✓ '+OK:NO+' ('+f(th-usd,' USD')+' '+GAP+')')})}}
 F.addEventListener('submit',run);run()})})();</script>`;
 
+// ctx: { LANGS, emit(lang, path, {title, desc, ld, body, alts}), DOMAIN, BASE, PHONE, esc, RATES, brand }
 export function toolPages(ctx) {
-  const { LANGS, write, layout, sitemap, DOMAIN, BASE, PHONE, esc, RATES } = ctx;
+  const { LANGS, emit, DOMAIN, BASE, PHONE, esc, RATES } = ctx; const brand = ctx.brand || 'ACC VILLAS';
+  const BR_ = (x) => String(x).replace(/ACC VILLAS/g, brand);
   const rates = { USD: RATES?.USD || 0, EUR: RATES?.EUR || 0 };
   const alts = (k) => Object.fromEntries(LANGS.map((l) => [l, TOOL_PATH[k][l]]));
   for (const lang of LANGS) {
     const u = U[lang];
     const cards = (skip) => `<div class="tcards">${Object.keys(u.tools).filter((k) => k !== skip).map((k) => `<a href="${TOOL_PATH[k][lang]}"><b>${u.tools[k].n}</b><span>${u.tools[k].d}</span></a>`).join('')}</div>`;
-    const crumbLd = (extra) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: u.home, item: DOMAIN + BASE[lang] + '/' }, { '@type': 'ListItem', position: 2, name: u.crumb, item: DOMAIN + TOOL_PATH.hub[lang] }, ...(extra ? [{ '@type': 'ListItem', position: 3, name: extra[0], item: DOMAIN + extra[1] }] : [])] });
-    write(TOOL_PATH.hub[lang].replace(/^\/|\/$/g, ''), layout({ lang, title: u.hubT, desc: u.hubD, canon: TOOL_PATH.hub[lang], alts: alts('hub'), ld: [crumbLd(), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: Object.keys(u.tools).map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: u.tools[k].n, url: DOMAIN + TOOL_PATH[k][lang] })) }], body: `${CSS}
-<section class="rhero"><div class="wrap"><p class="crumb"><a href="${BASE[lang]}/">${u.home}</a> / ${u.crumb}</p><h1>${u.hubH}</h1><p class="lead">${u.hubL}</p></div></section>
-<section class="wrap sec">${cards()}</section>` }));
-    sitemap.push(TOOL_PATH.hub[lang]);
+    const crumbLd = (extra) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brand, item: DOMAIN + BASE[lang] + '/' }, { '@type': 'ListItem', position: 2, name: u.crumb, item: DOMAIN + TOOL_PATH.hub[lang] }, ...(extra ? [{ '@type': 'ListItem', position: 3, name: extra[0], item: DOMAIN + extra[1] }] : [])] });
+    emit(lang, TOOL_PATH.hub[lang], { title: BR_(u.hubT), desc: u.hubD, alts: alts('hub'), ld: [crumbLd(), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: Object.keys(u.tools).map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: u.tools[k].n, url: DOMAIN + TOOL_PATH[k][lang] })) }], body: `${CSS}
+<section class="rhero phero"><div class="wrap"><p class="crumb"><a href="${BASE[lang]}/">${brand}</a> / ${u.crumb}</p><h1>${u.hubH}</h1><p class="lead">${u.hubL}</p></div></section>
+<section class="wrap sec">${cards()}</section>` });
     for (const k of Object.keys(u.tools)) {
       const t = u.tools[k];
-      const ld = [crumbLd([t.n, TOOL_PATH[k][lang]]), { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, url: DOMAIN + TOOL_PATH[k][lang], applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: lang, offers: { '@type': 'Offer', price: 0, priceCurrency: 'TRY' }, publisher: { '@type': 'RealEstateAgent', name: 'ACC VILLAS · ACC HOMES International Real Estate', url: DOMAIN } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
-      write(TOOL_PATH[k][lang].replace(/^\/|\/$/g, ''), layout({ lang, title: t.title, desc: t.desc, canon: TOOL_PATH[k][lang], alts: alts(k), ld, body: `${CSS}
-<section class="rhero"><div class="wrap"><p class="crumb"><a href="${BASE[lang]}/">${u.home}</a> / <a href="${TOOL_PATH.hub[lang]}">${u.crumb}</a></p><h1>${t.h1}</h1><p class="lead">${t.d}</p></div></section>
+      const ld = [crumbLd([t.n, TOOL_PATH[k][lang]]), { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.h1, url: DOMAIN + TOOL_PATH[k][lang], applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: lang, offers: { '@type': 'Offer', price: 0, priceCurrency: 'TRY' }, publisher: { '@type': 'RealEstateAgent', name: brand === 'ACC VILLAS' ? 'ACC VILLAS · ACC HOMES International Real Estate' : brand, url: DOMAIN } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+      emit(lang, TOOL_PATH[k][lang], { title: BR_(t.title), desc: t.desc, alts: alts(k), ld, body: `${CSS}
+<section class="rhero phero"><div class="wrap"><p class="crumb"><a href="${BASE[lang]}/">${brand}</a> / <a href="${TOOL_PATH.hub[lang]}">${u.crumb}</a></p><h1>${t.h1}</h1><p class="lead">${t.d}</p></div></section>
 <section class="wrap sec"><div class="tool">${formOf(k, lang, u)}</div><p class="nt"><small>${u.src}: ${SRC[k]}</small></p></section>
 <section class="wrap sec faq"><h2>${u.faqH}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><h2>${u.other}</h2>${cards(k)}</section>
 <section class="wrap sec"><div class="rcta"><div><h2>${u.cta}</h2></div><p class="acts"><a class="btn" href="https://wa.me/${PHONE.wa}">${u.ctaB}</a></p></div></section>
-${JS(lang, u, rates)}` }));
-      sitemap.push(TOOL_PATH[k][lang]);
+${JS(lang, u, rates)}` });
     }
   }
 }

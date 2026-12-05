@@ -479,7 +479,7 @@ function layout({ lang, title, desc, canonical, alternates, body, schema = [], o
   const langSwitch = alternates ? LANGS.map((l) => `<a href="${alternates[l] || (alternates.tr && alternates.tr.startsWith('/alici-rehberi') ? url(l, 'buyersguide') : home(l))}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') : '';
   return (RTL.has(lang) ? (h) => h.replaceAll('→', '←') : (h) => h)(`<!doctype html><html lang="${t.htmlLang}"${RTL.has(lang) ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${noindex ? '<meta name="robots" content="noindex">' : ''}<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE.domain}${canonical}">${alt}
-<meta property="og:type" content="${ogType || 'website'}">${published ? `<meta property="article:published_time" content="${published}T09:00:00+03:00"><meta property="article:author" content="Ali Caner Can">` : ''}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE.domain}${canonical}"><meta property="og:locale" content="${t.locale}"><meta property="og:site_name" content="ACC HOMES International Real Estate"><meta property="og:image" content="${SITE.domain}${ogImage || '/img/acc-plaza-og.jpg'}">${ogImage ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE.domain}${ogImage || '/img/acc-plaza-og.jpg'}">
+<meta property="og:type" content="${ogType || 'website'}">${published ? `<meta property="article:published_time" content="${published}T09:00:00+03:00"><meta property="article:author" content="Ali Caner Can">` : ''}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE.domain}${canonical}"><meta property="og:locale" content="${t.locale}"><meta property="og:site_name" content="ACC HOMES International Real Estate"><meta property="og:image" content="${/^https?:/.test(ogImage || '') ? ogImage : SITE.domain + (ogImage || '/img/acc-plaza-og.jpg')}">${ogImage ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${/^https?:/.test(ogImage || '') ? ogImage : SITE.domain + (ogImage || '/img/acc-plaza-og.jpg')}">
 ${ANALYTICS_HEAD}<meta name="theme-color" content="#E02A3C"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${FONTS_OK ? FONTS_PRELOAD + `<style>${FONTS_CSS}</style>` : ''}<link rel="stylesheet" href="/assets/style.css?v=${VER}">
 ${[agentSchema, ...(canonical === home(lang) ? [websiteSchema] : []), ...(schema.some((x) => x && x['@type'] === 'BreadcrumbList') ? [] : crumbSchema(body, title, canonical)), ...schema].filter(Boolean).map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('')}
 </head><body>
@@ -768,7 +768,26 @@ const BLOG_COVERS = {
   'altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026': 'altin-doviz-fon-gayrimenkul',
   'tapuda-guvenli-odeme-sistemi-2026': 'tapuda-guvenli-odeme',
 };
-const withCover = (p) => (!BLOG_COVERS[p.slug] ? p : { ...p, cover: `/img/blog/${BLOG_COVERS[p.slug]}-600.webp`, coverL: `/img/blog/${BLOG_COVERS[p.slug]}.webp`, coverH: p.slug === 'kira-artis-orani' ? 640 : 675 });
+// Kendi görseli olmayan yazılar için stok kapaklar (Unsplash Lisansı, ücretsiz; Caner, 05.12.2026). Kendi görsel gelince BLOG_COVERS'a taşınır.
+const BLOG_STOCK = {
+  'dosemealti-avm-ve-otel-projeleri': 'photo-1758448500717-2e4bcd79108b',
+  'evimin-degeri-gercekten-artti-mi-antalya-2026': 'photo-1560518883-ce09059eeffa',
+  'antalya-emlak-gundemi-aralik-2026': 'photo-1616452144692-f0c2fc74956b',
+  'aralik-2026-kira-artis-orani-antalya': 'photo-1741156386380-0236c72eb6f9',
+  'dosemealti-2026-yatirimlari-altyapi-avm': 'photo-1693907986952-3cd372e4c9d8',
+  'tapu-terimleri-sozlugu': 'photo-1521791055366-0d553872125f',
+  'kat-irtifaki-mi-kat-mulkiyeti-mi': 'photo-1692681725146-726864095f15',
+  'satis-vaadi-sozlesmesi-ve-tapuya-serh': 'photo-1642522029691-029b5a432954',
+  'kapora-geri-alinir-mi-ev-alim-satim': 'photo-1660927604748-9b039cb31fc1',
+  'miras-kalan-ev-nasil-satilir': 'photo-1687677929096-e55dd0bb17f6',
+  'ev-sahibi-kiraciyi-hangi-durumlarda-cikarabilir': 'photo-1758523670960-eb5512da12e8',
+  'kira-geliri-vergisi-2026-beyanname-istisna': 'photo-1648201637025-1c77b9be3013',
+  'yabanciya-ev-satarken-dikkat-edilecekler': 'photo-1781229771042-2a859f8f8022',
+  'konyaalti-mahalleleri-rehberi': 'photo-1663574629085-c89823932a4e',
+  'antalyada-butceye-gore-hangi-ilceden-ev-alinir': 'photo-1648644770258-7a9fa3bb53f0',
+};
+const UNS = (id, w) => `https://images.unsplash.com/${id}?w=${w}&h=${Math.round(w * 9 / 16)}&q=75&auto=format&fit=crop`;
+const withCover = (p) => (!BLOG_COVERS[p.slug] ? (BLOG_STOCK[p.slug] && !p.cover ? { ...p, cover: UNS(BLOG_STOCK[p.slug], 600), coverL: UNS(BLOG_STOCK[p.slug], 1200), coverH: 675 } : p) : { ...p, cover: `/img/blog/${BLOG_COVERS[p.slug]}-600.webp`, coverL: `/img/blog/${BLOG_COVERS[p.slug]}.webp`, coverH: p.slug === 'kira-artis-orani' ? 640 : 675 });
 const ALLPOSTS = [...BLOG_POSTS, ...POSTS.map((p) => ({ ...p, cat: BLOG.catOf[p.slug] || 'rehber' }))].map(withCover)
   .sort((x, y) => (y.live ? 1 : 0) - (x.live ? 1 : 0) || (y.updated || y.date).localeCompare(x.updated || x.date));
 const dmy = (d) => d.split('-').reverse().join('.');
@@ -802,7 +821,7 @@ function pageBlog(lang) {
 <section class="wrap sec"><div class="bgrid">${rel.map((x) => postCard(x, lang)).join('')}</div></section>`;
     const schema = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: c.title, description: c.desc, datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Person', name: 'Ali Caner Can', url: SITE.domain + url(lang, 'broker') }, publisher: { '@type': 'Organization', name: SITE.brand, logo: { '@type': 'ImageObject', url: `${SITE.domain}/img/logo/acc-homes-logo.png` } }, mainEntityOfPage: SITE.domain + url(lang, 'blog', p.slug) }];
     if (c.faq) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-    if (p.cover) schema[0].image = SITE.domain + (p.coverL || p.cover);
+    if (p.cover) { const im = p.coverL || p.cover; schema[0].image = /^https?:/.test(im) ? im : SITE.domain + im; }
     write(path.join(url(lang, 'blog', p.slug), 'index.html'), layout({ lang, title: `${c.seo || c.title} | ACC HOMES`, desc: c.desc, canonical: url(lang, 'blog', p.slug), alternates: alts('blog', () => p.slug), body: pb, schema, ogImage: p.coverL }));
   }
 }

@@ -1,5 +1,6 @@
 import { COST } from './costs.mjs';
 import { villaHub } from './villa-hub.mjs';
+import { applyTM } from './tm-apply.mjs';
 import { hitScript } from './hit-counter.mjs';
 import { toolPages, TOOL_PATH } from './tools.mjs';
 import { trustLine } from './trust.mjs';
@@ -1590,6 +1591,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
   }
   console.log(`Turhost: .htaccess (${rules.length} yönlendirme), ${ok}/${RJOBS.size} görsel küçültüldü`);
 }
+{ const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en', 'ru'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
 const FALLBACK = new Set();
 {
   const words = (h) => { const m = h.match(/<main[\s\S]*?<\/main>/); const t = (m ? m[0] : h).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); return new Set(t.match(/[\p{L}\p{N}]{5,}/gu) || []); };
@@ -1623,6 +1625,7 @@ const FALLBACK = new Set();
     if (h2 !== h) fs.writeFileSync(f, h2);
   }
 }
+if (process.env.FB_DUMP) fs.writeFileSync(process.env.FB_DUMP, [...FALLBACK].join('\n'));
 const NOINDEX_PATHS = (u) => (!LISTINGS.length && LANGS.some((l) => u === url(l, 'list'))) || /\/(favorilerim|favourites|favoriten|izbrannoe|hazir)\//.test(u) || u.includes('/favor');
 urls.push(...LIST_URLS);
 // Hesaplama araçları (05.12.2026): TR/EN/RU

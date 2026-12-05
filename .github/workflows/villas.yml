@@ -6,7 +6,7 @@ name: ACC VILLAS yayını
 on:
   push:
     branches: [main]
-    paths: ['villas/**', 'kiralama.mjs', 'hit-counter.mjs', 'trust.mjs', 'tools.mjs', 'en-span.mjs', 'callpop.mjs', 'ai-seo.mjs', 'foto-ayna.mjs', 'data/ilan-seo.json', '.github/workflows/villas.yml']
+    paths: ['villas/**', 'kiralama.mjs', 'hit-counter.mjs', 'trust.mjs', 'tools.mjs', 'costs.mjs', 'en-span.mjs', 'callpop.mjs', 'ai-seo.mjs', 'foto-ayna.mjs', 'data/ilan-seo.json', '.github/workflows/villas.yml']
   workflow_run:
     workflows: ['Turhost yayını']
     types: [completed]

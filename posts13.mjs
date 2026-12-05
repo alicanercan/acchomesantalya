@@ -1,5 +1,5 @@
 // Blog 13 (25.11.2026): Arsa mı, ev mi, tarla mı? Antalya gayrimenkul yatırımı rehberi (TR/EN/RU). Kaynak taslak: claude/blog-7-antalya-gayrimenkul-yatirimi-ne-almali.md
-// Rakamlar (Caner onayı 25.11.2026): tapu harcı %4; döner sermaye 2026 büyükşehir ~6.680 TL (emlak blogları, resmi tutar Web-Tapu); DAK istisnası 2026 150.000 TL; konut kira istisnası 2026 58.000 TL (GVK Seri 332, PwC);
+// Rakamlar (Caner onayı 25.11.2026): tapu harcı %4; döner sermaye 2026 büyükşehir 6.681 TL (emlak blogları, resmi tutar Web-Tapu); DAK istisnası 2026 150.000 TL; konut kira istisnası 2026 58.000 TL (GVK Seri 332, PwC);
 // emlak vergisi büyükşehir konut binde 2 / işyeri 4 / arsa 6 / arazi 2 (PwC); aracılık %2+KDV taraf başı (Yönetmelik m.20); amortisman TSKB Aralık 2024 (14–17 yıl). HER YIL GÜNCELLEYİN (ocak).
 const A = (s, t) => `<a href="{{URL:areas}}${s}/">${t}</a>`;
 const AR = (s, t) => `<a href="/en/area-guides/${s}/">${t}</a>`; // RU bölge sayfası yok
@@ -70,7 +70,7 @@ export const POSTS13 = [
 <h3>Alım ve satımda</h3>
 <ul class="ticks">
 <li><b>Tapu harcı:</b> Tapudaki satış bedelinin toplam <b>%4</b>’ü. Kural olarak alıcı %2, satıcı %2 öder; uygulamada taraflar farklı anlaşabilir.</li>
-<li><b>Döner sermaye ücreti:</b> Tapu Müdürlüğü’nün işlem ücreti. 2026’da büyükşehirlerde satış işlemi için yaklaşık <b>6.680 TL</b> (KDV dahil). Kesin tutar Web-Tapu başvurusunda hesaplanır.</li>
+<li><b>Döner sermaye ücreti:</b> Tapu Müdürlüğü’nün işlem ücreti. 2026’da büyükşehirlerde satış işlemi için <b>6.681 TL</b> (KDV dahil). Kesin tutar Web-Tapu başvurusunda hesaplanır.</li>
 <li><b>Aracılık hizmet bedeli:</b> Bir emlak firması aracılık ediyorsa, satışta yasal üst sınır alıcı ve satıcı için ayrı ayrı satış bedelinin <b>%2’si + KDV</b>’dir.</li>
 <li><b>Diğer:</b> Zorunlu deprem sigortası (DASK), krediyle alımda ekspertiz, yabancı alıcılarda tercüman ve değerleme raporu.</li>
 </ul>
@@ -190,7 +190,7 @@ export const POSTS13 = [
 <h3>When buying and selling</h3>
 <ul class="ticks">
 <li><b>Title deed fee:</b> a total of <b>4%</b> of the declared sale price, normally 2% paid by the buyer and 2% by the seller, though the parties may agree otherwise.</li>
-<li><b>Land registry service fee (döner sermaye):</b> about <b>TRY 6,680</b> for a sale in metropolitan cities in 2026 (VAT included). The exact amount is calculated in the Web-Tapu application.</li>
+<li><b>Land registry service fee (döner sermaye):</b> <b>TRY 6,681</b> for a sale in metropolitan cities in 2026 (VAT included). The exact amount is calculated in the Web-Tapu application.</li>
 <li><b>Agency fee:</b> where an agency is involved, the legal cap on a sale is <b>2% + VAT</b> of the price for the buyer and the seller separately.</li>
 <li><b>Other:</b> compulsory earthquake insurance (DASK), a valuation for mortgage purchases, and a translator and valuation report for foreign buyers.</li>
 </ul>
@@ -309,7 +309,7 @@ export const POSTS13 = [
 <h3>При покупке и продаже</h3>
 <ul class="ticks">
 <li><b>Сбор за тапу:</b> всего <b>4%</b> от указанной в тапу цены; обычно 2% платит покупатель и 2% продавец, но стороны могут договориться иначе.</li>
-<li><b>Сбор кадастрового управления (дёнер сермайе):</b> в 2026 году около <b>6 680 TRY</b> за сделку купли-продажи в крупных городах (с НДС). Точная сумма рассчитывается в системе Web-Tapu.</li>
+<li><b>Сбор кадастрового управления (дёнер сермайе):</b> в 2026 году <b>6 681 TRY</b> за сделку купли-продажи в крупных городах (с НДС). Точная сумма рассчитывается в системе Web-Tapu.</li>
 <li><b>Агентское вознаграждение:</b> если сделку ведёт агентство, законный предел — <b>2% + НДС</b> от цены отдельно для покупателя и продавца.</li>
 <li><b>Прочее:</b> обязательная страховка от землетрясения (DASK), оценка при ипотеке, переводчик и отчёт об оценке для иностранцев.</li>
 </ul>

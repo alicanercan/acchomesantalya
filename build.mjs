@@ -1,3 +1,4 @@
+import { COST } from './costs.mjs';
 import { hitScript } from './hit-counter.mjs';
 import { toolPages, TOOL_PATH } from './tools.mjs';
 import { trustLine } from './trust.mjs';
@@ -884,14 +885,18 @@ ${MAHALLELER.some((m) => m.parent === a.slug) || a.slug === 'aksu-altintas' ? `<
   write(aUrl(lang, a) + 'index.html', layout({ lang, title: lang === 'tr' ? `${c.title.replace(' Bölge Rehberi', '').replace(/ ve /g, ' ')} Emlakçı: Satılık Ev ve Bölge Rehberi | ACC HOMES` : `${c.title.replace(' Area Guide', '').replace(/ & /g, ' ')} Real Estate Agent & Area Guide | ACC HOMES`, desc: c.short, canonical: aUrl(lang, a), alternates: { tr: aUrl('tr', a), en: aUrl('en', a) }, body, schema }));
 }
 function calcBlock(lang) {
-  const tr = lang === 'tr';
-  return `<div class="calc box" data-calc><h3>${s('calcTitle', lang)}</h3>
+  const nf = (x) => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-GB').format(x) + ' TL';
+  return `<div class="calc box" data-calc data-cost='${JSON.stringify(COST)}'><h3>${s('calcTitle', lang)}</h3>
 <label>${s('calcPrice', lang)}<input type="number" min="0" step="10000" inputmode="numeric" data-price placeholder="${s('calcPh', lang)}"></label>
-<label class="chk"><input type="checkbox" data-foreign> ${s('calcForeign', lang)}</label>
+<label class="chk"><input type="checkbox" data-opt="tr"> ${s('calcTr', lang)} (+${nf(COST.tr)})</label>
+<label class="chk"><input type="checkbox" data-opt="ex"> ${s('calcEx', lang)}</label>
+<label><select data-exsize>${COST.ex.map((x, i) => `<option value="${x[1]}">${s(i ? 'calcEx2' : 'calcEx1', lang)} · ${nf(x[1])}</option>`).join('')}</select></label>
 <table class="spec"><tr><th>${s('calcDeed', lang)}</th><td data-out="deed">—</td></tr>
 <tr><th>${s('calcAgency', lang)}</th><td data-out="agency">—</td></tr>
-<tr><th>${s('calcMisc', lang)}</th><td>${s('calcMiscV', lang)}</td></tr>
-<tr class="fx" hidden><th>${s('calcFx', lang)}</th><td>${s('calcFxV', lang)}</td></tr>
+<tr><th>${s('calcDs', lang)}</th><td>${nf(COST.ds)}</td></tr>
+<tr><th>${s('calcDask', lang)}</th><td>${nf(COST.dask[0]).replace(' TL', '')} – ${nf(COST.dask[1])}</td></tr>
+<tr data-row="ex" hidden><th>${s('calcExRow', lang)}</th><td data-out="ex">—</td></tr>
+<tr data-row="tr" hidden><th>${s('calcTrRow', lang)}</th><td>${nf(COST.tr)}</td></tr>
 <tr class="tot"><th>${s('calcTotal', lang)}</th><td data-out="total">—</td></tr></table>
 <p class="note">${s('calcNote', lang)}</p></div>`;
 }

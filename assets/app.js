@@ -65,21 +65,25 @@
   s.addEventListener('scroll', function () { var k = Math.round(s.scrollLeft / s.clientWidth); if (k !== i && k >= 0) { i = k; dots.forEach(function (d, j) { d.toggleAttribute('aria-current', j === i); }); } }, { passive: true });
   if (n > 1) t = setInterval(function () { go(i + 1); }, 7000);
 })();
-// masraf hesaplayıcı
+// masraf hesaplayıcı (sabitler costs.mjs → data-cost)
 (function () {
   document.querySelectorAll('[data-calc]').forEach(function (c) {
-    var p = c.querySelector('[data-price]'), fx = c.querySelector('[data-foreign]'), loc = ({ tr: 'tr-TR', ru: 'ru-RU', de: 'de-DE', fa: 'fa-IR' })[document.documentElement.lang] || 'en-GB';
-    var fmt = function (n) { return new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(n) + ' TL'; };
+    var p = c.querySelector('[data-price]'), C = JSON.parse(c.dataset.cost || '{}'), loc = ({ tr: 'tr-TR', ru: 'ru-RU', de: 'de-DE', fa: 'fa-IR' })[document.documentElement.lang] || 'en-GB';
+    var ot = c.querySelector('[data-opt=tr]'), oe = c.querySelector('[data-opt=ex]'), sz = c.querySelector('[data-exsize]');
+    var num = function (n) { return new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(Math.round(n)); };
     function run() {
+      var e = oe && oe.checked ? parseFloat(sz.value) || 0 : 0, t = ot && ot.checked ? C.tr || 0 : 0;
+      c.querySelector('[data-row=ex]').hidden = !e; c.querySelector('[data-row=tr]').hidden = !t;
+      if (e) c.querySelector('[data-out=ex]').textContent = num(e) + ' TL';
       var v = parseFloat(p.value) || 0; if (!v) return;
-      var deed = v * 0.02, ag = v * 0.02 * 1.2;
-      c.querySelector('[data-out=deed]').textContent = fmt(deed);
-      c.querySelector('[data-out=agency]').textContent = fmt(ag);
-      c.querySelector('.fx').hidden = !fx.checked;
-      c.querySelector('[data-out=total]').textContent = fmt(deed + ag) + ' +' + (window.accConv ? window.accConv(deed + ag, 'TRY') : '');
+      var deed = v * 0.02, ag = v * 0.02 * 1.2, base = deed + ag + (C.ds || 0) + e + t, lo = base + (C.dask ? C.dask[0] : 0), hi = base + (C.dask ? C.dask[1] : 0);
+      c.querySelector('[data-out=deed]').textContent = num(deed) + ' TL';
+      c.querySelector('[data-out=agency]').textContent = num(ag) + ' TL';
+      c.querySelector('[data-out=total]').textContent = num(lo) + ' – ' + num(hi) + ' TL' + (window.accConv ? window.accConv(hi, 'TRY') : '');
     }
-    p.addEventListener('input', run); fx.addEventListener('change', function () { c.querySelector('.fx').hidden = !fx.checked; run(); });
-    if (c.dataset.price) { p.value = c.dataset.price; run(); }
+    p.addEventListener('input', run); [ot, oe, sz].forEach(function (x) { if (x) x.addEventListener('change', run); });
+    if (c.dataset.price) { p.value = c.dataset.price; }
+    run();
   });
 })();
 

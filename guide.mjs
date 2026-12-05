@@ -81,15 +81,15 @@ export const GUIDES = [
 <p>Bir mülk alırken satış bedeline ek olarak şu masrafları planlamanız gerekir:</p>
 <table class="spec wide">
 <tr><th>Tapu harcı</th><td>Beyan edilen satış bedelinin <b>%2’si alıcıdan, %2’si satıcıdan</b> alınır (toplam %4). Harç, emlak vergisi değerinden düşük olmayan gerçek bedel üzerinden hesaplanır.</td></tr>
-<tr><th>Döner sermaye hizmet bedeli</th><td>Tapu müdürlüğü hizmet bedeli; bölgeye göre katsayıyla değişir.</td></tr>
+<tr><th>Döner sermaye hizmet bedeli</th><td>Tapu müdürlüğü hizmet bedeli; 2026’da satış işlemi için güncel tutar <b>6.681 TL</b>.</td></tr>
 <tr><th>Emlak danışmanlığı hizmet bedeli</th><td>ACC HOMES’ta satış bedelinin %2’si + KDV. Fotoğraf, video, ilan, sözleşme, banka ve tapu takibi bu hizmete dahildir.</td></tr>
-<tr><th>DASK</th><td>Zorunlu deprem sigortası; 5 Eylül 2026’dan itibaren alıcı tapudan önce kendi adına yeni poliçe yaptırır.</td></tr>
-<tr><th>Değerleme raporu</th><td>Yabancı alıcılarda ve kredili alımlarda gerekir; ücret mülke ve kuruluşa göre değişir.</td></tr>
-<tr><th>Tercüme ve noter</th><td>Yabancı alıcılarda tercüman ve gerekiyorsa vekaletname masrafı.</td></tr>
+<tr><th>DASK</th><td>Zorunlu deprem sigortası; ortalama <b>2.000–5.000 TL</b>. 5 Eylül 2026’dan itibaren alıcı tapudan önce kendi adına yeni poliçe yaptırır.</td></tr>
+<tr><th>Değerleme raporu (ekspertiz)</th><td>Yabancı alıcılarda ve kredili alımlarda gerekir. GABİM 2026 asgari ücreti: konut ve ofis 250 m²’ye kadar en az <b>17.622 TL</b>, 251–500 m² en az <b>20.217 TL</b>.</td></tr>
+<tr><th>Tercüme ve noter</th><td>Yabancı alıcılarda tapuda tercüman ortalama <b>10.000 TL</b>; gerekiyorsa vekaletname masrafı.</td></tr>
 <tr><th>KDV</th><td>Müteahhitten ilk satışta KDV doğabilir. Türkiye’de yerleşik olmayan yabancılara konut ve iş yeri satışında, bedelin döviz olarak Türkiye’ye getirilmesi gibi şartlarla KDV istisnası uygulanabilir. İşlem öncesi güncel durumu birlikte teyit ederiz.</td></tr>
 </table>
 {{CALC}}
-<p class="note">Bu sayfa genel bilgilendirme amaçlıdır, vergi veya hukuki danışmanlık yerine geçmez. Oranlar ${'15.11.2026'} itibarıyla günceldir.</p>`,
+<p class="note">Bu sayfa genel bilgilendirme amaçlıdır, vergi veya hukuki danışmanlık yerine geçmez. Oranlar ${'05.12.2026'} itibarıyla günceldir.</p>`,
     },
     enc: {
       title: 'Purchase Costs and Calculator', short: 'Title deed fee, land registry fee, agency fee and more',
@@ -97,15 +97,15 @@ export const GUIDES = [
 <p>On top of the purchase price, plan for these costs:</p>
 <table class="spec wide">
 <tr><th>Title deed fee (tapu harcı)</th><td><b>2% paid by the buyer and 2% by the seller</b> on the declared sale price (4% in total), calculated on a value no lower than the property-tax value.</td></tr>
-<tr><th>Land registry service fee</th><td>A fixed service fee that varies by district coefficient.</td></tr>
+<tr><th>Land registry service fee</th><td>The land registry’s service fee; the current 2026 amount for a sale is <b>TRY 6,681</b>.</td></tr>
 <tr><th>Agency fee</th><td>At ACC HOMES, 2% of the sale price + VAT. Photography, video, marketing, contract, bank and deed follow-up are included.</td></tr>
-<tr><th>DASK</th><td>Compulsory earthquake insurance; since 5 September 2026 the buyer takes out a new policy in their own name before the deed transfer.</td></tr>
-<tr><th>Valuation report</th><td>Required for foreign buyers and mortgages; the fee depends on the property and the company.</td></tr>
-<tr><th>Translation and notary</th><td>Sworn translator and, if needed, power-of-attorney costs.</td></tr>
+<tr><th>DASK</th><td>Compulsory earthquake insurance; on average <b>TRY 2,000–5,000</b>. Since 5 September 2026 the buyer takes out a new policy in their own name before the deed transfer.</td></tr>
+<tr><th>Valuation report</th><td>Required for foreign buyers and mortgages. GABİM 2026 minimum fee: homes and offices up to 250 m² at least <b>TRY 17,622</b>, 251–500 m² at least <b>TRY 20,217</b>.</td></tr>
+<tr><th>Translation and notary</th><td>A sworn translator at the deed office costs about <b>TRY 10,000</b>; plus power-of-attorney costs if needed.</td></tr>
 <tr><th>VAT</th><td>VAT may apply to first sales by developers. For non-resident foreigners, a VAT exemption on homes and workplaces may apply under conditions such as bringing the price into Türkiye in foreign currency. We confirm the current position with you before the transaction.</td></tr>
 </table>
 {{CALC}}
-<p class="note">General information only, not tax or legal advice. Rates current as of 15 Nov 2026.</p>`,
+<p class="note">General information only, not tax or legal advice. Rates current as of 5 Dec 2026.</p>`,
     },
   },
   {

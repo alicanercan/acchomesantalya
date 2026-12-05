@@ -1,4 +1,5 @@
 import { hitScript } from './hit-counter.mjs';
+import { trustLine } from './trust.mjs';
 import { enSpan } from './en-span.mjs';
 // ACC HOMES — altintassatilikdaire.com statik site üreticisi
 // Bağımlılık yok: Netlify'da "node build.mjs" ile çalışır, çıktı dist/ klasörüne yazılır.
@@ -394,7 +395,7 @@ ${col(s('usefulLinks', lang), [...(NEWS_LANGS.includes(lang) && NEWS.length ? [[
 </div>
 <div class="wrap flangs">${LANGS.map((l) => `<a href="${home(l)}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${ENDONYM[l]}</a>`).join('')}</div>
 <div class="wrap freg"><b>${s('licence', lang)}</b> · ${SITE.licence.join(' · ')}</div>
-<div class="wrap copy">© 2024–${new Date().getFullYear()} ${esc(SITE.brand)} · ${t.rights} · <a href="${url(lang, 'privacy')}">${nv('privacy')}</a> · <button type="button" class="cbn-re">${CB[GL(lang)].reopen}</button></div></footer>`;
+<div class="wrap copy">© 2024–${new Date().getFullYear()} ${esc(SITE.brand)} · ${t.rights} · ${trustLine(lang)} · <a href="${url(lang, 'privacy')}">${nv('privacy')}</a> · <button type="button" class="cbn-re">${CB[GL(lang)].reopen}</button></div></footer>`;
 }
 
 // ---------- sayfa iskeleti ----------

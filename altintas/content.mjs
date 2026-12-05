@@ -4,7 +4,7 @@
 export const PROJELER = [
   // [ad, firma/not] — bölgede takip ettiğimiz projeler ve firmalar (yetkili olduklarımız ayrıca işaretlenir)
   ['Prime Lara', 'Ekiciler İnşaat', true], ['Falez Manzara', 'Ünlütürk İnşaat', true],
-  ['Park Yaşam Antalya', 'Emlak Konut'], ['Desire Antalya', 'Teus Group'], ['La Bella', 'Arso Group'], ['Arso Group projeleri', 'Arso Group'],
+  ['Park Yaşam Antalya', 'Emlak Konut'], ['Desire Antalya', 'Teus Group'], ['Nest Premium · Heaven Life · Oxium', 'Ünallar Yapı · Nest Grup'], ['La Bella', 'Arso Group'], ['Arso Group projeleri', 'Arso Group'],
   ['Sirius Level · Sirius Modern', 'Pınarlar Grup'], ['KA Collection', 'Kemal Aksu'], ['Shehri Antalya', 'MK Group'], ['Metro Nirvana', 'Metro İnşaat Mühendislik'],
   ['Royal Residence', 'Simetri İnşaat'], ['Cross Twins · Cross Forces', 'Özyön İnşaat'], ['Altınay Konutları', 'Altınay'], ['Port Residence', 'Fiba İnşaat'],
   ['Beyoğlu Residence', 'İsmail Beyoğlu İnşaat'], ['Diamond City Suite', ''], ['Rüzgar Luxury serisi', 'Erta Yapı'], ['May Vision', 'May İnşaat'],

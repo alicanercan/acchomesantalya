@@ -2,6 +2,7 @@
 // Ana site (areas.mjs, mahalleler.mjs) ve altintassatilikdaire.com (altintas/content.mjs) ortak kullanır.
 // Kaynaklar: okul.com.tr Aksu ve Konyaaltı özel okulları (Aralık 2026), MEB kurum kayıtları,
 // Akdeniz Üniversitesi Hastanesi iletişim sayfası (Pınarbaşı, Dumlupınar Bulvarı).
+// Altıntaş sağlık ocağı, marketler ve yakın okullar: Caner'in saha bilgisi (06.12.2026).
 const H = { tr: 'Yakında neler var', en: 'What is nearby', ru: 'Что рядом' };
 const SRC = {
   tr: (b) => `Okul listesi: okul.com.tr ve MEB kurum kayıtları, ${b} özel okulları, Aralık 2026. Yalnızca özel okullar; kayıt, kontenjan ve ücret için okulla görüşün.`,
@@ -14,18 +15,21 @@ const wrap = (lang, li, b, h2 = true) => `${h2 ? `<h2>${H[lang] || H.en}</h2>` :
 export function altintasYakin(lang, h2 = true) {
   const L = {
     tr: [
-      '<b>Okullar:</b> Altıntaş’ta özel okul sayısı henüz az; okul.com.tr’de mahallede kayıtlı özel okul Bal Küpü Anaokulu. En yakın özel okul kümesi komşu Lara’da: Güzeloba’da İSTEK Lara, Düşünür, Teori ve Taç kolejleri; Çağlayan’da Bilfen, Bahçeşehir Koleji Lara ve Lara Okyanus Koleji.',
-      '<b>Sağlık:</b> Özel Anatolia Hospital Lara, komşu Güzeloba’da (2246. Sokak).',
+      '<b>Okullar:</b> Altıntaş’ta devlet okulları var; özel okul tarafında mahallede yalnızca Bal Küpü Anaokulu kayıtlı. Yakın özel okullar Antalya Koleji Lara ve TED Antalya Koleji; komşu Güzeloba’daki tüm okullar da (İSTEK Lara, Düşünür, Teori, Taç, Mürekkep, Bilfen Anaokulu) Altıntaş’a yakın. Çağlayan’da Bilfen, Bahçeşehir Koleji Lara ve Lara Okyanus Koleji var.',
+      '<b>Sağlık:</b> Komşu Ermenek’te aile sağlığı merkezi (sağlık ocağı) var. Güzeloba’daki hastaneler, başta Özel Anatolia Hospital Lara (2246. Sokak), Altıntaş’a yakın.',
+      '<b>Alışveriş:</b> File, Migros ve indirim marketleri mahallede; Macrocenter da Altıntaş’ta yeni şube açtı.',
       '<b>Ulaşım:</b> Antalya Havalimanı mahallenin hemen yanında. Antalya tramvayının T1B hattı Aksu ve EXPO yönüne gidiyor.',
     ],
     en: [
-      '<b>Schools:</b> Altıntaş still has few private schools; on okul.com.tr the one listed in the neighbourhood is Bal Küpü Kindergarten. The nearest cluster of private schools is in neighbouring Lara: İSTEK Lara, Düşünür, Teori and Taç colleges in Güzeloba, and Bilfen, Bahçeşehir College Lara and Lara Okyanus College in Çağlayan.',
-      '<b>Healthcare:</b> Anatolia Hospital Lara, in neighbouring Güzeloba (2246. Sokak).',
+      '<b>Schools:</b> Altıntaş has state schools; on the private side, only Bal Küpü Kindergarten is registered in the neighbourhood. Nearby private schools include Antalya Koleji Lara and TED Antalya College, and all the schools in neighbouring Güzeloba (İSTEK Lara, Düşünür, Teori, Taç, Mürekkep, Bilfen Kindergarten) are close to Altıntaş. Bilfen, Bahçeşehir College Lara and Lara Okyanus College are in Çağlayan.',
+      '<b>Healthcare:</b> There is a family health centre in neighbouring Ermenek. The hospitals in Güzeloba, above all Anatolia Hospital Lara (2246. Sokak), are close to Altıntaş.',
+      '<b>Shopping:</b> File, Migros and discount supermarkets are in the neighbourhood, and Macrocenter has recently opened a branch in Altıntaş.',
       '<b>Transport:</b> Antalya Airport is right next to the neighbourhood. The T1B line of the Antalya tram runs towards Aksu and EXPO.',
     ],
     ru: [
-      '<b>Школы:</b> частных школ в Алтынташе пока мало; на okul.com.tr в квартале значится детский сад Bal Küpü. Ближайшие частные школы — в соседней Ларе: колледжи İSTEK Lara, Düşünür, Teori и Taç в Гюзелобе; Bilfen, Bahçeşehir Lara и Lara Okyanus в Чаглаяне.',
-      '<b>Медицина:</b> частная больница Anatolia Hospital Lara в соседней Гюзелобе (2246. Sokak).',
+      '<b>Школы:</b> в Алтынташе есть государственные школы; из частных в квартале зарегистрирован только детский сад Bal Küpü. Рядом частные Antalya Koleji Lara и колледж TED Antalya, а все школы соседней Гюзелобы (İSTEK Lara, Düşünür, Teori, Taç, Mürekkep, детский сад Bilfen) недалеко от Алтынташа. В Чаглаяне — Bilfen, Bahçeşehir Lara и Lara Okyanus.',
+      '<b>Медицина:</b> в соседнем Эрменеке есть семейная поликлиника. Больницы Гюзелобы, прежде всего Anatolia Hospital Lara (2246. Sokak), рядом с Алтынташем.',
+      '<b>Покупки:</b> в квартале есть File, Migros и дискаунтеры; недавно в Алтынташе открылся Macrocenter.',
       '<b>Транспорт:</b> аэропорт Анталии рядом с кварталом. Линия трамвая T1B идёт в сторону Аксу и EXPO.',
     ],
   };

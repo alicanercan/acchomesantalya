@@ -1,3 +1,4 @@
+import { PIN_TR } from './projects-pinarlar.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1097,4 +1098,5 @@ export const PROJECTS = [
     cta: 'Viamar Aster’de müsait 1+1 daireler ve dükkânlar için ACC HOMES ile iletişime geçin; projeyi yerinde birlikte gezelim.',
     contacts: [],
   },
+  ...PIN_TR,
 ];

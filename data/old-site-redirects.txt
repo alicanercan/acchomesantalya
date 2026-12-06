@@ -200,6 +200,13 @@
 /ru/acc-homes-подарила-радость-800-школьникам-в-рамк/ /ru/meropriyatiya/acc-day-2025/
 /ru/значимый-визит-ассоциации-предприни/ /ru/ali-caner-can/
 /ru/как-получить-гражданство-турции-купи/ /ru/blog/gayrimenkul-ile-turk-vatandasligi-ve-ikamet-2026/
+# 404 düzeltmeleri (GA4/GSC, 06.12.2026)
+/tr/agent/aysegul-ekmekci-gayrimenkul-danismani/ /ekibimiz/aysegul-ekmekci/
+/agent/esma-ozdal-agent/ /ekibimiz/esma-ozdal/
+/ilan/kiralik-muratpasa-kiziltoprak-yamanlar-3-1-daire-acc-1165/ /ilanlar/konut/kiralik/
+/ilan/kiralik-kepez-altinova-sinan-1-1-daire-acc-1073/ /ilanlar/konut/kiralik/
+/en/listing/kiralik-kepez-altinova-sinan-1-1-daire-acc-1073/ /en/listings/
+/en/listing/kiralik-muratpasa-kiziltoprak-yamanlar-3-1-daire-acc-1165/ /en/listings/
 /property/* /ilanlar/
 /en/property/* /en/listings/
 /ru/property/* /ru/obekty/

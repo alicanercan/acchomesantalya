@@ -182,7 +182,7 @@ export const KEL_TR = [
       { tag: 'DUBLEKS 2+1', name: 'Dubleks 2+1', status: 'B blok · çatı teraslı', items: ['Son 2 dubleks'], price: '11.500.000 TL’den', hot: true },
       { tag: 'BAHÇELİ 2+1', name: 'Bahçeli 2+1', status: 'B blok · zemin kat', items: ['Son bahçeli daire'], price: '14.250.000 TL' },
     ],
-    progress: { title: 'Satış Durumu', text: 'Dairelerin büyük bölümü satıldı; 02.09.2026 tarihli listede B blokta iki dubleks ve bir bahçeli daire satıştaydı. Teslim durumu ve güncel stok için ACC HOMES’a danışın.' },
+    progress: { title: 'Satış Durumu', text: 'Dairelerin büyük bölümü satıldı; B blokta iki dubleks ve bir bahçeli daire satışta. Teslim durumu için ACC HOMES’a danışın.' },
     devTitle: 'Mehmet Başaran & Keleşoğlu İnşaat × ACC HOMES',
     devText: DEVTEXT,
     locTitle: 'Konum',

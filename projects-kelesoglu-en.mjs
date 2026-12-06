@@ -142,7 +142,7 @@ export const KEL_EN = {
       { tag: '2+1 DUPLEX', name: 'Two-Bedroom Duplex', status: 'Block B · roof terrace', items: ['Last 2 duplexes'], price: 'From TRY 11,500,000', hot: true },
       { tag: '2+1 GARDEN', name: 'Two-Bedroom Garden Flat', status: 'Block B · ground floor', items: ['Last garden flat'], price: 'TRY 14,250,000' },
     ],
-    progress: { title: 'Sales Status', text: 'Most flats are sold; the list dated 2 September 2026 showed two duplexes and one garden flat available in block B. Ask ACC HOMES for handover status and current stock.' },
+    progress: { title: 'Sales Status', text: 'Most flats are sold; two duplexes and one garden flat are available in block B. Ask ACC HOMES about the handover date.' },
     devTitle: 'Mehmet Başaran & Keleşoğlu İnşaat × ACC HOMES',
     devText: DEVTEXT,
     locTitle: 'Location',

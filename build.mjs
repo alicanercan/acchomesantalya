@@ -1591,7 +1591,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
   }
   console.log(`Turhost: .htaccess (${rules.length} yönlendirme), ${ok}/${RJOBS.size} görsel küçültüldü`);
 }
-{ const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en', 'ru'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
+{ const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
 const FALLBACK = new Set();
 // Elle çevrilip kontrol edilmiş ama içeriği çoğunlukla özgün dildeki yorumlar, adres ve isimlerden oluşan sayfalar (kelime benzerliği yanıltıcı)
 const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil))\/$/;

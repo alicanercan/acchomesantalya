@@ -7,9 +7,11 @@ export function dosemealtiYakin(lang, blog) {
     tr: {
       h: 'Yakında neler var',
       li: [
+        '<b>Üniversite:</b> Antalya Bilim Üniversitesi’nin ana kampüsü Döşemealtı’nda, Çıplaklı Mahallesi’nde (Akdeniz Bulvarı No:290A).',
         '<b>Okullar, Altınkale:</b> Antalya Toplum Koleji (anaokulundan liseye, Palmiye Caddesi), Antalya Çocuk Köyü (anaokulu ve ilkokul, Cumhuriyet Caddesi); Rakun ve Zeynep Öğretmen anaokulları, Masalya Kreş.',
-        '<b>Okullar, Yeşilbayır:</b> Bahçeşehir Koleji Antalya kampüsü (anaokulundan liseye, Akdeniz Bulvarı), Yeryüzü Koleji (ortaokul ve lise), Bilgin Okulları (anaokulu ve ilkokul, Akdeniz Caddesi); Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu ve Sevgi Dünyası anaokulları.',
-        '<b>Okullar, komşu mahalleler:</b> Enlem Koleji (anaokulundan liseye, Yeniköy, Turgut Özal Caddesi) ve Bahçeşehir Koleji Batı Kampüsü (ilkokul ve ortaokul, Nebiler).',
+        '<b>Bahçeşehir Koleji’nin iki kampüsü:</b> Antalya kampüsü Yeşilbayır’da, Akdeniz Bulvarı üzerinde (anaokulundan liseye); Batı Kampüsü Nebiler’de (ilkokul ve ortaokul).',
+        '<b>Okullar, Yeşilbayır:</b> Yeryüzü Koleji (ortaokul ve lise), Bilgin Okulları (anaokulu ve ilkokul, Akdeniz Caddesi); Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu ve Sevgi Dünyası anaokulları.',
+        '<b>Okullar, Yeniköy:</b> Enlem Koleji (anaokulundan liseye, Turgut Özal Caddesi).',
         '<b>Sağlık:</b> Özel Termessos Hastanesi, Yeniköy’de (106. Sokak).',
         `<b>Alışveriş:</b> Bugün en yakın büyük alışveriş merkezi Kepez’deki Erasta. Altınkale’de planlanan 90 mağazalı AVM için ÇED süreci sürüyor (<a href="${blog}">ayrıntılar</a>).`,
         '<b>Ulaşım:</b> Altınkale Farklı Seviyeli Kavşağı Nisan 2026’da açıldı; şehre bağlantı rahatladı.',
@@ -19,9 +21,11 @@ export function dosemealtiYakin(lang, blog) {
     en: {
       h: 'What is nearby',
       li: [
+        '<b>University:</b> Antalya Bilim University’s main campus is in Döşemealtı, in Çıplaklı (Akdeniz Bulvarı No. 290A).',
         '<b>Schools, Altınkale:</b> Antalya Toplum College (kindergarten to high school, Palmiye Caddesi), Antalya Çocuk Köyü (kindergarten and primary, Cumhuriyet Caddesi); Rakun and Zeynep Öğretmen kindergartens and Masalya nursery.',
-        '<b>Schools, Yeşilbayır:</b> Bahçeşehir College Antalya campus (kindergarten to high school, Akdeniz Bulvarı), Yeryüzü College (middle and high school), Bilgin Schools (kindergarten and primary, Akdeniz Caddesi); Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu and Sevgi Dünyası kindergartens.',
-        '<b>Schools, neighbouring areas:</b> Enlem College (kindergarten to high school, Yeniköy, Turgut Özal Caddesi) and Bahçeşehir College West Campus (primary and middle school, Nebiler).',
+        '<b>Bahçeşehir College, two campuses:</b> the Antalya campus in Yeşilbayır on Akdeniz Bulvarı (kindergarten to high school) and the West Campus in Nebiler (primary and middle school).',
+        '<b>Schools, Yeşilbayır:</b> Yeryüzü College (middle and high school), Bilgin Schools (kindergarten and primary, Akdeniz Caddesi); Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu and Sevgi Dünyası kindergartens.',
+        '<b>Schools, Yeniköy:</b> Enlem College (kindergarten to high school, Turgut Özal Caddesi).',
         '<b>Healthcare:</b> Termessos private hospital, in Yeniköy (106. Sokak).',
         `<b>Shopping:</b> The nearest large mall today is Erasta in Kepez. A planned 90-store mall in Altınkale is in the environmental impact assessment stage (<a href="${blog}">details</a>).`,
         '<b>Transport:</b> The Altınkale grade-separated junction opened in April 2026, easing the drive into the city.',
@@ -31,9 +35,11 @@ export function dosemealtiYakin(lang, blog) {
     ru: {
       h: 'Что рядом',
       li: [
+        '<b>Университет:</b> главный кампус Antalya Bilim University находится в Дёшемеалты, в квартале Чыплаклы (бульвар Акдениз, 290A).',
         '<b>Школы, Алтынкале:</b> колледж Antalya Toplum (от детского сада до лицея, улица Пальмийе), Antalya Çocuk Köyü (детский сад и начальная школа, улица Джумхуриет); детские сады Rakun и Zeynep Öğretmen, ясли Masalya.',
-        '<b>Школы, Ешильбайыр:</b> кампус колледжа Bahçeşehir Antalya (от детского сада до лицея, бульвар Акдениз), колледж Yeryüzü (средняя школа и лицей), Bilgin (детский сад и начальная школа, улица Акдениз); детские сады Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu и Sevgi Dünyası.',
-        '<b>Школы, соседние кварталы:</b> колледж Enlem (от детского сада до лицея, Йеникёй, улица Тургута Озала) и западный кампус колледжа Bahçeşehir (начальная и средняя школа, Небилер).',
+        '<b>Два кампуса колледжа Bahçeşehir:</b> кампус Antalya в Ешильбайыре на бульваре Акдениз (от детского сада до лицея) и западный кампус в Небилере (начальная и средняя школа).',
+        '<b>Школы, Ешильбайыр:</b> колледж Yeryüzü (средняя школа и лицей), Bilgin (детский сад и начальная школа, улица Акдениз); детские сады Deniz ve Orman, Çetin Tabiat, Pamir Batu, Meltem Saygu и Sevgi Dünyası.',
+        '<b>Школы, Йеникёй:</b> колледж Enlem (от детского сада до лицея, улица Тургута Озала).',
         '<b>Медицина:</b> частная больница Termessos в Йеникёй (106. Sokak).',
         `<b>Покупки:</b> ближайший крупный торговый центр сегодня — Erasta в Кепезе. Для торгового центра на 90 магазинов в Алтынкале идёт процедура экологической экспертизы (<a href="${blog}">подробнее</a>).`,
         '<b>Транспорт:</b> развязка Алтынкале открыта в апреле 2026 года, дорога в город стала удобнее.',

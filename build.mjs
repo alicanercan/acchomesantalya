@@ -14,6 +14,7 @@ import crypto from 'node:crypto';
 import { PAGES, POSTS, TEAM, LANGS_SPOKEN, PLAZA, TIMELINE } from './content.mjs';
 import { PROJECTS } from './projects.mjs';
 import { PROJECTS_EN } from './projects-en.mjs';
+import { PIN_HUB } from './projects-pinarlar-hub.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
 import { DAVET_AKTIF, davetSection, davetTx } from './antalle-davet.mjs';
@@ -544,9 +545,26 @@ function projectCards(lang) {
   const t = T[lang];
   return `<div class="pcards">${PROJECTS.map((p) => { const I = p.i18n && ANTALLE[lang]; const c = p.i18n ? rimg(ANTALLE_SHARED.hero, 800) : p.cover && cdn(p.cover, 800); return `<a class="pcard" href="${p.i18n || (PROJECTS_EN[p.key] && lang !== 'tr') ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(p.area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(I ? I.card : (lang !== 'tr' && PROJECTS_EN[p.key] && p.cardEn) ? p.cardEn : (lang === 'en' && p.cardEn) ? p.cardEn : p.card)}</p><span class="more">${t.projectsCta} →</span></div></a>`; }).join('')}</div>`;
 }
+// Pınarlar Grup hub sayfası (TR/EN/RU) — 06.12.2026
+function pagePinarlarHub(lang) {
+  const H = PIN_HUB; const t = H.t[lang]; const L3 = ['tr', 'en', 'ru'];
+  const href = (l, slug) => (l === 'tr' ? `/projeler/${slug}/` : url(l, 'projects', slug));
+  const byKey = Object.fromEntries(PROJECTS.map((p) => [p.key, p]));
+  const card = (p) => { const c = cdn(p.cover, 800); const C = PROJECTS_EN[p.key]; const txt = lang === 'tr' ? p.card : lang === 'en' ? p.cardEn : H.ruCard[p.key]; const area = lang === 'tr' ? p.area : C.area; return `<a class="pcard" href="${href(lang, p.slug)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : ''}</div><div class="pcbody"><small>${esc(area)} · Pınarlar Grup</small><h3>${esc(p.name)}</h3><p><b>${esc(H.price[p.key][lang])}</b></p><p>${esc(txt)}</p><span class="more">${t.see} →</span></div></a>`; };
+  const items = H.groups.flatMap((g) => g.keys.map((k) => byKey[k]).filter(Boolean));
+  const body = `<section class="wrap sec page"><p class="crumb"><a href="${url(lang, 'projects')}">${t.crumb}</a> / Pınarlar Grup</p><h1>${t.h1}</h1><p class="sub">${esc(t.lead)}</p>
+${H.groups.map((g) => `<h2>${esc(t.g[g.k])}</h2><div class="pcards">${g.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>`).join('\n')}
+<p class="sub"><small>${esc(t.note)}</small></p></section>
+<section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
+  const canon = href(lang, H.slug);
+  const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.crumb, item: SITE.domain + url(lang, 'projects') }, { '@type': 'ListItem', position: 2, name: 'Pınarlar Grup', item: SITE.domain + canon }] }, { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(lang, p.slug) })) } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
+  urls.push(canon);
+}
 function pageProjects(lang) {
   const t = T[lang];
-  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${projectCards(lang)}</section>`;
+  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
   write(path.join(url(lang, 'projects'), 'index.html'), layout({ lang, title: `${t.projects} | ACC HOMES`, desc: t.projectsLead, canonical: url(lang, 'projects'), alternates: alts('projects'), body }));
 }
 // Galeri görsel alt metni: dosya adından (ör. la-mare-lara-spa-kapali-havuz → "La Mare Lara spa kapali havuz") (06.12.2026)
@@ -1558,6 +1576,7 @@ if (DAVET_AKTIF) {
 <link rel="canonical" href="${SITE.domain}${hedef}"><meta http-equiv="refresh" content="0;url=${hedef}#davet"></head><body><script>location.replace(${JSON.stringify(hedef)}+location.search+'#davet')</script><p><a href="${hedef}#davet">Antalle Özel Davet</a></p>${hitScript()}</body></html>`);
 }
 for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); if (PROJECTS_EN[p.key]) for (const lang of LANGS.filter((l) => l !== 'tr')) { pageProjectML(p, lang); urls.push(url(lang, 'projects', p.slug)); } } }
+for (const lang of ['tr', 'en', 'ru']) pagePinarlarHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);
 write('_redirects', oldBlog.join('\n') + '\n' + LANGS.flatMap((l) => { const to = evUrl(l, EVENTS.events.find((e) => e.id === 'acc-day-2025')); const from = `${BASE[l]}/${OLD_SOCIAL[l] || OLD_SOCIAL.en}`; return [`${from} ${to} 301`, `${from}/* ${to} 301`]; }).join('\n') + '\n');

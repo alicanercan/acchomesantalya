@@ -1,3 +1,4 @@
+import { dosemealtiYakin } from './dosemealti-yakin.mjs';
 // Mahalle rehberleri (TR + EN). Fiyat/getiri rakamı yok; doğrulanabilir genel bilgi + SSS (FAQPage schema).
 // parent: areas.mjs içindeki ilçe rehberinin slug'ı.
 const FQ_FOREIGN = {
@@ -265,6 +266,7 @@ export const MAHALLELER = [
       html: `<p>Altınkale ve Yeşilbayır, Döşemealtı’nda villa ve müstakil yaşamın öne çıktığı mahalleler. Şehir merkezine göre daha yüksek rakımda olan bölge, yazları daha serin ve daha az nemli havasıyla Antalya’da bahçeli ev arayan ailelerin rotasında.</p>
 <h2>Konut yapısı</h2><ul class="ticks"><li>Özel havuzlu ve bahçeli villalar, ikiz villalar ve dubleksler.</li><li>Geniş arsa payları; değerin önemli kısmı arsadan gelir.</li><li>Güneş enerjisi ve şarj altyapısı gibi yeni nesil özellikler sunan projeler.</li></ul>
 <h2>Kimler için uygun?</h2><p>Yıl boyu Antalya’da yaşayacak, çocuklu aileler ve alan, mahremiyet, sessizlik arayanlar.</p>
+${dosemealtiYakin('tr', '/blog/dosemealti-avm-ve-otel-projeleri/')}
 <p>ACC HOMES, Altınkale’deki <a href="/projeler/antalle-concept-houses/">Antalle Concept Houses</a> projesinin yetkili satış ofisidir. Ayrıntılar için <a href="/blog/dosemealti-villa-yasami-ve-enerji/">Döşemealtı’nda villa yaşamı</a> yazımıza bakın.</p>`,
       faq: [['Döşemealtı’ndan şehir merkezine ulaşım nasıl?', 'Bölge şehir merkezine karayoluyla bağlıdır; günlük ulaşım genellikle özel araçla yapılır. Okul ve iş güzergâhınıza göre süreyi yerinde birlikte değerlendirebiliriz.'], ['Villa alırken nelere bakmalıyım?', 'Tapu türü ve iskân durumu, arsa büyüklüğü ve hisseniz, havuz ve bahçe bakım maliyeti, site aidatı ve enerji altyapısı en önemli başlıklar.'], FQ_FOREIGN.tr],
     },
@@ -273,6 +275,7 @@ export const MAHALLELER = [
       html: `<p>Altınkale and Yeşilbayır are the Döşemealtı neighbourhoods where villa and detached living stand out. At a higher elevation than the city centre, with cooler and less humid summers, they attract families looking for a home with a garden in Antalya.</p>
 <h2>Housing</h2><ul class="ticks"><li>Villas with private pools and gardens, semi-detached villas and duplexes.</li><li>Generous plots, with much of the value in the land.</li><li>Projects offering new-generation features such as solar power and EV charging.</li></ul>
 <h2>Who it suits</h2><p>Families living in Antalya year-round and anyone seeking space, privacy and quiet.</p>
+${dosemealtiYakin('en', '/en/blog/dosemealti-avm-ve-otel-projeleri/')}
 <p>ACC HOMES is the authorised sales office for <a href="/projeler/antalle-concept-houses/">Antalle Concept Houses</a> in Altınkale. See our article on <a href="/en/blog/dosemealti-villa-yasami-ve-enerji/">villa living in Döşemealtı</a>.</p>`,
       faq: [['How do you get to the city centre from Döşemealtı?', 'The area is connected to the centre by road and daily travel is usually by car. We can assess travel times for your school and work routes on site.'], ['What should I check when buying a villa?', 'Title type and occupancy permit, plot size and your share, pool and garden upkeep, site fees and energy infrastructure are the key points.'], FQ_FOREIGN.en],
     },
@@ -281,6 +284,7 @@ export const MAHALLELER = [
       html: `<p>Алтынкале и Ешильбайыр — кварталы Дёшемеалты, где преобладают виллы и частные дома. Они расположены выше центра города, лето здесь прохладнее и суше, поэтому их выбирают семьи, которые ищут в Анталии дом с садом.</p>
 <h2>Жильё</h2><ul class="ticks"><li>Виллы с собственным бассейном и садом, сдвоенные виллы и дуплексы.</li><li>Большие участки, значительная часть стоимости — в земле.</li><li>Проекты с современными решениями: солнечная энергия и зарядка электромобилей.</li></ul>
 <h2>Кому подходит</h2><p>Семьям, живущим в Анталии круглый год, и тем, кто ищет простор, приватность и тишину.</p>
+${dosemealtiYakin('ru', '/ru/blog/dosemealti-avm-ve-otel-projeleri/')}
 <p>Наш офис в Алтынкале — агентство по виллам и официальный офис продаж <a href="/projeler/antalle-concept-houses/">Antalle Concept Houses</a>.</p>`,
       faq: [['Как добраться из Дёшемеалты в центр?', 'Район связан с центром дорогами, обычно ездят на машине. Время в пути до школы и работы мы оценим вместе с вами на месте.'], ['Что проверить при покупке виллы?', 'Тип тапу и искан, размер участка и ваша доля, уход за бассейном и садом, платежи в комплексе и энергетическая инфраструктура.'], FQ_FOREIGN.ru],
     },

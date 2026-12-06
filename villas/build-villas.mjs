@@ -41,6 +41,7 @@ import { SEG13, U13 } from './content13.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp, gvAbs } from '../golden-visa.mjs';
 import { VLUX, VLUX_FAQ, luxCluster } from '../luxury-seo.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
+import { dosemealtiYakin } from '../dosemealti-yakin.mjs';
 import { robotsTxt, llmsTxt } from '../ai-seo.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -718,6 +719,7 @@ ${faqSec(w.aFaq)}` }));
         write(BASE[lang] + '/' + SEG[lang].dagent, layout({ lang, title: w.dT, desc: w.dD.slice(0, 160), canon: link, alts: allAlts('dagent'), image: dl[0]?.foto[0], ld, body: `
 <section class="wrap sec two"><div><p class="eyebrow dark">${w.dE}</p><h1>${w.dH}</h1><p class="lead">${w.dLead}</p><p class="mh"><a href="${url(lang, 'antalle')}">${w.antalleL} →</a> · <a href="${url(lang, 'sell', 'dosemealti')}">${w.sellL} →</a> · <a href="${url(lang, 'letout', 'dosemealti')}">${w.letL} →</a> · <a href="${url(lang, 'regions', 'dosemealti')}">${w.regL} →</a></p></div><aside class="box">${broker(lang)}${form(lang, 'villa-talep', link, `<input type="hidden" name="talep" value="Döşemealtı villa emlakçısı">`)}</aside></section>
 <section class="wrap sec"><h2>${w.dWhyT}</h2><div class="rhow">${w.dWhy.map(([h, p], i) => `<div><b>0${i + 1}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>
+<section class="wrap sec narrow">${dosemealtiYakin(lang, MAIN + (lang === 'tr' ? '' : '/' + lang) + '/blog/dosemealti-avm-ve-otel-projeleri/')}</section>
 ${dl.length ? `<section class="wrap sec"><div class="sh"><h2>${w.listT}</h2><a href="${url(lang, 'list')}">${t.all} →</a></div><div class="grid">${dl.slice(0, 6).map((x) => card(x, lang)).join('')}</div></section>` : ''}
 ${ds.length ? `<section class="wrap sec"><h2>${w.sitesT}</h2><p class="mh">${ds.map((s) => `<a href="${url(lang, 'sites', s.s)}">${s.n}</a>`).join(' · ')}</p></section>` : ''}
 <section class="wrap sec narrow"><h2>${w.offT}</h2><p class="lead">${w.offP}</p><p class="mh"><a href="${url(lang, 'contact')}#dosemealti">${w.offL} →</a> · <a href="${url(lang, 'agent')}">${U13[lang].aE} · Antalya →</a></p></section>

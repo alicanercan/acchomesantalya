@@ -117,7 +117,7 @@ export const PAGES = {
         ['ACC HOMES’un taşınmaz ticareti yetki belgesi var mı?', 'Evet. ACC HOMES, Taşınmaz Ticareti Yetki Belgesi No 0705041 ile faaliyet gösterir.'],
         ['ACC HOMES’un ofisleri nerede?', 'Genel merkez ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa / Antalya. Ayrıca Altıntaş’ta (Kardeş Kentler Caddesi) ve Döşemealtı Altınkale’de (5203 Sk. No:10, ACC VILLAS) ofisleri vardır.'],
         ['ACC HOMES hangi dillerde hizmet veriyor?', 'Yaklaşık 50 iş ortağından oluşan ekip 12 dilde hizmet verir; yabancı alıcılara Türkçe, İngilizce, Rusça ve diğer dillerde tapuya kadar eşlik eder.'],
-        ['ACC HOMES villa satışı yapıyor mu?', 'Evet. Villa ve müstakil eve odaklanan ACC VILLAS (accvillas.com) ACC HOMES’un iştirakidir; Döşemealtı Altınkale’deki ofisi satılık ve kiralık villalara odaklanır.'],
+        ['ACC HOMES villa satışı yapıyor mu?', 'Evet. Villa ve müstakil eve odaklanan ACC VILLAS (accvillas.com) ACC HOMES’un iştirakidir; Döşemealtı’ndaki ofis Antalle Concept Houses’ın yetkili satış ofisidir.'],
       ],
     },
     en: {
@@ -164,7 +164,7 @@ export const PAGES = {
         ['Is ACC HOMES a licensed real estate agency?', 'Yes. ACC HOMES operates under Real Estate Trading Authorisation Certificate No 0705041 issued in Türkiye.'],
         ['Where are ACC HOMES offices?', 'The head office is ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya. There are also offices in Altıntaş (Kardeş Kentler Caddesi) and in Altınkale, Döşemealtı (5203 Sk. No:10, ACC VILLAS).'],
         ['Does ACC HOMES speak English?', 'Yes. The team of around 50 partner agents serves clients in 12 languages, including English and Russian, and supports foreign buyers through to the title deed.'],
-        ['Does ACC HOMES sell villas in Antalya?', 'Yes. ACC VILLAS (accvillas.com), part of ACC HOMES, focuses on villas and detached houses; its Altınkale, Döşemealtı office focuses on villas for sale and rent.'],
+        ['Does ACC HOMES sell villas in Antalya?', 'Yes. ACC VILLAS (accvillas.com), part of ACC HOMES, focuses on villas and detached houses; its Döşemealtı office is the authorised sales office of Antalle Concept Houses.'],
       ],
     },
     ru: {
@@ -198,7 +198,7 @@ export const PAGES = {
         ['Есть ли у ACC HOMES лицензия?', 'Да. ACC HOMES работает на основании разрешения на торговлю недвижимостью № 0705041.'],
         ['Где находятся офисы ACC HOMES?', 'Главный офис: ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa, Antalya. Также офисы в Алтынташе (Kardeş Kentler Caddesi) и в Алтынкале, Дёшемеалты (5203 Sk. No:10, ACC VILLAS).'],
         ['Говорят ли в ACC HOMES по-русски?', 'Да. Команда из около 50 партнёров работает на 12 языках, включая русский и английский, и сопровождает иностранных покупателей до получения тапу.'],
-        ['Продаёт ли ACC HOMES виллы?', 'Да. ACC VILLAS (accvillas.com), входящая в ACC HOMES, специализируется на виллах; офис в Алтынкале (Дёшемеалты) работает с виллами на продажу и в аренду.'],
+        ['Продаёт ли ACC HOMES виллы?', 'Да. ACC VILLAS (accvillas.com), входящая в ACC HOMES, специализируется на виллах; офис в Дёшемеалты — официальный офис продаж Antalle Concept Houses.'],
       ],
     },
   },

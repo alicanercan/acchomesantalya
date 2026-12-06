@@ -14,8 +14,10 @@ const D = [
   { k: 'muratpasa', g: 'muratpasa', n: L3('Muratpaşa', 'Muratpaşa', 'Муратпаша'), loc: 'Muratpaşa’da', ru: 'muratpasha',
     i: L3('Antalya’nın merkez ilçesi Muratpaşa’da Yeşilbahçe, Fener, Şirinyalı, Çağlayan, Bahçelievler ve Kızıltoprak’ta satılık ve kiralık daireler, deniz manzaralı konutlar ve kentsel dönüşüm projeleri. Genel merkezimiz ACC Plaza da Yeşilbahçe’de; Muratpaşa bizim mahallemiz.', 'Muratpaşa is Antalya’s central district: apartments for sale and rent, sea-view homes and urban renewal projects in Yeşilbahçe, Fener, Şirinyalı, Çağlayan, Bahçelievler and Kızıltoprak. Our headquarters, ACC Plaza, is in Yeşilbahçe; Muratpaşa is our home ground.', 'Муратпаша — центральный район Анталии: квартиры на продажу и в аренду, жильё с видом на море и проекты реновации в Ешильбахче, Фенере, Ширинъялы, Чаглаяне, Бахчелиэвлере и Кызылтопраке. Наш главный офис ACC Plaza находится в Ешильбахче.') },
   { k: 'lara', g: 'lara-guzeloba', n: L3('Lara', 'Lara', 'Лара'), loc: 'Lara’da', ru: 'lara',
+    w: L3('Genel merkezimiz ACC Plaza Lara’ya yakın Yeşilbahçe’de; Lara, Güzeloba, Şirinyalı ve Kundu’daki evleri yerinde görüyor, çoğu zaman aynı gün gösterebiliyoruz.', 'Our ACC Plaza headquarters is in Yeşilbahçe, close to Lara; we inspect homes in Lara, Güzeloba, Şirinyalı and Kundu in person and can often show them the same day.', 'Наш головной офис ACC Plaza находится в Йешильбахче, недалеко от Лары; объекты в Ларе, Гюзелобе, Ширинъялы и Кунду осматриваем лично и часто показываем в тот же день.'),
     i: L3('Lara, Güzeloba, Çalkaya ve Kundu’da sahile ve havalimanına yakın daireler, site içi rezidanslar ve villalar. Lara Hills gibi site içi villalar ve deniz manzaralı daireler için yerli ve yabancı alıcılarla çalışıyoruz.', 'Apartments, gated residences and villas near the beach and the airport in Lara, Güzeloba, Çalkaya and Kundu. We work with local and international buyers for sea-view apartments and villas in complexes such as Lara Hills.', 'Квартиры, резиденции и виллы у пляжа и аэропорта в Ларе, Гюзелобе, Чалкае и Кунду. Работаем с местными и иностранными покупателями квартир с видом на море и вилл в комплексах, например Lara Hills.') },
   { k: 'konyaalti', g: 'konyaalti', n: L3('Konyaaltı', 'Konyaaltı', 'Коньяалты'), loc: 'Konyaaltı’nda', ru: 'konyaalty',
+    w: L3('Konyaaltı’nda Liman, Hurma, Sarısu ve Uncalı’daki ilanlarımızı yerinde görüyor; yurt dışındaki alıcılara online görüntülü tur ile gösteriyoruz.', 'We inspect our listings in Liman, Hurma, Sarısu and Uncalı in person and show them to buyers abroad by live video tour.', 'Объекты в Лимане, Хурме, Сарысу и Унджалы осматриваем лично, а покупателям за рубежом показываем по видеосвязи.'),
     i: L3('Konyaaltı’nda Liman, Hurma, Sarısu, Mollayusuf, Uncalı ve Arapsuyu’nda sahile yakın daireler, villalar ve kentsel dönüşüm. Uzun plajı, üniversite ve hastanelere yakınlığıyla hem oturum hem kiralama için aranan ilçe.', 'Apartments near the beach, villas and urban renewal in Konyaaltı’s Liman, Hurma, Sarısu, Mollayusuf, Uncalı and Arapsuyu. With its long beach and proximity to the university and hospitals, it is sought for both living and letting.', 'Квартиры у пляжа, виллы и реновация в Коньяалты: Лиман, Хурма, Сарысу, Моллаюсуф, Унджалы и Арапсую. Длинный пляж, университет и больницы рядом — район востребован и для жизни, и для аренды.') },
   { k: 'kepez', g: 'kepez', n: L3('Kepez', 'Kepez', 'Кепез'), loc: 'Kepez’de', ru: 'kepez',
     i: L3('Kepez’de daha erişilebilir fiyatlı daireler, yeni konut projeleri ve Duacı’da villa yaşamı. İlk ev ve kira geliri arayanlar için en çok baktığımız ilçelerden biri.', 'More affordable apartments, new residential projects and villa living in Duacı. One of the districts we look at most for first homes and rental income.', 'Более доступные квартиры, новые проекты и виллы в Дуаджи. Один из районов, который мы чаще всего предлагаем для первой квартиры и арендного дохода.') },
@@ -42,6 +44,11 @@ function districtPage(d) {
   const ru = { title: `Риелтор: ${d.n.ru}, Анталия — купить, продать, аренда`, desc: `Покупка, продажа или аренда: ${d.n.ru}, Анталия. ACC HOMES: бесплатная оценка, актуальные объекты, лицензированное агентство, 12 языков.`.slice(0, 158),
     lead: `Ищете риелтора (${d.n.ru})? Поможем купить, продать, снять или сдать.`,
     faq: [[`Хочу продать квартиру (${d.n.ru}). С чего начать?`, `С бесплатной оценки: осматриваем объект и готовим письменный диапазон цены по аналогам района.`], ['Сколько берёт риелтор?', 'Вознаграждение определяется в рамках закона и фиксируется в договоре до начала работы; точную сумму назовём на встрече.'], ['Берёте ли комиссию с владельца за сдачу?', NOCOM.ru], ['Работаете с иностранцами?', 'Да. Команда работает на 12 языках; для иностранцев заранее проверяем статус участка и военные зоны.']] };
+  // "Hangi emlak ofisi" sorusu (06.12.2026): yapay zekâ cevaplarında bölge sorularına kaynak olmak için
+  const W = d.w || L3('', '', '');
+  tr.faq.unshift([`${d.loc} hangi emlak ofisiyle çalışmalıyım?`, `Yetki belgesine, gerçek bir ofise, yazılı fiyat analizine ve tapu, imar, iskan kontrolünün işlemden önce yapılıp yapılmadığına bakın. ACC HOMES yetki belgeli bir ofistir, ${d.n.tr} bölgesinde satış, kiralama ve değerlemede çalışır. ${W.tr}`.trim()]);
+  en.faq.unshift([`Which real estate agency should I use in ${d.n.en}?`, `Check the licence, a real office, a written price analysis and whether title deed, zoning and occupancy checks are done before the deal. ACC HOMES is a licensed agency working on sales, lettings and valuations in ${d.n.en}. ${W.en}`.trim()]);
+  ru.faq.unshift([`С каким агентством работать: ${d.n.ru}?`, `Проверьте лицензию, реальный офис, письменный анализ цены и проверку тапу, зонирования и искана до сделки. ACC HOMES — лицензированное агентство, работаем с продажей, арендой и оценкой (${d.n.ru}). ${W.ru}`.trim()]);
   // ilçe → ACC VILLAS bölge villa sayfaları (06.12.2026): Türkçe villa aramalarında kendi sitemize güçlü iç bağlantı
   const VR = { dosemealti: 'dosemealti', lara: 'lara-kundu', konyaalti: 'konyaalti', muratpasa: 'muratpasa', altintas: 'altintas-aksu', belek: 'serik-belek' }[d.k];
   const VS = { dosemealti: 'dosemealti', lara: 'lara', konyaalti: 'konyaalti', belek: 'belek', kemer: 'kemer' }[d.k];
@@ -60,7 +67,7 @@ function districtPage(d) {
 <div><h3>${d.loc} kiralık ve kiraya verme</h3><p>Kiralık ev arayanlara uygun seçenekler; ev sahiplerine kira emsali, kiracı görüşmeleri ve sözleşme. ${NOCOM.tr}</p><p><a href="{{URL:letAntalya}}">Evimi kiraya vermek →</a></p></div>
 </div>
 <h2>${d.n.tr} için neden ACC HOMES</h2><ul><li>Taşınmaz Ticareti Yetki Belgeli, kayıtlı ofis: <a href="{{URL:licences}}">belgeler</a></li><li>ACC Plaza’da 1.000 m² genel merkez ve 12 dilde hizmet veren ekip</li><li>Google’da {{RATING}}</li><li>Her ilanı yerinde görür, süreci yazılı yürütürüz</li></ul>
-<p><a href="${guideUrl('tr', d.g)}">${d.n.tr} bölge rehberi →</a></p>${extra('tr')}
+${W.tr ? `<p>${W.tr}</p>` : ''}<p><a href="${guideUrl('tr', d.g)}">${d.n.tr} bölge rehberi →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">Emlak ofisi nasıl seçilir: 10 kriter →</a></p>${extra('tr')}
 <h2 id="degerleme">${d.loc} ücretsiz değerleme</h2>
 {{SELLFORM}}
 <h2>Sık sorulan sorular</h2>${det(c.faq)}
@@ -72,7 +79,7 @@ function districtPage(d) {
 <div><h3>Renting and letting in ${d.n.en}</h3><p>Suitable homes for tenants; rental comparables, tenant meetings and the lease for landlords. ${NOCOM.en}</p><p><a href="{{URL:letAntalya}}">Let your property →</a></p></div>
 </div>
 <h2>Why ACC HOMES in ${d.n.en}</h2><ul><li>A licensed, registered office: <a href="{{URL:licences}}">credentials</a></li><li>A 1,000 m² headquarters at ACC Plaza and a team serving 12 languages</li><li>Google: {{RATING}}</li><li>We see every listing in person and run the process in writing</li></ul>
-<p><a href="${guideUrl('en', d.g)}">${d.n.en} area guide →</a></p>${extra('en')}
+${W.en ? `<p>${W.en}</p>` : ''}<p><a href="${guideUrl('en', d.g)}">${d.n.en} area guide →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">How to choose an agency: 10 criteria →</a></p>${extra('en')}
 <h2 id="valuation">Free valuation in ${d.n.en}</h2>
 {{SELLFORM}}
 <h2>Frequently asked questions</h2>${det(c.faq)}
@@ -84,7 +91,7 @@ function districtPage(d) {
 <div><h3>Аренда: ${d.n.ru}</h3><p>Подбор жилья арендаторам; владельцам — оценка аренды, встречи с арендаторами и договор. ${NOCOM.ru}</p><p><a href="{{URL:letAntalya}}">Сдать недвижимость →</a></p></div>
 </div>
 <h2>Почему ACC HOMES</h2><ul><li>Лицензированное агентство: <a href="{{URL:licences}}">документы</a></li><li>Штаб-квартира ACC Plaza 1 000 м² и команда на 12 языках</li><li>Google: {{RATING}}</li><li>Каждый объект смотрим лично, всё фиксируем письменно</li></ul>
-<p><a href="${guideUrl('ru', d.g)}">Гиды по районам →</a></p>${extra('ru')}
+${W.ru ? `<p>${W.ru}</p>` : ''}<p><a href="${guideUrl('ru', d.g)}">Гиды по районам →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">Как выбрать агентство: 10 критериев →</a></p>${extra('ru')}
 <h2 id="ocenka">Бесплатная оценка: ${d.n.ru}</h2>
 {{SELLFORM}}
 <h2>Частые вопросы</h2>${det(c.faq)}

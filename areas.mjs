@@ -16,6 +16,13 @@ export const AREA_GUIDES = [
 <h2>Lifestyle</h2><p>Lara beaches, the Lower Düden Waterfall at Karpuzkaldıran, shopping malls, private hospitals and schools are all within the district, with a short drive to the airport and city centre.</p>
 <h2>Who it suits</h2><p>Families, retirees and rental investors who want city living close to the sea.</p>`,
     },
+    ru: {
+      title: 'Муратпаша и Лара: гид по району', short: 'Калеичи, Лара, Ширинъялы и Фенер: центр города, пляжи и самые обжитые кварталы.',
+      html: `<p>Муратпаша — центральный район Анталии. Здесь исторический старый город Калеичи, Адриановы ворота и старая гавань, а на восток район тянется до побережья Лары. Наш офис ACC Plaza находится в квартале Ешильбахче, Муратпаша.</p>
+<h2>Главные кварталы</h2><ul class="ticks"><li><b>Лара, Гюзелоба, Ширинъялы, Фенер:</b> рядом с пляжем, много комплексов и новых проектов.</li><li><b>Ешильбахче, Кызылтопрак, Гебизли:</b> обжитые городские кварталы рядом с транспортом и сервисами.</li><li><b>Калеичи и окрестности:</b> исторический характер, интерес инвесторов в бутик-отели и краткосрочную аренду.</li></ul>
+<h2>Образ жизни</h2><p>Пляжи Лары, Нижний водопад Дюден у Карпузкалдыран, торговые центры, частные больницы и школы — всё в пределах района, аэропорт и центр города рядом.</p>
+<h2>Кому подходит</h2><p>Семьям, пенсионерам и инвесторам в аренду, которые хотят жить в городе у моря.</p>`,
+    },
   },
   {
     ilce: 'Konyaaltı', slug: 'konyaalti', slugEn: 'konyaalti', icon: '🏖️',
@@ -32,6 +39,13 @@ export const AREA_GUIDES = [
 <h2>Key neighbourhoods</h2><ul class="ticks"><li><b>Liman, Hurma, Sarısu:</b> close to the beach, with many new residential projects.</li><li><b>Uncalı, Arapsuyu, Altınkum:</b> established neighbourhoods near city services and Akdeniz University.</li></ul>
 <h2>Lifestyle</h2><p>The beach, Antalya Aquarium, Olbia seafront, Akdeniz University and its hospital are all in the district: lively in summer, calm in winter, between the mountains and the sea.</p>
 <h2>Who it suits</h2><p>Families, retirees and international buyers who want to live within walking distance of the sea, for residence or rental.</p>`,
+    },
+    ru: {
+      title: 'Коньяалты: гид по району', short: 'Западная часть Анталии: длинный пляж, вид на горы и парк у моря.',
+      html: `<p>Коньяалты расположен к западу от центра и известен длинным галечным пляжем с видом на горы Бейдаглары. Пляжный парк с пешеходными и велодорожками, кафе и ресторанами — центр повседневной жизни.</p>
+<h2>Главные кварталы</h2><ul class="ticks"><li><b>Лиман, Хурма, Сарысу:</b> рядом с пляжем, много новых жилых проектов.</li><li><b>Унджалы, Арапсую, Алтынкум:</b> обжитые кварталы рядом с городскими сервисами и университетом Акдениз.</li></ul>
+<h2>Образ жизни</h2><p>Пляж, аквариум Анталии, набережная Ольбия, университет Акдениз и его больница — всё в районе: оживлённо летом, спокойно зимой, между горами и морем.</p>
+<h2>Кому подходит</h2><p>Семьям, пенсионерам и иностранным покупателям, которые хотят жить в пешей доступности от моря — для жизни или сдачи в аренду.</p>`,
     },
   },
   {
@@ -50,6 +64,13 @@ export const AREA_GUIDES = [
 <h2>Lifestyle</h2><p>Antalya Bilim University, schools and everyday amenities are in the district, with the city centre and Konyaaltı beach a drive away.</p>
 <h2>Who it suits</h2><p>Families who want their own detached home with a garden and pool, and buyers planning to live in Antalya all year round.</p>`,
     },
+    ru: {
+      title: 'Дёшемеалты: гид по району', short: 'Частные дома и виллы с садом: спокойно, зелено и близко к городу.',
+      html: `<p>Дёшемеалты — спокойный зелёный район к северу от города у подножия гор Тавр. Он известен большими участками, частными домами с садом и проектами вилл; лето здесь прохладнее, чем на побережье.</p>
+<h2>Главные кварталы</h2><ul class="ticks"><li><b>Алтынкале, Ешильбайыр, Кованлык:</b> здесь большинство проектов вилл и частных домов. В Алтынкале находится Antalle Concept Houses, официальным офисом продаж которого является ACC HOMES.</li><li><b>Ылыджа, Бахчеяка:</b> сельский характер и большие участки.</li></ul>
+<h2>Образ жизни</h2><p>Университет Antalya Bilim, школы и повседневная инфраструктура — в районе; до центра города и пляжа Коньяалты — на машине.</p>
+<h2>Кому подходит</h2><p>Семьям, которые хотят собственный дом с садом и бассейном, и тем, кто планирует жить в Анталии круглый год.</p>`,
+    },
   },
   {
     ilce: 'Kepez', slug: 'kepez', slugEn: 'kepez', icon: '🏘️',
@@ -66,6 +87,13 @@ export const AREA_GUIDES = [
 <h2>Key areas</h2><ul class="ticks"><li><b>Varsak, Göksu, Kuzeyyaka:</b> growing numbers of new residential projects, popular with families.</li><li><b>Düden and surroundings:</b> neighbourhoods close to the Upper Düden Waterfall and park.</li></ul>
 <h2>Lifestyle</h2><p>Schools, markets, public transport and daily services are everywhere, with a tram connection to the centre.</p>
 <h2>Who it suits</h2><p>Families who want good value and investors looking for long-term rental demand.</p>`,
+    },
+    ru: {
+      title: 'Кепез: гид по району', short: 'Самый населённый район Анталии: более доступное жильё и высокий спрос на аренду.',
+      html: `<p>Кепез — крупнейший по населению район Анталии: обширная жилая зона к северу от центра, которая меняется благодаря реновации и новым жилым проектам.</p>
+<h2>Главные кварталы</h2><ul class="ticks"><li><b>Варсак, Гёксу, Кузейяка:</b> всё больше новых жилых проектов, популярны у семей.</li><li><b>Дюден и окрестности:</b> кварталы рядом с Верхним водопадом Дюден и парком.</li></ul>
+<h2>Образ жизни</h2><p>Школы, рынки, общественный транспорт и сервисы повсюду, трамвай до центра.</p>
+<h2>Кому подходит</h2><p>Семьям, которым важна выгодная цена, и инвесторам, рассчитывающим на долгосрочный спрос на аренду.</p>`,
     },
   },
   {
@@ -87,6 +115,14 @@ export const AREA_GUIDES = [
 <h2>Who it suits</h2><p>Families who want a new build in a complex, frequent travellers and investors looking for capital growth.</p>
 <p>For prices, rental demand and a buyer’s checklist, see our full guide to <a href="/en/altintas-guide/">real estate in Altıntaş</a>. For a wider view, read our <a href="/en/blog/antalyada-gayrimenkul-yatirimi-bolgeler-ve-stratejiler/">Antalya property investment guide</a>.</p>`,
     },
+    ru: {
+      title: 'Аксу и Алтынташ: гид по району', short: 'К востоку от Лары, рядом с аэропортом и быстро растёт: Алтынташ и Кунду.',
+      html: `<p>Аксу расположен к востоку от Лары и стал одним из самых быстро развивающихся районов Анталии. Особенно Алтынташ привлекает местных и иностранных покупателей новостройками в комплексах с бассейном.</p>
+<h2>Главные районы</h2><ul class="ticks"><li><b>Алтынташ:</b> центр новых жилых проектов. От проекта Prime Lara, официальным офисом продаж которого является ACC HOMES, до пляжей Лары около 3 км, до аэропорта около 5 км.</li><li><b>Кунду:</b> отельная зона и побережье — для тех, кто хочет жить ближе к морю.</li></ul>
+<h2>Образ жизни</h2><p>Рядом античный город Перге, пляжи и аэропорт; вместе с районом развиваются новые школы, магазины и инфраструктура.</p>
+<h2>План застройки</h2><p>Алтынташ входит в зону городской трансформации и развития Чалкая; план застройки 1/1000 действует, а межевание 2018 года отменено судом в 2026 году.</p>
+<h2>Кому подходит</h2><p>Семьям, которые хотят новостройку в комплексе, тем, кто часто летает, и инвесторам, ориентированным на рост стоимости капитала.</p>`,
+    },
   },
   {
     ilce: 'Kemer', slug: 'kemer', slugEn: 'kemer', icon: '⛰️',
@@ -104,6 +140,13 @@ export const AREA_GUIDES = [
 <h2>Lifestyle</h2><p>Highlights include the Olympos cable car up Mount Tahtalı, ancient Phaselis and Olympos, hiking trails and bays.</p>
 <h2>Who it suits</h2><p>Buyers looking for a holiday or permanent home surrounded by nature and sea, away from the city bustle.</p>`,
     },
+    ru: {
+      title: 'Кемер: гид по району', short: 'Между горами и морем: Гёйнюк, Бельдиби, Чамьюва и Текирова.',
+      html: `<p>Кемер, примерно в 40 км от центра Анталии, тянется между горами Тавр и Средиземным морем. Он известен чистыми бухтами, мариной и нетронутой природой.</p>
+<h2>Главные районы</h2><ul class="ticks"><li><b>Центр Кемера:</b> марина, базар и набережная.</li><li><b>Гёйнюк, Бельдиби, Чамьюва, Текирова, Кириш:</b> тихие посёлки рядом с морем и природой.</li></ul>
+<h2>Образ жизни</h2><p>Канатная дорога Олимпос на гору Тахталы, античные Фаселис и Олимпос, пешие маршруты и бухты.</p>
+<h2>Кому подходит</h2><p>Тем, кто ищет дом для отдыха или постоянной жизни среди природы и у моря, вдали от городской суеты.</p>`,
+    },
   },
   {
     ilce: 'Serik', slug: 'serik-belek-kadriye', slugEn: 'serik-belek-kadriye', icon: '⛳',
@@ -120,6 +163,13 @@ export const AREA_GUIDES = [
 <h2>Key areas</h2><ul class="ticks"><li><b>Belek and Kadriye:</b> villa and apartment projects near the golf courses and The Land of Legends theme park.</li><li><b>Boğazkent:</b> a quieter settlement close to the beach.</li></ul>
 <h2>Lifestyle</h2><p>The ancient theatre of Aspendos, golf clubs, long beaches and resorts, with easy access to the airport from the east.</p>
 <h2>Who it suits</h2><p>Golf and holiday lovers, second-home buyers and investors considering tourism-focused rentals.</p>`,
+    },
+    ru: {
+      title: 'Серик, Белек и Кадрие: гид по району', short: 'Гольф-поля, курорты и пляжи: Белек, Кадрие и Богазкент.',
+      html: `<p>В Серике, к востоку от Анталии, находится Белек — гольф-столица Турции. Белек и Кадрие выделяются гольф-полями, крупными курортами и длинными песчаными пляжами.</p>
+<h2>Главные районы</h2><ul class="ticks"><li><b>Белек и Кадрие:</b> проекты вилл и квартир рядом с гольф-полями и парком The Land of Legends.</li><li><b>Богазкент:</b> более тихий посёлок у пляжа.</li></ul>
+<h2>Образ жизни</h2><p>Античный театр Аспендос, гольф-клубы, длинные пляжи и курорты, удобный выезд к аэропорту с востока.</p>
+<h2>Кому подходит</h2><p>Любителям гольфа и отдыха, покупателям второго дома и инвесторам в туристическую аренду.</p>`,
     },
   },
 ];

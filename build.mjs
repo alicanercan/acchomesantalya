@@ -685,8 +685,10 @@ ${trustBand(lang)}<div class="rtrack">${list.map((r) => `<figure class="rcard"><
 }
 function igBlock(lang) {
   const t = T[lang]; const nf = new Intl.NumberFormat(LOCALE[lang]);
-  const ok = IG.media.filter((m) => m.local);
-  const pool = ok.length >= 3 ? ok : IG.media;
+  // Instagram CDN linkleri birkaç günde süresi dolup kırık görünüyor: yalnız sitede kayıtlı görseli olan gönderiler gösterilir (static/img/ig/ig-<kod>.webp)
+  const ok = IG.media.map((m) => { const code = (m.permalink || '').replace(/\/$/, '').split('/').pop(); const f = `/img/ig/ig-${code}.webp`; return m.local ? m : (fs.existsSync(path.join('static', f)) ? { ...m, local: f } : null); }).filter(Boolean);
+  if (ok.length < 3) return '';
+  const pool = ok;
   const items = pool.slice(0, Math.min(9, pool.length - (pool.length % 3) || pool.length));
   return `<section class="wrap sec igsec"><div class="ighead">
 <div class="igavatar"><span><img src="/img/logo/mark-beyaz.svg" alt="ACC HOMES" width="60" height="43"></span></div>

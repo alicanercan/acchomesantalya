@@ -1,4 +1,5 @@
 import { PIN_TR } from './projects-pinarlar.mjs';
+import { RENGI_TR } from './projects-rengi.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1099,4 +1100,5 @@ export const PROJECTS = [
     contacts: [],
   },
   ...PIN_TR,
+  ...RENGI_TR,
 ];

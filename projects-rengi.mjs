@@ -1,0 +1,117 @@
+// Karaarslan İnşaat projeleri: Rengi Antalya Premium (Döşemealtı) ve Rengi Antalya Blue Life (Kundu). 06.12.2026
+// Kaynak: Caner'in paylaştığı proje özeti, Karaarslan İnşaat kataloğu ve Blue Life başlangıç fiyat listesi (Drive).
+// Geliştirici telefonu ve tam adres bilinçli olarak yazılmaz. EN metinler projects-rengi-en.mjs'te.
+
+const G = (dir, base, names) => names.map((n) => `/img/${dir}/${base}-${n}.webp`);
+const DEV = 'Karaarslan İnşaat';
+const DEVTEXT = 'Karaarslan İnşaat, Antalya’da “Rengi Antalya” markasıyla büyük ölçekli site projeleri geliştiren bir yapı firmasıdır. Döşemealtı’ndaki ilk Rengi Antalya projesi 28.328 m² arsada 426 daire ve 12 dükkânla tamamlanmış, yaşam başlamıştır. Rengi Antalya Premium bu projenin ikinci etabı, Blue Life ise markanın Kundu’daki projesidir. ACC HOMES International Real Estate, Rengi Antalya projelerinde alıcılara bağımsız danışmanlık ve satış desteği verir.';
+const NOTE_P = 'Proje bilgileri Karaarslan İnşaat kataloğundan derlenmiştir. Fiyat, müsait daire ve teslim durumu için ACC HOMES’a danışın.';
+const NOTE_B = 'Fiyatlar Karaarslan İnşaat’ın Rengi Antalya Blue Life başlangıç fiyat listesindendir; kat ve cepheye göre değişir. Güncel stok için ACC HOMES’a danışın.';
+
+export const RENGI_TR = [
+  {
+    key: 'rpremium',
+    slug: 'rengi-antalya-premium-dosemealti',
+    name: 'Rengi Antalya Premium',
+    area: 'Çıplaklı · Döşemealtı',
+    developer: DEV,
+    card: 'Karaarslan İnşaat imzalı Rengi Antalya Premium, Döşemealtı’nda 45.210 m² arsada 11 blok, 488 daire ve 42 ticari ünite. Arsanın 36.515 m²’si peyzaj ve sosyal alan: 3 havuz, hamam, sauna, spor sahaları, 600 m yürüyüş parkuru. 1+1’den 5+1’e daireler, 330 cm tavan.',
+    cardEn: 'Rengi Antalya Premium by Karaarslan İnşaat in Döşemealtı: 488 flats and 42 commercial units in 11 blocks on a 45,210 m² plot, with 36,515 m² given to landscaping and facilities: 3 pools, Turkish bath, sauna, sports courts and a 600 m walking track. One- to five-bedroom flats with 330 cm ceilings.',
+    cover: '/img/rpremium/rengi-antalya-premium-site-bahce-bloklar.webp',
+    media: {
+      hero: '/img/rpremium/rengi-antalya-premium-site-bahce-bloklar.webp',
+      gallery: G('rpremium', 'rengi-antalya-premium', ['peyzaj-havadan', 'cocuk-oyun-alani', 'yesil-alan-toroslar', 'basketbol-sahasi', 'balkon-havuz-manzarasi', 'salon-yemek-alani', 'salon', 'giris-holu', 'mutfak', 'yatak-odasi', 'cocuk-odasi']),
+    },
+    title: 'Rengi Antalya Premium: Döşemealtı’nda Satılık 1+1’den 5+1’e Daireler',
+    eyebrow: 'Çıplaklı · Döşemealtı · Karaarslan İnşaat',
+    sub: 'Rengi Antalya Premium, Karaarslan İnşaat’ın Döşemealtı Çıplaklı’da tamamlanan Rengi Antalya’nın ikinci etabıdır. 45.210 m² arsada 111.178 m² inşaat alanıyla 11 konut bloğunda 488 daire ve 42 ticari ünite bulunur. Arsanın yalnızca 8.695 m²’si yapılara ayrılmış; kalan 36.515 m² peyzaj, gölet, su yolu ve sosyal alanlardır. Araçlar kapalı otoparkta kalır, site içi araç trafiğinden arındırılmıştır. Daireler 1+1’den 5+1’e, 70–222 m² brüt, 330 cm tavan yüksekliğindedir.',
+    desc: 'Rengi Antalya Premium, Döşemealtı (Antalya), Karaarslan İnşaat: 11 blok, 488 daire, 42 ticari ünite. 36.515 m² peyzaj, 3 havuz, hamam, sauna, spor sahaları. 1+1–5+1, 70–222 m².',
+    badges: [['🏢', '11 blok · 488 daire', '42 ticari ünite'], ['🌳', '36.515 m² peyzaj', '45.210 m² arsanın %80’i'], ['📐', '1+1’den 5+1’e', '70–222 m² brüt · 330 cm tavan']],
+    badgeNote: NOTE_P,
+    seoTitle: 'Rengi Antalya Premium Döşemealtı | Satılık Daire',
+    faq: [
+      ['Rengi Antalya Premium nerede?', 'Antalya Döşemealtı ilçesi Çıplaklı Mahallesi’ndedir. Kuzey Çevre Yolu, yeni otogar, hipodrom, raylı sistem ve Antalya Bilim Üniversitesi yakınındadır; tramvay, otobüs ve minibüs duraklarına yürüme mesafesindedir.'],
+      ['Projeyi kim yapıyor?', 'Karaarslan İnşaat. Aynı bölgedeki ilk Rengi Antalya projesi 426 daire ve 12 dükkânla tamamlanmıştır; Premium bunun ikinci etabıdır.'],
+      ['Hangi daire tipleri var?', 'Kataloğa göre 1+1 (70 m²), 2+1 (132 ve 148 m²), 3+1 (163 ve 170 m²), 4+1 (207 m²) ve 5+1 (222 m²) brüt alanlı daireler bulunur.'],
+      ['Sosyal olanaklar neler?', 'İki açık havuz (1.335 m² ve 815 m²), kapalı havuz, iki çocuk havuzu, Türk hamamı, sauna, buhar odası, fitness salonu; basketbol, voleybol, futbol sahaları ve tenis kortu, 600 m yürüyüş/koşu parkuru, mini golf, açık hava fitness, çim amfi, 420 m su yolu ve 5 seyir terası.'],
+      ['Dairelerde neler var?', 'Yerden ısıtma (doğalgaz), çelik kapı, panoramik cam, gömme mobilyalar (mutfak, giriş, banyo), klima altyapısı, görüntülü diyafon ve her blokta 2 asansör.'],
+      ['Fiyatlar ne kadar?', 'Güncel fiyat ve müsait daireler kat, cephe ve tipe göre değişir; ACC HOMES’tan güncel listeyi isteyebilirsiniz.'],
+    ],
+    tabs: [
+      { id: 'konum', name: 'Konum', kicker: 'Döşemealtı’nda şehrin içinde, gürültüden uzak', text: 'Rengi Antalya Premium, Döşemealtı Çıplaklı’da, Kuzey Çevre Yolu ve yeni otogar hattındadır. Raylı sistem, otobüs ve minibüs duraklarına yürüme mesafesindedir; hipodrom, Antalya Bilim Üniversitesi ve özel hastane yakınındadır.', units: ['Çıplaklı, Döşemealtı', 'Kuzey Çevre Yolu', 'Raylı sisteme yürüme mesafesi'], feats: ['Yeni otogar', 'Antalya Bilim Üniversitesi', 'Hipodrom'] },
+      { id: 'daire', name: 'Daireler', kicker: '1+1’den 5+1’e, 330 cm tavan', text: '11 blokta 488 daire bulunur. 1+1’ler 70 m², 2+1’ler 132–148 m², 3+1’ler 163–170 m², 4+1’ler 207 m², 5+1’ler 222 m² brüttür. Dairelerde yerden ısıtma, panoramik cam, gömme mobilya ve görüntülü diyafon vardır.', units: ['1+1 · 70 m²', '2+1 · 132–148 m²', '3+1 · 163–170 m²', '4+1 · 207 m²', '5+1 · 222 m²'], feats: ['Yerden ısıtma', 'Panoramik cam', '330 cm tavan'] },
+      { id: 'yasam', name: 'Sosyal Alanlar', kicker: 'Araçsız 36.515 m² yeşil alan', text: 'Araç trafiği olmayan peyzajda iki açık havuz, kapalı havuz, çocuk havuzları, 420 m su yolu ve köprüler, spor sahaları ve 600 m yürüyüş parkuru bulunur. Sosyal tesiste hamam, sauna, buhar odası ve fitness salonu vardır.', units: ['3 havuz + 2 çocuk havuzu', 'Hamam, sauna, fitness', 'Basketbol, futbol, tenis'], feats: ['600 m parkur', 'Mini golf', '7/24 güvenlik'] },
+    ],
+    featuresTitle: 'Proje ve Daire Özellikleri',
+    features: [['🏊', '2 açık havuz (1.335 m² ve 815 m²)'], ['🏊', 'Kapalı yüzme havuzu'], ['👶', '2 çocuk havuzu'], ['🧖', 'Hamam, sauna, buhar odası'], ['💪', 'Fitness salonu'], ['🏀', 'Basketbol ve voleybol'], ['⚽', 'Futbol sahası'], ['🎾', 'Tenis kortu'], ['🏃', '600 m yürüyüş parkuru'], ['⛳', 'Mini golf'], ['🌊', '420 m su yolu'], ['🚗', 'Kapalı otopark'], ['🛡️', '7/24 güvenlik ve kamera'], ['🔥', 'Yerden ısıtma'], ['🪟', 'Panoramik cam'], ['🛗', 'Her blokta 2 asansör']],
+    phasesTitle: 'Daire Tipleri',
+    phases: [
+      { tag: '1+1', name: '1+1 Daire', status: '70 m² brüt', items: ['Salon-mutfak, yatak odası, balkon'], price: 'Fiyat için danışın' },
+      { tag: '2+1', name: '2+1 Daire', status: '132 / 148 m² brüt', items: ['Ebeveyn banyosu, giyinme odası'], price: 'Fiyat için danışın' },
+      { tag: '3+1', name: '3+1 Daire', status: '163 / 170 m² brüt', items: ['İki balkon, ebeveyn banyosu'], price: 'Fiyat için danışın', hot: true },
+      { tag: '4+1', name: '4+1 Daire', status: '207 m² brüt', items: ['Çamaşır odası, iki balkon'], price: 'Fiyat için danışın' },
+      { tag: '5+1', name: '5+1 Daire', status: '222 m² brüt', items: ['Geniş aileler için'], price: 'Fiyat için danışın' },
+    ],
+    progress: { title: 'Durum ve Satış', text: 'Galerideki dış ve iç mekân fotoğrafları Haziran 2026 tarihli gerçek çekimlerdir. Müsait daireler, kat ve cephe seçenekleri ile güncel fiyat için ACC HOMES’a danışın.' },
+    devTitle: 'Karaarslan İnşaat × ACC HOMES',
+    devText: DEVTEXT,
+    locTitle: 'Konum',
+    locText: 'Çıplaklı Mahallesi, Döşemealtı / Antalya. Kuzey Çevre Yolu ve raylı sistem yakınında.',
+    mapQuery: 'Rengi Antalya Premium, Çıplaklı, Döşemealtı, Antalya',
+    cta: 'Rengi Antalya Premium’da müsait daireler ve güncel fiyatlar için ACC HOMES ile iletişime geçin; siteyi yerinde birlikte gezelim.',
+    contacts: [],
+  },
+  {
+    key: 'rbluelife',
+    slug: 'rengi-antalya-blue-life-kundu',
+    name: 'Rengi Antalya Blue Life',
+    area: 'Kundu · Aksu',
+    developer: DEV,
+    card: 'Karaarslan İnşaat’ın Kundu projesi Rengi Antalya Blue Life: havuzlu peyzaj, ticari cadde ve 1+1’den 4+1’e daireler. 1+1’ler 250.000 €’dan, 3+1’ler 453.000 €’dan; %50 peşin, kalanı 12 ay taksit.',
+    cardEn: 'Rengi Antalya Blue Life, Karaarslan İnşaat’s project in Kundu: pools set in landscaped grounds, a shopping street and one- to four-bedroom flats. One-bedroom flats from €250,000, three-bedroom from €453,000; 50% down, balance over 12 months.',
+    cover: '/img/rbluelife/rengi-antalya-blue-life-havuz.webp',
+    media: {
+      hero: '/img/rbluelife/rengi-antalya-blue-life-havuz.webp',
+      gallery: G('rbluelife', 'rengi-antalya-blue-life', ['havuz-havadan', 'havuz-palmiyeler', 'cephe', 'bloklar-aksam', 'peyzaj', 'ticari-cadde', 'kundu-giris']),
+    },
+    title: 'Rengi Antalya Blue Life: Kundu’da Satılık 1+1’den 4+1’e Daireler',
+    eyebrow: 'Kundu · Aksu · Karaarslan İnşaat',
+    sub: 'Rengi Antalya Blue Life, Karaarslan İnşaat’ın Antalya Kundu’daki projesidir. Bloklar havuzlu, palmiyeli bir peyzajın çevresinde yer alır; sitenin önünde dükkânlardan oluşan bir ticari cadde bulunur. Kundu, Lara plajlarına, otellere ve havalimanına yakın, yazlık ve yatırım amaçlı alıcıların çok baktığı bir bölgedir. Başlangıç fiyat listesinde 1+1’den 4+1’e daireler, %50 peşin ve kalanı 12 ay taksit imkânıyla satıştadır.',
+    desc: 'Rengi Antalya Blue Life, Kundu (Antalya), Karaarslan İnşaat: havuzlu site, 1+1–4+1. 1+1 250.000 €, 2+1 375.000 €, 3+1 453.000 €’dan; %50 peşin, 12 ay taksit.',
+    badges: [['💰', '250.000 €’dan', '1+1 · başlangıç fiyat listesi'], ['💳', '%50 peşin', 'kalanı 12 ay taksit'], ['🏖️', 'Kundu', 'Lara plajları ve havalimanı yakını']],
+    badgeNote: NOTE_B,
+    seoTitle: 'Rengi Antalya Blue Life Kundu | Satılık Daire',
+    faq: [
+      ['Rengi Antalya Blue Life nerede?', 'Antalya Aksu ilçesinde, Kundu bölgesindedir. Kundu, Lara plajları, beş yıldızlı oteller ve Antalya Havalimanı’na yakındır.'],
+      ['Projeyi kim yapıyor?', 'Döşemealtı’ndaki Rengi Antalya ve Rengi Antalya Premium projelerinin geliştiricisi Karaarslan İnşaat.'],
+      ['Fiyatlar ne kadar?', 'Başlangıç fiyat listesine göre 1+1 (57 m² net / 77,5 m² brüt) 250.000 €, 2+1 (77 / 97,7 m²) 375.000 €, 3+1 (96 / 116,5 m²) 453.000 €, 3+1 (117 / 141,5 m²) 495.000 €, 3+1 (145 / 178,5 m²) 720.000 €, 4+1 (163 / 198 m²) 840.000 €’dur.'],
+      ['Ödeme planı var mı?', 'Evet. Fiyat listesine göre %50 peşin, kalanı 12 ay taksit.'],
+      ['Sosyal olanaklar neler?', 'Proje görsellerinde açık yüzme havuzları, şezlong alanları, palmiyeli peyzaj ve site önünde dükkânlardan oluşan ticari cadde yer alıyor. Ayrıntılı olanak listesi için ACC HOMES’a danışın.'],
+      ['Vatandaşlık için uygun mu?', 'Türk vatandaşlığı için 400.000 USD değerinde gayrimenkul gerekir; uygunluk tapu ve SPK lisanslı değerleme raporuna göre belirlenir. Hangi tiplerin uygun olduğunu birlikte değerlendirebiliriz.'],
+    ],
+    tabs: [
+      { id: 'konum', name: 'Konum', kicker: 'Kundu: plaj, otel ve havalimanı üçgeni', text: 'Blue Life, Antalya’nın turizm bölgesi Kundu’dadır. Lara plajları, beş yıldızlı oteller, alışveriş noktaları ve Antalya Havalimanı yakındadır; bölge hem oturum hem kiralama için aranır.', units: ['Kundu, Aksu', 'Lara plajları yakını', 'Havalimanı yakını'], feats: ['Oteller bölgesi', 'Ticari cadde', 'Yatırım bölgesi'] },
+      { id: 'daire', name: 'Daireler', kicker: '1+1’den 4+1’e', text: 'Başlangıç fiyat listesinde 1+1 (57 m² net), 2+1 (77 m² net), üç farklı 3+1 (96, 117 ve 145 m² net) ve 4+1 (163 m² net) daireler var. Bloklar havuzlu peyzajın çevresinde konumlanır.', units: ['1+1 · 57 m² net', '2+1 · 77 m² net', '3+1 · 96–145 m² net', '4+1 · 163 m² net'], feats: ['Havuz manzarası', 'Balkonlu daireler', '%50 peşin + 12 ay'] },
+      { id: 'yasam', name: 'Site Yaşamı', kicker: 'Havuz, palmiye ve ticari cadde', text: 'Görsellerde iki büyük açık havuz, şezlong alanları, palmiyeli bahçeler ve sitenin önünde dükkânlardan oluşan bir ticari cadde yer alıyor.', units: ['Açık havuzlar', 'Palmiyeli peyzaj', 'Ticari cadde'], feats: ['Şezlong alanları', 'Yürüyüş yolları', 'Güvenlikli site'] },
+    ],
+    featuresTitle: 'Proje Özellikleri',
+    features: [['🏊', 'Açık yüzme havuzları'], ['🌴', 'Palmiyeli peyzaj'], ['🏖️', 'Kundu, Lara plajları yakını'], ['✈️', 'Havalimanına yakın'], ['🛍️', 'Ticari cadde'], ['💳', '%50 peşin, 12 ay taksit']],
+    phasesTitle: 'Daire Tipleri ve Fiyatlar',
+    phases: [
+      { tag: '1+1', name: '1+1 Daire', status: '57 m² net · 77,5 m² brüt', items: ['B3 blok'], price: '250.000 €’dan', hot: true },
+      { tag: '2+1', name: '2+1 Daire', status: '77 m² net · 97,7 m² brüt', items: ['B1 / B2 blok'], price: '375.000 €’dan' },
+      { tag: '3+1', name: '3+1 Daire', status: '96 m² net · 116,5 m² brüt', items: ['B2 / B3 blok'], price: '453.000 €’dan' },
+      { tag: '3+1', name: '3+1 Daire', status: '117 m² net · 141,5 m² brüt', items: ['B1 / B2 blok'], price: '495.000 €’dan' },
+      { tag: '3+1', name: '3+1 Geniş Daire', status: '145 m² net · 178,5 m² brüt', items: ['A1 / A3 blok'], price: '720.000 €’dan' },
+      { tag: '4+1', name: '4+1 Daire', status: '163 m² net · 198 m² brüt', items: ['A2 blok'], price: '840.000 €’dan' },
+    ],
+    progress: { title: 'Satış', text: 'Başlangıç fiyat listesinde 1+1’den 4+1’e daireler %50 peşin, kalanı 12 ay taksit imkânıyla satıştadır. Görseller tanıtım amaçlı canlandırmadır. Teslim tarihi, müsait daire ve kat seçenekleri için ACC HOMES’a danışın.' },
+    devTitle: 'Karaarslan İnşaat × ACC HOMES',
+    devText: DEVTEXT,
+    locTitle: 'Konum',
+    locText: 'Kundu, Aksu / Antalya. Lara plajları ve Antalya Havalimanı yakını.',
+    mapQuery: 'Kundu, Aksu, Antalya',
+    cta: 'Rengi Antalya Blue Life’ta müsait daireler ve ödeme planı için ACC HOMES ile iletişime geçin.',
+    contacts: [],
+  },
+];

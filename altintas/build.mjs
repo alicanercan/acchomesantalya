@@ -441,8 +441,14 @@ const SLB = {
   en: ['Pınarlar Grup · Altıntaş', 'Sirius Level', 'A boutique complex of 33 flats: 23 one-bedroom flats with terraces and 10 two-bedroom flats. Pool, gym, sauna, indoor parking; premium brands such as Schüco, Daikin, Siemens and KONE. One-bedroom flats with terraces from TRY 6,450,000.', 'View the project'],
   ru: ['Pınarlar Grup · Алтынташ', 'Sirius Level', 'Бутик-комплекс на 33 квартиры: 23 квартиры 1+1 с террасой и 10 квартир 2+1. Бассейн, фитнес, сауна, крытый паркинг; премиальные бренды Schüco, Daikin, Siemens и KONE. 1+1 с террасой от 6 450 000 TL.', 'Смотреть проект'],
 };
+const RBB = {
+  tr: ['Karaarslan İnşaat · Kundu', 'Rengi Antalya Blue Life', 'Kundu’da havuzlu, palmiyeli peyzajın çevresinde 1+1’den 4+1’e daireler ve ticari cadde. 1+1’ler 250.000 €’dan, 3+1’ler 453.000 €’dan; %50 peşin, kalanı 12 ay taksit.', 'Projeyi incele'],
+  en: ['Karaarslan İnşaat · Kundu', 'Rengi Antalya Blue Life', 'One- to four-bedroom flats around pools and palm gardens in Kundu, with a shopping street. One-bedroom from €250,000, three-bedroom from €453,000; 50% down, balance over 12 months.', 'View the project'],
+  ru: ['Karaarslan İnşaat · Кунду', 'Rengi Antalya Blue Life', 'Квартиры от 1+1 до 4+1 вокруг бассейнов и пальмовых садов в Кунду, с торговой улицей. 1+1 от 250 000 €, 3+1 от 453 000 €; взнос 50%, остаток на 12 месяцев.', 'Смотреть проект'],
+};
 const pinBan = (B, slug, img, alt) => (lang) => { const [e, h, p, c] = B[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, slug)}" target="_blank" rel="noopener"><img src="${MAIN}/img/${img}" alt="${esc(h)} ${alt}" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 const srBanner = pinBan(SRB, 'sirius-modern-altintas', 'smodern/sirius-modern-havuz-bloklar.webp', 'Altıntaş havuzlu site');
+const rbBanner = pinBan(RBB, 'rengi-antalya-blue-life-kundu', 'rbluelife/rengi-antalya-blue-life-havuz.webp', 'Kundu havuzlu site');
 const slBanner = pinBan(SLB, 'sirius-level-altintas', 'slevel/sirius-level-cephe.webp', 'Altıntaş teraslı 1+1');
 const vmBanner = (lang) => { const [e, h, p, c] = VMB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'viamar-mimosa-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/vmimosa/viamar-mimosa-havuz-cephe.webp" alt="${esc(h)} Altıntaş havuzlu site" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 const deBanner = (lang) => { const [e, h, p, c] = DEB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'desire-antalya-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/desire/desire-antalya-altintas-genel-gorunum.webp" alt="${esc(h)} Altıntaş otel hizmetli rezidans" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
@@ -456,7 +462,7 @@ ${lpBanner(lang)}
 ${shBanner(lang)}
 ${kaBanner(lang)}
 ${mnBanner(lang)}
-${deBanner(lang)}${vmBanner(lang)}${srBanner(lang)}${slBanner(lang)}
+${deBanner(lang)}${vmBanner(lang)}${srBanner(lang)}${slBanner(lang)}${rbBanner(lang)}
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec" id="ilanlar"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2><p class="lead">${t.saleL}</p></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}</div></section>
 ${projBlock(lang)}

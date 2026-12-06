@@ -89,22 +89,24 @@ export const MAHALLELER = [
   {
     slug: 'caglayan', parent: 'muratpasa', ilce: 'Muratpaşa', icon: '🏡',
     tr: {
-      name: 'Çağlayan', title: 'Çağlayan Mahalle Rehberi', short: 'Lara semtinde, Barınaklar Bulvarı çevresinde site içi daireler ve müstakil villalar.',
+      name: 'Çağlayan ve Barınaklar', title: 'Çağlayan ve Barınaklar Mahalle Rehberi', short: 'Lara semtinde Çağlayan ve Barınaklar: Barınaklar Bulvarı çevresinde site içi daireler ve müstakil villalar.',
       html: `<p>Çağlayan, Muratpaşa ilçesinin Lara semtinde yer alan bir konut mahallesidir. Barınaklar Bulvarı mahallenin ana arterlerinden biridir; Rusya Federasyonu ve Almanya’nın Antalya konsoloslukları da Çağlayan’dadır. Lara sahiline, Güzeloba’ya ve havalimanı yönüne kolay ulaşım sunar.</p>
-<h2>Konut yapısı</h2><ul class="ticks"><li>Havuzlu, güvenlikli site içi daireler (2+1’den geniş dairelere).</li><li>Barınaklar çevresinde bahçeli, müstakil villalar.</li><li>Cadde üzeri dükkânlar ve hizmet işletmeleri.</li></ul>
+<h2>Barınaklar nerede?</h2><p>Barınaklar, resmi bir mahalle değil; Çağlayan Mahallesi’nden geçen Barınaklar Bulvarı ve çevresine verilen semt adıdır. İlanlarda “Çağlayan Barınaklar”, “Lara Barınaklar” ya da “Barınaklar Bulvarı” olarak geçer. Tapuda mahalle Çağlayan yazar.</p>
+<h2>Konut yapısı</h2><ul class="ticks"><li>Havuzlu, güvenlikli site içi daireler (2+1’den geniş dairelere).</li><li>Barınaklar çevresinde bahçeli, müstakil villalar ve geniş dubleks daireler.</li><li>Cadde üzeri dükkânlar ve hizmet işletmeleri.</li></ul>
 <h2>Kimler için uygun?</h2><p>Lara’nın olanaklarına yakın, daha sakin bir sokakta yaşamak isteyen aileler; yabancı yerleşimciler ve okul, sahil ve havalimanı erişimini birlikte arayanlar.</p>
 <h2>Alırken dikkat</h2><p>Villa alımlarında imar durumu, yapı ruhsatı ve iskân; site içi dairelerde aidat ve site olanakları fiyatı belirgin şekilde etkiler. Uçuş rotasına yakın sokaklarda ses düzeyini yerinde kontrol etmenizi öneririz.</p>
 <h2>Çağlayan’da evinizi mi satıyorsunuz?</h2><p>Lara ve Çağlayan’da sahadayız. Mülkünüzü yerinde görüp emsallerle değerlendirelim.</p>`,
-      faq: [['Çağlayan hangi semtte?', 'Çağlayan, Antalya Muratpaşa ilçesinde, Lara semtinde yer alan bir mahalledir.'], ['Çağlayan’da villa var mı?', 'Evet. Özellikle Barınaklar çevresinde bahçeli ve havuzlu müstakil villalar bulunur; site içi daireler de yaygındır.'], FQ_FOREIGN.tr, FQ_PRICE.tr],
+      faq: [['Çağlayan hangi semtte?', 'Çağlayan, Antalya Muratpaşa ilçesinde, Lara semtinde yer alan bir mahalledir.'], ['Çağlayan’da villa var mı?', 'Evet. Özellikle Barınaklar çevresinde bahçeli ve havuzlu müstakil villalar bulunur; site içi daireler de yaygındır.'], ['Barınaklar hangi mahallede?', 'Barınaklar, Muratpaşa’da Çağlayan Mahallesi’nden geçen Barınaklar Bulvarı çevresinin semt adıdır; resmi mahalle Çağlayan’dır. Lara sahiline ve Güzeloba’ya yakındır.'], FQ_FOREIGN.tr, FQ_PRICE.tr],
     },
     en: {
-      name: 'Çağlayan', title: 'Çağlayan Neighbourhood Guide', short: 'Gated apartments and detached villas around Barınaklar Boulevard in the Lara area.',
+      name: 'Çağlayan & Barınaklar', title: 'Çağlayan & Barınaklar Neighbourhood Guide', short: 'Çağlayan and Barınaklar in Lara: gated apartments and detached villas around Barınaklar Boulevard.',
       html: `<p>Çağlayan is a residential neighbourhood in the Lara area of Muratpaşa. Barınaklar Boulevard is one of its main roads, and the Russian and German consulates in Antalya are located here. It offers easy access to the Lara coast, Güzeloba and the airport road.</p>
-<h2>Housing</h2><ul class="ticks"><li>Gated complexes with pools and security, from 2+1 to large apartments.</li><li>Detached villas with gardens around Barınaklar.</li><li>Street-front shops and services.</li></ul>
+<h2>Where is Barınaklar?</h2><p>Barınaklar is not an official neighbourhood but the local name for the area around Barınaklar Boulevard, which runs through Çağlayan. Listings call it “Çağlayan Barınaklar”, “Lara Barınaklar” or “Barınaklar Boulevard”; on the title deed the neighbourhood is Çağlayan.</p>
+<h2>Housing</h2><ul class="ticks"><li>Gated complexes with pools and security, from 2+1 to large apartments.</li><li>Detached villas with gardens and large duplex apartments around Barınaklar.</li><li>Street-front shops and services.</li></ul>
 <h2>Who it suits</h2><p>Families who want Lara’s amenities on a quieter street, foreign residents, and buyers who want schools, the beach and the airport within easy reach.</p>
 <h2>What to check</h2><p>For villas, zoning, building permit and occupancy certificate; for apartments, service charges and facilities, which strongly affect price. Near the flight path, check noise levels in person.</p>
 <h2>Selling in Çağlayan?</h2><p>We work on the ground in Lara and Çağlayan. Let us see your property and assess it against comparables.</p>`,
-      faq: [['Where is Çağlayan?', 'Çağlayan is a neighbourhood in the Lara area of Muratpaşa, Antalya.'], ['Are there villas in Çağlayan?', 'Yes, especially around Barınaklar there are detached villas with gardens and pools; gated apartments are also common.'], FQ_FOREIGN.en, FQ_PRICE.en],
+      faq: [['Where is Çağlayan?', 'Çağlayan is a neighbourhood in the Lara area of Muratpaşa, Antalya.'], ['Are there villas in Çağlayan?', 'Yes, especially around Barınaklar there are detached villas with gardens and pools; gated apartments are also common.'], ['Which neighbourhood is Barınaklar in?', 'Barınaklar is the local name for the area around Barınaklar Boulevard in Çağlayan, Muratpaşa; the official neighbourhood is Çağlayan. It is close to the Lara coast and Güzeloba.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
   },
   {

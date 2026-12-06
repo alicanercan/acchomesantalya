@@ -1032,8 +1032,8 @@ function heroSlider(lang) {
   { const i = slides.findIndex((x) => String(x.href).includes('looks-one-sirinyali')); if (i > 1) slides.splice(1, 0, ...slides.splice(i, 1)); }
   // Lansman: Avion Lara (Yeşilbahçe, Lara) ana sayfada ikinci banner (06.12.2026)
   { const i = slides.findIndex((x) => String(x.href).includes('avion-lara-yesilbahce')); if (i > 1) slides.splice(1, 0, ...slides.splice(i, 1)); }
-  // Lansman: La Mare Lara (Eski Lara Yolu) üçüncü banner (06.12.2026)
-  { const i = slides.findIndex((x) => String(x.href).includes('la-mare-lara-sirinyali')); if (i > 2) slides.splice(2, 0, ...slides.splice(i, 1)); }
+  // Lansman: La Mare Lara (Eski Lara Yolu) ikinci banner, Avion Lara üçüncü (06.12.2026)
+  { const i = slides.findIndex((x) => String(x.href).includes('la-mare-lara-sirinyali')); if (i > 1) slides.splice(1, 0, ...slides.splice(i, 1)); }
   const ov = (r, g) => (g ? 'linear-gradient(90deg,rgba(14,52,29,.9),rgba(30,99,57,.35))' : r ? 'linear-gradient(90deg,rgba(150,18,32,.92),rgba(224,42,60,.55))' : 'linear-gradient(90deg,rgba(20,4,6,.78),rgba(20,4,6,.2))');
   return `<section class="slider hero2" aria-roledescription="carousel"><div class="slides">${slides.map((x) => `<div class="slide" style="background-image:${ov(x.red, x.green)},url('${x.bn ? `${x.img}-d-1920.webp` : /^\/img\/ofis\//.test(x.img) ? rimg(x.img, 1200) : x.img}')"${x.bn ? ` data-bn="${x.img}"` : ''}><div class="wrap"><p class="eyebrow">${esc(x.eyebrow)}</p>${x.h1 ? `<h1>${esc(x.title)}</h1>` : `<h2>${esc(x.title)}</h2>`}${x.sub ? `<p class="ssub">${esc(x.sub)}</p>` : ''}<a class="btn"${x.green ? ' style="background:#1E6339;border-color:#fff;color:#fff"' : ''} href="${x.href}">${esc(x.cta)} →</a></div></div>`).join('')}</div><button class="sarrow prev" type="button" data-sprev aria-label="‹">‹</button><button class="sarrow next" type="button" data-snext aria-label="›">›</button><div class="dots">${slides.map((_, i) => `<button aria-label="${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></section>`;
 }

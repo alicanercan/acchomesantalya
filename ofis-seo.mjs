@@ -42,7 +42,16 @@ function districtPage(d) {
   const ru = { title: `Риелтор: ${d.n.ru}, Анталия — купить, продать, аренда`, desc: `Покупка, продажа или аренда: ${d.n.ru}, Анталия. ACC HOMES: бесплатная оценка, актуальные объекты, лицензированное агентство, 12 языков.`.slice(0, 158),
     lead: `Ищете риелтора (${d.n.ru})? Поможем купить, продать, снять или сдать.`,
     faq: [[`Хочу продать квартиру (${d.n.ru}). С чего начать?`, `С бесплатной оценки: осматриваем объект и готовим письменный диапазон цены по аналогам района.`], ['Сколько берёт риелтор?', 'Вознаграждение определяется в рамках закона и фиксируется в договоре до начала работы; точную сумму назовём на встрече.'], ['Берёте ли комиссию с владельца за сдачу?', NOCOM.ru], ['Работаете с иностранцами?', 'Да. Команда работает на 12 языках; для иностранцев заранее проверяем статус участка и военные зоны.']] };
-  const extra = (lang) => d.k === 'altintas' ? `<p><a href="${ALT}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">altintassatilikdaire.com →</a></p>` : d.k === 'dosemealti' || d.k === 'lara' || d.k === 'konyaalti' || d.k === 'kemer' || d.k === 'belek' ? `<p><a href="${VIL}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS: ${lang === 'tr' ? 'villalar' : lang === 'ru' ? 'виллы' : 'villas'} →</a></p>` : '';
+  // ilçe → ACC VILLAS bölge villa sayfaları (06.12.2026): Türkçe villa aramalarında kendi sitemize güçlü iç bağlantı
+  const VR = { dosemealti: 'dosemealti', lara: 'lara-kundu', konyaalti: 'konyaalti', muratpasa: 'muratpasa', altintas: 'altintas-aksu', belek: 'serik-belek' }[d.k];
+  const VS = { dosemealti: 'dosemealti', lara: 'lara', konyaalti: 'konyaalti', belek: 'belek', kemer: 'kemer' }[d.k];
+  const villaLinks = (lang) => { if (!VR && !VS) return ''; const L = { tr: ['satılık villa', 'villamı satmak istiyorum', 'villa emlakçısı', 'bölge rehberi'], en: ['villas for sale', 'sell your villa', 'villa agent', 'area guide'], ru: ['виллы на продажу', 'продать виллу', 'риелтор по виллам', 'гид по району'] }[lang] || ['villas for sale', 'sell your villa', 'villa agent', 'area guide']; const n = d.n[lang] || d.n.en; const lp = lang === 'tr' ? '' : `/${lang === 'ru' ? 'ru' : 'en'}`;
+    const sale = VR ? (lang === 'tr' ? `/${VR}-satilik-villa/` : lang === 'ru' ? `/ru/prodazha-vill-${VR}/` : `/en/villas-for-sale-${VR}/`) : null;
+    const sell = VS ? (lang === 'tr' ? `/villami-sat/${VS}/` : lang === 'ru' ? `/ru/prodat-villu/${VS}/` : `/en/sell-your-villa/${VS}/`) : null;
+    const ag = d.k === 'dosemealti' ? (lang === 'tr' ? '/dosemealti-villa-emlakcisi/' : lang === 'ru' ? '/ru/rieltor-po-villam-dyoshemealty/' : '/en/dosemealti-villa-real-estate-agent/') : (lang === 'tr' ? '/antalya-villa-emlakcisi/' : lang === 'ru' ? '/ru/rieltor-po-villam-antalya/' : '/en/villa-broker-antalya/');
+    const a = (u, x) => `<a href="${VIL}${u}" target="_blank" rel="noopener">${x}</a>`;
+    return `<p><b>ACC VILLAS:</b> ${[sale && a(sale, `${n} ${L[0]}`), sell && a(sell, `${n}: ${L[1]}`), a(ag, `${n === 'Döşemealtı' || d.k === 'dosemealti' ? n + ' ' : ''}${L[2]}`)].filter(Boolean).join(' · ')}</p>`; };
+  const extra = (lang) => d.k === 'altintas' ? `<p><a href="${ALT}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">altintassatilikdaire.com →</a></p>${villaLinks(lang)}` : villaLinks(lang);
   const H = {
     tr: (c) => `<p>${d.i.tr}</p>
 <div class="cards3">

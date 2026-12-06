@@ -181,6 +181,13 @@ export const MAHALLELER = [
 <p>See our <a href="/en/altintas-guide/">Altıntaş guide</a> for the neighbouring area.</p>`,
       faq: [['Are there beachfront homes in Kundu?', 'The coastline is largely occupied by hotels. Most residential projects are inland, so we verify the real distance to the sea and how beach access works for every listing.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
+    ru: {
+      name: 'Кунду', title: 'Кунду: гид по кварталу', short: 'Крупные курортные отели, восточный конец побережья Лары и быстрый доступ к аэропорту.',
+      html: `<p>Кунду находится в районе Аксу на восточном конце побережья Лары и известен крупными курортными отелями Анталии. Побережье в основном занято отелями; жилые проекты развиваются вглубь, в сторону Алтынташа.</p>
+<h2>Для инвесторов</h2><ul class="ticks"><li>Спрос на аренду от работников туризма.</li><li>Недалеко до аэропорта и пляжа Лары.</li><li>Лучше рассматривать вместе с новыми комплексами в соседнем Алтынташе.</li></ul>
+<h2>Что проверить</h2><p>Не каждый проект с названием «Кунду» стоит у моря. Проверьте реальное расстояние до моря, как устроен доступ к пляжу и, если планируете краткосрочную аренду, разрешает ли её устав комплекса.</p>`,
+      faq: [['Есть ли в Кунду жильё на первой линии?', 'Побережье в основном занято отелями. Большинство жилых проектов — в глубине, поэтому для каждого объекта мы проверяем реальное расстояние до моря и доступ к пляжу.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
+    },
   },
   {
     slug: 'hurma', parent: 'konyaalti', ilce: 'Konyaaltı', icon: '⛰️',
@@ -199,6 +206,14 @@ export const MAHALLELER = [
 <h2>Who it suits</h2><p>Families who want to be near the beach but away from the busy centre, foreigners living in Antalya year-round and investors targeting long-term lets.</p>
 <h2>What to check</h2><p>In newer complexes, check site fees, management and whether the occupancy permit (iskan) has been issued. Walking distance to the sea varies from building to building.</p>`,
       faq: [['How close is Hurma to the sea?', 'It depends on the location within the neighbourhood: parts closer to the coast are within walking distance, while inland areas need a short drive. We state the real distance for every listing.'], FQ_FOREIGN.en, FQ_PRICE.en],
+    },
+    ru: {
+      name: 'Хурма', title: 'Хурма: гид по кварталу', short: 'Западный Коньяалты между горами и морем, много комплексов с бассейном.',
+      html: `<p>Хурма — жилой квартал в западной части Коньяалты, растущий в сторону предгорий Тавра. Комплексы с бассейном сделали его популярным у местных семей и иностранцев, переезжающих в Анталию.</p>
+<h2>Жизнь в квартале</h2><ul class="ticks"><li>Рядом пляж Коньяалты, вид на горы и тихие улицы.</li><li>Жизнь в комплексе: бассейны, парковка, охрана и детские площадки.</li><li>Магазины, кафе и повседневные сервисы внутри квартала.</li></ul>
+<h2>Кому подходит</h2><p>Семьям, которые хотят жить рядом с пляжем, но вдали от шумного центра, иностранцам, живущим в Анталии круглый год, и инвесторам в долгосрочную аренду.</p>
+<h2>Что проверить</h2><p>В новых комплексах проверьте платежи, управление и наличие искана. Расстояние пешком до моря у каждого дома своё.</p>`,
+      faq: [['Насколько Хурма близко к морю?', 'Зависит от места в квартале: ближе к побережью — пешком, в глубине — короткая поездка на машине. Для каждого объекта мы указываем реальное расстояние.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
   },
   {
@@ -219,6 +234,14 @@ export const MAHALLELER = [
 <h2>What to check</h2><p>In developing areas, check surrounding zoning, planned buildings and public transport access before buying.</p>`,
       faq: [['Are Liman and Sarısu far from the city centre?', 'Being at the western end of Konyaaltı, they are a little further from the centre but offer a calmer, greener setting. Travel time depends on traffic and route.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
+    ru: {
+      name: 'Лиман и Сарысу', title: 'Лиман и Сарысу: гид по кварталу', short: 'Западный конец пляжа Коньяалты: канатная дорога Тюнектепе, побережье Сарысу и новые проекты.',
+      html: `<p>Лиман и Сарысу находятся на западном конце побережья Коньяалты. Канатная дорога Тюнектепе, зоны для пикника и берег Сарысу делают их одними из самых зелёных мест Коньяалты; здесь быстро растут новые жилые проекты.</p>
+<h2>Жизнь в квартале</h2><ul class="ticks"><li>Между морем и горами, спокойнее, чем в центре.</li><li>Пешеходные и велодорожки вдоль пляжа Коньяалты.</li><li>Новые комплексы и проекты с общей инфраструктурой.</li></ul>
+<h2>Кому подходит</h2><p>Семьям, пенсионерам и иностранцам, которые ищут спокойную жизнь рядом с природой и морем.</p>
+<h2>Что проверить</h2><p>В развивающихся районах до покупки проверьте зонирование вокруг, планируемую застройку и доступ к общественному транспорту.</p>`,
+      faq: [['Далеко ли Лиман и Сарысу от центра?', 'На западном конце Коньяалты они немного дальше от центра, но спокойнее и зеленее. Время в пути зависит от трафика и маршрута.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
+    },
   },
   {
     slug: 'altinkale-yesilbayir', parent: 'dosemealti', ilce: 'Döşemealtı', icon: '🌲',
@@ -238,6 +261,14 @@ export const MAHALLELER = [
 <p>ACC HOMES is the authorised sales office for <a href="/projeler/antalle-concept-houses/">Antalle Concept Houses</a> in Altınkale. See our article on <a href="/en/blog/dosemealti-villa-yasami-ve-enerji/">villa living in Döşemealtı</a>.</p>`,
       faq: [['How do you get to the city centre from Döşemealtı?', 'The area is connected to the centre by road and daily travel is usually by car. We can assess travel times for your school and work routes on site.'], ['What should I check when buying a villa?', 'Title type and occupancy permit, plot size and your share, pool and garden upkeep, site fees and energy infrastructure are the key points.'], FQ_FOREIGN.en],
     },
+    ru: {
+      name: 'Алтынкале и Ешильбайыр', title: 'Алтынкале и Ешильбайыр: гид по кварталу', short: 'Виллы Дёшемеалты: жизнь с садом, прохладный климат и большие участки.',
+      html: `<p>Алтынкале и Ешильбайыр — кварталы Дёшемеалты, где преобладают виллы и частные дома. Они расположены выше центра города, лето здесь прохладнее и суше, поэтому их выбирают семьи, которые ищут в Анталии дом с садом.</p>
+<h2>Жильё</h2><ul class="ticks"><li>Виллы с собственным бассейном и садом, сдвоенные виллы и дуплексы.</li><li>Большие участки, значительная часть стоимости — в земле.</li><li>Проекты с современными решениями: солнечная энергия и зарядка электромобилей.</li></ul>
+<h2>Кому подходит</h2><p>Семьям, живущим в Анталии круглый год, и тем, кто ищет простор, приватность и тишину.</p>
+<p>Наш офис в Алтынкале — агентство по виллам и официальный офис продаж <a href="/projeler/antalle-concept-houses/">Antalle Concept Houses</a>.</p>`,
+      faq: [['Как добраться из Дёшемеалты в центр?', 'Район связан с центром дорогами, обычно ездят на машине. Время в пути до школы и работы мы оценим вместе с вами на месте.'], ['Что проверить при покупке виллы?', 'Тип тапу и искан, размер участка и ваша доля, уход за бассейном и садом, платежи в комплексе и энергетическая инфраструктура.'], FQ_FOREIGN.ru],
+    },
   },
   {
     slug: 'belek', parent: 'serik-belek-kadriye', ilce: 'Serik', icon: '⛳',
@@ -255,6 +286,13 @@ export const MAHALLELER = [
 <h2>What to check</h2><p>If you plan short lets, check permits and the site management plan; if you will live year-round, check whether nearby schools, shops and healthcare stay open in winter.</p>`,
       faq: [['Can you live in Belek year-round?', 'Yes, local and foreign families live in Belek all year. Some tourist businesses close in winter, so we review the winter status of nearby services with you when choosing a property.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
+    ru: {
+      name: 'Белек', title: 'Белек: гид по кварталу', short: 'Гольф-столица Турции: курорты, пляжи и в основном виллы.',
+      html: `<p>Белек в районе Серик — туристическая зона, известная как гольф-столица Турции. Её определяют многочисленные гольф-поля, крупные курорты и длинные песчаные пляжи; в жилье выделяются виллы, резиденции и квартиры в комплексах.</p>
+<h2>Для инвесторов</h2><ul class="ticks"><li>Спрос на дома для отдыха и краткосрочную аренду; гольф-туризм поддерживает активность вне сезона.</li><li>Ближе к аэропорту, чем к центру города.</li><li>Зимой часть комплексов и заведений затихает — это стоит учитывать.</li></ul>
+<h2>Что проверить</h2><p>Для краткосрочной аренды проверьте разрешения и устав комплекса; если будете жить круглый год — работают ли зимой ближайшие школы, магазины и медицина.</p>`,
+      faq: [['Можно ли жить в Белеке круглый год?', 'Да, местные и иностранные семьи живут в Белеке весь год. Некоторые туристические заведения зимой закрываются, поэтому при выборе объекта мы вместе проверяем зимнюю работу сервисов рядом.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
+    },
   },
   {
     slug: 'kadriye', parent: 'serik-belek-kadriye', ilce: 'Serik', icon: '🎢',
@@ -271,6 +309,13 @@ export const MAHALLELER = [
 <h2>Living and investment</h2><ul class="ticks"><li>Close to Belek’s amenities, often at more accessible budgets.</li><li>Popular for holiday homes, short lets and retirement.</li><li>Relatively close to the airport.</li></ul>
 <h2>What to check</h2><p>Clarify site fees, off-season occupancy and short-let permits in advance.</p>`,
       faq: [['What is the difference between Kadriye and Belek?', 'They sit side by side and share amenities. Kadriye usually offers a wider range of budgets, while Belek is positioned more at the premium end thanks to its golf courses and resorts.'], FQ_FOREIGN.en, FQ_PRICE.en],
+    },
+    ru: {
+      name: 'Кадрие', title: 'Кадрие: гид по кварталу', short: 'Сосед Белека: гольф, The Land of Legends и более доступные бюджеты.',
+      html: `<p>Кадрие — квартал в районе Серик рядом с Белеком. Гольф-поля, парк The Land of Legends и пляжные отели повышают его привлекательность; жильё — квартиры в комплексах и виллы.</p>
+<h2>Жизнь и инвестиции</h2><ul class="ticks"><li>Рядом инфраструктура Белека, часто по более доступным ценам.</li><li>Популярен для отдыха, краткосрочной аренды и жизни на пенсии.</li><li>Относительно близко к аэропорту.</li></ul>
+<h2>Что проверить</h2><p>Заранее уточните платежи в комплексе, заполняемость вне сезона и разрешения на краткосрочную аренду.</p>`,
+      faq: [['Чем Кадрие отличается от Белека?', 'Они рядом и пользуются общей инфраструктурой. Кадрие обычно предлагает более широкий диапазон бюджетов, а Белек благодаря гольф-полям и курортам — скорее премиальный сегмент.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
   },
 ];

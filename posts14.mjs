@@ -72,7 +72,7 @@ export const POSTS14 = [
 <ul class="ticks">
 <li>Kapora dahil tüm ödemeler, açıklaması yazılarak (hangi taşınmaz için ve “satış bedeli” ya da “kapora” ifadesiyle) <b>banka yoluyla</b> yapılmalıdır.</li>
 <li>Kapora ödemeden önce yazılı bir kapora ya da ön sözleşme yapılmalı; cayma halinde ne olacağı yazılmalıdır.</li>
-<li><b>Tapuda Güvenli Ödeme Sistemi:</b> Satış bedeli alıcı tarafından bankada bloke edilir, tapu devri tamamlanınca satıcının hesabına aktarılır; devir gerçekleşmezse para alıcıya iade edilir. Ticaret Bakanlığı’nın düzenlemesiyle bu sistem tapudaki satışlarda <b>Aralık 2026 itibarıyla</b> zorunlu hale geliyor. Miras, bağış ve birinci derece akrabalar arası satış gibi bazı işlemler kapsam dışında.</li>
+<li><b>Tapuda Güvenli Ödeme Sistemi:</b> Satış bedeli alıcı tarafından bankada bloke edilir, tapu devri tamamlanınca satıcının hesabına aktarılır; devir gerçekleşmezse para alıcıya iade edilir. Sistem <b>1 Aralık 2026’da</b> açıldı; Ticaret Bakanlığı’nın 30 Kasım duyurusuna göre ilk aşamada kullanım isteğe bağlı, zorunluluk tarihi henüz açıklanmadı. Ayrıntılar <a href="{{URL:blog}}tapuda-guvenli-odeme-sistemi-2026/">güvenli ödeme rehberimizde</a>.</li>
 </ul>
 <h2>9. Abonelikler, aidat ve borçlar</h2>
 <ul class="ticks">
@@ -139,7 +139,7 @@ export const POSTS14 = [
         ['Bağış yoluyla edinilmiş ev alınır mı?', 'Alınabilir; ama bağışlayanın mirasçıları ileride dava açabilir. Satıcının evi nasıl edindiğini ve diğer mirasçıların durumunu değerlendirmek, gerekirse avukat görüşü almak gerekir.'],
         ['Tapuda düşük bedel göstermenin cezası var mı?', 'Evet. Tapuda gerçek değerin altında bedel beyan edildiği tespit edilirse eksik harç, %100 vergi ziyaı cezası ve gecikme faiziyle hem alıcıdan hem satıcıdan istenebilir.'],
         ['Kiracılı ev alırsam kiracıyı çıkarabilir miyim?', 'Mevcut kira sözleşmesi yeni malik için de geçerlidir. Kendi ihtiyacınız için tahliye isteyebilmeniz kanundaki bildirim ve süre koşullarına bağlıdır; kiracının hemen çıkacağını varsaymayın.'],
-        ['Tapuda güvenli ödeme sistemi nedir?', 'Satış bedelinin bankada bloke edildiği, tapu devri tamamlanınca satıcıya aktarıldığı sistemdir. Devir gerçekleşmezse para alıcıya iade edilir. Aralık 2026 itibarıyla tapudaki satışlarda zorunlu hale geliyor.'],
+        ['Tapuda güvenli ödeme sistemi nedir?', 'Satış bedelinin bankada bloke edildiği, tapu devri tamamlanınca satıcıya aktarıldığı sistemdir. Devir gerçekleşmezse para alıcıya iade edilir. 1 Aralık 2026’da açıldı; ilk aşamada kullanım isteğe bağlı.'],
         ['Aidat borcu yoktur yazısı neden önemli?', 'Satıcının site aidatı ya da bakım borcu varsa bu borçlar yeni malikle sorun yaratabilir. Tapudan önce site yönetiminden borcu yoktur yazısı alınmalıdır.'],
       ],
     },
@@ -204,7 +204,7 @@ export const POSTS14 = [
 <ul class="ticks">
 <li>All payments, including the deposit, should be made <b>by bank transfer</b> with a clear description (which property, and “sale price” or “deposit”).</li>
 <li>Sign a written deposit or preliminary agreement before paying, stating what happens if either side withdraws.</li>
-<li><b>Secure Payment System at the land registry:</b> the buyer blocks the price at a bank; it is released to the seller once the transfer is completed, or returned to the buyer if it is not. Under a Ministry of Trade regulation, this system becomes mandatory for sales <b>from December 2026</b>. Some transactions, such as inheritance, gifts and sales between first-degree relatives, are exempt.</li>
+<li><b>Secure Payment System at the land registry:</b> the buyer blocks the price at a bank; it is released to the seller once the transfer is completed, or returned to the buyer if it is not. The system opened on <b>1 December 2026</b>; according to the Ministry of Trade’s announcement of 30 November, use is optional in the first phase and no date for mandatory use has been announced. Details in our <a href="{{URL:blog}}tapuda-guvenli-odeme-sistemi-2026/">secure payment guide</a>.</li>
 </ul>
 <h2>9. Utilities, service charges and debts</h2>
 <ul class="ticks">
@@ -271,7 +271,7 @@ export const POSTS14 = [
         ['Can I buy a home the seller received as a gift?', 'Yes, but the donor’s heirs may bring a claim later. Assess how the seller acquired it and the position of other heirs, and get a lawyer’s opinion if needed.'],
         ['Is there a penalty for declaring a lower price at the land registry?', 'Yes. If a price below the real value is detected, the unpaid fee can be claimed from both buyer and seller with a 100% tax loss penalty and late interest.'],
         ['If I buy a tenanted home, can I move the tenant out?', 'The existing lease remains valid for the new owner. Eviction for your own need depends on notice and time conditions in the law; do not assume the tenant will leave at once.'],
-        ['What is the land registry Secure Payment System?', 'The price is blocked at a bank and released to the seller when the transfer is completed, or returned to the buyer if it is not. It becomes mandatory for sales from December 2026.'],
+        ['What is the land registry Secure Payment System?', 'The price is blocked at a bank and released to the seller when the transfer is completed, or returned to the buyer if it is not. It opened on 1 December 2026 and is optional in the first phase.'],
         ['Why is a “no debt” letter for service charges important?', 'Unpaid service or maintenance charges of the seller can cause problems for the new owner. Get the letter from the complex management before the transfer.'],
       ],
     },
@@ -336,7 +336,7 @@ export const POSTS14 = [
 <ul class="ticks">
 <li>Все платежи, включая задаток, — <b>банковским переводом</b> с понятным назначением (за какой объект, «цена покупки» или «задаток»).</li>
 <li>До оплаты задатка подпишите письменное соглашение и пропишите, что будет при отказе сторон.</li>
-<li><b>Система безопасной оплаты в кадастре:</b> покупатель блокирует сумму в банке; после регистрации перехода права она поступает продавцу, а если сделка не состоялась — возвращается покупателю. По регламенту Министерства торговли система становится обязательной для сделок <b>с декабря 2026 года</b>. Некоторые сделки, например наследство, дарение и продажа между близкими родственниками, исключены.</li>
+<li><b>Система безопасной оплаты в кадастре:</b> покупатель блокирует сумму в банке; после регистрации перехода права она поступает продавцу, а если сделка не состоялась — возвращается покупателю. Система открылась <b>1 декабря 2026 года</b>; по объявлению Министерства торговли от 30 ноября на первом этапе она добровольная, дата обязательного применения пока не объявлена. Подробнее — в нашем <a href="{{URL:blog}}tapuda-guvenli-odeme-sistemi-2026/">гиде по безопасной оплате</a>.</li>
 </ul>
 <h2>9. Коммунальные услуги, взносы и долги</h2>
 <ul class="ticks">
@@ -403,7 +403,7 @@ export const POSTS14 = [
         ['Можно ли купить жильё, полученное продавцом в дар?', 'Да, но наследники дарителя могут позже подать иск. Нужно оценить, как продавец получил объект и положение других наследников, при необходимости проконсультироваться с юристом.'],
         ['Есть ли штраф за занижение цены в тапу?', 'Да. При выявлении заниженной цены недоплаченный сбор взыскивается с покупателя и продавца вместе со штрафом 100% и пеней.'],
         ['Если я куплю квартиру с арендатором, смогу ли его выселить?', 'Договор аренды сохраняет силу для нового собственника. Выселение по собственной нужде зависит от сроков и уведомлений по закону; не рассчитывайте, что арендатор съедет сразу.'],
-        ['Что такое система безопасной оплаты в кадастре?', 'Сумма блокируется в банке и поступает продавцу после регистрации перехода права, а если сделка не состоялась — возвращается покупателю. Обязательна для сделок с декабря 2026 года.'],
+        ['Что такое система безопасной оплаты в кадастре?', 'Сумма блокируется в банке и поступает продавцу после регистрации перехода права, а если сделка не состоялась — возвращается покупателю. Открылась 1 декабря 2026 года; на первом этапе она добровольная.'],
         ['Зачем справка об отсутствии долга по взносам?', 'Долги продавца по взносам комплекса могут создать проблемы новому владельцу. Справку нужно получить у управляющей компании до сделки.'],
       ],
     },

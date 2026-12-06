@@ -221,7 +221,7 @@ ${SRC_REAL}`,
       html: `
 <p>Aralık 2026 emlak piyasasında hareketli başladı. Tapuda ödeme usulü değişti, fiyat verileri enflasyonun gerisinde kalmayı sürdürdü ve Antalya’nın en çok konuşulan imar sorunlarından biri Ankara’ya taşındı. Haftanın gelişmelerini ev alıp satacaklar için kısa ve sade bir şekilde derledik.</p>
 <h2>1. Tapuda güvenli ödeme başladı: hangi bankalar var</h2>
-<p>1 Aralık’tan itibaren konut, arsa ve iş yeri satışlarında bedel artık elden veya doğrudan havaleyle ödenmiyor. Alıcının parası banka sisteminde bloke ediliyor ve tapu tescili tamamlanınca satıcıya geçiyor.</p>
+<p>1 Aralık’tan itibaren konut, arsa ve iş yeri satışlarında bedel, tapuda Güvenli Ödeme Sistemi üzerinden ödenebiliyor. Alıcının parası banka sisteminde bloke ediliyor ve tapu tescili tamamlanınca satıcıya geçiyor. Ticaret Bakanlığı’nın 30 Kasım duyurusuna göre ilk aşamada kullanım isteğe bağlı; zorunluluk için henüz tarih açıklanmadı.</p>
 <p>Ticaret Bakanlığı’nın açıkladığı listede alıcı tarafında 10 banka yer alıyor: Ziraat Bankası, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank ve Vakıf Katılım. Bedeli tescile kadar tutan havuz hesabını ise şimdilik yalnızca Ziraat Bankası, VakıfBank ve Halkbank işletiyor. Hizmet bedeli henüz kamuoyuyla paylaşılmadı.</p>
 <p><b>Ne yapmalı:</b> Tapu randevunuz yakınsa bankanızı önceden seçin, masrafı bankaya sorun ve randevu gününe zaman payı bırakın. Sistemin adım adım işleyişini ${B('tapuda-guvenli-odeme-sistemi-2026', 'Tapuda Güvenli Ödeme Sistemi rehberimizde')} anlattık.</p>
 <h2>2. Konut fiyatları artıyor ama enflasyonun gerisinde kalıyor</h2>
@@ -246,7 +246,7 @@ ${SRC_REAL}`,
 ${SRC_NEWS}`,
       faq: [
         ['Tapuda güvenli ödeme hangi bankalarda yapılıyor?', 'Alıcı tarafında 10 banka var: Ziraat, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank ve Vakıf Katılım. Havuz hesabını şimdilik Ziraat, VakıfBank ve Halkbank işletiyor.'],
-        ['Güvenli ödeme zorunlu mu?', 'Evet. 1 Aralık 2026’dan itibaren konut, arsa ve iş yeri satışlarında bedel bankada bloke edilip tescilden sonra satıcıya aktarılıyor.'],
+        ['Güvenli ödeme zorunlu mu?', 'Şimdilik hayır. Sistem 1 Aralık 2026’da açıldı; Ticaret Bakanlığı’nın 30 Kasım duyurusuna göre ilk aşamada kullanım isteğe bağlı ve zorunluluk tarihi henüz açıklanmadı.'],
         ['Altıntaş’ta tapu ve iskân sorunu neden var?', 'Çalkaya alanındaki parselasyon planı mahkemece iptal edildiği için yeni ruhsat, iskân ve tapu işlemleri aksıyor. Satın almadan önce tapu ve iskân durumu yazılı olarak teyit edilmeli.'],
         ['TCMB Aralık faiz kararı ne zaman?', '10 Aralık 2026’da açıklanacak; yılın son Para Politikası Kurulu toplantısı.'],
       ],
@@ -254,11 +254,11 @@ ${SRC_NEWS}`,
     en: {
       title: 'Antalya Property News: What Changed in the First Week of December',
       seo: 'Antalya Property News December 2026: Title Deeds, Prices, Zoning',
-      desc: 'Secure payment is now mandatory at the land registry, house prices fell in real terms and the Altıntaş zoning issue reached Ankara. What buyers and sellers need to know.',
+      desc: 'Secure payment has opened at the land registry, house prices fell in real terms and the Altıntaş zoning issue reached Ankara. What buyers and sellers need to know.',
       html: `
 <p>December 2026 began with plenty of movement in the property market. The way buyers pay at the land registry changed, price data kept lagging inflation and one of Antalya’s most discussed zoning issues reached Ankara. Here is a short summary for anyone buying or selling.</p>
 <h2>1. Secure payment at the land registry: which banks take part</h2>
-<p>From 1 December, payment for homes, land and commercial property can no longer be made in cash or by direct transfer. The buyer’s money is blocked in the banking system and released to the seller once the title deed is registered.</p>
+<p>From 1 December, payment for homes, land and commercial property can go through the land registry’s Secure Payment System. The buyer’s money is blocked in the banking system and released to the seller once the title deed is registered. According to the Ministry of Trade’s announcement of 30 November, use is optional in the first phase; no date for mandatory use has been announced.</p>
 <p>The Ministry of Trade lists 10 banks on the buyer side: Ziraat Bankası, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank and Vakıf Katılım. For now, only Ziraat Bankası, VakıfBank and Halkbank run the pool account that holds the funds until registration. The service fee has not yet been announced.</p>
 <p><b>What to do:</b> if your title-deed appointment is close, choose your bank early, ask about fees and allow extra time on the day. We explain the process step by step in our ${B('tapuda-guvenli-odeme-sistemi-2026', 'guide to the Secure Payment System')}.</p>
 <h2>2. House prices rise, but more slowly than inflation</h2>
@@ -283,7 +283,7 @@ ${SRC_NEWS}`,
 ${SRC_NEWS}`,
       faq: [
         ['Which banks handle secure payment at the land registry?', 'Ten banks on the buyer side: Ziraat, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank and Vakıf Katılım. For now the pool account is run by Ziraat, VakıfBank and Halkbank.'],
-        ['Is secure payment mandatory?', 'Yes. Since 1 December 2026, payment for homes, land and commercial property is blocked at a bank and released to the seller after registration.'],
+        ['Is secure payment mandatory?', 'Not yet. The system opened on 1 December 2026; according to the Ministry of Trade’s announcement of 30 November, use is optional in the first phase and no date for mandatory use has been announced.'],
         ['Why are there title-deed and permit problems in Altıntaş?', 'A court cancelled the land-readjustment plan for the Çalkaya area, so new permits and title-deed transactions have stalled. Buyers should get written confirmation of the deed and occupancy-permit status before purchase.'],
         ['When is the CBRT December rate decision?', 'On 10 December 2026, at the last Monetary Policy Committee meeting of the year.'],
       ],
@@ -295,7 +295,7 @@ ${SRC_NEWS}`,
       html: `
 <p>Декабрь 2026 года начался на рынке недвижимости активно. Изменился порядок оплаты в кадастре, цены продолжают отставать от инфляции, а одна из самых обсуждаемых проблем застройки Анталии дошла до Анкары. Коротко — о главном для тех, кто покупает или продаёт.</p>
 <h2>1. Безопасная оплата в кадастре: какие банки участвуют</h2>
-<p>С 1 декабря оплата квартир, земли и коммерческих объектов наличными или прямым переводом больше невозможна. Деньги покупателя блокируются в банковской системе и переходят продавцу после регистрации права собственности (ТАПУ).</p>
+<p>С 1 декабря оплату квартир, земли и коммерческих объектов можно проводить через Систему безопасной оплаты в кадастре. Деньги покупателя блокируются в банковской системе и переходят продавцу после регистрации права собственности. По объявлению Министерства торговли от 30 ноября на первом этапе использование добровольное; дата обязательного применения пока не объявлена.</p>
 <p>В списке Министерства торговли 10 банков на стороне покупателя: Ziraat Bankası, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank и Vakıf Katılım. Пул-счёт, на котором деньги хранятся до регистрации, пока ведут только Ziraat Bankası, VakıfBank и Halkbank. Размер комиссии ещё не объявлен.</p>
 <p><b>Что делать:</b> если запись в кадастр скоро, заранее выберите банк, уточните комиссию и заложите в день сделки дополнительное время. Пошагово процесс описан в нашем ${B('tapuda-guvenli-odeme-sistemi-2026', 'гиде по системе безопасной оплаты')}.</p>
 <h2>2. Цены растут, но медленнее инфляции</h2>
@@ -320,7 +320,7 @@ ${SRC_NEWS}`,
 ${SRC_NEWS}`,
       faq: [
         ['Какие банки проводят безопасную оплату в кадастре?', 'На стороне покупателя 10 банков: Ziraat, VakıfBank, Halkbank, İş Bankası, Yapı Kredi, QNB, TEB, Albaraka Türk, Burgan Bank и Vakıf Katılım. Пул-счёт пока ведут Ziraat, VakıfBank и Halkbank.'],
-        ['Безопасная оплата обязательна?', 'Да. С 1 декабря 2026 года оплата за жильё, землю и коммерческие объекты блокируется в банке и переводится продавцу после регистрации.'],
+        ['Безопасная оплата обязательна?', 'Пока нет. Система открылась 1 декабря 2026 года; по объявлению Министерства торговли от 30 ноября на первом этапе она добровольная, а дата обязательного применения пока не объявлена.'],
         ['Почему в Алтынташе проблемы с ТАПУ и исканом?', 'Суд отменил план межевания зоны Чалкая, поэтому новые разрешения и сделки с ТАПУ буксуют. До покупки нужно письменно подтвердить статус ТАПУ и искана.'],
         ['Когда решение ЦБ по ставке в декабре?', '10 декабря 2026 года, на последнем в году заседании Комитета по денежно-кредитной политике.'],
       ],

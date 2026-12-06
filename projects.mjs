@@ -9,6 +9,7 @@ export const PROJECTS = [
     area: 'Döşemealtı · Altınkale',
     developer: 'Lejant Proje',
     card: 'Altınkale’nin kalbinde 40 dönüm üzerinde villa ve teras daire projesi. 1. etap hemen teslim.',
+    cardEn: 'A villa and terrace-apartment project on 40 dönüm in the heart of Altınkale. Phase 1 ready to move in.',
     cover: '1RPC7RzYgHHHqHODBo4koUMSgzKCo91kO',
     media: {
       hero: '1RPC7RzYgHHHqHODBo4koUMSgzKCo91kO',
@@ -54,6 +55,7 @@ export const PROJECTS = [
     area: 'Beşkonaklılar · Kepez',
     developer: 'TAP GLOBAL İnşaat',
     card: 'Kepez Beşkonaklılar’da havuzlu, sosyal donatılı site: 1+1 ve 2+1 daireler; %50 peşinat, kalanı 12 ay vade farksız. Fiyat için teklif alınız.',
+    cardEn: 'A gated complex with pool and facilities in Beşkonaklılar, Kepez: 1+1 and 2+1 flats; 50% down, the rest over 12 months interest-free. Price on request.',
     cover: '/img/tapvita/cephe-havuz.webp',
     media: {
       hero: '/img/tapvita/cephe-havuz.webp',
@@ -97,6 +99,7 @@ export const PROJECTS = [
     area: 'Altınova · Kepez',
     developer: 'Math Yapı',
     card: 'Mall of Antalya’ya adım mesafesinde: UNO ticari ofis ve mağazalar, DOS aile konutları.',
+    cardEn: 'Steps from Mall of Antalya: UNO commercial offices and shops, DOS family homes.',
     cover: '1rlcEuyDkfsXRIZFxjn7MX0PzaciScj7w',
     media: {
       hero: '1rlcEuyDkfsXRIZFxjn7MX0PzaciScj7w',
@@ -141,6 +144,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Aksu',
     developer: 'Ekiciler Grup',
     card: 'Altıntaş’ın en kapsamlı projelerinden: 258 daire, 48 ikiz villa, 8 ticari villa ve 16 dükkan; %40 peşinat, kalanı TL ile 15 ya da döviz ile 20 taksit.',
+    cardEn: 'One of Altıntaş’s largest projects: 258 flats, 48 semi-detached villas, 8 commercial villas and 16 shops; 40% down, the rest in 15 TRY or 20 foreign-currency instalments.',
     cover: '/img/primelara/hero.webp',
     media: {
       hero: '/img/primelara/hero.webp',
@@ -181,6 +185,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Aksu',
     developer: 'Ünlütürk Yapı İnşaat',
     card: 'Altıntaş’ta deniz ve doğa manzaralı, açık havuzlu tek blok: 1+1 ve 2+1 daireler, Nisan 2027 teslim.',
+    cardEn: 'A single block in Altıntaş with an open-air pool and sea and nature views: 1+1 and 2+1 flats, handover April 2027.',
     cover: '/img/falez/dis-1.webp',
     media: {
       hero: '/img/falez/dis-1.webp',
@@ -221,6 +226,7 @@ export const PROJECTS = [
     area: 'Yeniköy · Döşemealtı',
     developer: 'Delight İnşaat',
     card: 'Döşemealtı Yeniköy’de havuzlu, asansörlü, iskânlı 12 dairelik butik apartman: 1+1 ve 3+1 daireler.',
+    cardEn: 'A 12-flat boutique building in Yeniköy, Döşemealtı, with pool, lift and occupancy permit: 1+1 and 3+1 flats.',
     cover: '1JHI8LuaQ_I6WGX3ZgOCdtvBgxhDv5c32',
     media: {
       hero: '1JHI8LuaQ_I6WGX3ZgOCdtvBgxhDv5c32',
@@ -252,6 +258,7 @@ export const PROJECTS = [
     area: 'Şirinyalı · Muratpaşa (Lara)',
     developer: 'Looks',
     card: 'Şirinyalı’da denize 500 m: 24 rezidans ve 3 ticari alan, 1+1 ve 2+1 dubleks daireler. Lansmana özel peşin 7.000.000 TL’den.',
+    cardEn: '500 m from the sea in Şirinyalı: 24 residences and 3 commercial units, 1+1 flats and 2+1 duplexes. Launch price from TRY 7,000,000 for cash.',
     cover: '/img/looksone/looks-one-sirinyali-dis-cephe.webp',
     media: {
       hero: '/img/looksone/looks-one-sirinyali-dis-cephe.webp',
@@ -304,6 +311,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Aksu (Lara)',
     developer: 'Looks',
     card: 'Altıntaş’ta 3 blok, 64 daire: 400 m² havuz, swim-up daireler, pool bar ve fitness. 1+1 daireler peşin 4.950.000 TL’den, %50 peşin + teslime kadar faizsiz taksit.',
+    cardEn: '3 blocks and 64 flats in Altıntaş: 400 m² pool, swim-up flats, pool bar and gym. 1+1 flats from TRY 4,950,000 for cash; 50% down plus interest-free instalments until handover.',
     cover: '/img/looksplus/looks-plus-altintas-giris.webp',
     media: {
       hero: '/img/looksplus/looks-plus-altintas-giris.webp',
@@ -354,6 +362,7 @@ export const PROJECTS = [
     area: 'Zerdalilik · Muratpaşa (Merkez)',
     developer: 'Looks',
     card: 'Şehrin kalbinde havuzlu butik proje: Gençlik ve Işıklar’a komşu Zerdalilik’te 2+1 ve 125 m² teraslı 3+1 dubleksler. Kaleiçi 1,5 km, sahil 1 km. 3+1 dubleks peşin 10.500.000 TL, 2+1 7.000.000 TL; tapu masrafsız.',
+    cardEn: 'A boutique project with pool in the heart of the city: 2+1 flats and 125 m² 3+1 duplexes with terraces in Zerdalilik, next to Gençlik and Işıklar. Kaleiçi 1.5 km, the coast 1 km. 3+1 duplex TRY 10,500,000 and 2+1 TRY 7,000,000 for cash; no title deed costs.',
     cover: '/img/looksvita/looks-vita-zerdalilik-on-cephe.webp',
     media: {
       hero: '/img/looksvita/looks-vita-zerdalilik-on-cephe.webp',
@@ -405,6 +414,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Aksu',
     developer: 'Ünallar Yapı · Nest Grup',
     card: 'Altıntaş’ta Ünallar Yapı imzalı Nest Premium: 1+1 ve 2+1 daireler, açık havuz, kapalı otopark, fitness, sauna ve 7/24 güvenlik. Güncel fiyat ve müsait daireler için ACC HOMES Altıntaş.',
+    cardEn: 'Nest Premium by Ünallar Yapı in Altıntaş: 1+1 and 2+1 flats, open-air pool, covered parking, gym, sauna and 24/7 security. Ask ACC HOMES Altıntaş for current prices and available units.',
     cover: '/img/nestpremium/nest-premium-altintas-dis-cephe.webp',
     media: {
       hero: '/img/nestpremium/nest-premium-altintas-dis-cephe.webp',
@@ -443,6 +453,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Aksu',
     developer: 'Ünallar Yapı · Nest Grup',
     card: 'Altıntaş’ta Nest Grup imzalı Nest Perla: 7.657 m² arsa üzerinde 56 adet 2+1 daire, açık havuz, sauna, fitness, ticari cadde. Havalimanına 3 km, denize 3,5 km. %50 peşinat, 12 ay taksit.',
+    cardEn: 'Nest Perla by Nest Grup in Altıntaş: 56 2+1 flats on a 7,657 m² plot, open-air pool, sauna, gym and a commercial street. 3 km to the airport, 3.5 km to the sea. 50% down, 12 instalments.',
     cover: '/img/nestperla/nest-perla-altintas-havuz-bahce.webp',
     media: {
       hero: '/img/nestperla/nest-perla-altintas-havuz-bahce.webp',
@@ -482,6 +493,7 @@ export const PROJECTS = [
     area: 'Altıntaş · Kardeş Kentler Caddesi',
     developer: 'MK Grup',
     card: 'Altıntaş Kardeş Kentler Caddesi’nde MK Grup imzalı Shehri Antalya: Radisson Hotel, Novva Hotels ve 150 lüks rezidans. Balkonda özel havuzlu 2+1, 3+1, 4+1 ve penthouse daireler; otel hizmetleriyle yaşam. 2+1’ler 517.000 €’dan.',
+    cardEn: 'Shehri Antalya by MK Grup on Kardeş Kentler Avenue, Altıntaş: Radisson Hotel, Novva Hotels and 150 luxury residences. 2+1, 3+1, 4+1 and penthouse flats with private balcony pools; living with hotel services. 2+1 flats from €517,000.',
     cover: '/img/shehri/shehri-antalya-radisson-altintas-cephe.webp',
     media: {
       hero: '/img/shehri/shehri-antalya-radisson-altintas-cephe.webp',

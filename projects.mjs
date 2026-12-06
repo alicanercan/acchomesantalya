@@ -227,9 +227,9 @@ export const PROJECTS = [
     developer: 'Delight İnşaat',
     card: 'Döşemealtı Yeniköy’de havuzlu, asansörlü, iskânlı 12 dairelik butik apartman: 1+1 ve 3+1 daireler.',
     cardEn: 'A 12-flat boutique building in Yeniköy, Döşemealtı, with pool, lift and occupancy permit: 1+1 and 3+1 flats.',
-    cover: '1JHI8LuaQ_I6WGX3ZgOCdtvBgxhDv5c32',
+    cover: '/img/nox/nox-apt-dis-cephe.webp',
     media: {
-      hero: '1JHI8LuaQ_I6WGX3ZgOCdtvBgxhDv5c32',
+      hero: '/img/nox/nox-apt-dis-cephe.webp',
       gallery: ['1OcrRlyGzNAydbwkt0SQ4pzE6_Bxwg6as', '12Txpt9yfzNMfyVXfjI66THONUYxSuPsG', '12cHU7pZHjiqPKsfrc34wi-2D2xpYb6BE', '1jOgWmEXuh5-MA4hFTRHJUqZpY3ifjbqE', '16oDyjCo3ZcphQ1HZ-qK6Wb0AAsrx6cSP', '1tdPXyK8xFGRMX6XiuqK2iAQ-lhTw7ISp', '1CQhsSjQVmO9CDxoXxgDCHlEGibLA9BFj', '1q_VQxEjn-bFMUUUYPAL73v1s2CtIxXzU', '1yhmXksqDjDAsIvERdagkRkDt_LAjEF6_', '1-rF7KIQ14M4Db2VKlJF_2_Lq-rqpx59u', '117uvF8GltWL0G5fJnhNxJooGsQPrOsxT', '1TFEavxGt57krO0gGwF_h_SJ7THtEEmhl', '1Jww890v65JjBsZw6hLYrCeuCC4Mv1t59'],
       location: '1jBeiuIdy4gCFJ9jzQlQl0v-ZlnGkP6k5',
     },

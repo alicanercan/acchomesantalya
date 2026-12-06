@@ -581,7 +581,7 @@ export const PROJECTS = [
     name: 'La Mare Lara',
     area: 'Şirinyalı · Eski Lara Yolu · Muratpaşa',
     developer: 'RGüzel Group',
-    card: 'Lara falezlerinin üzerinde, Eski Lara Yolu kıyısında RGüzel Group imzalı La Mare Lara: 4 blok, 112 adet 3+1, deniz ve Bey Dağları manzarası, 3 m tavan ve tavana kadar cam, yalnız sakinlere özel kapalı havuzlu SPA. Fiyat teklifi için arayın.',
+    card: 'Lara falezlerinin üzerinde, Eski Lara Yolu kıyısında RGüzel Group imzalı La Mare Lara: 4 blok, 112 adet 3+1, Mart 2027 teslim, deniz ve Bey Dağları manzarası, 3 m tavan ve tavana kadar cam, yalnız sakinlere özel kapalı havuzlu SPA. Fiyat teklifi için arayın.',
     cardEn: 'La Mare Lara by RGüzel Group on the Lara cliffs along the Old Lara Road: 4 blocks of 112 three-bedroom apartments with sea and Taurus Mountain views, 3 m ceilings with floor-to-ceiling glass, and a residents-only spa with an indoor pool. Ask us for a price quote.',
     cover: '/img/lamarelara/la-mare-lara-havadan-falezler.webp',
     media: {
@@ -591,8 +591,8 @@ export const PROJECTS = [
     title: 'La Mare Lara: Eski Lara Yolu’nda Falezlerin Üzerinde Deniz Manzaralı 3+1',
     eyebrow: 'Şirinyalı · Eski Lara Yolu · Falezler · Muratpaşa',
     sub: 'Antalya’nın en özel kıyı şeridi Eski Lara Yolu’nda, falezlerin üzerinde yükselen La Mare Lara; Akdeniz ve Bey Dağları manzaralı 4 blokta yalnızca 112 adet 3+1 daire ve 13 dükkândan oluşuyor. 3 metre tavan yüksekliği ve tavana kadar panoramik camlar, salona açılan geniş balkonlar, ebeveyn banyolu ve giyinme odalı yatak odaları; sakinlere özel kapalı havuzlu SPA, fitness, sauna ve buhar odası. Kuzey cephesi kafelerin, mağazaların ve restoranların bulunduğu İsmet Gökşen Caddesi’ne bakıyor.',
-    desc: 'La Mare Lara (Şirinyalı, Eski Lara Yolu, Muratpaşa, Antalya): RGüzel Group imzalı, falezlerin üzerinde deniz manzaralı 3+1 daireler. 4 blok, 112 daire, kapalı havuzlu SPA, fitness, akıllı ev, 3 katlı kapalı otopark. Fiyat teklifi için ACC HOMES.',
-    badges: [['🌊', 'Falezlerin Üzerinde', 'Eski Lara Yolu kıyısı, deniz ve Bey Dağları manzarası'], ['🏢', '112 Adet 3+1', '4 blok · 13 dükkân'], ['🧖', 'Sakinlere Özel SPA', 'kapalı havuz, fitness, sauna, buhar odası']],
+    desc: 'La Mare Lara (Şirinyalı, Eski Lara Yolu, Muratpaşa, Antalya): RGüzel Group imzalı, falezlerin üzerinde deniz manzaralı 3+1 daireler. 4 blok, 112 daire, Mart 2027 teslim, kapalı havuzlu SPA, fitness, akıllı ev. Fiyat teklifi için ACC HOMES.',
+    badges: [['🌊', 'Falezlerin Üzerinde', 'Eski Lara Yolu kıyısı, deniz ve Bey Dağları manzarası'], ['🏢', '112 Adet 3+1', '4 blok · 13 dükkân · Mart 2027 teslim'], ['🧖', 'Sakinlere Özel SPA', 'kapalı havuz, fitness, sauna, buhar odası']],
     badgeNote: 'Proje bilgileri RGüzel Group’un proje sayfası ve kataloğundan derlenmiştir; görseller render ve tanıtım çalışmasıdır, eşya ve dekorasyon satış fiyatına dahil değildir. Güncel stok, metrekare ve fiyat teklifi için ACC HOMES’a danışın.',
     tabs: [
       { id: 'konum', name: 'Konum', kicker: 'Eski Lara Yolu’nda, denizin kıyısında', text: 'La Mare Lara, Muratpaşa Şirinyalı’da, Antalya’nın falezleri boyunca uzanan Eski Lara Yolu üzerindedir. Proje, proje sahibinin ifadesiyle bu kıyı hattındaki ilk yeni konut projelerinden biridir: ön bloklar denize, arka bloklar şehre ve Bey Dağları’na bakar. Kuzey cephesi mağazaların, alışveriş merkezlerinin, spor salonlarının, kafe ve restoranların bulunduğu İsmet Gökşen Caddesi’ne açılır. Düden Şelalesi, Lara plajları, Kaleiçi ve Antalya Havalimanı kısa sürüş mesafesindedir.', units: ['Eski Lara Yolu, falezlerin üzerinde', 'İsmet Gökşen Caddesi cepheli', 'Havalimanına kısa sürüş'], feats: ['Ön bloklarda deniz manzarası', 'Arka bloklarda şehir ve Bey Dağları', 'Kafe ve restoranlara yürüme mesafesi'] },
@@ -607,6 +607,7 @@ export const PROJECTS = [
       { tag: '3+1 ŞEHİR', name: '3+1 Şehir ve Dağ Manzaralı (arka bloklar)', status: 'Bey Dağları ve şehir manzarası', items: ['Panoramik cam, 3 m tavan', 'İsmet Gökşen Caddesi’ne yakın cephe'], price: 'Fiyat teklifi alın' },
       { tag: 'TİCARİ', name: 'Dükkânlar', status: '13 dükkân', items: ['Proje içinde ticari alan', 'Terasında dinlenme ve çalışma alanları'], price: 'Bilgi için arayın' },
     ],
+    progress: { title: 'Teslim Tarihi', text: 'Planlanan teslim: Mart 2027. Güncel inşaat durumu, müsait daireler ve fiyat teklifi için ACC HOMES’a danışın.' },
     devTitle: 'RGüzel Group × ACC HOMES',
     devText: 'La Mare Lara, Antalya’da City Nest ve Luviya projelerinin de geliştiricisi RGüzel Group tarafından Eski Lara Yolu’nda hayata geçirilen 4 bloklu konut projesidir. ACC HOMES International Real Estate, projede daire seçimi, yerinde gösterim, fiyat teklifi ve tapu süreçlerinde alıcılara danışmanlık verir; Lara’daki diğer projelerle karşılaştırmalı sunum yapar.',
     locTitle: 'Konum',

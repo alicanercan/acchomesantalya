@@ -426,6 +426,12 @@ const DEB = {
   en: ['Teus Group · five-star hotel services', 'Desire Antalya', '74 residences and 53 hotel apartments: private terrace pools with jacuzzi, indoor-pool wellness, rooftop terraces. DESIRE Invest: 7% fixed return pledge for 10 years on hotel apartments (developer). Completion June 2027; one-bedroom flats from $185,900.', 'View the project'],
   ru: ['Teus Group · сервис отеля 5 звёзд', 'Desire Antalya', '74 резиденции и 53 гостиничных апартамента: личные бассейны с джакузи на террасах, wellness с крытым бассейном, террасы на крыше. DESIRE Invest: 7% фиксированного дохода на 10 лет по гостиничным апартаментам (обязательство застройщика). Сдача в июне 2027; 1+1 от 185 900 $.', 'Смотреть проект'],
 };
+const VMB = {
+  tr: ['Özçiçek İnşaat · Altıntaş’ta Viamar serisi', 'Viamar Mimosa', 'Viamar serisinin Altıntaş’taki yeni projesi: 3 blokta 60 daire, 225 m² havuz, fitness, sauna. %30 peşinat, kalanı anahtar teslimine kadar taksit; teslim Temmuz 2027, 1+1’ler 5.400.000 TL’den. Tamamlanan Viamar Acacia ve Aster’de de satışta daire, villa ve dükkân var.', 'Projeyi incele'],
+  en: ['Özçiçek İnşaat · the Viamar series in Altıntaş', 'Viamar Mimosa', 'The newest Viamar project in Altıntaş: 60 flats in 3 blocks, a 225 m² pool, gym and sauna. 30% down, balance in instalments until handover; completion July 2027, one-bedroom flats from TRY 5,400,000. Flats, villas and shops are also for sale in the completed Viamar Acacia and Aster.', 'View the project'],
+  ru: ['Özçiçek İnşaat · серия Viamar в Алтынташе', 'Viamar Mimosa', 'Новый проект серии Viamar в Алтынташе: 60 квартир в 3 блоках, бассейн 225 м², фитнес, сауна. Взнос 30 %, остаток в рассрочку до сдачи; сдача в июле 2027, 1+1 от 5 400 000 TL. В готовых Viamar Acacia и Aster также продаются квартиры, виллы и магазины.', 'Смотреть проект'],
+};
+const vmBanner = (lang) => { const [e, h, p, c] = VMB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'viamar-mimosa-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/vmimosa/viamar-mimosa-havuz-cephe.webp" alt="${esc(h)} Altıntaş havuzlu site" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 const deBanner = (lang) => { const [e, h, p, c] = DEB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'desire-antalya-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/desire/desire-antalya-altintas-genel-gorunum.webp" alt="${esc(h)} Altıntaş otel hizmetli rezidans" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 // ---------- sayfalar ----------
 for (const lang of LANGS) {
@@ -437,7 +443,7 @@ ${lpBanner(lang)}
 ${shBanner(lang)}
 ${kaBanner(lang)}
 ${mnBanner(lang)}
-${deBanner(lang)}
+${deBanner(lang)}${vmBanner(lang)}
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec" id="ilanlar"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2><p class="lead">${t.saleL}</p></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}</div></section>
 ${projBlock(lang)}

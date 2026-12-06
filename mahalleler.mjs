@@ -3,10 +3,12 @@
 const FQ_FOREIGN = {
   tr: ['Yabancılar bu mahallede ev alabilir mi?', 'Yabancıların tapu alımı genel olarak mümkündür; ancak bazı mahalleler dönemsel olarak yabancıların ikamet kaydına kapatılabilir. Oturum izni planlıyorsanız alımdan önce mahallenin güncel durumunu birlikte kontrol ediyoruz.'],
   en: ['Can foreigners buy property here?', 'Foreigners can generally buy title deeds, but some neighbourhoods are periodically closed to residence registration for foreigners. If you plan a residence permit, we check the neighbourhood’s current status with you before you buy.'],
+  ru: ['Может ли иностранец купить здесь недвижимость?', 'Как правило, иностранцы могут оформить тапу, но некоторые кварталы периодически закрываются для регистрации ВНЖ иностранцев. Если вы планируете ВНЖ, до покупки мы вместе проверим текущий статус квартала.'],
 };
 const FQ_PRICE = {
   tr: ['Bu mahallede fiyatlar ne kadar?', 'Fiyatlar binanın yaşı, denize uzaklık, kat, manzara ve site olanaklarına göre çok değişiyor. Size bölgedeki gerçekleşmiş satışlara dayanan güncel bir emsal analizi hazırlayabiliriz.'],
   en: ['What do properties cost here?', 'Prices vary widely with building age, distance to the sea, floor, view and complex facilities. We can prepare a current comparables analysis based on completed sales in the area.'],
+  ru: ['Сколько стоит недвижимость в этом квартале?', 'Цены сильно зависят от возраста дома, расстояния до моря, этажа, вида и инфраструктуры комплекса. Мы подготовим актуальный анализ по реальным сделкам в районе.'],
 };
 export const MAHALLELER = [
   {
@@ -29,6 +31,15 @@ export const MAHALLELER = [
 <h2>Güzeloba property prices (November 2026)</h2><ul class="ticks"><li>Average asking price per m²: <b>TRY 78,042</b> (Muratpaşa average TRY 59,181)</li><li>Average asking price: TRY 8,974,830</li><li>Change over 12 months: 23.6%</li><li>Rental payback: about 15 years (gross yield 6.78%)</li></ul><p class="srcs">Source: Emlakjet market data, Muratpaşa apartments for sale, November 2026. Figures are asking prices, not completed sales; past change is not a promise of future growth. We prepare a free comparable-sales analysis for your property.</p>`,
       faq: [['How far is Lara from the airport?', 'It depends on traffic, but Lara and Güzeloba are among the closest residential areas to Antalya Airport, a short drive from most addresses.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
+    ru: {
+      name: 'Лара и Гюзелоба', title: 'Лара и Гюзелоба: гид по кварталу', short: 'Песчаный пляж, водопад Дюден и близость аэропорта: жизнь в комплексах на восточном побережье Анталии.',
+      html: `<p>Лара — восточное побережье Анталии, а Гюзелоба — один из её крупнейших жилых кварталов. Район известен песчаным пляжем Лара, скалами Карпузкалдыран, где водопад Дюден впадает в море, и близостью аэропорта.</p>
+<h2>Жизнь в районе</h2><ul class="ticks"><li>Пляж Лара с отелями, ресторанами и бич-клубами.</li><li>Комплексы с бассейном и охраной, отдельные виллы и новые проекты рядом.</li><li>Школы, частные больницы и торговые центры поблизости; между центром города и аэропортом.</li></ul>
+<h2>Кому подходит</h2><p>Семьям, которые хотят жить у моря в комплексе, тем, кто часто летает, и иностранцам. Спрос на аренду сохраняется круглый год.</p>
+<h2>Что проверить</h2><p>Цены в Ларе могут сильно отличаться даже на одной улице — в зависимости от возраста дома, расстояния до моря и инфраструктуры. На улицах под траекторией полётов проверьте уровень шума на месте.</p>
+<h2>Цены на жильё: Гюзелоба (ноябрь 2026)</h2><ul class="ticks"><li>Средняя цена предложения за м²: <b>78 042 TL</b> (в среднем по Муратпаше 59 181 TL)</li><li>Средняя цена объявления: 8 974 830 TL</li><li>Изменение за 12 месяцев: +23,6%</li><li>Окупаемость за счёт аренды: около 15 лет (валовая доходность 6,78%)</li></ul><p class="srcs">Источник: Emlakjet, рыночные данные по продаже квартир в Муратпаше, ноябрь 2026. Это цены объявлений, а не сделок; прошлая динамика не является обещанием будущего роста. Бесплатно подготовим анализ по аналогам для вашего объекта.</p>`,
+      faq: [['Как далеко Лара от аэропорта?', 'Зависит от трафика, но Лара и Гюзелоба — одни из ближайших к аэропорту Анталии жилых районов, большинство адресов в нескольких минутах езды.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
+    },
   },
   {
     slug: 'fener', parent: 'muratpasa', ilce: 'Muratpaşa', icon: '🌊',
@@ -50,6 +61,14 @@ export const MAHALLELER = [
 <h2>Fener property prices (November 2026)</h2><ul class="ticks"><li>Average asking price per m²: <b>TRY 85,222</b> (Muratpaşa average TRY 59,181)</li><li>Average asking price: TRY 13,635,520</li><li>Change over 12 months: 24.0%</li><li>Rental payback: about 16 years (gross yield 6.32%)</li></ul><p class="srcs">Source: Emlakjet market data, Muratpaşa apartments for sale, November 2026. Figures are asking prices, not completed sales; past change is not a promise of future growth. We prepare a free comparable-sales analysis for your property.</p>`,
       faq: [['Are there sea-view flats in Fener?', 'Yes, especially in buildings along the cliff line. Before buying, we assess on site from which floors the view is visible and how likely it is to last.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
+    ru: {
+      name: 'Фенер', title: 'Фенер: гид по кварталу', short: 'Скалы, TerraCity и Старая Ларинская дорога: один из самых востребованных кварталов Муратпаши.',
+      html: `<p>Фенер — сложившийся квартал на ларинской стороне Муратпаши вдоль береговых скал. Пешеходные и велодорожки на Старой Ларинской дороге, купание со скал, магазины и рестораны у TerraCity и Beyaz Dünya формируют повседневную жизнь.</p>
+<h2>Жильё</h2><ul class="ticks"><li>Просторные квартиры с видом на море вдоль линии скал.</li><li>Новые точечные проекты и пентхаусы-дуплексы.</li><li>Смешанная застройка: много медицинских кабинетов и офисов.</li></ul>
+<h2>Кому подходит</h2><p>Семьям и специалистам, которые хотят жить в центре, но спокойно, и инвесторам, ориентированным на качественных арендаторов. Объекты по рыночной цене сдаются быстро.</p>
+<h2>Цены на жильё: Фенер (ноябрь 2026)</h2><ul class="ticks"><li>Средняя цена предложения за м²: <b>85 222 TL</b> (в среднем по Муратпаше 59 181 TL)</li><li>Средняя цена объявления: 13 635 520 TL</li><li>Изменение за 12 месяцев: +24,0%</li><li>Окупаемость за счёт аренды: около 16 лет (валовая доходность 6,32%)</li></ul><p class="srcs">Источник: Emlakjet, рыночные данные по продаже квартир в Муратпаше, ноябрь 2026. Это цены объявлений, а не сделок; прошлая динамика не является обещанием будущего роста. Бесплатно подготовим анализ по аналогам для вашего объекта.</p>`,
+      faq: [['Есть ли в Фенере квартиры с видом на море?', 'Да, особенно в домах вдоль линии скал. До покупки мы на месте оцениваем, с каких этажей видно море и насколько устойчив этот вид.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
+    },
   },
   {
     slug: 'sirinyali', parent: 'muratpasa', ilce: 'Muratpaşa', icon: '🌴',
@@ -69,6 +88,14 @@ export const MAHALLELER = [
 <h2>Who it suits</h2><p>People who want hospitals and services close by, retirees, foreigners seeking year-round city living and investors targeting commercial income.</p>
 <h2>Şirinyalı property prices (November 2026)</h2><ul class="ticks"><li>Average asking price per m²: <b>TRY 101,248</b> (Muratpaşa average TRY 59,181)</li><li>Average asking price: TRY 16,199,680</li><li>Change over 12 months: 37.8%</li><li>Rental payback: about 20 years (gross yield 4.94%)</li></ul><p class="srcs">Source: Emlakjet market data, Muratpaşa apartments for sale, November 2026. Figures are asking prices, not completed sales; past change is not a promise of future growth. We prepare a free comparable-sales analysis for your property.</p>`,
       faq: [['Is buying a shop in Şirinyalı a good idea?', 'Street-front units benefit from steady foot and car traffic. Before buying, we review the current lease, the tenant’s sector, zoning and comparable rents with you.'], FQ_FOREIGN.en, FQ_PRICE.en],
+    },
+    ru: {
+      name: 'Ширинъялы', title: 'Ширинъялы: гид по кварталу', short: 'Больницы, парк Ялым и набережная на скалах: центральная и оживлённая жизнь.',
+      html: `<p>Ширинъялы — один из центральных кварталов Муратпаши. В пешей доступности отель Akra, больницы Yaşam и Medical Park, парк Ялым, набережная Старой Лары на скалах и известные кафе и рестораны — поэтому это один из самых популярных жилых районов Анталии.</p>
+<h2>Жильё и инвестиции</h2><ul class="ticks"><li>Квартиры с видом на море для жизни и долгосрочной аренды.</li><li>Торговые помещения на первой линии: условия аренды и профиль арендатора важны не меньше цены.</li><li>Потенциал реновации в старых домах.</li></ul>
+<h2>Кому подходит</h2><p>Тем, кому важны больницы и сервисы рядом, пенсионерам, иностранцам, которые хотят жить в городе круглый год, и инвесторам в коммерческую недвижимость.</p>
+<h2>Цены на жильё: Ширинъялы (ноябрь 2026)</h2><ul class="ticks"><li>Средняя цена предложения за м²: <b>101 248 TL</b> (в среднем по Муратпаше 59 181 TL)</li><li>Средняя цена объявления: 16 199 680 TL</li><li>Изменение за 12 месяцев: +37,8%</li><li>Окупаемость за счёт аренды: около 20 лет (валовая доходность 4,94%)</li></ul><p class="srcs">Источник: Emlakjet, рыночные данные по продаже квартир в Муратпаше, ноябрь 2026. Это цены объявлений, а не сделок; прошлая динамика не является обещанием будущего роста. Бесплатно подготовим анализ по аналогам для вашего объекта.</p>`,
+      faq: [['Стоит ли покупать магазин в Ширинъялы?', 'Помещения на первой линии выигрывают от постоянного пешеходного и автомобильного потока. До покупки мы вместе проверяем текущий договор аренды, профиль арендатора, зонирование и аналоги по аренде.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
   },
   {
@@ -92,6 +119,14 @@ export const MAHALLELER = [
 <h2>Selling in Yeşilbahçe?</h2><p>Our office is right here. Contact us to have your property seen in person and assessed against local comparables.</p>
 <h2>Yeşilbahçe property prices (November 2026)</h2><ul class="ticks"><li>Average asking price per m²: <b>TRY 78,419</b> (Muratpaşa average TRY 59,181)</li><li>Average asking price: TRY 13,017,554</li><li>Change over 12 months: 15.1%</li><li>Rental payback: about 19 years (gross yield 5.35%)</li></ul><p class="srcs">Source: Emlakjet market data, Muratpaşa apartments for sale, November 2026. Figures are asking prices, not completed sales; past change is not a promise of future growth. We prepare a free comparable-sales analysis for your property.</p>`,
       faq: [['Which district is Yeşilbahçe in?', 'Yeşilbahçe is a central neighbourhood of Muratpaşa, Antalya, close to Lara and Şirinyalı.'], ['Do you have an office in Yeşilbahçe?', 'Yes. ACC HOMES’ headquarters, ACC Plaza, is on Portakal Çiçeği Boulevard in Yeşilbahçe.'], FQ_FOREIGN.en, FQ_PRICE.en],
+    },
+    ru: {
+      name: 'Ешильбахче', title: 'Ешильбахче: гид по кварталу', short: 'Спокойный центральный жилой квартал на осях улиц Авни Толунай, Метин Касапоглу и бульвара Портакал Чичеги.',
+      html: `<p>Ешильбахче — один из центральных жилых кварталов Муратпаши. Через него проходят главные городские улицы — Авни Толунай, Метин Касапоглу и бульвар Портакал Чичеги, откуда легко добраться до Лары, Ширинъялы и центра. Главный офис ACC HOMES, ACC Plaza, находится на бульваре Портакал Чичеги в Ешильбахче, поэтому мы ежедневно знаем квартал изнутри.</p>
+<h2>Жильё</h2><ul class="ticks"><li>В основном просторные семейные квартиры (3+1 и 4+1).</li><li>Комплексы с бассейном рядом с домами на первой линии.</li><li>Магазины и офисы вдоль главных улиц.</li></ul>
+<h2>Что проверить</h2><p>Возраст домов и инфраструктура меняются от улицы к улице. В старых домах проверяем соответствие сейсмическим нормам, утепление и парковку; в комплексах — платежи и правила управления.</p>
+<h2>Цены на жильё: Ешильбахче (ноябрь 2026)</h2><ul class="ticks"><li>Средняя цена предложения за м²: <b>78 419 TL</b> (в среднем по Муратпаше 59 181 TL)</li><li>Средняя цена объявления: 13 017 554 TL</li><li>Изменение за 12 месяцев: +15,1%</li><li>Окупаемость за счёт аренды: около 19 лет (валовая доходность 5,35%)</li></ul><p class="srcs">Источник: Emlakjet, рыночные данные по продаже квартир в Муратпаше, ноябрь 2026. Это цены объявлений, а не сделок; прошлая динамика не является обещанием будущего роста. Бесплатно подготовим анализ по аналогам для вашего объекта.</p>`,
+      faq: [['В каком районе находится Ешильбахче?', 'Ешильбахче — центральный квартал Муратпаши (Анталия), рядом с Ларой и Ширинъялы.'], ['Есть ли у вас офис в Ешильбахче?', 'Да. Главный офис ACC HOMES, ACC Plaza, находится на бульваре Портакал Чичеги в Ешильбахче.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
   },
   {
@@ -117,6 +152,15 @@ export const MAHALLELER = [
 <h2>Selling in Çağlayan?</h2><p>We work on the ground in Lara and Çağlayan. Let us see your property and assess it against comparables.</p>
 <h2>Çağlayan property prices (November 2026)</h2><ul class="ticks"><li>Average asking price per m²: <b>TRY 90,393</b> (Muratpaşa average TRY 59,181)</li><li>Average asking price: TRY 14,372,487</li><li>Change over 12 months: 28.3%</li><li>Rental payback: about 17 years (gross yield 6.02%)</li></ul><p class="srcs">Source: Emlakjet market data, Muratpaşa apartments for sale, November 2026. Figures are asking prices, not completed sales; past change is not a promise of future growth. We prepare a free comparable-sales analysis for your property.</p>`,
       faq: [['Where is Çağlayan?', 'Çağlayan is a neighbourhood in the Lara area of Muratpaşa, Antalya.'], ['Are there villas in Çağlayan?', 'Yes, especially around Barınaklar there are detached villas with gardens and pools; gated apartments are also common.'], ['Which neighbourhood is Barınaklar in?', 'Barınaklar is the local name for the area around Barınaklar Boulevard in Çağlayan, Muratpaşa; the official neighbourhood is Çağlayan. It is close to the Lara coast and Güzeloba.'], FQ_FOREIGN.en, FQ_PRICE.en],
+    },
+    ru: {
+      name: 'Чаглаян и Барынаклар', title: 'Чаглаян и Барынаклар: гид по кварталу', short: 'Чаглаян и Барынаклар в Ларе: комплексы и отдельные виллы вокруг бульвара Барынаклар.',
+      html: `<p>Чаглаян — жилой квартал в ларинской части Муратпаши. Бульвар Барынаклар — одна из его главных улиц; здесь же находятся консульства России и Германии в Анталии. Удобный выезд к побережью Лары, в Гюзелобу и в сторону аэропорта.</p>
+<h2>Где находится Барынаклар?</h2><p>Барынаклар — не официальный квартал, а местное название района вокруг бульвара Барынаклар, который проходит через Чаглаян. В объявлениях пишут «Чаглаян Барынаклар» или «Лара Барынаклар»; в тапу указан квартал Чаглаян.</p>
+<h2>Жильё</h2><ul class="ticks"><li>Комплексы с бассейном и охраной — от 2+1 до больших квартир.</li><li>Виллы с садом и просторные дуплексы вокруг Барынаклар.</li><li>Магазины и сервисы на первой линии.</li></ul>
+<h2>Что проверить</h2><p>Для вилл — зонирование, разрешение на строительство и искан; в комплексах — платежи и инфраструктура. Рядом с траекторией полётов проверьте шум на месте.</p>
+<h2>Цены на жильё: Чаглаян (ноябрь 2026)</h2><ul class="ticks"><li>Средняя цена предложения за м²: <b>90 393 TL</b> (в среднем по Муратпаше 59 181 TL)</li><li>Средняя цена объявления: 14 372 487 TL</li><li>Изменение за 12 месяцев: +28,3%</li><li>Окупаемость за счёт аренды: около 17 лет (валовая доходность 6,02%)</li></ul><p class="srcs">Источник: Emlakjet, рыночные данные по продаже квартир в Муратпаше, ноябрь 2026. Это цены объявлений, а не сделок; прошлая динамика не является обещанием будущего роста. Бесплатно подготовим анализ по аналогам для вашего объекта.</p>`,
+      faq: [['В каком квартале находится Барынаклар?', 'Барынаклар — местное название района вокруг бульвара Барынаклар в квартале Чаглаян (Муратпаша); официальный квартал — Чаглаян. Рядом побережье Лары и Гюзелоба.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
   },
   {

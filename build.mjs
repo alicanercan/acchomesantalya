@@ -99,7 +99,15 @@ for (const l of LISTINGS) {
   const et = EMLAK_TIPLERI.find((e) => e.k === l.emlakTipi);
   l.altTip = l.altTip || (et && et.alt.includes(l.tur) ? l.tur : (l.emlakTipi === 'konut' ? 'Daire' : ''));
 }
-const AYNA = await fotoAyna(LISTINGS.flatMap((l) => l.foto || []), { cacheDir: path.join(ROOT, '.foto-cache'), domain: SITE.domain });
+// Panel de fotoğrafları bu aynadan açar (06.12.2026): Turhost derlemesinde onaylı tüm panel ilanlarının görselleri de kopyalanır.
+let PANEL_AYNA = [];
+if ((process.env.SITE_HOST || 'netlify') === 'turhost') {
+  try {
+    const r = await fetch(`${PANEL.url}/rest/v1/rpc/foto_ayna_liste`, { method: 'POST', headers: { apikey: PANEL.key, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(20000) });
+    if (r.ok) PANEL_AYNA = (await r.json()).map((x) => (typeof x === 'string' ? x : Object.values(x)[0])).filter(Boolean);
+  } catch (e) { console.warn('Panel foto aynası listesi alınamadı:', e.message); }
+}
+const AYNA = await fotoAyna([...LISTINGS.flatMap((l) => l.foto || []), ...PANEL_AYNA], { cacheDir: path.join(ROOT, '.foto-cache'), domain: SITE.domain });
 for (const l of LISTINGS) l.foto = (l.foto || []).map(AYNA.url);
 const PREVIEW = LISTINGS.filter((l) => l.durum === 'Onay Bekliyor').map((l) => ({ ...l, _preview: true })); // onay için gizli önizleme: listelerde ve site haritasında yok, noindex
 LISTINGS = LISTINGS.filter((l) => ['Yayında', 'Opsiyonlu', 'Satıldı'].includes(l.durum));

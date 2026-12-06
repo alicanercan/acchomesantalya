@@ -34,6 +34,8 @@ export async function fotoAyna(urls, { cacheDir, domain }) {
       if (!ok.size) return;
       const d = path.join(out, 'img', 'pf'); fs.mkdirSync(d, { recursive: true });
       for (const n of new Set(ok.values())) fs.copyFileSync(path.join(cacheDir, n), path.join(d, n));
+      // Panel (acchomes-panel.netlify.app) bu görselleri servis çalışanından CORS ile okur
+      fs.writeFileSync(path.join(d, '.htaccess'), '<IfModule mod_headers.c>\nHeader set Access-Control-Allow-Origin "*"\nHeader set Cache-Control "public, max-age=31536000, immutable"\n</IfModule>\n');
     },
   };
 }

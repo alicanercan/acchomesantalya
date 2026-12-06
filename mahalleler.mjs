@@ -1,3 +1,4 @@
+import { konyaaltiYakin } from './yakin-bolgeler.mjs';
 import { dosemealtiYakin } from './dosemealti-yakin.mjs';
 // Mahalle rehberleri (TR + EN). Fiyat/getiri rakamı yok; doğrulanabilir genel bilgi + SSS (FAQPage schema).
 // parent: areas.mjs içindeki ilçe rehberinin slug'ı.
@@ -212,6 +213,7 @@ export const MAHALLELER = [
       html: `<p>Hurma, Konyaaltı’nın batı tarafında, Toros eteklerine doğru gelişen bir konut mahallesi. Son yıllarda havuzlu ve güvenlikli siteleriyle hem yerli ailelerin hem de Antalya’ya yerleşen yabancıların tercih ettiği bölgelerden biri oldu.</p>
 <h2>Yaşam</h2><ul class="ticks"><li>Konyaaltı sahiline kısa mesafe; dağ manzaralı ve sakin sokaklar.</li><li>Site içi yaşam: havuz, otopark, güvenlik ve çocuk oyun alanları.</li><li>Market, kafe ve günlük hizmetler mahalle içinde.</li></ul>
 <h2>Kimler için uygun?</h2><p>Sahile yakın ama merkezin kalabalığından uzak yaşamak isteyen aileler, yıl boyu Antalya’da yaşayan yabancılar ve uzun dönem kiralama hedefleyen yatırımcılar.</p>
+${konyaaltiYakin('tr', 'hurma')}
 <h2>Alırken dikkat</h2><p>Yeni sitelerde aidatı, site yönetimini ve iskânın alınmış olup olmadığını kontrol edin. Denize yürüme mesafesi binadan binaya değişir.</p>`,
       faq: [['Hurma denize ne kadar yakın?', 'Mahallenin konumuna göre değişir; denize yakın kısımlar yürüme mesafesindeyken iç kesimler kısa bir sürüş gerektirir. Her ilanda gerçek mesafeyi belirtiyoruz.'], FQ_FOREIGN.tr, FQ_PRICE.tr],
     },
@@ -220,6 +222,7 @@ export const MAHALLELER = [
       html: `<p>Hurma is a residential neighbourhood on the western side of Konyaaltı, growing towards the Taurus foothills. Its gated complexes with pools have made it popular with local families and with foreigners settling in Antalya.</p>
 <h2>Living here</h2><ul class="ticks"><li>Close to Konyaaltı beach, with mountain views and quiet streets.</li><li>Complex living: pools, parking, security and play areas.</li><li>Shops, cafés and daily services within the neighbourhood.</li></ul>
 <h2>Who it suits</h2><p>Families who want to be near the beach but away from the busy centre, foreigners living in Antalya year-round and investors targeting long-term lets.</p>
+${konyaaltiYakin('en', 'hurma')}
 <h2>What to check</h2><p>In newer complexes, check site fees, management and whether the occupancy permit (iskan) has been issued. Walking distance to the sea varies from building to building.</p>`,
       faq: [['How close is Hurma to the sea?', 'It depends on the location within the neighbourhood: parts closer to the coast are within walking distance, while inland areas need a short drive. We state the real distance for every listing.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
@@ -228,6 +231,7 @@ export const MAHALLELER = [
       html: `<p>Хурма — жилой квартал в западной части Коньяалты, растущий в сторону предгорий Тавра. Комплексы с бассейном сделали его популярным у местных семей и иностранцев, переезжающих в Анталию.</p>
 <h2>Жизнь в квартале</h2><ul class="ticks"><li>Рядом пляж Коньяалты, вид на горы и тихие улицы.</li><li>Жизнь в комплексе: бассейны, парковка, охрана и детские площадки.</li><li>Магазины, кафе и повседневные сервисы внутри квартала.</li></ul>
 <h2>Кому подходит</h2><p>Семьям, которые хотят жить рядом с пляжем, но вдали от шумного центра, иностранцам, живущим в Анталии круглый год, и инвесторам в долгосрочную аренду.</p>
+${konyaaltiYakin('ru', 'hurma')}
 <h2>Что проверить</h2><p>В новых комплексах проверьте платежи, управление и наличие искана. Расстояние пешком до моря у каждого дома своё.</p>`,
       faq: [['Насколько Хурма близко к морю?', 'Зависит от места в квартале: ближе к побережью — пешком, в глубине — короткая поездка на машине. Для каждого объекта мы указываем реальное расстояние.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },
@@ -239,6 +243,7 @@ export const MAHALLELER = [
       html: `<p>Liman ve Sarısu, Konyaaltı sahil şeridinin batı ucunda yer alır. Bölge, Tünektepe teleferiği, Sarısu’nun mesire alanları ve kıyıları ile Konyaaltı’nın en yeşil yaşam alanları arasındadır; son yıllarda yeni konut projeleriyle hızla gelişiyor.</p>
 <h2>Yaşam</h2><ul class="ticks"><li>Deniz ve dağ arasında, şehir merkezine göre daha sakin bir çevre.</li><li>Konyaaltı sahili boyunca uzanan yürüyüş ve bisiklet yolları.</li><li>Yeni siteler ve sosyal olanaklı projeler.</li></ul>
 <h2>Kimler için uygun?</h2><p>Doğaya ve denize yakın, sakin bir yaşam arayan aileler, emekliler ve yabancı yerleşimciler.</p>
+${konyaaltiYakin('tr', 'liman')}
 <h2>Alırken dikkat</h2><p>Gelişmekte olan bölgelerde çevredeki imar durumunu, yapılacak yeni binaları ve toplu taşıma erişimini önceden kontrol etmenizi öneririz.</p>`,
       faq: [['Liman ve Sarısu şehir merkezine uzak mı?', 'Konyaaltı’nın batı ucunda oldukları için merkeze göre biraz daha uzaktırlar; buna karşılık daha sakin ve yeşil bir çevre sunarlar. Ulaşım süresi trafik ve güzergâha göre değişir.'], FQ_FOREIGN.tr, FQ_PRICE.tr],
     },
@@ -247,6 +252,7 @@ export const MAHALLELER = [
       html: `<p>Liman and Sarısu sit at the western end of the Konyaaltı coastline. With the Tünektepe cable car and Sarısu’s picnic areas and shoreline, they are among Konyaaltı’s greenest areas and have grown quickly with new residential projects.</p>
 <h2>Living here</h2><ul class="ticks"><li>Between sea and mountains, calmer than the city centre.</li><li>Walking and cycling paths along Konyaaltı beach.</li><li>New complexes and projects with shared facilities.</li></ul>
 <h2>Who it suits</h2><p>Families, retirees and foreign residents looking for a quiet life close to nature and the sea.</p>
+${konyaaltiYakin('en', 'liman')}
 <h2>What to check</h2><p>In developing areas, check surrounding zoning, planned buildings and public transport access before buying.</p>`,
       faq: [['Are Liman and Sarısu far from the city centre?', 'Being at the western end of Konyaaltı, they are a little further from the centre but offer a calmer, greener setting. Travel time depends on traffic and route.'], FQ_FOREIGN.en, FQ_PRICE.en],
     },
@@ -255,6 +261,7 @@ export const MAHALLELER = [
       html: `<p>Лиман и Сарысу находятся на западном конце побережья Коньяалты. Канатная дорога Тюнектепе, зоны для пикника и берег Сарысу делают их одними из самых зелёных мест Коньяалты; здесь быстро растут новые жилые проекты.</p>
 <h2>Жизнь в квартале</h2><ul class="ticks"><li>Между морем и горами, спокойнее, чем в центре.</li><li>Пешеходные и велодорожки вдоль пляжа Коньяалты.</li><li>Новые комплексы и проекты с общей инфраструктурой.</li></ul>
 <h2>Кому подходит</h2><p>Семьям, пенсионерам и иностранцам, которые ищут спокойную жизнь рядом с природой и морем.</p>
+${konyaaltiYakin('ru', 'liman')}
 <h2>Что проверить</h2><p>В развивающихся районах до покупки проверьте зонирование вокруг, планируемую застройку и доступ к общественному транспорту.</p>`,
       faq: [['Далеко ли Лиман и Сарысу от центра?', 'На западном конце Коньяалты они немного дальше от центра, но спокойнее и зеленее. Время в пути зависит от трафика и маршрута.'], FQ_FOREIGN.ru, FQ_PRICE.ru],
     },

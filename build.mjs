@@ -1602,7 +1602,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 { const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
 const FALLBACK = new Set();
 // Elle çevrilip kontrol edilmiş ama içeriği çoğunlukla özgün dildeki yorumlar, adres ve isimlerden oluşan sayfalar (kelime benzerliği yanıltıcı)
-const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil)|ru\/(otzyvy|kontakty)|pl\/(opinie|kontakt)|en\/(reviews|contact))\/$/;
+const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil)|ru\/(otzyvy|kontakty)|pl\/(opinie|kontakt)|es\/(opiniones|contacto)|fr\/(avis|contact)|nl\/(beoordelingen|contact)|sv\/(omdomen|kontakt)|zh\/(pingjia|lianxi)|en\/(reviews|contact))\/$/;
 {
   const words = (h) => { const m = h.match(/<main[\s\S]*?<\/main>/); const t = (m ? m[0] : h).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); return new Set(t.match(/[\p{L}\p{N}]{5,}/gu) || []); };
   const fileOf = (u) => path.join(OUT, u, 'index.html');

@@ -421,6 +421,12 @@ const MNB = {
   ru: ['Проспект Кардеш Кентлер · Metro Mühendislik', 'Metro Nirvana', 'Сданный комплекс на 237 квартир (искан получен): открытый, крытый бассейн и бассейн на крыше, спа, кинотеатр под открытым небом; умный дом, VRF-кондиционирование, тёплые полы. 1+1 от 6 500 000 TL.', 'Смотреть проект'],
 };
 const mnBanner = (lang) => { const [e, h, p, c] = MNB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'metro-nirvana-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/nirvana/metro-nirvana-havuz-bloklar.webp" alt="${esc(h)} Altıntaş havuzlu site" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
+const DEB = {
+  tr: ['Teus Group · 5 yıldızlı otel hizmetli', 'Desire Antalya', '74 rezidans ve 53 otel dairesi: jakuzili özel teras havuzları, kapalı havuzlu wellness, rooftop teraslar. Otel dairesinde DESIRE Invest ile 10 yıl %7 sabit getiri taahhüdü (geliştirici). Teslim Haziran 2027; 1+1’ler 185.900 $’dan.', 'Projeyi incele'],
+  en: ['Teus Group · five-star hotel services', 'Desire Antalya', '74 residences and 53 hotel apartments: private terrace pools with jacuzzi, indoor-pool wellness, rooftop terraces. DESIRE Invest: 7% fixed return pledge for 10 years on hotel apartments (developer). Completion June 2027; one-bedroom flats from $185,900.', 'View the project'],
+  ru: ['Teus Group · сервис отеля 5 звёзд', 'Desire Antalya', '74 резиденции и 53 гостиничных апартамента: личные бассейны с джакузи на террасах, wellness с крытым бассейном, террасы на крыше. DESIRE Invest: 7% фиксированного дохода на 10 лет по гостиничным апартаментам (обязательство застройщика). Сдача в июне 2027; 1+1 от 185 900 $.', 'Смотреть проект'],
+};
+const deBanner = (lang) => { const [e, h, p, c] = DEB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'desire-antalya-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/desire/desire-antalya-havuz-peyzaj.webp" alt="${esc(h)} Altıntaş otel hizmetli rezidans havuzu" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 // ---------- sayfalar ----------
 for (const lang of LANGS) {
   const t = T[lang];
@@ -431,6 +437,7 @@ ${lpBanner(lang)}
 ${shBanner(lang)}
 ${kaBanner(lang)}
 ${mnBanner(lang)}
+${deBanner(lang)}
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec" id="ilanlar"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2><p class="lead">${t.saleL}</p></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}</div></section>
 ${projBlock(lang)}

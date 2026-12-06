@@ -817,7 +817,7 @@ export const PROJECTS = [
       ['Hangi daire tipleri var?', 'Projede 74 rezidans ve 53 otel dairesi bulunur. Stok tablolarında 42 m² 1+1’ler, 57–93 m² geniş teraslı 1+1’ler, 76–115 m² 2+1’ler ve 170 m² 3+1 yer alır. Otel dairelerinin 32’si otel bloğunda, 11’i merkezi blokta havuza açılan özel verandalıdır.'],
       ['Rezidans ile otel dairesi arasındaki fark ne?', 'Rezidanslar konut olarak sınıflandırılır ve mobilyasız anahtar teslim edilir. Otel daireleri mobilya ve dekorasyonla teslim edilir ve otel işletmesinin hizmetlerinden yararlanır. Her iki tipte de akıllı ev sistemi planlanmaktadır.'],
       ['Sosyal olanaklar neler?', 'Kapalı havuzlu wellness alanı, yetişkin ve çocuk bölümlü açık havuz, pergolalı dinlenme alanı, şezlonglu plaj alanı, fitness merkezi ile grup egzersizi ve yoga salonları, ortak çalışma alanı, kahve noktası, misafir ilişkileri ofisi, çocuk oyun alanları, iki rooftop teras, açık hava sineması ve barbekü alanı.'],
-      ['Desire Antalya’da fiyatlar ne kadar?', 'Güncel stok tablosuna göre A2 blokta 42 m² 1+1 daireler 185.900 $’dan, 82 m² güney-doğu cepheli 1+1 251.900 $’dır; A1 otel bloğunda 42 m² 1+1 otel daireleri 193.900 $’dan başlar; 170,66 m² 3+1 daire 550.000 $’dır. Stok sınırlı olduğu için güncel durumu ACC HOMES’a teyit ettirin.'],
+      ['Desire Antalya’da fiyatlar ne kadar?', 'Güncel stok tablosuna göre A2 blokta 42 m² 1+1 daireler 185.900 $’dan, 82 m² güney-doğu cepheli 1+1 251.900 $’dır; A1 otel bloğunda 42 m² 1+1 otel daireleri 193.900 $’dan başlar; en üst kattaki 170,66 m² 3+1 penthouse 550.000 $’dır. Stok sınırlı olduğu için güncel durumu ACC HOMES’a teyit ettirin.'],
       ['DESIRE Invest programı nedir?', 'DESIRE Invest, otel dairesinin %25’ine veya %50’sine hisse olarak yatırım yapılmasını sağlayan geliştirici programıdır. Geliştiricinin broşürüne göre ilk 10 yıl boyunca yıllık %7 sabit getiri taahhüt edilir ve tahmini geri dönüş süresi 8 yıldır. Program %100 peşin ödeme koşuluyla geçerlidir; taahhüt geliştiriciye aittir ve sözleşme şartlarına tabidir. Güncel hisse bedelleri için ACC HOMES’a danışın.'],
     ],
     tabs: [
@@ -833,7 +833,8 @@ export const PROJECTS = [
       { tag: '1+1', name: '1+1 Daire (A2 blok)', status: '42 m² · güney cephe', items: ['Satışta: 185.900 $', 'Satışta: 202.100 $ ve 203.900 $'], price: '185.900 $’dan', hot: true },
       { tag: '1+1 OTEL', name: '1+1 Otel Dairesi (A1 otel bloğu)', status: '42 m² · batı cephe · mobilyalı', items: ['Satışta: 193.900 $ ve 203.900 $', 'Otel işletmesi hizmetleriyle'], price: '193.900 $’dan' },
       { tag: '1+1 GENİŞ', name: '1+1 Geniş Teraslı (A2 blok)', status: '82,07 m² · güney-doğu cephe', items: ['Satışta: 251.900 $', 'Geniş teras'], price: '251.900 $' },
-      { tag: '2+1 / 3+1', name: '2+1 ve 3+1 Daireler', status: '2+1 76–115 m² · 3+1 170,66 m²', items: ['3+1 satışta: 550.000 $', '2+1 için güncel durumu sorun'], price: 'Fiyat için arayın' },
+      { tag: 'PH', name: '3+1 Penthouse (en üst kat)', status: '170,66 m²', items: ['Satışta: 550.000 $', 'En üst kat'], price: '550.000 $', hot: true },
+      { tag: '2+1', name: '2+1 Daireler', status: '76–115 m²', items: ['Sınırlı stok', 'Güncel durum için arayın'], price: 'Fiyat için arayın' },
     ],
     progress: { title: 'Teslim Tarihi', text: 'Planlanan teslim: Haziran 2027. Güncel stok tablosuna göre A1 otel bloğu ve A2 blokta dairelerin büyük bölümü satıldı; satışta kalan sınırlı sayıda daire için ACC HOMES’a danışın.' },
     devTitle: 'Teus Group × ACC HOMES',

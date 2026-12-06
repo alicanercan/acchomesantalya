@@ -304,6 +304,8 @@ input,select,textarea{border-radius:10px!important}.tel select{border-radius:10p
 .rev figcaption{display:flex;align-items:center;gap:8px}.rev .stars{color:#FBBC04!important}
 /* Instagram profil kartı */
 .ig{grid-template-columns:1fr 1.3fr!important}
+@media (max-width:860px){.ig{grid-template-columns:1fr!important;gap:24px}}
+.igbtn span{white-space:nowrap}
 .igprof{display:flex;gap:22px;align-items:flex-start}.igav{flex:none;width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
 .igav img{width:100%;height:100%;border-radius:50%;background:var(--red);border:3px solid #fff;object-fit:contain;padding:18px}
 .igh{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:20px}.igi{width:20px;height:20px}.ign{color:var(--mut);font-size:13.5px;margin:0 0 10px}.igb{margin:0 0 16px}

@@ -442,7 +442,7 @@ const SLB = {
   ru: ['Pınarlar Grup · Алтынташ', 'Sirius Level', 'Бутик-комплекс на 33 квартиры: 23 квартиры 1+1 с террасой и 10 квартир 2+1. Бассейн, фитнес, сауна, крытый паркинг; премиальные бренды Schüco, Daikin, Siemens и KONE. 1+1 с террасой от 6 450 000 TL.', 'Смотреть проект'],
 };
 const RBB = {
-  tr: ['Karaarslan İnşaat · Kundu', 'Rengi Antalya Blue Life', 'Kundu’da havuzlu, palmiyeli peyzajın çevresinde 1+1’den 4+1’e daireler ve ticari cadde. 1+1’ler 250.000 €’dan, 3+1’ler 453.000 €’dan; %50 peşin, kalanı 12 ay taksit.', 'Projeyi incele'],
+  tr: ['Karaarslan İnşaat · Kundu', 'Rengi Antalya Blue Life', 'Lara Turizm Caddesi’nde, sahile birkaç yüz metre: 452 m² havuz, kapalı havuz, 1+1’den 4+1’e daireler. 1+1’ler 250.000 €’dan, 3+1’ler 453.000 €’dan; %50 peşin, kalanı 12 ay taksit.', 'Projeyi incele'],
   en: ['Karaarslan İnşaat · Kundu', 'Rengi Antalya Blue Life', 'One- to four-bedroom flats around pools and palm gardens in Kundu, with a shopping street. One-bedroom from €250,000, three-bedroom from €453,000; 50% down, balance over 12 months.', 'View the project'],
   ru: ['Karaarslan İnşaat · Кунду', 'Rengi Antalya Blue Life', 'Квартиры от 1+1 до 4+1 вокруг бассейнов и пальмовых садов в Кунду, с торговой улицей. 1+1 от 250 000 €, 3+1 от 453 000 €; взнос 50%, остаток на 12 месяцев.', 'Смотреть проект'],
 };

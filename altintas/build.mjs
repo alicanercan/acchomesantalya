@@ -431,6 +431,19 @@ const VMB = {
   en: ['Özçiçek İnşaat · the Viamar series in Altıntaş', 'Viamar Mimosa', 'The newest Viamar project in Altıntaş: 60 flats in 3 blocks, a 225 m² pool, gym and sauna. 30% down, balance in instalments until handover; completion July 2027, one-bedroom flats from TRY 5,400,000. Flats, villas and shops are also for sale in the completed Viamar Acacia and Aster.', 'View the project'],
   ru: ['Özçiçek İnşaat · серия Viamar в Алтынташе', 'Viamar Mimosa', 'Новый проект серии Viamar в Алтынташе: 60 квартир в 3 блоках, бассейн 225 м², фитнес, сауна. Взнос 30 %, остаток в рассрочку до сдачи; сдача в июле 2027, 1+1 от 5 400 000 TL. В готовых Viamar Acacia и Aster также продаются квартиры, виллы и магазины.', 'Смотреть проект'],
 };
+const SRB = {
+  tr: ['Pınarlar Grup · Altıntaş', 'Sirius Modern', '3 blokta 96 konut, 11 dükkân ve 26 ofis: 500 m² havuz, fitness, sauna, basketbol sahası, elektrikli araç şarjlı kapalı otopark. 1+1’ler 6.500.000 TL’den, 3+1 bahçe dubleksler 14.000.000 TL’den.', 'Projeyi incele'],
+  en: ['Pınarlar Grup · Altıntaş', 'Sirius Modern', '96 homes, 11 shops and 26 offices in 3 blocks: a 500 m² pool, gym, sauna, basketball court and indoor parking with EV charging. One-bedroom flats from TRY 6,500,000, three-bedroom garden duplexes from TRY 14,000,000.', 'View the project'],
+  ru: ['Pınarlar Grup · Алтынташ', 'Sirius Modern', '96 квартир, 11 магазинов и 26 офисов в 3 блоках: бассейн 500 м², фитнес, сауна, баскетбольная площадка, крытый паркинг с зарядками для электромобилей. 1+1 от 6 500 000 TL, дуплексы 3+1 с садом от 14 000 000 TL.', 'Смотреть проект'],
+};
+const SLB = {
+  tr: ['Pınarlar Grup · Altıntaş', 'Sirius Level', '33 daireli butik site: 23 teraslı 1+1 ve 10 adet 2+1. Havuz, fitness, sauna, kapalı otopark; Schüco, Daikin, Siemens ve KONE gibi premium markalar. Teraslı 1+1’ler 6.450.000 TL’den.', 'Projeyi incele'],
+  en: ['Pınarlar Grup · Altıntaş', 'Sirius Level', 'A boutique complex of 33 flats: 23 one-bedroom flats with terraces and 10 two-bedroom flats. Pool, gym, sauna, indoor parking; premium brands such as Schüco, Daikin, Siemens and KONE. One-bedroom flats with terraces from TRY 6,450,000.', 'View the project'],
+  ru: ['Pınarlar Grup · Алтынташ', 'Sirius Level', 'Бутик-комплекс на 33 квартиры: 23 квартиры 1+1 с террасой и 10 квартир 2+1. Бассейн, фитнес, сауна, крытый паркинг; премиальные бренды Schüco, Daikin, Siemens и KONE. 1+1 с террасой от 6 450 000 TL.', 'Смотреть проект'],
+};
+const pinBan = (B, slug, img, alt) => (lang) => { const [e, h, p, c] = B[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, slug)}" target="_blank" rel="noopener"><img src="${MAIN}/img/${img}" alt="${esc(h)} ${alt}" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
+const srBanner = pinBan(SRB, 'sirius-modern-altintas', 'smodern/sirius-modern-havuz-bloklar.webp', 'Altıntaş havuzlu site');
+const slBanner = pinBan(SLB, 'sirius-level-altintas', 'slevel/sirius-level-cephe.webp', 'Altıntaş teraslı 1+1');
 const vmBanner = (lang) => { const [e, h, p, c] = VMB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'viamar-mimosa-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/vmimosa/viamar-mimosa-havuz-cephe.webp" alt="${esc(h)} Altıntaş havuzlu site" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 const deBanner = (lang) => { const [e, h, p, c] = DEB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'desire-antalya-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/desire/desire-antalya-altintas-genel-gorunum.webp" alt="${esc(h)} Altıntaş otel hizmetli rezidans" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 // ---------- sayfalar ----------
@@ -443,7 +456,7 @@ ${lpBanner(lang)}
 ${shBanner(lang)}
 ${kaBanner(lang)}
 ${mnBanner(lang)}
-${deBanner(lang)}${vmBanner(lang)}
+${deBanner(lang)}${vmBanner(lang)}${srBanner(lang)}${slBanner(lang)}
 <section class="stats2"><div class="wrap sg2"><div class="st"><b>${SALE.length}</b><span>${t.statSale}</span></div><div class="st"><b>${RENT.length}</b><span>${t.statRent}</span></div><div class="st"><b>${t.proj.length}</b><span>${t.statProj}</span></div><a class="st gst" href="${G.url}" target="_blank" rel="noopener"><b>${ICO.g}${lang === 'en' ? G.rating : String(G.rating).replace('.', ',')} ★</b><span>${G.count} ${t.statG}</span></a></div></section>
 <section class="sec" id="ilanlar"><div class="wrap"><div class="sh"><div><h2>${t.saleT}</h2><p class="lead">${t.saleL}</p></div><a class="all" href="${url(lang, 'sale')}">${t.all} (${SALE.length}) →</a></div>${igrid(SALE, lang, 9)}</div></section>
 ${projBlock(lang)}

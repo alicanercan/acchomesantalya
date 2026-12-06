@@ -1615,7 +1615,7 @@ const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|a
     const h = fs.readFileSync(f, 'utf8'); const m = h.match(/hreflang="tr" href="[^"]*?acchomesantalya\.com(\/[^"]*)"/); if (!m || m[1].startsWith('/en/')) continue;
     const tf = fileOf(m[1]); if (!fs.existsSync(tf)) continue;
     const a = words(h); const b = words(fs.readFileSync(tf, 'utf8')); let same = 0; for (const w of a) if (b.has(w)) same++;
-    if (a.size && same / a.size > 0.72) FALLBACK.add(u);
+    if (a.size && same / a.size > 0.72 && !HUMAN_OK.test(u)) FALLBACK.add(u);
   }
   const esc2 = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []));

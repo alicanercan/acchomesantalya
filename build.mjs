@@ -13,6 +13,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { PAGES, POSTS, TEAM, LANGS_SPOKEN, PLAZA, TIMELINE } from './content.mjs';
 import { PROJECTS } from './projects.mjs';
+import { PROJECTS_EN } from './projects-en.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
 import { DAVET_AKTIF, davetSection, davetTx } from './antalle-davet.mjs';
@@ -541,7 +542,7 @@ const officeGallery = (n = 8) => `<div class="ogal">${OFFICE.slice(0, n).map(([f
 
 function projectCards(lang) {
   const t = T[lang];
-  return `<div class="pcards">${PROJECTS.map((p) => { const I = p.i18n && ANTALLE[lang]; const c = p.i18n ? rimg(ANTALLE_SHARED.hero, 800) : p.cover && cdn(p.cover, 800); return `<a class="pcard" href="${p.i18n ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(p.area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(I ? I.card : (lang === 'en' && p.cardEn) ? p.cardEn : p.card)}</p><span class="more">${t.projectsCta} →</span></div></a>`; }).join('')}</div>`;
+  return `<div class="pcards">${PROJECTS.map((p) => { const I = p.i18n && ANTALLE[lang]; const c = p.i18n ? rimg(ANTALLE_SHARED.hero, 800) : p.cover && cdn(p.cover, 800); return `<a class="pcard" href="${p.i18n || (PROJECTS_EN[p.key] && lang !== 'tr') ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(p.area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(I ? I.card : (lang !== 'tr' && PROJECTS_EN[p.key] && p.cardEn) ? p.cardEn : (lang === 'en' && p.cardEn) ? p.cardEn : p.card)}</p><span class="more">${t.projectsCta} →</span></div></a>`; }).join('')}</div>`;
 }
 function pageProjects(lang) {
   const t = T[lang];
@@ -585,7 +586,39 @@ ${p.badges ? `<div class="lbadges">${p.badges.map(([i, h, d]) => `<div><span>${i
   const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: p.desc, address: { '@type': 'PostalAddress', addressLocality: p.area, addressRegion: 'Antalya', addressCountry: 'TR' } }];
   if (p.faq && p.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const og = p.media.hero && MEDIA[p.media.hero] ? MEDIA[p.media.hero] : '/img/acc-plaza-og.jpg';
-  write(path.join('/projeler', p.slug, 'index.html'), layout({ lang, title: p.seoTitle || `${p.name} | ${p.area} | ACC HOMES`, desc: p.desc, canonical: `/projeler/${p.slug}/`, alternates: null, body: S.join('\n'), schema, ogImage: og }));
+  write(path.join('/projeler', p.slug, 'index.html'), layout({ lang, title: p.seoTitle || `${p.name} | ${p.area} | ACC HOMES`, desc: p.desc, canonical: `/projeler/${p.slug}/`, alternates: PROJECTS_EN[p.key] ? projAlts(p) : null, body: S.join('\n'), schema, ogImage: og }));
+}
+
+// Çok dilli proje sayfası (Antalle dışındaki projeler): EN metin projects-en.mjs'ten; diğer diller çeviri belleğiyle (applyTM) çevrilir
+const projAlts = (p) => Object.fromEntries(LANGS.map((l) => [l, l === 'tr' ? `/projeler/${p.slug}/` : url(l, 'projects', p.slug)]));
+const TMX = {};
+const tx = (lang, x) => { if (lang === 'en' || !x) return x; if (!TMX[lang]) { const f = path.join(ROOT, 'data/tm', `${lang}.json`); TMX[lang] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; } return TMX[lang][x] || x; };
+function pageProjectML(p, lang) {
+  const t = T[lang]; const C = { ...p, ...PROJECTS_EN[p.key] };
+  const here = url(lang, 'projects', p.slug);
+  const wa = (num) => `https://wa.me/${num.replace('+', '')}?text=${encodeURIComponent(tx(lang, 'Hello, I would like information about {{P}}.').replace('{{P}}', p.name))}`;
+  const heroImg = p.media.hero ? cdn(p.media.hero, 1920) : null;
+  const S = [];
+  S.push(`<section class="lhero${heroImg ? '' : ' plain'}"${heroImg ? ` style="background-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6)),url('${heroImg}')"` : ''}><div class="wrap"><nav class="crumbs light"><a href="${home(lang)}">${t.nav.home}</a> / <a href="${url(lang, 'projects')}">${t.projects}</a></nav><p class="eyebrow">${esc(C.eyebrow || `${C.area} · ${p.developer}`)}</p><h1>${esc(C.title)}</h1><p class="lsub">${esc(C.sub)}</p>
+${C.badges ? `<div class="lbadges">${C.badges.map(([i, h, d]) => `<div><span>${i}</span><b>${esc(tx(lang, h))}</b><small>${esc(tx(lang, d))}</small></div>`).join('')}</div>` : ''}
+<div class="ctas"><a class="btn" href="#form">${esc(tx(lang, 'Request information and the price list'))}</a></div></div></section>`);
+  if (C.badgeNote) S.push(`<p class="wrap lnote">${esc(C.badgeNote)}</p>`);
+  if (C.tabs) S.push(`<section class="wrap sec"><div class="tabs" role="tablist">${C.tabs.map((x, i) => `<button role="tab" data-tab="${x.id}"${i === 0 ? ' aria-selected="true"' : ''}>${esc(x.name)}<small>${esc(x.kicker)}</small></button>`).join('')}</div>${C.tabs.map((x, i) => `<div class="tabp" data-panel="${x.id}"${i ? ' hidden' : ''}><h2>${esc(x.name)}: ${esc(x.kicker)}</h2><p>${esc(x.text)}</p><div class="cards3"><div><h3>Units</h3><ul class="ticks">${x.units.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div><div class="span2"><h3>Highlights</h3><ul class="ticks">${x.feats.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div></div></div>`).join('')}</section>`);
+  if (C.features) S.push(`<section class="lfeat"><div class="wrap"><h2>${esc(C.featuresTitle)}</h2><div class="fgrid2">${C.features.map(([i, x]) => `<div><span>${i}</span><p>${esc(x)}</p></div>`).join('')}</div></div></section>`);
+  if (C.progress) S.push(`<section class="wrap sec"><h2>${esc(C.progress.title)}</h2><p>${esc(C.progress.text)}</p></section>`);
+  if (C.phases) S.push(`<section class="wrap sec"><h2>${esc(C.phasesTitle)}</h2><div class="phases">${C.phases.map((x) => `<div class="phase${x.hot ? ' hot' : ''}"><span class="ptag">${esc(tx(lang, x.tag))}</span><h3>${esc(x.name)}</h3><p class="pstat">${esc(x.status)}</p><ul class="ticks">${x.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><div class="pprice">${esc(tx(lang, x.price))}</div><a class="btn ${x.hot ? '' : 'ghost'}" href="#form">${esc(tx(lang, 'Request an offer'))}</a></div>`).join('')}</div></section>`);
+  const gal = (p.media.gallery || []).filter((id) => MEDIA[id]);
+  if (gal.length) S.push(`<section class="wrap sec"><h2>Gallery</h2><div class="lgal">${gal.map((id) => `<a href="${cdn(id, 1800)}" target="_blank" rel="noopener">${pimg(id, 900, `${p.name} Antalya`)}</a>`).join('')}</div></section>`);
+  if (C.faq && C.faq.length) S.push(`<section class="wrap sec"><h2>Frequently Asked Questions about ${esc(p.name)}</h2><div class="faq">${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`);
+  if (C.devTitle) S.push(`<section class="ldev"><div class="wrap"><h2>${esc(C.devTitle)}</h2><p>${esc(C.devText)}</p></div></section>`);
+  if (p.mapQuery) S.push(`<section class="wrap sec"><div class="sechead"><h2>${esc(C.locTitle || 'Location')}</h2></div>${C.locText ? `<p>${esc(C.locText)}</p>` : ''}<div class="map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery)}&output=embed" loading="lazy" title="${esc(p.name)}"></iframe></div></section>`);
+  const contacts = p.contacts.length ? p.contacts : [['ACC HOMES', SITE.phoneRaw, SITE.phone]];
+  S.push(`<section class="lcta" id="form"><div class="wrap lctagrid"><div><h2>Information and Price List</h2><p>${esc(C.cta)}</p><div class="cbtns">${contacts.map(([n, num, txt]) => `<a class="wabtn" href="${wa(num)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>WhatsApp · ${esc(txt)}</span></a>`).join('')}</div></div>
+<form class="box form" name="proje-talep" method="POST" data-netlify="true" netlify-honeypot="bot" action="${url(lang, 'contact')}?ok=1"><input type="hidden" name="form-name" value="proje-talep"><input type="hidden" name="proje" value="${esc(p.name)} (${lang.toUpperCase()})"><p hidden><input name="bot"></p><input type="hidden" name="dil" value="${lang}"><h3>Call me back</h3><input name="ad" placeholder="${esc(tx(lang, 'Full name'))} *" required autocomplete="name">${telIn(lang, esc(tx(lang, 'Phone')))}<input name="eposta" type="email" placeholder="${esc(tx(lang, 'Email'))}"><small>${esc(tx(lang, 'Your details are used only to contact you.'))}</small>${kvkkIn(lang)}<button class="btn" type="submit">Call me back</button></form></div></section>`);
+  const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: C.desc, address: { '@type': 'PostalAddress', addressLocality: C.area, addressRegion: 'Antalya', addressCountry: 'TR' } }];
+  if (C.faq && C.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  const og = p.media.hero && MEDIA[p.media.hero] ? MEDIA[p.media.hero] : '/img/acc-plaza-og.jpg';
+  write(path.join(here, 'index.html'), layout({ lang, title: C.seoTitle, desc: C.desc, canonical: here, alternates: projAlts(p), body: S.join('\n'), schema, ogImage: og }));
 }
 
 // Antalle sayfasında fiyat gösterilmez (Kasım 2026 kararı): USD/TL tutar içeren satırlar atlanır
@@ -1521,7 +1554,7 @@ if (DAVET_AKTIF) {
 <meta property="og:type" content="website"><meta property="og:title" content="Antalle Özel Davet · 28–29 Kasım"><meta property="og:description" content="Yerinizi ayırın · Gün boyu 10:00–18:00 · Özel kokteyl 14:00–17:00 · Altınkale, Döşemealtı"><meta property="og:image" content="${SITE.domain}/img/antalle/antalle-davetlisiniz.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:url" content="${SITE.domain}/antalle-davet/">
 <link rel="canonical" href="${SITE.domain}${hedef}"><meta http-equiv="refresh" content="0;url=${hedef}#davet"></head><body><script>location.replace(${JSON.stringify(hedef)}+location.search+'#davet')</script><p><a href="${hedef}#davet">Antalle Özel Davet</a></p>${hitScript()}</body></html>`);
 }
-for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); } }
+for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); if (PROJECTS_EN[p.key]) for (const lang of LANGS.filter((l) => l !== 'tr')) { pageProjectML(p, lang); urls.push(url(lang, 'projects', p.slug)); } } }
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);
 write('_redirects', oldBlog.join('\n') + '\n' + LANGS.flatMap((l) => { const to = evUrl(l, EVENTS.events.find((e) => e.id === 'acc-day-2025')); const from = `${BASE[l]}/${OLD_SOCIAL[l] || OLD_SOCIAL.en}`; return [`${from} ${to} 301`, `${from}/* ${to} 301`]; }).join('\n') + '\n');

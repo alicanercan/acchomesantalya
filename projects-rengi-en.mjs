@@ -1,7 +1,7 @@
 // Rengi Antalya (Karaarslan İnşaat) — English content. Must match projects-rengi.mjs.
 
 const DEVTEXT = 'Karaarslan İnşaat develops large residential complexes in Antalya under the “Rengi Antalya” brand. Its first Rengi Antalya project in Döşemealtı, with 426 flats and 12 shops on a 28,328 m² plot, is completed and lived in. Rengi Antalya Premium is the second phase of that project, and Blue Life is the brand’s project in Kundu. ACC HOMES International Real Estate gives buyers independent advice and sales support on Rengi Antalya projects.';
-const NOTE_P = 'Project information is compiled from Karaarslan İnşaat’s catalogue. Contact ACC HOMES for prices, availability and handover status.';
+const NOTE_P = 'Prices are Karaarslan İnşaat’s list prices dated 23 April 2025; a floor premium is added for each higher floor (one-bedroom TRY 25,000, two-bedroom TRY 35,000, three-bedroom TRY 40,000, four-bedroom TRY 45,000, five-bedroom TRY 50,000). Contact ACC HOMES for current prices and availability.';
 const NOTE_B = 'Prices are from Karaarslan İnşaat’s Rengi Antalya Blue Life starting price list and vary by floor and aspect. Contact ACC HOMES for current availability.';
 
 export const RENGI_EN = {
@@ -10,8 +10,8 @@ export const RENGI_EN = {
     title: 'Rengi Antalya Premium: One- to Five-Bedroom Flats for Sale in Döşemealtı',
     eyebrow: 'Çıplaklı · Döşemealtı · Karaarslan İnşaat',
     sub: 'Rengi Antalya Premium is the second phase of Karaarslan İnşaat’s completed Rengi Antalya in Çıplaklı, Döşemealtı. On a 45,210 m² plot with 111,178 m² of construction, it has 488 flats and 42 commercial units in 11 blocks. Only 8,695 m² of the plot is built on; the remaining 36,515 m² is landscaping, ponds, a waterway and facilities. Cars stay in the indoor car park, so the grounds are free of traffic. Flats range from one to five bedrooms, 70–222 m² gross, with 330 cm ceilings.',
-    desc: 'Rengi Antalya Premium, Döşemealtı (Antalya) by Karaarslan İnşaat: 11 blocks, 488 flats, 42 commercial units, 36,515 m² of landscaping, 3 pools, Turkish bath, sauna, sports courts. 1–5 bedrooms, 70–222 m².',
-    badges: [['🏢', '11 blocks · 488 flats', '42 commercial units'], ['🌳', '36,515 m² landscaping', '80% of a 45,210 m² plot'], ['📐', 'One to five bedrooms', '70–222 m² gross · 330 cm ceilings']],
+    desc: 'Rengi Antalya Premium, Döşemealtı (Antalya) by Karaarslan İnşaat: 11 blocks, 488 flats, 3 pools, Turkish bath, sauna, sports courts. One-bedroom 70 m² from TRY 6,000,000, five-bedroom 222 m² TRY 22,500,000 (list).',
+    badges: [['💰', 'From TRY 6,000,000', 'one-bedroom · list price 23.04.2025'], ['🏢', '11 blocks · 488 flats', '42 commercial units'], ['🌳', '36,515 m² landscaping', '80% of a 45,210 m² plot'], ['📐', 'One to five bedrooms', '70–222 m² gross · 330 cm ceilings']],
     badgeNote: NOTE_P,
     seoTitle: 'Rengi Antalya Premium Döşemealtı | Flats for Sale',
     faq: [
@@ -20,7 +20,7 @@ export const RENGI_EN = {
       ['What flat types are there?', 'According to the catalogue: one-bedroom (70 m²), two-bedroom (132 and 148 m²), three-bedroom (163 and 170 m²), four-bedroom (207 m²) and five-bedroom (222 m²) gross.'],
       ['What facilities are there?', 'Two outdoor pools (1,335 m² and 815 m²), an indoor pool, two children’s pools, Turkish bath, sauna, steam room and gym; basketball, volleyball and football pitches and a tennis court, a 600 m walking/running track, mini golf, outdoor fitness, a lawn amphitheatre, a 420 m waterway and 5 viewing terraces.'],
       ['What do the flats include?', 'Underfloor heating (natural gas), steel doors, panoramic glazing, built-in furniture (kitchen, entrance, bathroom), air-conditioning infrastructure, video intercom and 2 lifts per block.'],
-      ['What are the prices?', 'Prices and availability vary by floor, aspect and type; ask ACC HOMES for the current list.'],
+      ['What are the prices?', 'According to the list prices dated 23 April 2025: one-bedroom (70 m²) TRY 6,000,000, two-bedroom (132 m²) TRY 9,500,000, two-bedroom (148 m²) TRY 11,000,000, three-bedroom (163 m²) TRY 12,500,000, three-bedroom (170 m²) TRY 15,000,000, four-bedroom (207 m²) TRY 17,000,000 and five-bedroom (222 m²) TRY 22,500,000, plus a floor premium for each higher floor. Ask ACC HOMES for current prices.'],
     ],
     tabs: [
       { id: 'konum', name: 'Location', kicker: 'In the city, away from the noise', text: 'Rengi Antalya Premium is in Çıplaklı, Döşemealtı, on the Northern Ring Road and new bus station axis, within walking distance of the light rail, bus and minibus stops, and near the racecourse, Antalya Bilim University and a private hospital.', units: ['Çıplaklı, Döşemealtı', 'Northern Ring Road', 'Walk to the light rail'], feats: ['New bus station', 'Antalya Bilim University', 'Racecourse'] },
@@ -29,13 +29,15 @@ export const RENGI_EN = {
     ],
     featuresTitle: 'Project and Apartment Features',
     features: [['🏊', '2 outdoor pools (1,335 m² and 815 m²)'], ['🏊', 'Indoor swimming pool'], ['👶', '2 children’s pools'], ['🧖', 'Turkish bath, sauna, steam room'], ['💪', 'Gym'], ['🏀', 'Basketball and volleyball'], ['⚽', 'Football pitch'], ['🎾', 'Tennis court'], ['🏃', '600 m walking track'], ['⛳', 'Mini golf'], ['🌊', '420 m waterway'], ['🚗', 'Indoor car park'], ['🛡️', '24/7 security and CCTV'], ['🔥', 'Underfloor heating'], ['🪟', 'Panoramic glazing'], ['🛗', '2 lifts per block']],
-    phasesTitle: 'Flat Types',
+    phasesTitle: 'Flat Types and List Prices',
     phases: [
-      { tag: '1+1', name: 'One-Bedroom Flat', status: '70 m² gross', items: ['Open-plan living-kitchen, bedroom, balcony'], price: 'Price on request' },
-      { tag: '2+1', name: 'Two-Bedroom Flat', status: '132 / 148 m² gross', items: ['En-suite, dressing room'], price: 'Price on request' },
-      { tag: '3+1', name: 'Three-Bedroom Flat', status: '163 / 170 m² gross', items: ['Two balconies, en-suite'], price: 'Price on request', hot: true },
-      { tag: '4+1', name: 'Four-Bedroom Flat', status: '207 m² gross', items: ['Laundry room, two balconies'], price: 'Price on request' },
-      { tag: '5+1', name: 'Five-Bedroom Flat', status: '222 m² gross', items: ['For large families'], price: 'Price on request' },
+      { tag: '1+1', name: 'One-Bedroom Flat', status: '70 m² gross · blocks E, D, C', items: ['Open-plan living-kitchen, bedroom, balcony'], price: 'From TRY 6,000,000', hot: true },
+      { tag: '2+1', name: 'Two-Bedroom Flat', status: '132 m² gross · blocks J, K, L, M', items: ['En-suite, two balconies'], price: 'From TRY 9,500,000' },
+      { tag: '2+1', name: 'Large Two-Bedroom Flat', status: '148 m² gross · blocks E, D, C', items: ['En-suite, dressing room'], price: 'From TRY 11,000,000' },
+      { tag: '3+1', name: 'Three-Bedroom Flat', status: '163 m² gross · blocks A, F, B, H', items: ['Two balconies, en-suite'], price: 'From TRY 12,500,000' },
+      { tag: '3+1', name: 'Large Three-Bedroom Flat', status: '170 m² gross · blocks J, K, L, M', items: ['Dressing room, two balconies'], price: 'From TRY 15,000,000' },
+      { tag: '4+1', name: 'Four-Bedroom Flat', status: '207 m² gross · blocks A, F', items: ['Laundry room, two balconies'], price: 'From TRY 17,000,000' },
+      { tag: '5+1', name: 'Five-Bedroom Flat', status: '222 m² gross · blocks B, H', items: ['For large families'], price: 'From TRY 22,500,000' },
     ],
     progress: { title: 'Status and Sales', text: 'The exterior and interior photos in the gallery are real photographs taken in June 2026. Contact ACC HOMES for available flats, floors, aspects and current prices.' },
     devTitle: 'Karaarslan İnşaat × ACC HOMES',

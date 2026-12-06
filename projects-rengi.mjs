@@ -5,7 +5,7 @@
 const G = (dir, base, names) => names.map((n) => `/img/${dir}/${base}-${n}.webp`);
 const DEV = 'Karaarslan İnşaat';
 const DEVTEXT = 'Karaarslan İnşaat, Antalya’da “Rengi Antalya” markasıyla büyük ölçekli site projeleri geliştiren bir yapı firmasıdır. Döşemealtı’ndaki ilk Rengi Antalya projesi 28.328 m² arsada 426 daire ve 12 dükkânla tamamlanmış, yaşam başlamıştır. Rengi Antalya Premium bu projenin ikinci etabı, Blue Life ise markanın Kundu’daki projesidir. ACC HOMES International Real Estate, Rengi Antalya projelerinde alıcılara bağımsız danışmanlık ve satış desteği verir.';
-const NOTE_P = 'Proje bilgileri Karaarslan İnşaat kataloğundan derlenmiştir. Fiyat, müsait daire ve teslim durumu için ACC HOMES’a danışın.';
+const NOTE_P = 'Fiyatlar Karaarslan İnşaat’ın 23.04.2025 tarihli liste fiyatlarıdır; üst katlarda her kat için kat farkı eklenir (1+1 25.000 TL, 2+1 35.000 TL, 3+1 40.000 TL, 4+1 45.000 TL, 5+1 50.000 TL). Güncel fiyat ve müsait daireler için ACC HOMES’a danışın.';
 const NOTE_B = 'Fiyatlar Karaarslan İnşaat’ın Rengi Antalya Blue Life başlangıç fiyat listesindendir; kat ve cepheye göre değişir. Güncel stok için ACC HOMES’a danışın.';
 
 export const RENGI_TR = [
@@ -15,8 +15,8 @@ export const RENGI_TR = [
     name: 'Rengi Antalya Premium',
     area: 'Çıplaklı · Döşemealtı',
     developer: DEV,
-    card: 'Karaarslan İnşaat imzalı Rengi Antalya Premium, Döşemealtı’nda 45.210 m² arsada 11 blok, 488 daire ve 42 ticari ünite. Arsanın 36.515 m²’si peyzaj ve sosyal alan: 3 havuz, hamam, sauna, spor sahaları, 600 m yürüyüş parkuru. 1+1’den 5+1’e daireler, 330 cm tavan.',
-    cardEn: 'Rengi Antalya Premium by Karaarslan İnşaat in Döşemealtı: 488 flats and 42 commercial units in 11 blocks on a 45,210 m² plot, with 36,515 m² given to landscaping and facilities: 3 pools, Turkish bath, sauna, sports courts and a 600 m walking track. One- to five-bedroom flats with 330 cm ceilings.',
+    card: 'Karaarslan İnşaat imzalı Rengi Antalya Premium, Döşemealtı’nda 45.210 m² arsada 11 blok, 488 daire ve 42 ticari ünite. Arsanın 36.515 m²’si peyzaj ve sosyal alan: 3 havuz, hamam, sauna, spor sahaları, 600 m yürüyüş parkuru. 1+1’den 5+1’e daireler, 330 cm tavan; 1+1’ler 6.000.000 TL’den (liste fiyatı).',
+    cardEn: 'Rengi Antalya Premium by Karaarslan İnşaat in Döşemealtı: 488 flats and 42 commercial units in 11 blocks on a 45,210 m² plot, with 36,515 m² given to landscaping and facilities: 3 pools, Turkish bath, sauna, sports courts and a 600 m walking track. One- to five-bedroom flats with 330 cm ceilings; one-bedroom from TRY 6,000,000 (list price).',
     cover: '/img/rpremium/rengi-antalya-premium-site-bahce-bloklar.webp',
     media: {
       hero: '/img/rpremium/rengi-antalya-premium-site-bahce-bloklar.webp',
@@ -25,8 +25,8 @@ export const RENGI_TR = [
     title: 'Rengi Antalya Premium: Döşemealtı’nda Satılık 1+1’den 5+1’e Daireler',
     eyebrow: 'Çıplaklı · Döşemealtı · Karaarslan İnşaat',
     sub: 'Rengi Antalya Premium, Karaarslan İnşaat’ın Döşemealtı Çıplaklı’da tamamlanan Rengi Antalya’nın ikinci etabıdır. 45.210 m² arsada 111.178 m² inşaat alanıyla 11 konut bloğunda 488 daire ve 42 ticari ünite bulunur. Arsanın yalnızca 8.695 m²’si yapılara ayrılmış; kalan 36.515 m² peyzaj, gölet, su yolu ve sosyal alanlardır. Araçlar kapalı otoparkta kalır, site içi araç trafiğinden arındırılmıştır. Daireler 1+1’den 5+1’e, 70–222 m² brüt, 330 cm tavan yüksekliğindedir.',
-    desc: 'Rengi Antalya Premium, Döşemealtı (Antalya), Karaarslan İnşaat: 11 blok, 488 daire, 42 ticari ünite. 36.515 m² peyzaj, 3 havuz, hamam, sauna, spor sahaları. 1+1–5+1, 70–222 m².',
-    badges: [['🏢', '11 blok · 488 daire', '42 ticari ünite'], ['🌳', '36.515 m² peyzaj', '45.210 m² arsanın %80’i'], ['📐', '1+1’den 5+1’e', '70–222 m² brüt · 330 cm tavan']],
+    desc: 'Rengi Antalya Premium, Döşemealtı (Antalya), Karaarslan İnşaat: 11 blok, 488 daire, 3 havuz, hamam, sauna, spor sahaları. 1+1 70 m² 6.000.000 TL’den, 5+1 222 m² 22.500.000 TL (liste).',
+    badges: [['💰', '6.000.000 TL’den', '1+1 · 23.04.2025 liste fiyatı'], ['🏢', '11 blok · 488 daire', '42 ticari ünite'], ['🌳', '36.515 m² peyzaj', '45.210 m² arsanın %80’i'], ['📐', '1+1’den 5+1’e', '70–222 m² brüt · 330 cm tavan']],
     badgeNote: NOTE_P,
     seoTitle: 'Rengi Antalya Premium Döşemealtı | Satılık Daire',
     faq: [
@@ -35,7 +35,7 @@ export const RENGI_TR = [
       ['Hangi daire tipleri var?', 'Kataloğa göre 1+1 (70 m²), 2+1 (132 ve 148 m²), 3+1 (163 ve 170 m²), 4+1 (207 m²) ve 5+1 (222 m²) brüt alanlı daireler bulunur.'],
       ['Sosyal olanaklar neler?', 'İki açık havuz (1.335 m² ve 815 m²), kapalı havuz, iki çocuk havuzu, Türk hamamı, sauna, buhar odası, fitness salonu; basketbol, voleybol, futbol sahaları ve tenis kortu, 600 m yürüyüş/koşu parkuru, mini golf, açık hava fitness, çim amfi, 420 m su yolu ve 5 seyir terası.'],
       ['Dairelerde neler var?', 'Yerden ısıtma (doğalgaz), çelik kapı, panoramik cam, gömme mobilyalar (mutfak, giriş, banyo), klima altyapısı, görüntülü diyafon ve her blokta 2 asansör.'],
-      ['Fiyatlar ne kadar?', 'Güncel fiyat ve müsait daireler kat, cephe ve tipe göre değişir; ACC HOMES’tan güncel listeyi isteyebilirsiniz.'],
+      ['Fiyatlar ne kadar?', '23.04.2025 tarihli liste fiyatlarına göre 1+1 (70 m²) 6.000.000 TL, 2+1 (132 m²) 9.500.000 TL, 2+1 (148 m²) 11.000.000 TL, 3+1 (163 m²) 12.500.000 TL, 3+1 (170 m²) 15.000.000 TL, 4+1 (207 m²) 17.000.000 TL, 5+1 (222 m²) 22.500.000 TL’dir; her üst kat için kat farkı eklenir. Güncel fiyat için ACC HOMES’a danışın.'],
     ],
     tabs: [
       { id: 'konum', name: 'Konum', kicker: 'Döşemealtı’nda şehrin içinde, gürültüden uzak', text: 'Rengi Antalya Premium, Döşemealtı Çıplaklı’da, Kuzey Çevre Yolu ve yeni otogar hattındadır. Raylı sistem, otobüs ve minibüs duraklarına yürüme mesafesindedir; hipodrom, Antalya Bilim Üniversitesi ve özel hastane yakınındadır.', units: ['Çıplaklı, Döşemealtı', 'Kuzey Çevre Yolu', 'Raylı sisteme yürüme mesafesi'], feats: ['Yeni otogar', 'Antalya Bilim Üniversitesi', 'Hipodrom'] },
@@ -44,13 +44,15 @@ export const RENGI_TR = [
     ],
     featuresTitle: 'Proje ve Daire Özellikleri',
     features: [['🏊', '2 açık havuz (1.335 m² ve 815 m²)'], ['🏊', 'Kapalı yüzme havuzu'], ['👶', '2 çocuk havuzu'], ['🧖', 'Hamam, sauna, buhar odası'], ['💪', 'Fitness salonu'], ['🏀', 'Basketbol ve voleybol'], ['⚽', 'Futbol sahası'], ['🎾', 'Tenis kortu'], ['🏃', '600 m yürüyüş parkuru'], ['⛳', 'Mini golf'], ['🌊', '420 m su yolu'], ['🚗', 'Kapalı otopark'], ['🛡️', '7/24 güvenlik ve kamera'], ['🔥', 'Yerden ısıtma'], ['🪟', 'Panoramik cam'], ['🛗', 'Her blokta 2 asansör']],
-    phasesTitle: 'Daire Tipleri',
+    phasesTitle: 'Daire Tipleri ve Liste Fiyatları',
     phases: [
-      { tag: '1+1', name: '1+1 Daire', status: '70 m² brüt', items: ['Salon-mutfak, yatak odası, balkon'], price: 'Fiyat için danışın' },
-      { tag: '2+1', name: '2+1 Daire', status: '132 / 148 m² brüt', items: ['Ebeveyn banyosu, giyinme odası'], price: 'Fiyat için danışın' },
-      { tag: '3+1', name: '3+1 Daire', status: '163 / 170 m² brüt', items: ['İki balkon, ebeveyn banyosu'], price: 'Fiyat için danışın', hot: true },
-      { tag: '4+1', name: '4+1 Daire', status: '207 m² brüt', items: ['Çamaşır odası, iki balkon'], price: 'Fiyat için danışın' },
-      { tag: '5+1', name: '5+1 Daire', status: '222 m² brüt', items: ['Geniş aileler için'], price: 'Fiyat için danışın' },
+      { tag: '1+1', name: '1+1 Daire', status: '70 m² brüt · E, D, C blok', items: ['Salon-mutfak, yatak odası, balkon'], price: '6.000.000 TL’den', hot: true },
+      { tag: '2+1', name: '2+1 Daire', status: '132 m² brüt · J, K, L, M blok', items: ['Ebeveyn banyosu, iki balkon'], price: '9.500.000 TL’den' },
+      { tag: '2+1', name: '2+1 Geniş Daire', status: '148 m² brüt · E, D, C blok', items: ['Ebeveyn banyosu, giyinme odası'], price: '11.000.000 TL’den' },
+      { tag: '3+1', name: '3+1 Daire', status: '163 m² brüt · A, F, B, H blok', items: ['İki balkon, ebeveyn banyosu'], price: '12.500.000 TL’den' },
+      { tag: '3+1', name: '3+1 Geniş Daire', status: '170 m² brüt · J, K, L, M blok', items: ['Giyinme odası, iki balkon'], price: '15.000.000 TL’den' },
+      { tag: '4+1', name: '4+1 Daire', status: '207 m² brüt · A, F blok', items: ['Çamaşır odası, iki balkon'], price: '17.000.000 TL’den' },
+      { tag: '5+1', name: '5+1 Daire', status: '222 m² brüt · B, H blok', items: ['Geniş aileler için'], price: '22.500.000 TL’den' },
     ],
     progress: { title: 'Durum ve Satış', text: 'Galerideki dış ve iç mekân fotoğrafları Haziran 2026 tarihli gerçek çekimlerdir. Müsait daireler, kat ve cephe seçenekleri ile güncel fiyat için ACC HOMES’a danışın.' },
     devTitle: 'Karaarslan İnşaat × ACC HOMES',

@@ -1,6 +1,7 @@
 import { PIN_TR } from './projects-pinarlar.mjs';
 import { RENGI_TR } from './projects-rengi.mjs';
 import { KEL_TR } from './projects-kelesoglu.mjs';
+import { PERA_TR } from './projects-pera.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -537,8 +538,8 @@ export const PROJECTS = [
     name: 'Avion Lara',
     area: 'Yeşilbahçe · Lara · Muratpaşa',
     developer: 'Asya İnşaat · Nestalya Grup',
-    card: 'Lara’nın merkezinde, Çınarlı Caddesi’nde aidatını kendi ödeyen site: açık ve kapalı havuz, fitness, sauna, sinema salonu, kapalı otopark. 2+1’den 5+1 çatı dubleksine daireler; Carrefoursa 500 m, Metropol Çarşı 600 m. Fiyat teklifi için arayın.',
-    cardEn: 'A gated complex in central Lara on Çınarlı Street whose own income covers its service charges: indoor and outdoor pools, gym, sauna, cinema room, covered parking. Apartments from 2-bedroom to 5-bedroom roof duplexes. Ask us for a price quote.',
+    card: 'Lara’nın merkezinde, Çınarlı Caddesi’nde aidatını kendi ödeyen site: açık ve kapalı havuz, fitness, sauna, sinema salonu, kapalı otopark. 2+1’ler 21.000.000 TL’den, 3+1’ler 26.000.000 TL’den, bahçe kullanımlı dubleksler 575.000 €’dan; teslim Haziran 2027, %50 peşin ve 6 ay taksit.',
+    cardEn: 'A gated complex in central Lara on Çınarlı Street whose own income covers its service charges: indoor and outdoor pools, gym, sauna, cinema room, covered parking. Two-bedroom flats from TRY 21,000,000, three-bedroom from TRY 26,000,000, garden duplexes from €575,000; handover June 2027, 50% down and 6 monthly instalments.',
     cover: '/img/avionlara/avion-lara-cephe.webp',
     media: {
       hero: '/img/avionlara/avion-lara-cephe.webp',
@@ -547,9 +548,9 @@ export const PROJECTS = [
     title: 'Avion Lara: Lara’da Aidatsız, Havuzlu Lüks Konut Projesi',
     eyebrow: 'Yeşilbahçe · Çınarlı Caddesi · Lara · Muratpaşa',
     sub: 'Lara’nın kalbinde, Metin Kasapoğlu ve Sinanoğlu caddelerini birleştiren Çınarlı Caddesi üzerinde, 4.500 m² arsada yükselen Avion Lara: açık ve kapalı yüzme havuzu, spor salonu, sauna, sinema salonu, mini tenis ve basketbol sahası, her daireye kapalı otopark. Ticari alan, spor salonu ve güneş enerjisi gelirleriyle ortak giderlerini kendi karşılayan “aidatsız site” modeli. 2+1’den 5+1 çatı dubleksine kadar daireler.',
-    desc: 'Avion Lara, Lara Yeşilbahçe’de aidatsız site: satılık 2+1, 3+1 ve 5+1’e kadar dubleksler, açık ve kapalı havuz, fitness, sauna. Fiyat teklifi: ACC HOMES.',
-    badges: [['💸', 'Aidatsız Site', 'dükkan, spor salonu ve GES gelirleri giderleri karşılar'], ['🏊', 'Açık ve Kapalı Havuz', 'fitness, sauna, sinema salonu'], ['📍', 'Lara’nın Merkezi', 'Carrefoursa 500 m · Eski Lara Yolu 650 m']],
-    badgeNote: 'Proje bilgileri ve ölçüler proje sahibinin kataloğundan derlenmiştir; görseller render çalışmasıdır, eşya ve dekorasyon satış fiyatına dahil değildir. Güncel stok ve fiyat teklifi için ACC HOMES’a danışın.',
+    desc: 'Avion Lara, Lara Yeşilbahçe’de aidatsız site: satılık 2+1, 3+1 ve 5+1’e kadar dubleksler; 2+1 21.000.000 TL’den, 3+1 26.000.000 TL’den, teslim Haziran 2027. Açık ve kapalı havuz, fitness, sauna.',
+    badges: [['💸', 'Aidatsız Site', 'dükkan, spor salonu ve GES gelirleri giderleri karşılar'], ['💰', '21.000.000 TL’den', '2+1 · 3+1 26.000.000 TL’den · bahçe dubleks 575.000 €’dan'], ['📍', 'Lara’nın Merkezi', 'Carrefoursa 500 m · Eski Lara Yolu 650 m']],
+    badgeNote: 'Proje bilgileri ve ölçüler proje sahibinin kataloğundan derlenmiştir; fiyatlar başlangıç fiyatıdır, kat ve cepheye göre değişir; listede olmayan daire tipleri için fiyat teklifi alınız. Ödeme: proje bitimine kadar %50 peşin, kalanı 6 ay taksit; teslim Haziran 2027 öngörülüyor. görseller render çalışmasıdır, eşya ve dekorasyon satış fiyatına dahil değildir. Güncel stok ve fiyat teklifi için ACC HOMES’a danışın.',
     walk: [['🛒', 'Carrefoursa', '500 m'], ['🛍️', 'Metropol Çarşı', '600 m'], ['🏨', 'Akra Hotel', '600 m'], ['🏥', 'Yaşam Hastanesi', '650 m'], ['🛣️', 'Eski Lara Yolu', '650 m'], ['🌳', 'Yalım Park', '1 km']],
     seoTitle: 'Avion Lara | Yeşilbahçe Aidatsız Havuzlu Site, Satılık Daire',
     faq: [
@@ -557,7 +558,7 @@ export const PROJECTS = [
       ['Avion Lara’yı hangi firma yapıyor?', 'Avion Lara, Asya İnşaat ve Nestalya Grup’un projesidir.'],
       ['Avion Lara neden aidatsız site deniyor?', 'Projedeki 140 m²’lik iki dükkânın, spor salonunun ve sosyal alanlardaki güneş enerjisi santralinin gelirleri site giderleri için kullanılır; böylece sakinler aidat yükünden büyük ölçüde kurtulur.'],
       ['Avion Lara’da hangi daire tipleri var?', 'Normal katlarda 2+1 (95 m² brüt) ve 3+1 (125 m² brüt) daireler; zeminde 2+1’den 5+1’e bahçe dubleksleri; 11. katta 4+1 ve 5+1 teraslı çatı dubleksleri bulunur.'],
-      ['Avion Lara’da daire fiyatları ne kadar?', 'Güncel fiyat listesi ve müsait daireler için ACC HOMES ile iletişime geçin; kat ve cepheye göre fiyat teklifi hazırlıyoruz.'],
+      ['Avion Lara’da daire fiyatları ne kadar?', '2+1 daireler 21.000.000 TL’den, 3+1 daireler 26.000.000 TL’den başlıyor. Bahçe kullanımlı dubleksler: 3+1 575.000 €, 4+1 730.000 €, 5+1 905.000 €. Diğer daire tipleri için fiyat teklifi alınız. Ödeme proje bitimine kadar %50 peşin, kalanı 6 ay taksit; teslim Haziran 2027 öngörülüyor.'],
       ['Avion Lara’da hangi sosyal olanaklar var?', 'Açık, kapalı ve çocuk havuzu, spor salonu, sauna, sinema salonu, mini tenis kortu, mini basketbol sahası, çocuk oyun alanları, resepsiyon ve 24 saat güvenlik; her daireye kapalı otopark ve elektrikli araç şarj istasyonu.'],
     ],
     tabs: [
@@ -569,9 +570,9 @@ export const PROJECTS = [
     features: [['🏊', 'Açık ve kapalı yüzme havuzu'], ['👶', 'Çocuk havuzu ve oyun alanları'], ['💪', 'Spor salonu'], ['🧖', 'Sauna, soyunma odaları ve duşlar'], ['🎬', 'Sinema salonu'], ['🎾', 'Mini tenis kortu ve basketbol sahası'], ['🛎️', 'Resepsiyon ve apartman görevlisi'], ['🛡️', '24 saat güvenlik ve kamera'], ['🚗', 'Her daireye kapalı otopark'], ['🔌', 'Elektrikli araç şarj istasyonu'], ['☀️', 'Güneş enerjisi (GES)'], ['🏗️', 'C35 beton, radye temel'], ['🔐', 'Parmak izi kilitli çelik kapı'], ['🏠', 'Akıllı ev otomasyonu'], ['♨️', 'Yerden ısıtma, multi klima'], ['🍳', 'Bosch, Siemens, Franke ankastre'], ['🪟', 'Motorlu panjur, ısıcam'], ['🛗', 'Daire içinden asansör çağırma']],
     phasesTitle: 'Daire Tipleri',
     phases: [
-      { tag: '2+1', name: '2+1 Daire (Tip 4)', status: '95 m² brüt · 81 m² net', items: ['Salon + mutfak 30,90 m², iki yatak odası', 'İki banyo, balkon, kuzeydoğu cephe', '2–10. katlar'], price: 'Fiyat teklifi alın' },
-      { tag: '3+1', name: '3+1 Daire (Tip 1–3)', status: '125 m² brüt · 109–110 m² net', items: ['Ebeveyn banyolu ve giyinme odalı yatak odası', 'Güneydoğu, güneybatı ve kuzeybatı cephe seçenekleri', '2–10. katlar'], price: 'Fiyat teklifi alın', hot: true },
-      { tag: 'BAHÇE DUBLEKS', name: '2+1, 3+1, 4+1, 5+1 Zemin Dubleks', status: '110–275 m² brüt', items: ['2+1 110 m² · 3+1 165 m² · 4+1 220 m² · 5+1 275 m² brüt', 'Zemin ve 1. kat dubleks, geniş salon-mutfak'], price: 'Fiyat teklifi alın' },
+      { tag: '2+1', name: '2+1 Daire (Tip 4)', status: '95 m² brüt · 81 m² net', items: ['Salon + mutfak 30,90 m², iki yatak odası', 'İki banyo, balkon, kuzeydoğu cephe', '2–10. katlar'], price: '21.000.000 TL’den' },
+      { tag: '3+1', name: '3+1 Daire (Tip 1–3)', status: '125 m² brüt · 109–110 m² net', items: ['Ebeveyn banyolu ve giyinme odalı yatak odası', 'Güneydoğu, güneybatı ve kuzeybatı cephe seçenekleri', '2–10. katlar'], price: '26.000.000 TL’den', hot: true },
+      { tag: 'BAHÇE DUBLEKS', name: '2+1, 3+1, 4+1, 5+1 Zemin Dubleks', status: '110–275 m² brüt', items: ['2+1 110 m² · 3+1 165 m² · 4+1 220 m² · 5+1 275 m² brüt', 'Zemin ve 1. kat dubleks, bahçe kullanımlı', '3+1 575.000 € · 4+1 730.000 € · 5+1 905.000 €'], price: '575.000 €’dan' },
       { tag: 'ÇATI DUBLEKS', name: '4+1 ve 5+1 Çatı Dubleks', status: '215–285 m² brüt · teraslı', items: ['5+1: 270–285 m² brüt, 16–31 m² teras', '4+1: 215 m² brüt, 22,85 m² teras'], price: 'Fiyat teklifi alın' },
     ],
     plans: [
@@ -1103,4 +1104,5 @@ export const PROJECTS = [
   ...PIN_TR,
   ...RENGI_TR,
   ...KEL_TR,
+  ...PERA_TR,
 ];

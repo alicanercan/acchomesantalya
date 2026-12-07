@@ -74,7 +74,7 @@ export function temizle(t) {
 }
 
 // Büyük harf satırları küçültülünce yer ve site adlarının baş harfi geri büyütülür
-const YER = ['Antalya', 'Muratpaşa', 'Konyaaltı', 'Kepez', 'Aksu', 'Döşemealtı', 'Serik', 'Alanya', 'Manavgat', 'Kemer', 'Kaş', 'Belek', 'Lara', 'Kundu', 'Altıntaş', 'Fener', 'Şirinyalı', 'Güzeloba', 'Yeşilbahçe', 'Bahçelievler', 'Çağlayan', 'Hurma', 'Liman', 'Sarısu', 'Uncalı', 'Gürsu', 'Arapsuyu', 'Altınkum', 'Varsak', 'Altınova', 'Ermenek', 'Meltem', 'Konuksever', 'Kızıltoprak', 'Kışla', 'Elmalı', 'Haşimişcan', 'Topçular', 'Gebiz', 'Yeşilbayır', 'Altınkale', 'Kaleiçi', 'Akdeniz', 'Toros', 'Düden', 'Perge', 'Aspendos', 'Expo'];
+const YER = ['Antalya', 'Muratpaşa', 'Konyaaltı', 'Kepez', 'Aksu', 'Döşemealtı', 'Serik', 'Alanya', 'Manavgat', 'Kemer', 'Kaş', 'Belek', 'Lara', 'Kundu', 'Altıntaş', 'Fener', 'Şirinyalı', 'Güzeloba', 'Güzeloluk', 'Yeşilbahçe', 'Bahçelievler', 'Çağlayan', 'Hurma', 'Liman', 'Sarısu', 'Uncalı', 'Gürsu', 'Arapsuyu', 'Altınkum', 'Varsak', 'Altınova', 'Ermenek', 'Meltem', 'Konuksever', 'Kızıltoprak', 'Kışla', 'Elmalı', 'Haşimişcan', 'Topçular', 'Gebiz', 'Yeşilbayır', 'Altınkale', 'Kaleiçi', 'Akdeniz', 'Toros', 'Düden', 'Perge', 'Aspendos', 'Expo'];
 const YER_RE = new RegExp(`(^|[^\\p{L}])(${YER.map((y) => y.toLocaleLowerCase('tr-TR')).join('|')})(?=[^\\p{L}]|’|'|$)`, 'gu');
 const yerAdlari = (s) => s.replace(YER_RE, (m, a, w) => a + trUpper1(w));
 const kisa = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,;:–-]+\S*$/, '') + '…');

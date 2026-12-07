@@ -2,6 +2,7 @@ import { PIN_TR } from './projects-pinarlar.mjs';
 import { RENGI_TR } from './projects-rengi.mjs';
 import { KEL_TR } from './projects-kelesoglu.mjs';
 import { PERA_TR } from './projects-pera.mjs';
+import { ARSO_TR } from './projects-arso.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1105,4 +1106,5 @@ export const PROJECTS = [
   ...RENGI_TR,
   ...KEL_TR,
   ...PERA_TR,
+  ...ARSO_TR,
 ];

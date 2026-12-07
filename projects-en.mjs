@@ -2,6 +2,7 @@ import { PIN_EN } from './projects-pinarlar-en.mjs';
 import { RENGI_EN } from './projects-rengi-en.mjs';
 import { KEL_EN } from './projects-kelesoglu-en.mjs';
 import { PERA_EN } from './projects-pera.mjs';
+import { ARSO_EN } from './projects-arso.mjs';
 // Proje sayfalarının İngilizce içeriği. EN sayfaları bu metinden üretilir; diğer diller (de, ru, fa, ar, es, fr, nl, pl, sv, zh)
 // çeviri belleği (data/tm/<dil>.json) ile EN metinden çevrilir. Bilgiler TR kaydıyla (projects.mjs) birebir aynı tutulmalıdır.
 export const PROJECTS_EN = {
@@ -354,4 +355,5 @@ export const PROJECTS_EN = {
   ...RENGI_EN,
   ...KEL_EN,
   ...PERA_EN,
+  ...ARSO_EN,
 };

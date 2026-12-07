@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enSpan } from '../en-span.mjs';
+import { ARSO_STOK } from '../projects-arso.mjs';
 import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { IMAR } from './imar.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
@@ -333,7 +334,8 @@ const reviews = (lang) => {
 <p class="center"><a class="btn ghost" href="${G.url}" target="_blank" rel="noopener">${t.revAll} →</a></p></div></section>`;
 };
 const sellBand = (lang) => { const t = T[lang]; return `<section class="sec"><div class="wrap"><div class="sellb rv"><div><h2>${t.sellT}</h2><p class="lead">${t.sellL}</p><div class="ctas"><a class="btn" href="${url(lang, 'sell')}">${t.sellBtn} →</a></div></div><ul>${t.steps.map(([h]) => `<li>${h}</li>`).join('')}</ul></div></div></section>`; };
-const projBlock = (lang, full) => { const t = T[lang]; return `<section class="sec${full ? '' : ' bg2'}"><div class="wrap"><div class="sh"><div><h2>${t.projT}</h2><p class="lead">${t.projL}</p></div>${full ? '' : `<a class="all" href="${url(lang, 'projects')}">${t.nav.projects} →</a>`}</div>
+const ARSO_PROJ = (lang) => Object.entries(ARSO_STOK).map(([k, s]) => { const n = s.units.reduce((a, u) => a + u[3], 0); const min = Math.min(...s.units.map((u) => u[4])); const fm = lang === 'en' ? '$' + min.toLocaleString('en-US') : lang === 'ru' ? min.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' $' : min.toLocaleString('tr-TR') + ' $'; return [s.name, lang === 'tr' ? `Arso Group · ${n} daire satışta · ${fm}’dan` : lang === 'ru' ? `Arso Group · в продаже: ${n} · от ${fm}` : `Arso Group · ${n} available · from ${fm}`, s.slug, s.imgs[0].replace('https://acchomesantalya.com', '')]; });
+const projBlock = (lang, full) => { const t = { ...T[lang], proj: [...T[lang].proj, ...ARSO_PROJ(lang)] }; return `<section class="sec${full ? '' : ' bg2'}"><div class="wrap"><div class="sh"><div><h2>${t.projT}</h2><p class="lead">${t.projL}</p></div>${full ? '' : `<a class="all" href="${url(lang, 'projects')}">${t.nav.projects} →</a>`}</div>
 <div class="pj2">${t.proj.map(([n, d, slug, im]) => { const c = AREA.filter((l) => l.proje === n).length; return `<a class="pjb rv" href="${PROJ_URL(lang, slug)}" target="_blank" rel="noopener"><img src="${MAIN}${im}" alt="${esc(n)} Altıntaş" loading="lazy" width="800" height="500"><span><b>${n}</b><small>${d}</small>${c ? `<em>${c} ${lang === 'tr' ? 'ilan' : lang === 'ru' ? 'объект.' : 'listings'}</em>` : ''}<i>${t.projMore} →</i></span></a>`; }).join('')}</div>${full ? AREA.filter((l) => t.proj.some(([n]) => n === l.proje)).length ? `<h3 class="mt">${lang === 'tr' ? 'Projelerdeki ilanlar' : lang === 'ru' ? 'Объекты в проектах' : 'Listings in these projects'}</h3>${igrid(AREA.filter((l) => t.proj.some(([n]) => n === l.proje)), lang, 12)}` : '' : ''}</div></section>`; };
 const faqBlock = (lang) => `<section class="sec"><div class="wrap narrow"><h2>${T[lang].faqT}</h2>${T[lang].faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 const faqLd = (lang) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: T[lang].faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -448,6 +450,12 @@ const RBB = {
 };
 const pinBan = (B, slug, img, alt) => (lang) => { const [e, h, p, c] = B[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, slug)}" target="_blank" rel="noopener"><img src="${MAIN}/img/${img}" alt="${esc(h)} ${alt}" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
 const srBanner = pinBan(SRB, 'sirius-modern-altintas', 'smodern/sirius-modern-havuz-bloklar.webp', 'Altıntaş havuzlu site');
+const ASB = {
+  tr: ['Arso Group · Altıntaş', 'All Star', 'Arso’nun en yeni projesi: lagün havuz çevresinde kavisli blok, spa, tenis ve basketbol sahası. 2027 teslim; 1+1’ler 165.000 $’dan, 2+1’ler 250.000 $’dan. Coolest, Eternia, Beyond All, La Bella ve Allure’da da son daireler satışta.', 'Projeyi incele'],
+  en: ['Arso Group · Altıntaş', 'All Star', 'Arso’s newest project: a curved block around a lagoon pool, with spa, tennis and basketball courts. Handover 2027; one-bedroom from $165,000, two-bedroom from $250,000. Last units also available at Coolest, Eternia, Beyond All, La Bella and Allure.', 'View the project'],
+  ru: ['Arso Group · Алтынташ', 'All Star', 'Новейший проект Arso: изогнутый корпус вокруг бассейна-лагуны, спа, теннисный и баскетбольный корты. Сдача в 2027 году; 1+1 от 165 000 $, 2+1 от 250 000 $. Последние квартиры также в Coolest, Eternia, Beyond All, La Bella и Allure.', 'Смотреть проект'],
+};
+const asBanner = (lang) => pinBan(ASB, 'all-star-altintas-arso', ARSO_STOK.aallstar.imgs[0].replace('https://acchomesantalya.com/img/', ''), 'Altıntaş havuzlu site')(lang);
 const rbBanner = pinBan(RBB, 'rengi-antalya-blue-life-kundu', 'rbluelife/rengi-antalya-blue-life-havuz.webp', 'Kundu havuzlu site');
 const slBanner = pinBan(SLB, 'sirius-level-altintas', 'slevel/sirius-level-cephe.webp', 'Altıntaş teraslı 1+1');
 const vmBanner = (lang) => { const [e, h, p, c] = VMB[lang]; return `<section class="wrap lpsec"><a class="lpban rv" href="${PROJ_URL(lang, 'viamar-mimosa-altintas')}" target="_blank" rel="noopener"><img src="${MAIN}/img/vmimosa/viamar-mimosa-havuz-cephe.webp" alt="${esc(h)} Altıntaş havuzlu site" loading="lazy"><div class="lpc"><small>${e}</small><b>${esc(h)}</b><p>${esc(p)}</p><em>${c} →</em></div></a></section>`; };
@@ -459,6 +467,7 @@ for (const lang of LANGS) {
 <section class="hero3"><img src="${MAIN}/img/primelara/hero.webp" alt="${esc(t.h1)}" fetchpriority="high"><div class="wrap hc3"><p class="eyebrow">${t.by} · Aksu / Antalya</p><h1>${t.h1}</h1><p class="hl3">${t.lead}</p></div>${hsearch(lang)}</section>
 <section class="wrap intentsec"><div class="intents">${INTENT2[lang].map(([k, l], n) => `<a class="intent" href="${url(lang, k)}${k === 'sell' ? '#form' : ''}"><i>${INTENT_ICO[n % 3]}</i><span>${l}</span></a>`).join('')}</div></section>
 ${lpBanner(lang)}
+${asBanner(lang)}
 ${shBanner(lang)}
 ${kaBanner(lang)}
 ${mnBanner(lang)}

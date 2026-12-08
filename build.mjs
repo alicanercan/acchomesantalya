@@ -24,7 +24,8 @@ import { PAGES3 } from './ofis-seo.mjs';
 import { yerliHtml } from './yerli-marka.mjs';
 import { PAGES4, gvForm } from './golden-visa.mjs';
 import { PAGES5, LUX_KEYS, luxCluster } from './luxury-seo.mjs';
-import { PAGES6 } from './lara-seo.mjs';
+import { PAGES6, LMAH } from './lara-seo.mjs';
+import { buildFacets, stats as fcStats, FC_LANGS } from './facets.mjs';
 import { AREA_GUIDES } from './areas.mjs';
 import { MAHALLELER } from './mahalleler.mjs';
 import { EMLAK_TIPLERI, KATEGORILER, ALT_EN, TUR_TO_TIP, ILCELER, ODALAR, BINA_YASI, SECMELI, TX, KONUT_TIPI } from './taxonomy.mjs';
@@ -749,7 +750,7 @@ function fill(html, lang) {
     .replaceAll('{{TIMELINE}}', roadmap(lang)).replaceAll('{{FOUNDER}}', founderBlock(lang)).replaceAll('{{YERLI}}', yerliHtml(lang)).replaceAll('{{FACTS}}', factsBlock(lang)).replaceAll('{{KIRAFORM}}', kiraForm(lang)).replaceAll('{{GVFORM}}', gvForm(lang, `${url(lang, 'contact')}?ok=1`, 'acchomesantalya')).replaceAll('{{STATS}}', stats).replaceAll('{{OFFICE}}', officeGallery(8)).replaceAll('{{TEAMPHOTOS}}', `<figure class="tmain"><img src="/img/ekip/ekip-acc-plaza-2026.webp" alt="ACC HOMES ekibi ACC Plaza önünde, Kasım 2026" width="1080" height="680"><figcaption>${s('teamCap', lang)}</figcaption></figure>` + '<div class="tpair"><img src="/img/ekip/ekip-eylul-2026.webp" alt="ACC HOMES ekibi, Eylül 2026: Tek Takım. Tek Vizyon. Tek Rekor." loading="lazy" width="800" height="1000"><img src="/img/ekip/ekip-maket-2026.webp" alt="ACC HOMES ekibi ACC Plaza’da proje maketi önünde" loading="lazy" decoding="async" width="1200" height="675"></div><div class="tphotos"><img src="/img/ekip/ekip-acc.webp" alt="ACC HOMES ekibi" loading="lazy" width="1600" height="533"><img src="/img/ekip/ekip-antalle.webp" alt="ACC HOMES ekibi Antalle Concept Houses açılışında" loading="lazy" width="1600" height="533"></div>').replaceAll('{{TEAM}}', team).replaceAll('{{PARTNERS}}', partners).replaceAll('{{LANGS}}', langs)
     .replaceAll('{{WA_JOIN}}', waJoin).replaceAll('{{WA}}', waLink(t.waGeneral)).replaceAll('{{TEL}}', `tel:${SITE.phoneRaw}`)
     .replaceAll('{{MAPS}}', SITE.google.mapsUrl).replaceAll('{{IG}}', SITE.instagram.url).replaceAll('{{IG_CANER}}', 'https://www.instagram.com/alicanercan.therealtor/')
-    .replaceAll('{{RATING}}', `${fmtRating(lang)} ★ · ${t.gReviews(nf.format(SITE.google.reviews))}`).replaceAll('{{SELLFORM}}', sellForm(lang)).replaceAll('{{REVIEWS}}', nf.format(SITE.google.reviews))
+    .replaceAll('{{RATING}}', `${fmtRating(lang)} ★ · ${t.gReviews(nf.format(SITE.google.reviews))}`).replaceAll('{{SELLFORM}}', sellForm(lang)).replace(/\{\{FACETS:([^}]+)\}\}/g, (_, w) => facetLinks(lang, w)).replaceAll('{{REVIEWS}}', nf.format(SITE.google.reviews))
     .replaceAll('{{BROKER_PHOTO}}', SITE.brokerPhoto ? `<img src="${SITE.brokerPhoto}" alt="Ali Caner Can, Broker & Owner – ACC HOMES" width="600" height="655">` : '<span class="mav big">AC</span>')
     .replaceAll('{{BROKER_STATS}}', brokerCreds(lang) + brokerStats(lang)).replaceAll('{{BROKER_GALLERY}}', brokerGallery(lang)).replaceAll('{{BROKER_LINKS}}', brokerLinks(lang));
 }
@@ -1382,6 +1383,68 @@ function pageList(lang) {
   for (const o of out) if (o.n) LIST_URLS.push(o.url);
 }
 const LIST_URLS = [];
+// ---------- Mahalle × tip ilan sayfaları (facets.mjs, 08.12.2026) ----------
+let _FC;
+const FACETS = () => (_FC ||= buildFacets({ LISTINGS, slugify, ruName: (m) => (LMAH.find((x) => x.n.tr === m) || {}).n?.ru }));
+const fcName = (fc, lang) => `${fc.a.n[lang] || fc.a.n.tr} ${fc.f[lang]}`.replace(/^(.*) (Квартиры на продажу|Аренда квартир|Виллы на продажу|Аренда вилл)$/, '$2: $1');
+const trDa = (w) => { const v = (w.toLowerCase().match(/[aeıioöuü]/g) || ['a']).pop(); const back = 'aıou'.includes(v); return `${w}’${/[fstkçşhp]$/i.test(w) ? 't' : 'd'}${back ? 'a' : 'e'}`; };
+const fcLabel = (fc, lang) => (lang === 'tr' ? `${fc.a.n.tr} ${fc.f.tr.toLowerCase()}` : lang === 'ru' ? `${fc.f.ru}: ${fc.a.n.ru}` : `${fc.f.en} in ${fc.a.n.en}`);
+// Kurumsal sayfalarda {{FACETS:LARA}} veya {{FACETS:Fener}} yer tutucusu
+function facetLinks(lang, which) {
+  if (!FC_LANGS.includes(lang)) return '';
+  const list = FACETS().filter((fc) => (which === 'LARA' ? fc.a.hub || fc.a.lara : fc.a.n.tr === which && !fc.a.hub)).sort((x, y) => (y.a.hub ? 1 : 0) - (x.a.hub ? 1 : 0));
+  if (!list.length) return '';
+  const h = { tr: 'Güncel ilanlar', en: 'Current listings', ru: 'Актуальные объекты' }[lang];
+  return `<h2>${h}</h2><ul class="chips">${list.map((fc) => `<li><a href="${fc.url[lang]}">${esc(fcLabel(fc, lang))} <small>${fc.list.length}</small></a></li>`).join('')}</ul>`;
+}
+function pageFacets(lang) {
+  if (!FC_LANGS.includes(lang)) return [];
+  const t = T[lang]; const out = [];
+  const money = (v, ccy) => fmtPrice({ fiyat: v, para: ccy }, lang);
+  for (const fc of FACETS()) {
+    const { a, f, list } = fc; const st = fcStats(list); const nm = a.n[lang] || a.n.tr; const rent = f.kat === 'kiralik';
+    const loc = lang === 'tr' ? `${nm}${a.hub ? '' : `, ${a.ilce}`}` : `${nm}${a.hub ? '' : `, ${a.ilce}`}, Antalya`;
+    const h1 = lang === 'tr' ? `${nm} ${f.tr} İlanları` : lang === 'ru' ? `${f.ru}: ${nm}, Анталия` : `${f.en} in ${nm}, Antalya`;
+    const per = rent ? { tr: ' (aylık)', en: ' (monthly)', ru: ' (в месяц)' }[lang] : '';
+    const statTxt = !st ? '' : lang === 'tr'
+      ? `Portföyümüzde ${loc} bölgesinde ${list.length} aktif ${f.tr.toLowerCase()} ilanı var. Fiyat belirtilen ${st.n} ilanda istenen fiyatlar${per} ${money(st.min, st.ccy)} ile ${money(st.max, st.ccy)} arasında, ortanca ${money(st.med, st.ccy)}.${st.m2 ? ` Metrekare başına ortanca istenen fiyat ${money(st.m2, st.ccy)}.` : ''}${st.rooms.length ? ` En çok ilan verilen oda tipleri: ${st.rooms.join(', ')}.` : ''} Bunlar ilan fiyatlarıdır; gerçekleşen satış ve kira bedelleri pazarlıkla değişebilir.`
+      : lang === 'ru'
+        ? `В нашем портфеле ${list.length} актуальных объектов (${loc}). Запрашиваемые цены${per}: от ${money(st.min, st.ccy)} до ${money(st.max, st.ccy)}, медиана ${money(st.med, st.ccy)}.${st.m2 ? ` Медиана за м²: ${money(st.m2, st.ccy)}.` : ''} Это цены объявлений; итоговая цена может отличаться.`
+        : `We currently have ${list.length} active listings in ${loc}. Asking prices${per} range from ${money(st.min, st.ccy)} to ${money(st.max, st.ccy)}, median ${money(st.med, st.ccy)}.${st.m2 ? ` Median asking price per m²: ${money(st.m2, st.ccy)}.` : ''} These are asking prices; final prices may differ after negotiation.`;
+    const lk = LMAH.find((x) => x.n.tr === a.n.tr);
+    const emk = a.hub ? url(lang, 'emlakci_lara') : lk ? url(lang, `lara_${lk.k}`) : null;
+    const emkTxt = a.hub ? PAGES.emlakci_lara.nav[lang] : lk ? PAGES[`lara_${lk.k}`].nav[lang] : null;
+    const ownerKey = rent ? (a.hub || a.lara ? 'laraLet' : 'letAntalya') : (a.hub || a.lara ? 'laraSell' : 'sell');
+    const ownerTxt = lang === 'tr' ? (rent ? `${trDa(nm)} evinizi kiraya mı vereceksiniz?` : `${trDa(nm)} evinizi mi satıyorsunuz?`) : lang === 'ru' ? (rent ? `Сдаёте жильё (${nm})?` : `Продаёте жильё (${nm})?`) : rent ? `Letting a home in ${nm}?` : `Selling a home in ${nm}?`;
+    const ownerP = lang === 'tr' ? (rent ? 'Kira emsali, kiracı kontrolü ve yazılı sözleşmeyle; ev sahibinden kiralama komisyonu almıyoruz.' : 'Evinizi yerinde görüp aynı bölgedeki emsallerle yazılı fiyat aralığı hazırlıyoruz.') : lang === 'ru' ? (rent ? 'Оценка аренды, проверка арендатора, договор; без комиссии для владельца.' : 'Осмотрим объект и подготовим письменную оценку по аналогам.') : rent ? 'Rental comparables, tenant checks and a written lease; no letting commission for landlords.' : 'We see the home and prepare a written price range from local comparables.';
+    const sibs = FACETS().filter((x) => x !== fc && (x.a === a || (x.k === fc.k && (a.hub || a.lara ? x.a.hub || x.a.lara : x.a.ilce === a.ilce)))).slice(0, 14);
+    const sibH = { tr: 'Yakındaki ilan sayfaları', en: 'Related listing pages', ru: 'Похожие подборки' }[lang];
+    const faq = st ? (lang === 'tr' ? [
+      [`${trDa(nm)} ${f.tr.toLowerCase()} fiyatları ne kadar?`, `Bugün portföyümüzdeki ${st.n} ilanda istenen fiyatlar${per} ${money(st.min, st.ccy)} ile ${money(st.max, st.ccy)} arasında; ortanca ${money(st.med, st.ccy)}. Fiyatı site, kat, cephe, manzara ve bina yaşı belirler. Belirli bir ev için yerinde görüp emsallerle yazılı değerlendirme yapıyoruz.`],
+      [rent ? `${trDa(nm)} kiralık ev ararken nelere dikkat etmeliyim?` : `${trDa(nm)} ev alırken nelere dikkat etmeliyim?`, rent ? 'Sözleşmede kira bedeli, artış koşulu, depozito ve demirbaş listesi yazılı olmalı; aidat ve site kurallarını önceden sorun. Kiralamayı ACC HOMES üzerinden yaparsanız sözleşme ve teslim tutanağını biz hazırlıyoruz.' : 'Tapu, imar ve iskân durumunu, şerh ve ipoteği, site aidatını ve yönetim planını işlemden önce kontrol edin. Bu kontrolleri her alımda işlem öncesi yapıyoruz.'],
+    ] : lang === 'ru' ? [[`Сколько стоит жильё (${nm})?`, `Сейчас в нашем портфеле цены${per} от ${money(st.min, st.ccy)} до ${money(st.max, st.ccy)}, медиана ${money(st.med, st.ccy)}.`]] : [[`How much does a home cost in ${nm}?`, `Asking prices${per} in our current listings range from ${money(st.min, st.ccy)} to ${money(st.max, st.ccy)}, median ${money(st.med, st.ccy)}. Complex, floor, view and building age drive the price.`]]) : [];
+    const crumbs = `<nav class="crumbs"><a href="${home(lang)}">${t.nav.home}</a> / <a href="${url(lang, 'list')}">${t.nav.list}</a> / <span>${esc(h1)}</span></nav>`;
+    const body = `<section class="wrap sec lpage">${crumbs}<div class="lhead"><h1>${esc(h1)}</h1><span class="rcount">${list.length}</span></div>
+<p class="sub">${esc(statTxt)}</p>
+${grid(list, lang)}
+<div class="callout"><b>${esc(ownerTxt)}</b> ${esc(ownerP)} <a href="${url(lang, ownerKey)}">${{ tr: 'Ayrıntılar', en: 'Details', ru: 'Подробнее' }[lang]} →</a></div>
+${emk ? `<p class="note"><a href="${emk}">${esc(emkTxt)} →</a></p>` : ''}
+${sibs.length ? `<h2>${sibH}</h2><ul class="chips">${sibs.map((x) => `<li><a href="${x.url[lang]}">${esc(fcLabel(x, lang))} <small>${x.list.length}</small></a></li>`).join('')}</ul>` : ''}
+${faq.length ? `<h2>${{ tr: 'Sık sorulan sorular', en: 'FAQ', ru: 'Вопросы' }[lang]}</h2><div class="faq">${faq.map(([q, an]) => `<details><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div>` : ''}
+</section>`;
+    const title = lang === 'tr' ? `${nm} ${f.tr} İlanları ve Fiyatları` : lang === 'ru' ? `${f.ru}: ${nm}, Анталия` : `${f.en} in ${nm}, Antalya`;
+    const desc = (lang === 'tr' ? `${loc} ${f.tr.toLowerCase()} ilanları: ACC HOMES portföyünde ${list.length} güncel ilan, fotoğraf ve fiyatlarıyla. Ücretsiz değerleme ve yerinde gösterim.` : lang === 'ru' ? `${f.ru} (${loc}): ${list.length} актуальных объектов ACC HOMES с фото и ценами.` : `${f.en} in ${loc}: ${list.length} current ACC HOMES listings with photos and prices. Viewings and free valuation.`).slice(0, 158);
+    const schema = [
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav.home, home(lang)], [t.nav.list, url(lang, 'list')], [h1, fc.url[lang]]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.domain + u })) },
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: list.length, itemListElement: list.slice(0, 30).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.domain + url(lang, 'listing', slugOf(l)) })) },
+      ...(faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) }] : []),
+    ];
+    write(fc.url[lang] + 'index.html', layout({ lang, title: `${title} | ACC HOMES`, desc, canonical: fc.url[lang], alternates: fc.url, body, schema }));
+    out.push(fc.url[lang]);
+  }
+  return out;
+}
+
 function joinBlock(lang) {
   const L = GL(lang);
   const c = L === 'tr' ? ['İş ortağımız olmak ister misiniz?', 'ACC Plaza’da yaklaşık 50 iş ortağıyla çalışıyoruz. Kurumsal portföy erişimi, eğitim, pazarlama ve baştan sona operasyon desteğiyle kariyerinizi büyütün.', 'İş ortağımız olun', 'İş ortağı girişi'] : ['Want to become our partner?', 'Around 50 partners work with us at ACC Plaza. Grow your career with access to our portfolio, training, marketing and end-to-end operational support.', 'Join us', 'Partner login'];
@@ -1565,6 +1628,7 @@ await fetchSocialImages();
 await fetchBrokerImages();
 const urls = [];
 for (const lang of LANGS) {
+  urls.push(...pageFacets(lang));
   pageHome(lang); pageList(lang); pageGuide(lang); pageContact(lang); pageBlog(lang); pageProjects(lang); pageGuideHub(lang); pageReviews(lang); pageFavorites(lang); pageEvents(lang); pageNews(lang); urls.push(url(lang, 'events'), ...EVENTS.events.map((e) => evUrl(lang, e))); pageDownloads(lang); urls.push(url(lang, 'projects'), url(lang, 'buyersguide'), url(lang, 'reviews'));
   if (lang !== 'tr' && lang !== 'en') for (const g of GUIDES) if (g.loc && g.loc[lang]) { pageGuideItem(g, lang); urls.push(gUrlL(lang, g)); }
   if (lang === 'tr' || lang === 'en') { for (const g of GUIDES) { pageGuideItem(g, lang); urls.push(gUrl(lang, g)); } for (const a of AREA_GUIDES) { pageAreaItem(a, lang); urls.push(aUrl(lang, a)); } for (const m of MAHALLELER) { pageMahalle(m, lang); urls.push(mUrl(lang, m)); } }

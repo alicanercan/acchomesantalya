@@ -103,6 +103,7 @@ const hubHtml = {
 <p>Eski Lara Yolu ve Tekelioğlu Caddesi boyunca falezlerin üzerindeki siteler, deniz manzaralı yüksek katlar ve özel plajlı yapılar Lara’nın en çok aranan konutları. Bu bölgede arz sınırlı; satışı hızlandıran şey doğru fiyat ve doğru sunum. Deniz bandındaki evleri emsalleriyle tek tek takip ediyoruz.</p>
 <h2>Lara’da çalıştığımız mahalleler</h2>
 ${mahLinks('tr')}
+{{FACETS:LARA}}
 <h2>Lara’da güvenilir emlakçı: neye bakmalı</h2>
 ${PROOF.tr}
 <p><a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">Emlak ofisi nasıl seçilir: 10 kriter →</a> · <a href="/bolge-rehberleri/lara-guzeloba/">Lara ve Güzeloba rehberi →</a> · <a href="/projeler/la-mare-lara-sirinyali/">La Mare Lara →</a> · <a href="/projeler/looks-one-sirinyali/">Looks One →</a> · <a href="/projeler/avion-lara-yesilbahce/">Avion Lara →</a></p>
@@ -121,6 +122,7 @@ ${PROOF.tr}
 <p>Complexes on the cliffs along the Old Lara Road and Tekelioğlu Avenue, high-floor sea-view flats and buildings with private beach access are Lara’s most sought-after homes. Supply is limited, so the right price and presentation decide how fast a home sells.</p>
 <h2>Neighbourhoods we cover in Lara</h2>
 ${mahLinks('en')}
+{{FACETS:LARA}}
 <h2>A trustworthy estate agent in Lara: what to check</h2>
 ${PROOF.en}
 <h2 id="valuation">Free valuation in Lara</h2>
@@ -137,6 +139,7 @@ ${PROOF.en}
 <p>Комплексы на скалах вдоль Старой дороги на Лару и проспекта Текелиоглу, высокие этажи с видом на море и дома с частным пляжем — самое востребованное жильё Лары. Предложение ограничено, поэтому скорость продажи решают цена и подача.</p>
 <h2>Районы Лары</h2>
 ${mahLinks('ru')}
+{{FACETS:LARA}}
 <h2>Надёжный риелтор в Ларе: что проверить</h2>
 ${PROOF.ru}
 <h2 id="ocenka">Бесплатная оценка в Ларе</h2>
@@ -231,7 +234,7 @@ function mahPage(m) {
 <h2 id="degerleme">${m.loc} ücretsiz değerleme</h2>
 {{SELLFORM}}
 <h2>Sık sorulan sorular</h2>${det(c.faq)}
-<h2>Diğer mahalleler</h2>${others('tr')}`,
+{{FACETS:${m.n.tr}}}<h2>Diğer mahalleler</h2>${others('tr')}`,
     en: (c) => `<p>${m.i.en}</p>
 <div class="cards3">
 <div><h3>Sell in ${m.n.en}</h3><p>A free comparable-based valuation, professional photography, listings in three languages and local and international buyers.</p><p><a href="{{URL:laraSell}}">How we sell →</a></p></div>
@@ -243,7 +246,7 @@ function mahPage(m) {
 <h2 id="valuation">Free valuation in ${m.n.en}</h2>
 {{SELLFORM}}
 <h2>Frequently asked questions</h2>${det(c.faq)}
-<h2>Other neighbourhoods</h2>${others('en')}`,
+{{FACETS:${m.n.tr}}}<h2>Other neighbourhoods</h2>${others('en')}`,
     ru: (c) => `<p>${m.i.ru}</p>
 <div class="cards3">
 <div><h3>Продать: ${m.n.ru}</h3><p>Бесплатная оценка по аналогам, съёмка, объявления на трёх языках, местные и иностранные покупатели.</p><p><a href="{{URL:laraSell}}">Как мы продаём →</a></p></div>
@@ -255,7 +258,7 @@ function mahPage(m) {
 <h2 id="ocenka">Бесплатная оценка: ${m.n.ru}</h2>
 {{SELLFORM}}
 <h2>Частые вопросы</h2>${det(c.faq)}
-<h2>Другие районы</h2>${others('ru')}`,
+{{FACETS:${m.n.tr}}}<h2>Другие районы</h2>${others('ru')}`,
   };
   const p = { seg: { tr: `${m.k}-emlakci`, en: `real-estate-agent-${m.k}`, ru: `rieltor-${m.ru}` }, nav: L3(`${m.n.tr} emlakçı`, `Estate agent ${m.n.en}`, `Риелтор ${m.n.ru}`), tr, en, ru };
   for (const l of ['tr', 'en', 'ru']) { p[l].html = body[l](p[l]); p[l].schema = [agentSchema(l, [m.n.tr])]; }

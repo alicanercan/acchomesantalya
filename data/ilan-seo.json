@@ -11891,5 +11891,785 @@
   },
   "kaynak": "2026-12-07T18:06:00.043139+00:00",
   "fiyat": 1000000
+ },
+ "ACC-1361": {
+  "baslik": {
+   "tr": "Muratpaşa Yeşilbahçe’de Devren Kiralık Butik Dükkân, 60 m²",
+   "en": "Boutique Shop for Lease Transfer in Yeşilbahçe, Muratpaşa, 60 m²",
+   "ru": "Передача аренды: бутик 60 м² в Ешильбахче, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Yeşilbahçe’de devren kiralık 60 m² butik: yenilenmiş iç mekân, önünde 35 m² açık alan, alt katta depo, klima. Devir bedeli 800.000 TL.",
+   "en": "60 m² boutique for lease transfer in Yeşilbahçe, Muratpaşa: renovated interior, 35 m² front area, basement storage, air conditioning. TRY 800,000.",
+   "ru": "Бутик 60 м² с передачей аренды в Ешильбахче, Муратпаша: ремонт, 35 м² открытой зоны у входа, склад внизу. 800 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Yeşilbahçe’de, giyim mağazası olarak kullanılan 60 m² butik dükkân devren kiralık. Bina 11 yaşında; dükkân yeni işletmeci için hazır durumda ve ek masraf gerektirmiyor.\nİç mekân baştan yenilendi: yeni sistem parke zemin, alçı tavan ve spot aydınlatma, özel tasarım lake dolaplar, klima ve kamera sistemi bulunuyor. Girişte işlemeli taş kaplama var.\nDükkânın önünde yaklaşık 35 m² açık kullanım alanı, alt katta ise depo olarak kullanılabilecek bir bölüm yer alıyor. Bu yapı, vitrin düzeni ve stok alanı isteyen perakende işletmeleri için avantaj sağlıyor.\nYeşilbahçe, Lara yolu üzerindeki hareketli ve merkezi konumuyla gün boyu yaya ve araç trafiği alan bir ticaret bölgesi. Devir bedeli 800.000 TL; kira ve sözleşme koşulları gösterimde paylaşılır.\nGösterim için ACC HOMES iş ortağımız Azize Bayındır ile iletişime geçebilirsiniz. İlan no: ACC-1361.",
+   "en": "A 60 m² boutique shop in Yeşilbahçe, Muratpaşa, currently used as a clothing store, offered for lease transfer. The building is 11 years old; the shop is ready for a new operator with no extra outlay.\nThe interior has been fully renovated: new parquet flooring, plasterboard ceiling with spotlights, custom lacquered cabinetry, air conditioning and a camera system. The entrance has decorative stone paving.\nThere is about 35 m² of open space in front of the shop and a lower-level area usable as storage, an advantage for retailers that need display space and stock room.\nYeşilbahçe is a busy, central retail area on the Lara road with steady pedestrian and vehicle traffic. Transfer fee: TRY 800,000; rent and contract terms are shared at the viewing.\nContact our ACC HOMES partner Azize Bayındır for a viewing. Listing no: ACC-1361.",
+   "ru": "Бутик площадью 60 м² в Ешильбахче, Муратпаша, сейчас работающий как магазин одежды, предлагается с передачей аренды. Зданию 11 лет; помещение готово для нового арендатора без дополнительных вложений.\nИнтерьер полностью обновлён: новый паркет, потолок из гипсокартона со споточным освещением, лакированная мебель на заказ, кондиционер и система видеонаблюдения. Вход оформлен декоративным камнем.\nПеред магазином около 35 м² открытой зоны, на нижнем уровне — помещение под склад; это удобно для розничной торговли с витриной и запасами товара.\nЕшильбахче — оживлённый центральный торговый район на дороге в Лару с постоянным потоком пешеходов и машин. Стоимость передачи: 800 000 TRY; условия аренды сообщаются на просмотре.\nДля просмотра свяжитесь с партнёром ACC HOMES Azize Bayındır. Номер объявления: ACC-1361."
+  },
+  "nedenler": {
+   "tr": [
+    "Yenilenmiş iç mekân",
+    "35 m² ön kullanım alanı",
+    "Alt katta depo",
+    "Merkezi ticaret bölgesi"
+   ],
+   "en": [
+    "Renovated interior",
+    "35 m² front area",
+    "Basement storage",
+    "Central retail area"
+   ],
+   "ru": [
+    "Свежий ремонт",
+    "35 м² зоны у входа",
+    "Склад на нижнем уровне",
+    "Центральный торговый район"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 800000
+ },
+ "ACC-1362": {
+  "baslik": {
+   "tr": "Konyaaltı Uluç’ta Satılık Yenilenmiş 4+1 Dubleks, 195 m²",
+   "en": "Renovated 4+1 Duplex for Sale in Uluç, Konyaaltı, 195 m²",
+   "ru": "Продажа: дуплекс 4+1 с ремонтом, Улуч, Коньяалты, 195 м²"
+  },
+  "meta": {
+   "tr": "Konyaaltı Uluç’ta satılık yenilenmiş 4+1 dubleks: 195 m² brüt, 165 m² net, doğu cephe, balkon, açık otopark, krediye uygun. 11.250.000 TL.",
+   "en": "Renovated 4+1 duplex for sale in Uluç, Konyaaltı: 195 m² gross, 165 m² net, east-facing, balcony, open parking, mortgage eligible. TRY 11,250,000.",
+   "ru": "Дуплекс 4+1 с ремонтом в Улуч, Коньяалты: 195 м² брутто, 165 м² нетто, восток, балкон, подходит под ипотеку. 11 250 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Konyaaltı Uluç Mahallesi’nde satılık, yenilenmiş 4+1 dubleks daire. Daire 195 m² brüt, 165 m² net; 2 katlı, 21 yaşındaki bir binada yer alıyor ve site içinde değil.\nİki seviyeye yayılan planda geniş salon, dört yatak odası, duşakabinli banyo ve balkon bulunuyor. Ankastre fırın, gömme dolaplar, çelik kapı ve klima mevcut; doğu cephesi sabah güneşi alıyor. Binada asansör yok, açık otopark var.\nUluç, Konyaaltı’nın yerleşik mahallelerinden; sahile, alışveriş merkezlerine, okullara, sağlık kuruluşlarına ve ana caddelere kısa mesafede.\nDaire kat irtifaklı tapulu ve krediye uygun; şu anda mülk sahibi tarafından kullanılıyor. Fiyat 11.250.000 TL.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1362.",
+   "en": "A renovated 4+1 duplex for sale in Uluç, Konyaaltı. It has 195 m² gross and 165 m² net, in a 21-year-old, two-storey building that is not part of a complex.\nSpread over two levels, it has a large living room, four bedrooms, a bathroom with shower cabin and a balcony. It comes with a built-in oven, fitted wardrobes, a steel door and air conditioning; the east aspect gets the morning sun. The building has no lift and offers open parking.\nUluç is an established Konyaaltı neighbourhood, a short distance from the beach, shopping centres, schools, healthcare and main roads.\nThe flat holds a kat irtifakı title and is eligible for a mortgage; it is currently owner-occupied. Price: TRY 11,250,000.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1362.",
+   "ru": "Дуплекс 4+1 с ремонтом на продажу в районе Улуч, Коньяалты. Площадь 195 м² брутто, 165 м² нетто; двухэтажный дом возрастом 21 год, не в комплексе.\nНа двух уровнях — просторная гостиная, четыре спальни, санузел с душевой кабиной и балкон. Встроенная духовка, встроенные шкафы, стальная дверь и кондиционер; восточная сторона, утреннее солнце. Лифта нет, есть открытая парковка.\nУлуч — обжитой район Коньяалты недалеко от пляжа, торговых центров, школ, медицинских учреждений и главных улиц.\nТапу с кат иртифакы, подходит под ипотеку; сейчас в квартире живёт собственник. Цена: 11 250 000 TRY.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1362."
+  },
+  "nedenler": {
+   "tr": [
+    "195 m² dubleks",
+    "Yenilenmiş",
+    "Doğu cephe",
+    "Krediye uygun"
+   ],
+   "en": [
+    "195 m² duplex",
+    "Renovated",
+    "East-facing",
+    "Mortgage eligible"
+   ],
+   "ru": [
+    "Дуплекс 195 м²",
+    "С ремонтом",
+    "Восточная сторона",
+    "Подходит под ипотеку"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 11250000
+ },
+ "ACC-1375": {
+  "baslik": {
+   "tr": "Pınarbaşı Pera New Life’ta Satılık 2+1 Ters Dubleks, 105 m²",
+   "en": "2+1 Reverse Duplex for Sale in Pera New Life, Pınarbaşı",
+   "ru": "Продажа: обратный дуплекс 2+1 в Pera New Life, Пынарбаши"
+  },
+  "meta": {
+   "tr": "Konyaaltı Pınarbaşı’de Pera Yapı imzalı Pera New Life’ta satılık 2+1 ters dubleks: brüt 105 m², iskânlı, teslime hazır. Fiyat 8.500.000 TL.",
+   "en": "2+1 reverse duplex for sale in Pera New Life by Pera Yapı, Pınarbaşı, Konyaaltı: 105 m² gross, occupancy permit, ready. Price TRY 8,500,000.",
+   "ru": "Обратный дуплекс 2+1 в Pera New Life от Pera Yapı, Пынарбаши, Коньяалты: 105 м² брутто, с исканом, готово. Цена 8 500 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Konyaaltı Pınarbaşı’de, Pera Yapı’nın Pera New Life projesinde satılık 2+1 ters dubleks. Brüt alan 105 m².\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Ters dubleks planda yaşam alanı ve yatak odaları iki seviyeye ayrılıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nPınarbaşı, Konyaaltı’nın yerleşik ve aranan mahallelerinden; Akdeniz Üniversitesi’ne, Konyaaltı sahiline ve ana ulaşım akslarına kısa mesafede.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 8.500.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1375.",
+   "en": "A 2+1 reverse duplex for sale in Pera Yapı’s Pera New Life project in Pınarbaşı, Konyaaltı. Gross area: 105 m².\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. In the reverse-duplex layout, living and sleeping areas are split over two levels. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nPınarbaşı is a settled, sought-after part of Konyaaltı, a short distance from Akdeniz University, Konyaaltı beach and the main roads.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price TRY 8,500,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1375.",
+   "ru": "Обратный дуплекс 2+1 на продажу в проекте Pera New Life от Pera Yapı, Пынарбаши, Коньяалты. Площадь брутто: 105 м².\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. В планировке обратного дуплекса жилая и спальная зоны разнесены по двум уровням. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nПынарбаши — обжитой и востребованный район Коньяалты, недалеко от Университета Акдениз, пляжа Коньяалты и главных магистралей.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена 8 500 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1375."
+  },
+  "nedenler": {
+   "tr": [
+    "2+1 ters dubleks",
+    "Brüt 105 m²",
+    "İskânlı, teslime hazır",
+    "Pınarbaşı konumu"
+   ],
+   "en": [
+    "2+1 reverse duplex",
+    "105 m² gross",
+    "Permit, ready to move in",
+    "Pınarbaşı location"
+   ],
+   "ru": [
+    "Обратный дуплекс 2+1",
+    "105 м² брутто",
+    "Искан, готово к заселению",
+    "Район Пынарбаши"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 8500000
+ },
+ "ACC-1376": {
+  "baslik": {
+   "tr": "Pınarbaşı Pera New Life’ta Satılık 3+1 Ters Dubleks, 110 m²",
+   "en": "3+1 Reverse Duplex for Sale in Pera New Life, Pınarbaşı",
+   "ru": "Продажа: обратный дуплекс 3+1 в Pera New Life, Пынарбаши"
+  },
+  "meta": {
+   "tr": "Konyaaltı Pınarbaşı’de Pera Yapı imzalı Pera New Life’ta satılık 3+1 ters dubleks: brüt 110 m², iskânlı, teslime hazır. Fiyatlar 10.000.000 TL’den.",
+   "en": "3+1 reverse duplex for sale in Pera New Life by Pera Yapı, Pınarbaşı, Konyaaltı: 110 m² gross, occupancy permit, ready. Price from TRY 10,000,000.",
+   "ru": "Обратный дуплекс 3+1 в Pera New Life от Pera Yapı, Пынарбаши, Коньяалты: 110 м² брутто, с исканом, готово. Цена от 10 000 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Konyaaltı Pınarbaşı’de, Pera Yapı’nın Pera New Life projesinde satılık 3+1 ters dubleks. Brüt alan 110 m². Projede bu tipte 2 daire satışta.\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. Ters dubleks planda yaşam alanı ve yatak odaları iki seviyeye ayrılıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nPınarbaşı, Konyaaltı’nın yerleşik ve aranan mahallelerinden; Akdeniz Üniversitesi’ne, Konyaaltı sahiline ve ana ulaşım akslarına kısa mesafede.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; fiyatlar 10.000.000 TL’den başlıyor. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1376.",
+   "en": "A 3+1 reverse duplex for sale in Pera Yapı’s Pera New Life project in Pınarbaşı, Konyaaltı. Gross area: 110 m². 2 units of this type are available.\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. In the reverse-duplex layout, living and sleeping areas are split over two levels. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nPınarbaşı is a settled, sought-after part of Konyaaltı, a short distance from Akdeniz University, Konyaaltı beach and the main roads.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price from TRY 10,000,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1376.",
+   "ru": "Обратный дуплекс 3+1 на продажу в проекте Pera New Life от Pera Yapı, Пынарбаши, Коньяалты. Площадь брутто: 110 м². В продаже 2 квартиры этого типа.\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. В планировке обратного дуплекса жилая и спальная зоны разнесены по двум уровням. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nПынарбаши — обжитой и востребованный район Коньяалты, недалеко от Университета Акдениз, пляжа Коньяалты и главных магистралей.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена от 10 000 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1376."
+  },
+  "nedenler": {
+   "tr": [
+    "3+1 ters dubleks",
+    "Brüt 110 m²",
+    "İskânlı, teslime hazır",
+    "Pınarbaşı konumu"
+   ],
+   "en": [
+    "3+1 reverse duplex",
+    "110 m² gross",
+    "Permit, ready to move in",
+    "Pınarbaşı location"
+   ],
+   "ru": [
+    "Обратный дуплекс 3+1",
+    "110 м² брутто",
+    "Искан, готово к заселению",
+    "Район Пынарбаши"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 10000000
+ },
+ "ACC-1377": {
+  "baslik": {
+   "tr": "Konyaaltı Pınarbaşı Pera New Life’ta Satılık 2+1 Daire, 90 m²",
+   "en": "2+1 Flat for Sale in Pera New Life, Pınarbaşı, Konyaaltı",
+   "ru": "Продажа: квартира 2+1 в Pera New Life, Пынарбаши, Коньяалты"
+  },
+  "meta": {
+   "tr": "Konyaaltı Pınarbaşı’de Pera Yapı imzalı Pera New Life’ta satılık 2+1 daire: brüt 90 m², iskânlı, teslime hazır. Fiyat 12.950.000 TL.",
+   "en": "2+1 flat for sale in Pera New Life by Pera Yapı, Pınarbaşı, Konyaaltı: 90 m² gross, occupancy permit, ready. Price TRY 12,950,000.",
+   "ru": "Квартира 2+1 в Pera New Life от Pera Yapı, Пынарбаши, Коньяалты: 90 м² брутто, с исканом, готово. Цена 12 950 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Konyaaltı Pınarbaşı’de, Pera Yapı’nın Pera New Life projesinde satılık 2+1 daire. Brüt alan 90 m².\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nPınarbaşı, Konyaaltı’nın yerleşik ve aranan mahallelerinden; Akdeniz Üniversitesi’ne, Konyaaltı sahiline ve ana ulaşım akslarına kısa mesafede.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 12.950.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1377.",
+   "en": "A 2+1 flat for sale in Pera Yapı’s Pera New Life project in Pınarbaşı, Konyaaltı. Gross area: 90 m².\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nPınarbaşı is a settled, sought-after part of Konyaaltı, a short distance from Akdeniz University, Konyaaltı beach and the main roads.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price TRY 12,950,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1377.",
+   "ru": "Квартира 2+1 на продажу в проекте Pera New Life от Pera Yapı, Пынарбаши, Коньяалты. Площадь брутто: 90 м².\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nПынарбаши — обжитой и востребованный район Коньяалты, недалеко от Университета Акдениз, пляжа Коньяалты и главных магистралей.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена 12 950 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1377."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 90 m²",
+    "İskânlı, teslime hazır",
+    "Pınarbaşı konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "90 m² gross",
+    "Permit, ready to move in",
+    "Pınarbaşı location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "90 м² брутто",
+    "Искан, готово к заселению",
+    "Район Пынарбаши"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 12950000
+ },
+ "ACC-1378": {
+  "baslik": {
+   "tr": "Muratpaşa Güvenlik Pera Stüdyo 3’te Satılık 1+1 Daire, 45 m²",
+   "en": "1+1 Flat for Sale in Pera Stüdyo 3, Güvenlik, Muratpaşa",
+   "ru": "Продажа: квартира 1+1 в Pera Stüdyo 3, Гювенлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Güvenlik’de Pera Yapı imzalı Pera Stüdyo 3’te satılık 1+1 daire: brüt 45 m², iskânlı, teslime hazır. Fiyat 4.475.000 TL.",
+   "en": "1+1 flat for sale in Pera Stüdyo 3 by Pera Yapı, Güvenlik, Muratpaşa: 45 m² gross, occupancy permit, ready. Price TRY 4,475,000.",
+   "ru": "Квартира 1+1 в Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша: 45 м² брутто, с исканом, готово. Цена 4 475 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Güvenlik’de, Pera Yapı’nın Pera Stüdyo 3 projesinde satılık 1+1 daire. Brüt alan 45 m².\nKompakt 1+1 plan, tek kişi, çift ya da kiralama yatırımı için uygun. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGüvenlik Mahallesi, Muratpaşa’nın merkezi konumdaki yerleşik bölgelerinden; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yakın.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 4.475.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1378.",
+   "en": "A 1+1 flat for sale in Pera Yapı’s Pera Stüdyo 3 project in Güvenlik, Muratpaşa. Gross area: 45 m².\nThe compact 1+1 layout suits a single person, a couple or a rental investment. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGüvenlik is a central, established neighbourhood of Muratpaşa, close to the city centre, public transport, schools and everyday amenities.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price TRY 4,475,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1378.",
+   "ru": "Квартира 1+1 на продажу в проекте Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша. Площадь брутто: 45 м².\nКомпактная планировка 1+1 подходит для одного человека, пары или под сдачу в аренду. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГювенлик — центральный обжитой район Муратпаши рядом с центром города, общественным транспортом, школами и магазинами.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена 4 475 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1378."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 45 m²",
+    "İskânlı, teslime hazır",
+    "Güvenlik konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "45 m² gross",
+    "Permit, ready to move in",
+    "Güvenlik location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "45 м² брутто",
+    "Искан, готово к заселению",
+    "Район Гювенлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 4475000
+ },
+ "ACC-1379": {
+  "baslik": {
+   "tr": "Muratpaşa Güvenlik Pera Stüdyo 3’te Satılık 3+1 Dubleks, 120 m²",
+   "en": "3+1 Duplex for Sale in Pera Stüdyo 3, Güvenlik, Muratpaşa",
+   "ru": "Продажа: дуплекс 3+1 в Pera Stüdyo 3, Гювенлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Güvenlik’de Pera Yapı imzalı Pera Stüdyo 3’te satılık 3+1 dubleks: brüt 120 m², iskânlı, teslime hazır. Fiyat 8.950.000 TL.",
+   "en": "3+1 duplex for sale in Pera Stüdyo 3 by Pera Yapı, Güvenlik, Muratpaşa: 120 m² gross, occupancy permit, ready. Price TRY 8,950,000.",
+   "ru": "Дуплекс 3+1 в Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша: 120 м² брутто, с исканом, готово. Цена 8 950 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Güvenlik’de, Pera Yapı’nın Pera Stüdyo 3 projesinde satılık 3+1 dubleks. Brüt alan 120 m².\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGüvenlik Mahallesi, Muratpaşa’nın merkezi konumdaki yerleşik bölgelerinden; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yakın.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 8.950.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1379.",
+   "en": "A 3+1 duplex for sale in Pera Yapı’s Pera Stüdyo 3 project in Güvenlik, Muratpaşa. Gross area: 120 m².\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGüvenlik is a central, established neighbourhood of Muratpaşa, close to the city centre, public transport, schools and everyday amenities.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price TRY 8,950,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1379.",
+   "ru": "Дуплекс 3+1 на продажу в проекте Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша. Площадь брутто: 120 м².\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГювенлик — центральный обжитой район Муратпаши рядом с центром города, общественным транспортом, школами и магазинами.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена 8 950 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1379."
+  },
+  "nedenler": {
+   "tr": [
+    "3+1 dubleks",
+    "Brüt 120 m²",
+    "İskânlı, teslime hazır",
+    "Güvenlik konumu"
+   ],
+   "en": [
+    "3+1 duplex",
+    "120 m² gross",
+    "Permit, ready to move in",
+    "Güvenlik location"
+   ],
+   "ru": [
+    "Дуплекс 3+1",
+    "120 м² брутто",
+    "Искан, готово к заселению",
+    "Район Гювенлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 8950000
+ },
+ "ACC-1380": {
+  "baslik": {
+   "tr": "Muratpaşa Güvenlik Pera Stüdyo 3’te Satılık 4+1 Dubleks, 130 m²",
+   "en": "4+1 Duplex for Sale in Pera Stüdyo 3, Güvenlik, Muratpaşa",
+   "ru": "Продажа: дуплекс 4+1 в Pera Stüdyo 3, Гювенлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Güvenlik’de Pera Yapı imzalı Pera Stüdyo 3’te satılık 4+1 dubleks: brüt 130 m², iskânlı, teslime hazır. Fiyat 9.750.000 TL.",
+   "en": "4+1 duplex for sale in Pera Stüdyo 3 by Pera Yapı, Güvenlik, Muratpaşa: 130 m² gross, occupancy permit, ready. Price TRY 9,750,000.",
+   "ru": "Дуплекс 4+1 в Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша: 130 м² брутто, с исканом, готово. Цена 9 750 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Güvenlik’de, Pera Yapı’nın Pera Stüdyo 3 projesinde satılık 4+1 dubleks. Brüt alan 130 m².\n4+1 plan; salon ve dört yatak odasıyla kalabalık aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGüvenlik Mahallesi, Muratpaşa’nın merkezi konumdaki yerleşik bölgelerinden; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yakın.\nProje iskânlı ve teslime hazır; daire boş durumda. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 9.750.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1380.",
+   "en": "A 4+1 duplex for sale in Pera Yapı’s Pera Stüdyo 3 project in Güvenlik, Muratpaşa. Gross area: 130 m².\nThe 4+1 layout, with a living room and four bedrooms, offers ample space for a larger family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGüvenlik is a central, established neighbourhood of Muratpaşa, close to the city centre, public transport, schools and everyday amenities.\nThe project has its occupancy permit and is ready for handover; the unit is vacant. Pricing is based on the project price list dated 05.12.2026; price TRY 9,750,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1380.",
+   "ru": "Дуплекс 4+1 на продажу в проекте Pera Stüdyo 3 от Pera Yapı, Гювенлик, Муратпаша. Площадь брутто: 130 м².\nПланировка 4+1 — гостиная и четыре спальни — подходит для большой семьи. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГювенлик — центральный обжитой район Муратпаши рядом с центром города, общественным транспортом, школами и магазинами.\nПроект с исканом и готов к передаче; квартира свободна. Цены — по прайс-листу проекта от 05.12.2026; цена 9 750 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1380."
+  },
+  "nedenler": {
+   "tr": [
+    "4+1 dubleks",
+    "Brüt 130 m²",
+    "İskânlı, teslime hazır",
+    "Güvenlik konumu"
+   ],
+   "en": [
+    "4+1 duplex",
+    "130 m² gross",
+    "Permit, ready to move in",
+    "Güvenlik location"
+   ],
+   "ru": [
+    "Дуплекс 4+1",
+    "130 м² брутто",
+    "Искан, готово к заселению",
+    "Район Гювенлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 9750000
+ },
+ "ACC-1381": {
+  "baslik": {
+   "tr": "Muratpaşa Bahçelievler Pera Vista’da Satılık 3+1 Daire, 120 m²",
+   "en": "3+1 Flat for Sale in Pera Vista, Bahçelievler, Muratpaşa",
+   "ru": "Продажа: квартира 3+1 в Pera Vista, Бахчелиэвлер, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Bahçelievler’de Pera Yapı imzalı Pera Vista’da satılık 3+1 daire: brüt 120 m², teslim Aralık 2026. Fiyat 11.950.000 TL.",
+   "en": "3+1 flat for sale in Pera Vista by Pera Yapı, Bahçelievler, Muratpaşa: 120 m² gross, handover Dec 2026. Price TRY 11,950,000.",
+   "ru": "Квартира 3+1 в Pera Vista от Pera Yapı, Бахчелиэвлер, Муратпаша: 120 м² брутто, сдача 12.2026. Цена 11 950 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Bahçelievler’de, Pera Yapı’nın Pera Vista projesinde satılık 3+1 daire. Brüt alan 120 m².\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nBahçelievler, Muratpaşa’nın merkezi ve yerleşik mahallelerinden; şehir merkezine, sahil şeridine, okullara ve alışveriş noktalarına kısa mesafede.\nAralık 2026 itibarıyla proje yaklaşık %90 tamamlandı; teslim 30.12.2026 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 11.950.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1381.",
+   "en": "A 3+1 flat for sale in Pera Yapı’s Pera Vista project in Bahçelievler, Muratpaşa. Gross area: 120 m².\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nBahçelievler is a central, established neighbourhood of Muratpaşa, a short distance from the city centre, the coastline, schools and shops.\nAs of December 2026 the project is about 90% complete, with handover planned for 30.12.2026. Pricing is based on the project price list dated 05.12.2026; price TRY 11,950,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1381.",
+   "ru": "Квартира 3+1 на продажу в проекте Pera Vista от Pera Yapı, Бахчелиэвлер, Муратпаша. Площадь брутто: 120 м².\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nБахчелиэвлер — центральный обжитой район Муратпаши недалеко от центра города, побережья, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 90%, сдача запланирована на 30.12.2026. Цены — по прайс-листу проекта от 05.12.2026; цена 11 950 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1381."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 120 m²",
+    "Teslim Aralık 2026",
+    "Bahçelievler konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "120 m² gross",
+    "Handover Dec 2026",
+    "Bahçelievler location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "120 м² брутто",
+    "Сдача 12.2026",
+    "Район Бахчелиэвлер"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 11950000
+ },
+ "ACC-1382": {
+  "baslik": {
+   "tr": "Muratpaşa Bahçelievler Pera Vista’da Satılık 3+1 Dubleks, 160 m²",
+   "en": "3+1 Duplex for Sale in Pera Vista, Bahçelievler, Muratpaşa",
+   "ru": "Продажа: дуплекс 3+1 в Pera Vista, Бахчелиэвлер, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Bahçelievler’de Pera Yapı imzalı Pera Vista’da satılık 3+1 dubleks: brüt 160–180 m², teslim Aralık 2026. Fiyatlar 12.500.000 TL’den.",
+   "en": "3+1 duplex for sale in Pera Vista by Pera Yapı, Bahçelievler, Muratpaşa: 160–180 m² gross, handover Dec 2026. Price from TRY 12,500,000.",
+   "ru": "Дуплекс 3+1 в Pera Vista от Pera Yapı, Бахчелиэвлер, Муратпаша: 160–180 м² брутто, сдача 12.2026. Цена от 12 500 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Bahçelievler’de, Pera Yapı’nın Pera Vista projesinde satılık 3+1 dubleks. Brüt alan 160–180 m². Projede bu tipte 2 daire satışta.\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nBahçelievler, Muratpaşa’nın merkezi ve yerleşik mahallelerinden; şehir merkezine, sahil şeridine, okullara ve alışveriş noktalarına kısa mesafede.\nAralık 2026 itibarıyla proje yaklaşık %90 tamamlandı; teslim 30.12.2026 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; fiyatlar 12.500.000 TL’den başlıyor. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1382.",
+   "en": "A 3+1 duplex for sale in Pera Yapı’s Pera Vista project in Bahçelievler, Muratpaşa. Gross area: 160–180 m². 2 units of this type are available.\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nBahçelievler is a central, established neighbourhood of Muratpaşa, a short distance from the city centre, the coastline, schools and shops.\nAs of December 2026 the project is about 90% complete, with handover planned for 30.12.2026. Pricing is based on the project price list dated 05.12.2026; price from TRY 12,500,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1382.",
+   "ru": "Дуплекс 3+1 на продажу в проекте Pera Vista от Pera Yapı, Бахчелиэвлер, Муратпаша. Площадь брутто: 160–180 м². В продаже 2 квартиры этого типа.\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nБахчелиэвлер — центральный обжитой район Муратпаши недалеко от центра города, побережья, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 90%, сдача запланирована на 30.12.2026. Цены — по прайс-листу проекта от 05.12.2026; цена от 12 500 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1382."
+  },
+  "nedenler": {
+   "tr": [
+    "3+1 dubleks",
+    "Brüt 160–180 m²",
+    "Teslim Aralık 2026",
+    "Bahçelievler konumu"
+   ],
+   "en": [
+    "3+1 duplex",
+    "160–180 m² gross",
+    "Handover Dec 2026",
+    "Bahçelievler location"
+   ],
+   "ru": [
+    "Дуплекс 3+1",
+    "160–180 м² брутто",
+    "Сдача 12.2026",
+    "Район Бахчелиэвлер"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 12500000
+ },
+ "ACC-1383": {
+  "baslik": {
+   "tr": "Muratpaşa Gençlik Pera Işıklar’da Satılık 2+1 Daire, 95 m²",
+   "en": "2+1 Flat for Sale in Pera Işıklar, Gençlik, Muratpaşa",
+   "ru": "Продажа: квартира 2+1 в Pera Işıklar, Генчлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Gençlik’de Pera Yapı imzalı Pera Işıklar’da satılık 2+1 daire: brüt 95 m², iskân aşamasında. Fiyat 10.600.000 TL.",
+   "en": "2+1 flat for sale in Pera Işıklar by Pera Yapı, Gençlik, Muratpaşa: 95 m² gross, permit stage. Price TRY 10,600,000.",
+   "ru": "Квартира 2+1 в Pera Işıklar от Pera Yapı, Генчлик, Муратпаша: 95 м² брутто, стадия искана. Цена 10 600 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Gençlik’de, Pera Yapı’nın Pera Işıklar projesinde satılık 2+1 daire. Brüt alan 95 m².\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGençlik Mahallesi, Muratpaşa’nın merkezinde; Işıklar Caddesi çevresine, sahil şeridine, okullara ve sağlık kuruluşlarına yakın, aranan bir bölge.\nAralık 2026 itibarıyla proje yaklaşık %95 tamamlandı ve iskân aşamasında. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 10.600.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1383.",
+   "en": "A 2+1 flat for sale in Pera Yapı’s Pera Işıklar project in Gençlik, Muratpaşa. Gross area: 95 m².\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGençlik is a sought-after area in central Muratpaşa, close to the Işıklar Avenue area, the coastline, schools and healthcare facilities.\nAs of December 2026 the project is about 95% complete and in the occupancy-permit stage. Pricing is based on the project price list dated 05.12.2026; price TRY 10,600,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1383.",
+   "ru": "Квартира 2+1 на продажу в проекте Pera Işıklar от Pera Yapı, Генчлик, Муратпаша. Площадь брутто: 95 м².\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГенчлик — востребованный район в центре Муратпаши рядом с улицей Ышыклар, побережьем, школами и медицинскими учреждениями.\nНа декабрь 2026 года проект готов примерно на 95% и находится на стадии получения искана. Цены — по прайс-листу проекта от 05.12.2026; цена 10 600 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1383."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 95 m²",
+    "İskân aşamasında",
+    "Gençlik konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "95 m² gross",
+    "Occupancy permit stage",
+    "Gençlik location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "95 м² брутто",
+    "Стадия получения искана",
+    "Район Генчлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 10600000
+ },
+ "ACC-1384": {
+  "baslik": {
+   "tr": "Muratpaşa Gençlik Pera Işıklar’da Satılık 3+1 Dubleks, 160 m²",
+   "en": "3+1 Duplex for Sale in Pera Işıklar, Gençlik, Muratpaşa",
+   "ru": "Продажа: дуплекс 3+1 в Pera Işıklar, Генчлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Gençlik’de Pera Yapı imzalı Pera Işıklar’da satılık 3+1 dubleks: brüt 160 m², iskân aşamasında. Fiyat 13.000.000 TL.",
+   "en": "3+1 duplex for sale in Pera Işıklar by Pera Yapı, Gençlik, Muratpaşa: 160 m² gross, permit stage. Price TRY 13,000,000.",
+   "ru": "Дуплекс 3+1 в Pera Işıklar от Pera Yapı, Генчлик, Муратпаша: 160 м² брутто, стадия искана. Цена 13 000 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Gençlik’de, Pera Yapı’nın Pera Işıklar projesinde satılık 3+1 dubleks. Brüt alan 160 m².\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGençlik Mahallesi, Muratpaşa’nın merkezinde; Işıklar Caddesi çevresine, sahil şeridine, okullara ve sağlık kuruluşlarına yakın, aranan bir bölge.\nAralık 2026 itibarıyla proje yaklaşık %95 tamamlandı ve iskân aşamasında. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 13.000.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1384.",
+   "en": "A 3+1 duplex for sale in Pera Yapı’s Pera Işıklar project in Gençlik, Muratpaşa. Gross area: 160 m².\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGençlik is a sought-after area in central Muratpaşa, close to the Işıklar Avenue area, the coastline, schools and healthcare facilities.\nAs of December 2026 the project is about 95% complete and in the occupancy-permit stage. Pricing is based on the project price list dated 05.12.2026; price TRY 13,000,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1384.",
+   "ru": "Дуплекс 3+1 на продажу в проекте Pera Işıklar от Pera Yapı, Генчлик, Муратпаша. Площадь брутто: 160 м².\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГенчлик — востребованный район в центре Муратпаши рядом с улицей Ышыклар, побережьем, школами и медицинскими учреждениями.\nНа декабрь 2026 года проект готов примерно на 95% и находится на стадии получения искана. Цены — по прайс-листу проекта от 05.12.2026; цена 13 000 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1384."
+  },
+  "nedenler": {
+   "tr": [
+    "3+1 dubleks",
+    "Brüt 160 m²",
+    "İskân aşamasında",
+    "Gençlik konumu"
+   ],
+   "en": [
+    "3+1 duplex",
+    "160 m² gross",
+    "Occupancy permit stage",
+    "Gençlik location"
+   ],
+   "ru": [
+    "Дуплекс 3+1",
+    "160 м² брутто",
+    "Стадия получения искана",
+    "Район Генчлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 13000000
+ },
+ "ACC-1385": {
+  "baslik": {
+   "tr": "Muratpaşa Gençlik Pera Işıklar’da Satılık 4+1 Dubleks, 220 m²",
+   "en": "4+1 Duplex for Sale in Pera Işıklar, Gençlik, Muratpaşa",
+   "ru": "Продажа: дуплекс 4+1 в Pera Işıklar, Генчлик, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Gençlik’de Pera Yapı imzalı Pera Işıklar’da satılık 4+1 dubleks: brüt 220 m², iskân aşamasında. Fiyat 16.000.000 TL.",
+   "en": "4+1 duplex for sale in Pera Işıklar by Pera Yapı, Gençlik, Muratpaşa: 220 m² gross, permit stage. Price TRY 16,000,000.",
+   "ru": "Дуплекс 4+1 в Pera Işıklar от Pera Yapı, Генчлик, Муратпаша: 220 м² брутто, стадия искана. Цена 16 000 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Gençlik’de, Pera Yapı’nın Pera Işıklar projesinde satılık 4+1 dubleks. Brüt alan 220 m².\n4+1 plan; salon ve dört yatak odasıyla kalabalık aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nGençlik Mahallesi, Muratpaşa’nın merkezinde; Işıklar Caddesi çevresine, sahil şeridine, okullara ve sağlık kuruluşlarına yakın, aranan bir bölge.\nAralık 2026 itibarıyla proje yaklaşık %95 tamamlandı ve iskân aşamasında. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 16.000.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1385.",
+   "en": "A 4+1 duplex for sale in Pera Yapı’s Pera Işıklar project in Gençlik, Muratpaşa. Gross area: 220 m².\nThe 4+1 layout, with a living room and four bedrooms, offers ample space for a larger family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nGençlik is a sought-after area in central Muratpaşa, close to the Işıklar Avenue area, the coastline, schools and healthcare facilities.\nAs of December 2026 the project is about 95% complete and in the occupancy-permit stage. Pricing is based on the project price list dated 05.12.2026; price TRY 16,000,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1385.",
+   "ru": "Дуплекс 4+1 на продажу в проекте Pera Işıklar от Pera Yapı, Генчлик, Муратпаша. Площадь брутто: 220 м².\nПланировка 4+1 — гостиная и четыре спальни — подходит для большой семьи. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nГенчлик — востребованный район в центре Муратпаши рядом с улицей Ышыклар, побережьем, школами и медицинскими учреждениями.\nНа декабрь 2026 года проект готов примерно на 95% и находится на стадии получения искана. Цены — по прайс-листу проекта от 05.12.2026; цена 16 000 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1385."
+  },
+  "nedenler": {
+   "tr": [
+    "4+1 dubleks",
+    "Brüt 220 m²",
+    "İskân aşamasında",
+    "Gençlik konumu"
+   ],
+   "en": [
+    "4+1 duplex",
+    "220 m² gross",
+    "Occupancy permit stage",
+    "Gençlik location"
+   ],
+   "ru": [
+    "Дуплекс 4+1",
+    "220 м² брутто",
+    "Стадия получения искана",
+    "Район Генчлик"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 16000000
+ },
+ "ACC-1386": {
+  "baslik": {
+   "tr": "Muratpaşa Yüksekalan Pera 48’de Satılık 2+1 Daire, 75 m²",
+   "en": "2+1 Flat for Sale in Pera 48, Yüksekalan, Muratpaşa",
+   "ru": "Продажа: квартира 2+1 в Pera 48, Юксекалан, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Yüksekalan’de Pera Yapı imzalı Pera 48’de satılık 2+1 daire: brüt 75 m², teslim Aralık 2026. Fiyat 6.900.000 TL.",
+   "en": "2+1 flat for sale in Pera 48 by Pera Yapı, Yüksekalan, Muratpaşa: 75 m² gross, handover Dec 2026. Price TRY 6,900,000.",
+   "ru": "Квартира 2+1 в Pera 48 от Pera Yapı, Юксекалан, Муратпаша: 75 м² брутто, сдача 12.2026. Цена 6 900 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Yüksekalan’de, Pera Yapı’nın Pera 48 projesinde satılık 2+1 daire. Brüt alan 75 m².\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor. Sitede açık yüzme havuzu bulunuyor.\nYüksekalan, Muratpaşa’da şehir merkezine ve Lara yönüne kolay ulaşımı olan, okul ve alışveriş noktalarına yakın yerleşik bir mahalle.\nAralık 2026 itibarıyla proje yaklaşık %80 tamamlandı; teslim 30.12.2026 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 6.900.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1386.",
+   "en": "A 2+1 flat for sale in Pera Yapı’s Pera 48 project in Yüksekalan, Muratpaşa. Gross area: 75 m².\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner. The complex has an outdoor swimming pool.\nYüksekalan is an established Muratpaşa neighbourhood with easy access to the city centre and Lara, close to schools and shops.\nAs of December 2026 the project is about 80% complete, with handover planned for 30.12.2026. Pricing is based on the project price list dated 05.12.2026; price TRY 6,900,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1386.",
+   "ru": "Квартира 2+1 на продажу в проекте Pera 48 от Pera Yapı, Юксекалан, Муратпаша. Площадь брутто: 75 м².\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу. В комплексе есть открытый бассейн.\nЮксекалан — обжитой район Муратпаши с удобным выездом в центр и в сторону Лары, рядом со школами и магазинами.\nНа декабрь 2026 года проект готов примерно на 80%, сдача запланирована на 30.12.2026. Цены — по прайс-листу проекта от 05.12.2026; цена 6 900 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1386."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 75 m²",
+    "Teslim Aralık 2026",
+    "Yüksekalan konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "75 m² gross",
+    "Handover Dec 2026",
+    "Yüksekalan location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "75 м² брутто",
+    "Сдача 12.2026",
+    "Район Юксекалан"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 6900000
+ },
+ "ACC-1387": {
+  "baslik": {
+   "tr": "Muratpaşa Sinan Likya Park 5’te Satılık 2+1 Daire, 65 m²",
+   "en": "2+1 Flat for Sale in Likya Park 5, Sinan, Muratpaşa",
+   "ru": "Продажа: квартира 2+1 в Likya Park 5, Синан, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Sinan’de Pera Yapı imzalı Likya Park 5’te satılık 2+1 daire: brüt 65–80 m², teslim Şubat 2027. Fiyatlar 6.250.000 TL’den.",
+   "en": "2+1 flat for sale in Likya Park 5 by Pera Yapı, Sinan, Muratpaşa: 65–80 m² gross, handover Feb 2027. Price from TRY 6,250,000.",
+   "ru": "Квартира 2+1 в Likya Park 5 от Pera Yapı, Синан, Муратпаша: 65–80 м² брутто, сдача 02.2027. Цена от 6 250 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Sinan’de, Pera Yapı’nın Likya Park 5 projesinde satılık 2+1 daire. Brüt alan 65–80 m². Projede bu tipte 3 daire satışta.\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nSinan Mahallesi, Muratpaşa’nın merkezinde; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yürüme ya da kısa sürüş mesafesinde.\nAralık 2026 itibarıyla proje yaklaşık %75 tamamlandı; teslim 28.02.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; fiyatlar 6.250.000 TL’den başlıyor. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1387.",
+   "en": "A 2+1 flat for sale in Pera Yapı’s Likya Park 5 project in Sinan, Muratpaşa. Gross area: 65–80 m². 3 units of this type are available.\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nSinan is in central Muratpaşa, within walking or short driving distance of the city centre, public transport, schools and everyday amenities.\nAs of December 2026 the project is about 75% complete, with handover planned for 28.02.2027. Pricing is based on the project price list dated 05.12.2026; price from TRY 6,250,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1387.",
+   "ru": "Квартира 2+1 на продажу в проекте Likya Park 5 от Pera Yapı, Синан, Муратпаша. Площадь брутто: 65–80 м². В продаже 3 квартиры этого типа.\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nСинан — район в центре Муратпаши, в шаговой или короткой автомобильной доступности от центра города, транспорта, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 75%, сдача запланирована на 28.02.2027. Цены — по прайс-листу проекта от 05.12.2026; цена от 6 250 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1387."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 65–80 m²",
+    "Teslim Şubat 2027",
+    "Sinan konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "65–80 m² gross",
+    "Handover Feb 2027",
+    "Sinan location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "65–80 м² брутто",
+    "Сдача 02.2027",
+    "Район Синан"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 6250000
+ },
+ "ACC-1388": {
+  "baslik": {
+   "tr": "Muratpaşa Sinan Likya Park 5’te Satılık 3+1 Dubleks, 155 m²",
+   "en": "3+1 Duplex for Sale in Likya Park 5, Sinan, Muratpaşa",
+   "ru": "Продажа: дуплекс 3+1 в Likya Park 5, Синан, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Sinan’de Pera Yapı imzalı Likya Park 5’te satılık 3+1 dubleks: brüt 155–170 m², teslim Şubat 2027. Fiyatlar 9.550.000 TL’den.",
+   "en": "3+1 duplex for sale in Likya Park 5 by Pera Yapı, Sinan, Muratpaşa: 155–170 m² gross, handover Feb 2027. Price from TRY 9,550,000.",
+   "ru": "Дуплекс 3+1 в Likya Park 5 от Pera Yapı, Синан, Муратпаша: 155–170 м² брутто, сдача 02.2027. Цена от 9 550 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Sinan’de, Pera Yapı’nın Likya Park 5 projesinde satılık 3+1 dubleks. Brüt alan 155–170 m². Projede bu tipte 2 daire satışta.\n3+1 plan; salon ve üç yatak odasıyla aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nSinan Mahallesi, Muratpaşa’nın merkezinde; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yürüme ya da kısa sürüş mesafesinde.\nAralık 2026 itibarıyla proje yaklaşık %75 tamamlandı; teslim 28.02.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; fiyatlar 9.550.000 TL’den başlıyor. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1388.",
+   "en": "A 3+1 duplex for sale in Pera Yapı’s Likya Park 5 project in Sinan, Muratpaşa. Gross area: 155–170 m². 2 units of this type are available.\nThe 3+1 layout, with a living room and three bedrooms, offers generous space for a family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nSinan is in central Muratpaşa, within walking or short driving distance of the city centre, public transport, schools and everyday amenities.\nAs of December 2026 the project is about 75% complete, with handover planned for 28.02.2027. Pricing is based on the project price list dated 05.12.2026; price from TRY 9,550,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1388.",
+   "ru": "Дуплекс 3+1 на продажу в проекте Likya Park 5 от Pera Yapı, Синан, Муратпаша. Площадь брутто: 155–170 м². В продаже 2 квартиры этого типа.\nПланировка 3+1 — гостиная и три спальни — даёт семье просторное жильё. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nСинан — район в центре Муратпаши, в шаговой или короткой автомобильной доступности от центра города, транспорта, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 75%, сдача запланирована на 28.02.2027. Цены — по прайс-листу проекта от 05.12.2026; цена от 9 550 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1388."
+  },
+  "nedenler": {
+   "tr": [
+    "3+1 dubleks",
+    "Brüt 155–170 m²",
+    "Teslim Şubat 2027",
+    "Sinan konumu"
+   ],
+   "en": [
+    "3+1 duplex",
+    "155–170 m² gross",
+    "Handover Feb 2027",
+    "Sinan location"
+   ],
+   "ru": [
+    "Дуплекс 3+1",
+    "155–170 м² брутто",
+    "Сдача 02.2027",
+    "Район Синан"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 9550000
+ },
+ "ACC-1389": {
+  "baslik": {
+   "tr": "Muratpaşa Sinan Likya Park 5’te Satılık 4+1 Dubleks, 210 m²",
+   "en": "4+1 Duplex for Sale in Likya Park 5, Sinan, Muratpaşa",
+   "ru": "Продажа: дуплекс 4+1 в Likya Park 5, Синан, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Sinan’de Pera Yapı imzalı Likya Park 5’te satılık 4+1 dubleks: brüt 210 m², teslim Şubat 2027. Fiyat 11.500.000 TL.",
+   "en": "4+1 duplex for sale in Likya Park 5 by Pera Yapı, Sinan, Muratpaşa: 210 m² gross, handover Feb 2027. Price TRY 11,500,000.",
+   "ru": "Дуплекс 4+1 в Likya Park 5 от Pera Yapı, Синан, Муратпаша: 210 м² брутто, сдача 02.2027. Цена 11 500 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Sinan’de, Pera Yapı’nın Likya Park 5 projesinde satılık 4+1 dubleks. Brüt alan 210 m².\n4+1 plan; salon ve dört yatak odasıyla kalabalık aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nSinan Mahallesi, Muratpaşa’nın merkezinde; şehir merkezine, toplu taşımaya, okullara ve günlük ihtiyaç noktalarına yürüme ya da kısa sürüş mesafesinde.\nAralık 2026 itibarıyla proje yaklaşık %75 tamamlandı; teslim 28.02.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 11.500.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1389.",
+   "en": "A 4+1 duplex for sale in Pera Yapı’s Likya Park 5 project in Sinan, Muratpaşa. Gross area: 210 m².\nThe 4+1 layout, with a living room and four bedrooms, offers ample space for a larger family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nSinan is in central Muratpaşa, within walking or short driving distance of the city centre, public transport, schools and everyday amenities.\nAs of December 2026 the project is about 75% complete, with handover planned for 28.02.2027. Pricing is based on the project price list dated 05.12.2026; price TRY 11,500,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1389.",
+   "ru": "Дуплекс 4+1 на продажу в проекте Likya Park 5 от Pera Yapı, Синан, Муратпаша. Площадь брутто: 210 м².\nПланировка 4+1 — гостиная и четыре спальни — подходит для большой семьи. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nСинан — район в центре Муратпаши, в шаговой или короткой автомобильной доступности от центра города, транспорта, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 75%, сдача запланирована на 28.02.2027. Цены — по прайс-листу проекта от 05.12.2026; цена 11 500 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1389."
+  },
+  "nedenler": {
+   "tr": [
+    "4+1 dubleks",
+    "Brüt 210 m²",
+    "Teslim Şubat 2027",
+    "Sinan konumu"
+   ],
+   "en": [
+    "4+1 duplex",
+    "210 m² gross",
+    "Handover Feb 2027",
+    "Sinan location"
+   ],
+   "ru": [
+    "Дуплекс 4+1",
+    "210 м² брутто",
+    "Сдача 02.2027",
+    "Район Синан"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 11500000
+ },
+ "ACC-1390": {
+  "baslik": {
+   "tr": "Muratpaşa Bahçelievler Pera Bahçeli’de Satılık 1+1 Daire, 45 m²",
+   "en": "1+1 Flat for Sale in Pera Bahçeli, Bahçelievler, Muratpaşa",
+   "ru": "Продажа: квартира 1+1 в Pera Bahçeli, Бахчелиэвлер, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Bahçelievler’de Pera Yapı imzalı Pera Bahçeli’de satılık 1+1 daire: brüt 45 m², teslim Şubat 2027. Fiyat 5.300.000 TL.",
+   "en": "1+1 flat for sale in Pera Bahçeli by Pera Yapı, Bahçelievler, Muratpaşa: 45 m² gross, handover Feb 2027. Price TRY 5,300,000.",
+   "ru": "Квартира 1+1 в Pera Bahçeli от Pera Yapı, Бахчелиэвлер, Муратпаша: 45 м² брутто, сдача 02.2027. Цена 5 300 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Bahçelievler’de, Pera Yapı’nın Pera Bahçeli projesinde satılık 1+1 daire. Brüt alan 45 m².\nKompakt 1+1 plan, tek kişi, çift ya da kiralama yatırımı için uygun. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nBahçelievler, Muratpaşa’nın merkezi ve yerleşik mahallelerinden; şehir merkezine, sahil şeridine, okullara ve alışveriş noktalarına kısa mesafede.\nAralık 2026 itibarıyla proje yaklaşık %65 tamamlandı; teslim 28.02.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 5.300.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1390.",
+   "en": "A 1+1 flat for sale in Pera Yapı’s Pera Bahçeli project in Bahçelievler, Muratpaşa. Gross area: 45 m².\nThe compact 1+1 layout suits a single person, a couple or a rental investment. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nBahçelievler is a central, established neighbourhood of Muratpaşa, a short distance from the city centre, the coastline, schools and shops.\nAs of December 2026 the project is about 65% complete, with handover planned for 28.02.2027. Pricing is based on the project price list dated 05.12.2026; price TRY 5,300,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1390.",
+   "ru": "Квартира 1+1 на продажу в проекте Pera Bahçeli от Pera Yapı, Бахчелиэвлер, Муратпаша. Площадь брутто: 45 м².\nКомпактная планировка 1+1 подходит для одного человека, пары или под сдачу в аренду. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nБахчелиэвлер — центральный обжитой район Муратпаши недалеко от центра города, побережья, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 65%, сдача запланирована на 28.02.2027. Цены — по прайс-листу проекта от 05.12.2026; цена 5 300 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1390."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 45 m²",
+    "Teslim Şubat 2027",
+    "Bahçelievler konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "45 m² gross",
+    "Handover Feb 2027",
+    "Bahçelievler location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "45 м² брутто",
+    "Сдача 02.2027",
+    "Район Бахчелиэвлер"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 5300000
+ },
+ "ACC-1391": {
+  "baslik": {
+   "tr": "Bahçelievler Pera Bahçeli’de Satılık 4+1 Dubleks, 175 m²",
+   "en": "4+1 Duplex for Sale in Pera Bahçeli, Bahçelievler, Muratpaşa",
+   "ru": "Продажа: дуплекс 4+1 в Pera Bahçeli, Бахчелиэвлер, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Bahçelievler’de Pera Yapı imzalı Pera Bahçeli’de satılık 4+1 dubleks: brüt 175 m², teslim Şubat 2027. Fiyat 13.900.000 TL.",
+   "en": "4+1 duplex for sale in Pera Bahçeli by Pera Yapı, Bahçelievler, Muratpaşa: 175 m² gross, handover Feb 2027. Price TRY 13,900,000.",
+   "ru": "Дуплекс 4+1 в Pera Bahçeli от Pera Yapı, Бахчелиэвлер, Муратпаша: 175 м² брутто, сдача 02.2027. Цена 13 900 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Bahçelievler’de, Pera Yapı’nın Pera Bahçeli projesinde satılık 4+1 dubleks. Brüt alan 175 m².\n4+1 plan; salon ve dört yatak odasıyla kalabalık aileler için geniş bir yaşam alanı sunuyor. İki seviyeye yayılan dubleks yapı, yaşam ve yatak bölümlerini birbirinden ayırıyor. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nBahçelievler, Muratpaşa’nın merkezi ve yerleşik mahallelerinden; şehir merkezine, sahil şeridine, okullara ve alışveriş noktalarına kısa mesafede.\nAralık 2026 itibarıyla proje yaklaşık %65 tamamlandı; teslim 28.02.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; 13.900.000 TL. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1391.",
+   "en": "A 4+1 duplex for sale in Pera Yapı’s Pera Bahçeli project in Bahçelievler, Muratpaşa. Gross area: 175 m².\nThe 4+1 layout, with a living room and four bedrooms, offers ample space for a larger family. The duplex spreads over two levels, separating living and sleeping areas. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nBahçelievler is a central, established neighbourhood of Muratpaşa, a short distance from the city centre, the coastline, schools and shops.\nAs of December 2026 the project is about 65% complete, with handover planned for 28.02.2027. Pricing is based on the project price list dated 05.12.2026; price TRY 13,900,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1391.",
+   "ru": "Дуплекс 4+1 на продажу в проекте Pera Bahçeli от Pera Yapı, Бахчелиэвлер, Муратпаша. Площадь брутто: 175 м².\nПланировка 4+1 — гостиная и четыре спальни — подходит для большой семьи. Дуплекс на двух уровнях разделяет жилую и спальную зоны. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nБахчелиэвлер — центральный обжитой район Муратпаши недалеко от центра города, побережья, школ и магазинов.\nНа декабрь 2026 года проект готов примерно на 65%, сдача запланирована на 28.02.2027. Цены — по прайс-листу проекта от 05.12.2026; цена 13 900 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1391."
+  },
+  "nedenler": {
+   "tr": [
+    "4+1 dubleks",
+    "Brüt 175 m²",
+    "Teslim Şubat 2027",
+    "Bahçelievler konumu"
+   ],
+   "en": [
+    "4+1 duplex",
+    "175 m² gross",
+    "Handover Feb 2027",
+    "Bahçelievler location"
+   ],
+   "ru": [
+    "Дуплекс 4+1",
+    "175 м² брутто",
+    "Сдача 02.2027",
+    "Район Бахчелиэвлер"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 13900000
+ },
+ "ACC-1392": {
+  "baslik": {
+   "tr": "Muratpaşa Bahçelievler Pera Vista 2’de Satılık 2+1 Daire, 82 m²",
+   "en": "2+1 Flat for Sale in Pera Vista 2, Bahçelievler, Muratpaşa",
+   "ru": "Продажа: квартира 2+1 в Pera Vista 2, Бахчелиэвлер, Муратпаша"
+  },
+  "meta": {
+   "tr": "Muratpaşa Bahçelievler’de Pera Yapı imzalı Pera Vista 2’de satılık 2+1 daire: brüt 82–105 m², teslim Aralık 2027. Fiyatlar 8.500.000 TL’den.",
+   "en": "2+1 flat for sale in Pera Vista 2 by Pera Yapı, Bahçelievler, Muratpaşa: 82–105 m² gross, handover Dec 2027. Price from TRY 8,500,000.",
+   "ru": "Квартира 2+1 в Pera Vista 2 от Pera Yapı, Бахчелиэвлер, Муратпаша: 82–105 м² брутто, сдача 12.2027. Цена от 8 500 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Muratpaşa Bahçelievler’de, Pera Yapı’nın Pera Vista 2 projesinde satılık 2+1 daire. Brüt alan 82–105 m². Projede bu tipte 4 daire satışta.\n2+1 plan; salon ve iki yatak odasıyla küçük aileler ve kiralama için dengeli bir seçenek. Kat ve cepheye göre fiyat farklılık gösteriyor. Sıfır konut, ilk kullanıcısına teslim ediliyor.\nBahçelievler, Muratpaşa’nın merkezi ve yerleşik mahallelerinden; şehir merkezine, sahil şeridine, okullara ve alışveriş noktalarına kısa mesafede.\nProje inşaatın erken aşamasında (Aralık 2026 itibarıyla yaklaşık %15); teslim 30.12.2027 olarak planlanıyor. Fiyat bilgisi 05.12.2026 tarihli proje fiyat listesine dayanıyor; fiyatlar 8.500.000 TL’den başlıyor. Güncel durum ve ödeme seçenekleri gösterim sırasında paylaşılır.\nGösterim için ACC HOMES broker’ı Ali Caner Can ile iletişime geçebilirsiniz. İlan no: ACC-1392.",
+   "en": "A 2+1 flat for sale in Pera Yapı’s Pera Vista 2 project in Bahçelievler, Muratpaşa. Gross area: 82–105 m². 4 units of this type are available.\nThe 2+1 layout, with a living room and two bedrooms, is a balanced choice for small families and for renting out. Prices vary by floor and aspect. It is a brand-new home, handed over to its first owner.\nBahçelievler is a central, established neighbourhood of Muratpaşa, a short distance from the city centre, the coastline, schools and shops.\nThe project is at an early construction stage (about 15% as of December 2026), with handover planned for 30.12.2027. Pricing is based on the project price list dated 05.12.2026; price from TRY 8,500,000. Current availability and payment options are shared at the viewing.\nContact ACC HOMES broker Ali Caner Can for a viewing. Listing no: ACC-1392.",
+   "ru": "Квартира 2+1 на продажу в проекте Pera Vista 2 от Pera Yapı, Бахчелиэвлер, Муратпаша. Площадь брутто: 82–105 м². В продаже 4 квартиры этого типа.\nПланировка 2+1 — гостиная и две спальни — сбалансированный вариант для небольшой семьи и для аренды. Цена зависит от этажа и стороны света. Новое жильё передаётся первому владельцу.\nБахчелиэвлер — центральный обжитой район Муратпаши недалеко от центра города, побережья, школ и магазинов.\nПроект на ранней стадии строительства (около 15% на декабрь 2026 года), сдача запланирована на 30.12.2027. Цены — по прайс-листу проекта от 05.12.2026; цена от 8 500 000 TRY. Актуальное наличие и варианты оплаты сообщаются на просмотре.\nДля просмотра свяжитесь с брокером ACC HOMES Ali Caner Can. Номер объявления: ACC-1392."
+  },
+  "nedenler": {
+   "tr": [
+    "Pera Yapı projesi",
+    "Brüt 82–105 m²",
+    "Teslim Aralık 2027",
+    "Bahçelievler konumu"
+   ],
+   "en": [
+    "Pera Yapı project",
+    "82–105 m² gross",
+    "Handover Dec 2027",
+    "Bahçelievler location"
+   ],
+   "ru": [
+    "Проект Pera Yapı",
+    "82–105 м² брутто",
+    "Сдача 12.2027",
+    "Район Бахчелиэвлер"
+   ]
+  },
+  "kaynak": "2026-12-07T10:14:35.70449+00:00",
+  "fiyat": 8500000
  }
 }

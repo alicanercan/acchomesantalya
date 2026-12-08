@@ -106,8 +106,13 @@ for (const l of LISTINGS) {
 let PANEL_AYNA = [];
 if ((process.env.SITE_HOST || 'netlify') === 'turhost') {
   try {
-    const r = await fetch(`${PANEL.url}/rest/v1/rpc/foto_ayna_liste`, { method: 'POST', headers: { apikey: PANEL.key, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(20000) });
-    if (r.ok) PANEL_AYNA = (await r.json()).map((x) => (typeof x === 'string' ? x : Object.values(x)[0])).filter(Boolean);
+    // Sunucu bir seferde en fazla 1000 satır verir; liste sayfa sayfa alınır (08.12.2026)
+    for (let bas = 0; bas < 50000; bas += 1000) {
+      const r = await fetch(`${PANEL.url}/rest/v1/rpc/foto_ayna_liste`, { method: 'POST', headers: { apikey: PANEL.key, 'Content-Type': 'application/json', Range: `${bas}-${bas + 999}` }, body: '{}', signal: AbortSignal.timeout(20000) });
+      if (!r.ok) break;
+      const parca = (await r.json()).map((x) => (typeof x === 'string' ? x : Object.values(x)[0])).filter(Boolean);
+      PANEL_AYNA.push(...parca); if (parca.length < 1000) break;
+    }
   } catch (e) { console.warn('Panel foto aynası listesi alınamadı:', e.message); }
 }
 const AYNA = await fotoAyna([...LISTINGS.flatMap((l) => l.foto || []), ...PANEL_AYNA], { cacheDir: path.join(ROOT, '.foto-cache'), domain: SITE.domain });

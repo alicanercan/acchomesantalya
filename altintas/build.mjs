@@ -464,7 +464,7 @@ const deBanner = (lang) => { const [e, h, p, c] = DEB[lang]; return `<section cl
 for (const lang of LANGS) {
   const t = T[lang];
   page({ lang, key: 'home', title: t.homeTitle, desc: t.homeDesc, ld: [ORG(lang), { '@context': 'https://schema.org', '@type': 'WebSite', name: t.brand, url: DOMAIN + url(lang, 'home'), inLanguage: lang }, itemList(SALE, lang), faqLdOf([...T[lang].faq, ...dataFaq(SALE, lang, TODAY(lang), fmtTL)])], body: `
-<section class="hero3"><img src="${MAIN}/img/primelara/hero.webp" alt="${esc(t.h1)}" fetchpriority="high"><div class="wrap hc3"><p class="eyebrow">${t.by} · Aksu / Antalya</p><h1>${t.h1}</h1><p class="hl3">${t.lead}</p></div>${hsearch(lang)}</section>
+<section class="hero3"><img src="${MAIN}/r/img-primelara-hero-800.webp" srcset="${MAIN}/r/img-primelara-hero-640.webp 640w, ${MAIN}/r/img-primelara-hero-800.webp 800w, ${MAIN}/r/img-primelara-hero-1600.webp 1600w" sizes="100vw" alt="${esc(t.h1)}" fetchpriority="high"><div class="wrap hc3"><p class="eyebrow">${t.by} · Aksu / Antalya</p><h1>${t.h1}</h1><p class="hl3">${t.lead}</p></div>${hsearch(lang)}</section>
 <section class="wrap intentsec"><div class="intents">${INTENT2[lang].map(([k, l], n) => `<a class="intent" href="${url(lang, k)}${k === 'sell' ? '#form' : ''}"><i>${INTENT_ICO[n % 3]}</i><span>${l}</span></a>`).join('')}</div></section>
 ${lpBanner(lang)}
 ${asBanner(lang)}

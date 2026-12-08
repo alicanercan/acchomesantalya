@@ -111,7 +111,7 @@ const distLinks = (lang) => D.map((d) => `<a href="{{URL:emlakci_${d.k}}}">${lan
 const agentAntalya = {
   seg: { tr: 'antalya-emlak-ofisi', en: 'real-estate-agency-antalya', ru: 'agentstvo-nedvizhimosti-antalya' },
   nav: { tr: 'Antalya emlak ofisi', en: 'Real estate agency in Antalya', ru: 'Агентство недвижимости в Анталии' },
-  tr: { title: 'Antalya Emlak Ofisi ve Güvenilir Emlakçı', desc: 'Antalya’da emlakçı arıyorsanız: ACC HOMES ACC Plaza’da 1.000 m² ofis, 50 iş ortağı, 12 dil. Satılık, kiralık, villa, lüks konut, değerleme ve yatırım.',
+  tr: { title: 'Antalya Emlak Ofisi ve Emlakçı', desc: 'Antalya’da emlakçı arıyorsanız: ACC HOMES ACC Plaza’da 1.000 m² ofis, 50 iş ortağı, 12 dil. Satılık, kiralık, villa, lüks konut, değerleme ve yatırım.',
     lead: 'Ev almak, satmak, kiralamak, kiraya vermek, villa ya da yatırım: Antalya’da gayrimenkulün her adımı için tek adres.',
     faq: [['Antalya’da en iyi emlak ofisi nasıl seçilir?', '“En iyi” bir unvan değil. Yetki belgesine, gerçek bir ofise, doğrulanabilir müşteri yorumlarına, fiyatı emsalle söyleyip söylemediğine ve sürecin yazılı olup olmadığına bakın.'], ['ACC HOMES nerede?', 'Genel merkezimiz ACC Plaza: Yeşilbahçe Mah. Portakal Çiçeği Blv. No:36/B, Muratpaşa / Antalya. Altıntaş’ta da Kardeş Kentler Caddesi’nde ofisimiz var.'], ['Emlakçı komisyonu ne kadar?', 'Hizmet bedeli mevzuat çerçevesinde belirlenir ve işe başlamadan yazılı sözleşmede yer alır; görüşmede net rakamı söylüyoruz.'], ['Ev sahibinden kiralama komisyonu alıyor musunuz?', NOCOM.tr], ['Hangi dillerde hizmet veriyorsunuz?', 'Ekibimiz 12 dilde hizmet veriyor; sitemiz Türkçe, İngilizce ve Rusça dahil birçok dilde.']] },
   en: { title: 'Real Estate Agency and Office in Antalya', desc: 'Looking for a real estate agent in Antalya? ACC HOMES: a 1,000 m² office at ACC Plaza, 50 partners, 12 languages. Sales, rentals, villas, luxury homes, valuation, investment.',
@@ -132,6 +132,7 @@ agentAntalya.tr.html = `<div class="cards3">
 <h2>Antalya’da en iyi emlak ofisini nasıl seçersiniz</h2>
 <ol><li><b>Yetki belgesi:</b> ACC HOMES Taşınmaz Ticareti Yetki Belgeli; numaralar EİDS’ten doğrulanabilir. <a href="{{URL:licences}}">Belgeler →</a></li><li><b>Gerçek ofis:</b> ACC Plaza’da 1.000 m² genel merkez ve Altıntaş ofisi.</li><li><b>Doğrulanabilir yorumlar:</b> Google’da {{RATING}}.</li><li><b>Emsalle fiyat:</b> fiyat his değil emsal ve bölge verisiyle, yazılı.</li><li><b>Ekip ve dil:</b> 50 iş ortağı, 12 dil.</li><li><b>Yazılı süreç:</b> hizmet bedeli ve sorumluluklar baştan sözleşmede.</li></ol>
 <h2>İlçe ilçe emlakçınız</h2><p>${distLinks('tr')}</p>
+<p><a href="{{URL:trustAntalya}}">Neden güvenilir bir emlak ofisiyiz →</a></p>
 <h2>Sitelerimiz</h2><p><a href="${VIL}/" target="_blank" rel="noopener">accvillas.com</a>: yalnızca villa · <a href="${ALT}/" target="_blank" rel="noopener">altintassatilikdaire.com</a>: Altıntaş · <a href="${ACN}/antalya-gayrimenkul-danismani/" target="_blank" rel="noopener">Broker Ali Caner Can</a></p>
 <h2>Sık sorulan sorular</h2>${det(agentAntalya.tr.faq)}
 <div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">İletişim</a></div>`;
@@ -246,5 +247,141 @@ luxAntalya.ru.html = `<div class="cards3"><div><h3>Квартиры с видо�
 <h2>Частые вопросы</h2>${det(luxAntalya.ru.faq)}
 <div class="ctas"><a class="btn" href="{{WA}}">Личная встреча</a></div>`;
 
-export const PAGES3 = { agentAntalya, buyAntalya, letAntalya, luxAntalya, ...Object.fromEntries(D.map((d) => [`emlakci_${d.k}`, districtPage(d)])) };
+
+// Antalya güvenilir emlakçı / güvenilir emlak ofisi (08.12.2026, Caner): neden güvenilir olduğumuz, broker geçmişi, ilkeler, bölgeler, hızlı soru-cevap.
+// Kurallar: "en iyi" iddiası yok, getiri vaadi yok, komisyon rakamı yok; rakamlar sitedeki doğrulanabilir bilgiler (broker.mjs, story.mjs, trust.mjs).
+const trustAntalya = {
+  seg: { tr: 'antalya-guvenilir-emlakci', en: 'trusted-real-estate-agent-antalya', ru: 'nadezhnyj-rieltor-antalya' },
+  nav: { tr: 'Güvenilir emlakçı', en: 'Trusted real estate agent', ru: 'Надёжный риелтор' },
+  tr: { title: 'Antalya’da Güvenilir Emlakçı ve Emlak Ofisi',
+    desc: 'Antalya’da güvenilir emlakçı arıyorsanız: yetki belgeli ofis, 290+ işlem, Google’da 4,9 puan, 10 dilde 50 iş ortağı. Sorunuzu yazın, hızlıca dönelim.',
+    lead: 'Gayrimenkulde güven bir slogan değil, kanıtla gösterilen bir alışkanlık. Biz işi doğru, hızlı ve yazılı yapıyor; kısa bir satış değil, yıllarca sürecek bir iş ilişkisi kuruyoruz.',
+    faq: [
+      ['Antalya’da güvenilir emlakçı nasıl anlaşılır?', 'Taşınmaz Ticareti Yetki Belgesi’ne, ziyaret edebileceğiniz gerçek bir ofise, doğrulanabilir Google yorumlarına, fiyatı emsalle açıklayıp açıklamadığına ve tapu, imar ve iskân kontrolünü işlemden önce yapıp yapmadığına bakın. ACC HOMES’un belge numarası 0705041; belgelerimiz sitemizde.'],
+      ['Güvenilir emlak ofisi ile sıradan bir ilan aracısı arasındaki fark nedir?', 'Güvenilir ofis fiyatı tahminle değil emsalle söyler, riskleri işlemden önce yazılı anlatır ve işlem bittikten sonra da ulaşılabilir kalır. Biz her alım ve satışta bu adımları standart olarak uyguluyoruz.'],
+      ['Ali Caner Can kimdir?', 'ACC HOMES’un kurucusu ve broker’ı. Antalya doğumlu; Kuleli Askeri Lisesi’nin ardından Yıldız Teknik Üniversitesi Makine Mühendisliği’ni onur derecesiyle bitirdi. Kraft Heinz, Nestlé, Hasbro, Reckitt ve Bosch gibi çok uluslu şirketlerde satış yöneticiliği yaptı; Antalya’da 290’ı aşkın işlemi bizzat gerçekleştirdi.'],
+      ['Sorumu sorarsam ne kadar sürede dönüş alırım?', 'Mesai saatlerinde yazdığınız sorulara 30 dakika içinde dönmeyi hedefliyoruz. WhatsApp en hızlı yol; formdan yazarsanız ilgili bölgedeki iş ortağımız sizi arar.'],
+      ['Yabancı alıcılarla çalışıyor musunuz?', 'Evet. İş ortaklarımız 10 dilde hizmet veriyor; tapu, vergi numarası, banka hesabı ve oturum izni süreçlerini alıcının kendi dilinde yürütüyoruz.'],
+    ] },
+  en: { title: 'Trusted Real Estate Agent in Antalya',
+    desc: 'Looking for a trustworthy real estate agent in Antalya? Licensed office, 290+ transactions, 4.9 on Google, 50 partners in 10 languages. Ask us anything.',
+    lead: 'In property, trust is not a slogan but a habit you can verify. We work correctly, quickly and in writing, and we build lasting business relationships rather than one-off sales.',
+    faq: [
+      ['How can I tell if a real estate agent in Antalya is trustworthy?', 'Check the Real Estate Trade Authorisation Certificate, a real office you can visit, verifiable Google reviews, whether prices are explained with comparables, and whether title deed, zoning and occupancy checks are done before the deal. ACC HOMES’ certificate number is 0705041; our documents are on our website.'],
+      ['Who is Ali Caner Can?', 'The founder and broker of ACC HOMES. Born in Antalya, he graduated with honours in Mechanical Engineering from Yıldız Technical University after Kuleli Military High School, worked as a sales manager at multinationals such as Kraft Heinz, Nestlé, Hasbro, Reckitt and Bosch, and has personally closed more than 290 transactions in Antalya.'],
+      ['How quickly will I get an answer?', 'During office hours we aim to reply within 30 minutes. WhatsApp is the fastest way; if you use the form, a partner who covers your area will call you.'],
+      ['Do you work with international buyers?', 'Yes. Our partners serve clients in 10 languages, and we handle the title deed, tax number, bank account and residence permit steps in the buyer’s own language.'],
+    ] },
+  ru: { title: 'Надёжный риелтор в Анталии',
+    desc: 'Ищете надёжного риелтора в Анталии? Лицензированное агентство, более 290 сделок, 4,9 в Google, 50 партнёров на 10 языках. Задайте вопрос.',
+    lead: 'Доверие в недвижимости — не лозунг, а привычка, которую можно проверить. Мы работаем точно, быстро и письменно и строим долгие деловые отношения, а не разовые сделки.',
+    faq: [
+      ['Как понять, что риелтор в Анталии надёжный?', 'Проверьте лицензию на сделки с недвижимостью, реальный офис, отзывы в Google, оценку цены по аналогам и проверку тапу, зонирования и разрешения на заселение до сделки. Номер лицензии ACC HOMES — 0705041; документы опубликованы на сайте.'],
+      ['Кто такой Али Джанер Джан?', 'Основатель и брокер ACC HOMES. Родился в Анталии, с отличием окончил машиностроительный факультет Технического университета Йылдыз, работал менеджером по продажам в международных компаниях (Kraft Heinz, Nestlé, Hasbro, Reckitt, Bosch) и лично провёл более 290 сделок в Анталии.'],
+      ['Как быстро я получу ответ?', 'В рабочее время мы стараемся ответить в течение 30 минут. Быстрее всего — WhatsApp; по форме с вами свяжется партнёр, работающий в вашем районе.'],
+      ['Вы работаете с иностранными покупателями?', 'Да. Наши партнёры работают на 10 языках; оформление тапу, налогового номера, банковского счёта и ВНЖ сопровождаем на родном языке покупателя.'],
+    ] },
+};
+const DEV = 'Antalle Concept Houses, Pera Yapı, Arso Group, BLN Group, Pınarlar Grup, Keleşoğlu Başaran, Rengi Antalya';
+trustAntalya.tr.html = `<h2>Neden güvenilir bir emlak ofisiyiz: kanıtlar</h2>
+<ul><li><b>Yetki belgeli, kayıtlı ofis:</b> Taşınmaz Ticareti Yetki Belgesi No 0705041. <a href="{{URL:licences}}">Belgeleri görün →</a></li>
+<li><b>Doğrulanabilir müşteri yorumları:</b> Google’da {{RATING}}. <a href="{{URL:reviews}}">Yorumları okuyun →</a></li>
+<li><b>Gerçek işlem geçmişi:</b> Broker’ımız Ali Caner Can Antalya’da 290’ı aşkın satış ve kiralama işlemini bizzat gerçekleştirdi.</li>
+<li><b>Gerçek ofis:</b> Mayıs 2024’te 60 m²’lik bir ofiste kurulan ACC HOMES bugün Lara’ya yakın ACC Plaza’daki 1.000 m² genel merkezinde ve Altıntaş ofisinde çalışıyor.</li>
+<li><b>Ekip:</b> 10 dilde hizmet veren yaklaşık 50 iş ortağı. <a href="{{URL:team}}">Ekibimiz →</a></li></ul>
+<h2>Kurucumuz: mühendis bakışıyla gayrimenkul</h2>
+<p>Ali Caner Can Antalya doğumlu. Kuleli Askeri Lisesi’nin ardından Yıldız Teknik Üniversitesi Makine Mühendisliği bölümünü onur derecesiyle bitirdi. Kraft Heinz, Nestlé, Hasbro, Reckitt ve Bosch gibi çok uluslu şirketlerde satış yöneticiliği yaptı, yurt dışında da çalıştı. Kurumsal hayatta öğrendiği disiplini, veriyle karar vermeyi ve etik çalışmayı gayrimenkule taşımak için ACC HOMES’u kurdu. ANTİAD (Antalya İş İnsanları Derneği) üyesi.</p>
+<p>Amacımız emlakçılığa farklı bir bakış getirmek: fiyatı tahminle değil emsal ve veriyle konuşmak, her adımı yazılı yürütmek ve müşteriyle tek bir işlemde değil yıllar boyu süren bir ilişkide buluşmak. <a href="{{URL:broker}}">Ali Caner Can’ın hikâyesi →</a></p>
+<h2>Çalışma ilkelerimiz</h2>
+<ol><li><b>Doğru:</b> Tapu, imar, iskân, şerh ve ipotek kontrolü işlemden önce; riskler yazılı olarak anlatılır.</li>
+<li><b>Hızlı:</b> Gösterim, teklif ve tapu randevusu tek bir sorumlu iş ortağıyla, gecikmeden yürür.</li>
+<li><b>Analitik:</b> Satıcıya emsal analizli yazılı fiyat aralığı, alıcıya bölge ve bina karşılaştırması.</li>
+<li><b>Şeffaf:</b> “En iyi” iddiası, getiri ya da fiyat artışı vaadi yok; ne biliyorsak onu söylüyoruz.</li>
+<li><b>Sürdürülebilir:</b> Tapudan sonra da ulaşılabiliriz; hedefimiz müşterimizin bir sonraki işleminde ve tavsiyesinde de bizi seçmesi.</li></ol>
+<h2>Birlikte çalıştığımız geliştiriciler</h2>
+<p>${DEV} gibi Antalya’nın konut geliştiricilerinin projelerini tanıtıyor ve satışında çalışıyoruz. <a href="{{URL:projects}}">Projeler →</a></p>
+<h2>Hizmetlerimiz</h2>
+<div class="cards3">
+<div><h3>Ev almak</h3><p>Bütçe ve amaca göre seçim, işlem öncesi hukuki kontrol.</p><p><a href="{{URL:buyAntalya}}">Antalya’da ev almak →</a></p></div>
+<div><h3>Evimi satmak</h3><p>Ücretsiz, emsal analizli değerleme ve yerli-yabancı alıcı ağı.</p><p><a href="{{URL:sell}}">Ücretsiz değerleme →</a></p></div>
+<div><h3>Kiralama</h3><p>${NOCOM.tr}</p><p><a href="{{URL:letAntalya}}">Evimi kiraya vermek →</a></p></div>
+<div><h3>Lüks konut ve villa</h3><p>Deniz manzaralı daireler ve havuzlu villalar.</p><p><a href="{{URL:luxAntalya}}">Lüks konut →</a></p></div>
+<div><h3>Yabancı alıcılar</h3><p>Tapu, vergi numarası, oturum izni; anadilde süreç.</p><p><a href="{{URL:buyersguide}}">Alıcı rehberi →</a></p></div>
+<div><h3>Yatırım ve projeler</h3><p>Topraktan ve teslime hazır projelerde karşılaştırmalı seçim.</p><p><a href="{{URL:projects}}">Projeler →</a></p></div>
+</div>
+<h2>Çalıştığımız bölgeler</h2><p>${distLinks('tr')}</p>
+<p><a href="/antalya-satilik-daire/">Antalya satılık daire</a> · <a href="/antalya-kiralik-daire/">Antalya kiralık daire</a> · <a href="${VIL}/" target="_blank" rel="noopener">Satılık villalar: ACC VILLAS</a> · <a href="${ALT}/" target="_blank" rel="noopener">Altıntaş: altintassatilikdaire.com</a></p>
+<h2 id="soru">Sorunuzu sorun, hızlıca dönelim</h2>
+<p>Mesai saatlerinde yazdığınız sorulara 30 dakika içinde dönmeyi hedefliyoruz. En hızlı yol WhatsApp.</p>
+{{SORUFORM}}
+<h2>Sık sorulan sorular</h2>${det(trustAntalya.tr.faq)}
+<div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">İletişim</a></div>`;
+trustAntalya.en.html = `<h2>Why we are a trustworthy agency: the evidence</h2>
+<ul><li><b>Licensed, registered office:</b> Real Estate Trade Authorisation Certificate No 0705041. <a href="{{URL:licences}}">See documents →</a></li>
+<li><b>Verifiable reviews:</b> {{RATING}} on Google. <a href="{{URL:reviews}}">Read reviews →</a></li>
+<li><b>A real track record:</b> our broker Ali Caner Can has personally closed more than 290 sales and rental transactions in Antalya.</li>
+<li><b>A real office:</b> founded in May 2024 in a 60 m² office, ACC HOMES now works from its 1,000 m² ACC Plaza headquarters near Lara and its Altıntaş office.</li>
+<li><b>Team:</b> around 50 partners serving clients in 10 languages. <a href="{{URL:team}}">Our team →</a></li></ul>
+<h2>Our founder: an engineer’s view of property</h2>
+<p>Ali Caner Can was born in Antalya. After Kuleli Military High School he graduated with honours in Mechanical Engineering from Yıldız Technical University. He worked as a sales manager at multinationals such as Kraft Heinz, Nestlé, Hasbro, Reckitt and Bosch, including work abroad. He founded ACC HOMES to bring corporate discipline, data-driven decisions and ethical practice to real estate. He is a member of ANTİAD (Antalya Business People’s Association).</p>
+<p>Our aim is a different approach to real estate: prices discussed with comparables and data rather than guesswork, every step in writing, and relationships that last for years rather than a single deal. <a href="{{URL:broker}}">Ali Caner Can’s story →</a></p>
+<h2>How we work</h2>
+<ol><li><b>Correct:</b> title deed, zoning, occupancy, annotations and mortgages are checked before the deal, and risks are explained in writing.</li>
+<li><b>Fast:</b> viewings, offers and the title deed appointment run through one responsible partner, without delay.</li>
+<li><b>Analytical:</b> a written, comparable-based price range for sellers; area and building comparisons for buyers.</li>
+<li><b>Transparent:</b> no “best” claims and no promises of returns or price growth; we tell you what we know.</li>
+<li><b>Long-term:</b> we stay reachable after completion; our goal is that clients choose us again for their next deal and recommend us.</li></ol>
+<h2>Developers we work with</h2>
+<p>We present and sell projects by Antalya developers such as ${DEV}. <a href="{{URL:projects}}">Projects →</a></p>
+<h2>Our services</h2>
+<div class="cards3">
+<div><h3>Buying</h3><p>Choosing by budget and goal, with legal checks before the deal.</p><p><a href="{{URL:buyAntalya}}">Buying in Antalya →</a></p></div>
+<div><h3>Selling</h3><p>Free, comparable-based valuation and a local and international buyer network.</p><p><a href="{{URL:sell}}">Free valuation →</a></p></div>
+<div><h3>Letting</h3><p>${NOCOM.en}</p><p><a href="{{URL:letAntalya}}">Let your property →</a></p></div>
+<div><h3>Luxury homes and villas</h3><p>Sea-view apartments and pool villas.</p><p><a href="{{URL:luxAntalya}}">Luxury property →</a></p></div>
+<div><h3>International buyers</h3><p>Title deed, tax number, residence permit; in your language.</p><p><a href="{{URL:buyersguide}}">Buyer’s guide →</a></p></div>
+<div><h3>Investment and projects</h3><p>Side-by-side comparison of off-plan and ready projects.</p><p><a href="{{URL:projects}}">Projects →</a></p></div>
+</div>
+<h2>Areas we cover</h2><p>${distLinks('en')}</p>
+<p><a href="/en/apartments-for-sale-antalya/">Apartments for sale in Antalya</a> · <a href="/en/apartments-for-rent-antalya/">Apartments for rent in Antalya</a> · <a href="${VIL}/en/" target="_blank" rel="noopener">Villas: ACC VILLAS</a> · <a href="${ALT}/en/" target="_blank" rel="noopener">Altıntaş: altintassatilikdaire.com</a></p>
+<h2 id="soru">Ask your question, get a quick answer</h2>
+<p>During office hours we aim to reply within 30 minutes. WhatsApp is the fastest way.</p>
+{{SORUFORM}}
+<h2>FAQ</h2>${det(trustAntalya.en.faq)}
+<div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">Contact</a></div>`;
+trustAntalya.ru.html = `<h2>Почему нам доверяют: факты</h2>
+<ul><li><b>Лицензированное агентство:</b> лицензия на сделки с недвижимостью (Yetki Belgesi) № 0705041. <a href="{{URL:licences}}">Документы →</a></li>
+<li><b>Проверяемые отзывы:</b> {{RATING}} в Google. <a href="{{URL:reviews}}">Отзывы →</a></li>
+<li><b>Реальный опыт:</b> наш брокер Али Джанер Джан лично провёл в Анталии более 290 сделок купли-продажи и аренды.</li>
+<li><b>Реальный офис:</b> основанное в мае 2024 года в офисе 60 м², сегодня ACC HOMES работает в головном офисе ACC Plaza площадью 1 000 м² рядом с Ларой и в офисе в Алтынташе.</li>
+<li><b>Команда:</b> около 50 партнёров, работающих на 10 языках. <a href="{{URL:team}}">Команда →</a></li></ul>
+<h2>Основатель: инженерный подход к недвижимости</h2>
+<p>Али Джанер Джан родился в Анталии. После военного лицея Кулели с отличием окончил машиностроительный факультет Технического университета Йылдыз. Работал менеджером по продажам в международных компаниях (Kraft Heinz, Nestlé, Hasbro, Reckitt, Bosch), в том числе за рубежом. Основал ACC HOMES, чтобы перенести в недвижимость корпоративную дисциплину, решения на основе данных и этичную работу. Член ассоциации предпринимателей Анталии ANTİAD.</p>
+<p>Наша цель — другой подход к недвижимости: цена по аналогам и данным, а не на глаз, каждый шаг письменно и отношения на годы, а не на одну сделку. <a href="{{URL:broker}}">История Али Джанера Джана →</a></p>
+<h2>Как мы работаем</h2>
+<ol><li><b>Точно:</b> проверка тапу, зонирования, разрешения на заселение, обременений и ипотеки до сделки; риски — письменно.</li>
+<li><b>Быстро:</b> показы, предложения и запись на тапу ведёт один ответственный партнёр.</li>
+<li><b>На основе данных:</b> продавцу — письменная оценка по аналогам, покупателю — сравнение районов и домов.</li>
+<li><b>Прозрачно:</b> без обещаний «лучшего», доходности или роста цен.</li>
+<li><b>Надолго:</b> мы на связи и после сделки; наша цель — чтобы клиент снова выбрал нас и рекомендовал друзьям.</li></ol>
+<h2>Застройщики, с которыми мы работаем</h2>
+<p>Представляем и продаём проекты застройщиков Анталии: ${DEV}. <a href="{{URL:projects}}">Проекты →</a></p>
+<h2>Услуги</h2>
+<div class="cards3">
+<div><h3>Покупка</h3><p>Подбор по бюджету и цели, юридическая проверка до сделки.</p><p><a href="{{URL:buyAntalya}}">Покупка в Анталии →</a></p></div>
+<div><h3>Продажа</h3><p>Бесплатная оценка по аналогам, местные и иностранные покупатели.</p><p><a href="{{URL:sell}}">Бесплатная оценка →</a></p></div>
+<div><h3>Аренда</h3><p>${NOCOM.ru}</p><p><a href="{{URL:letAntalya}}">Сдать жильё →</a></p></div>
+<div><h3>Элитное жильё и виллы</h3><p>Квартиры с видом на море и виллы с бассейном.</p><p><a href="{{URL:luxAntalya}}">Элитная недвижимость →</a></p></div>
+<div><h3>Иностранным покупателям</h3><p>Тапу, налоговый номер, ВНЖ — на вашем языке.</p><p><a href="{{URL:buyersguide}}">Гид покупателя →</a></p></div>
+<div><h3>Инвестиции и проекты</h3><p>Сравнение строящихся и готовых проектов.</p><p><a href="{{URL:projects}}">Проекты →</a></p></div>
+</div>
+<h2>Районы</h2><p>${distLinks('ru')}</p>
+<p><a href="/ru/kvartiry-na-prodazhu-antalya/">Квартиры на продажу в Анталии</a> · <a href="/ru/arenda-kvartir-antalya/">Аренда квартир в Анталии</a> · <a href="${VIL}/ru/" target="_blank" rel="noopener">Виллы: ACC VILLAS</a> · <a href="${ALT}/ru/" target="_blank" rel="noopener">Алтынташ: altintassatilikdaire.com</a></p>
+<h2 id="soru">Задайте вопрос — ответим быстро</h2>
+<p>В рабочее время стараемся ответить в течение 30 минут. Быстрее всего — WhatsApp.</p>
+{{SORUFORM}}
+<h2>Вопросы</h2>${det(trustAntalya.ru.faq)}
+<div class="ctas"><a class="btn" href="{{WA}}">WhatsApp</a><a class="btn ghost" href="{{URL:contact}}">Контакты</a></div>`;
+
+export const PAGES3 = { agentAntalya, trustAntalya, buyAntalya, letAntalya, luxAntalya, ...Object.fromEntries(D.map((d) => [`emlakci_${d.k}`, districtPage(d)])) };
 // Başlıklar (" | ACC HOMES" otomatik eklenir) çok uzunsa SEO_META ile kısaltılabilir.

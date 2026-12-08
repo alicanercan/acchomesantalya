@@ -9,6 +9,10 @@ const blog = (s) => ({ tr: `${MAIN}/blog/${s}/`, en: `${MAIN}/en/blog/${s}/`, ru
 export const SU = {
   listings: L('/ilanlar/', '/en/listings/', '/ru/obekty/'),
   rent: L('/ilanlar/konut/kiralik/', '/en/listings/residential/for-rent/', '/ru/obekty/'),
+  // 08.12.2026: ana sitenin güvenilir emlakçı ve Antalya geneli satılık/kiralık daire sayfaları
+  trust: L('/antalya-guvenilir-emlakci/', '/en/trusted-real-estate-agent-antalya/', '/ru/nadezhnyj-rieltor-antalya/'),
+  flatSale: L('/antalya-satilik-daire/', '/en/apartments-for-sale-antalya/', '/ru/kvartiry-na-prodazhu-antalya/'),
+  flatRent: L('/antalya-kiralik-daire/', '/en/apartments-for-rent-antalya/', '/ru/arenda-kvartir-antalya/'),
   sell: L('/evinizi-satin/', '/en/sell-your-property/', '/ru/prodat-nedvizhimost/'),
   guide: L('/alici-rehberi/', '/en/buyers-guide/', '/ru/buyers-guide/'),
   lic: L('/lisanslar-ve-belgeler/', '/en/licences-and-credentials/', '/ru/litsenzii/'),
@@ -69,7 +73,7 @@ export const AGENT = (G) => ({
       ['Kiralık ev arıyorum, yardımcı olur musunuz?', 'Evet. ACC HOMES’un kiralık portföyünden size uygun evleri gösteriyor, sözleşme ve teslim sürecinde yanınızda oluyoruz.'],
       ['Antalya dışından ya da yurt dışından görüşebilir miyiz?', 'Evet. Online görüşme ve canlı video gösterim yapıyoruz; isterseniz vekaletnameyle uzaktan alım sürecini de yönetiyoruz.'],
     ],
-    moreT: 'Okumaya devam edin', more: [['Antalya’da nereden ev alınır', 'where'], ['Ev alırken dikkat edilecekler', 'check'], ['Evimi kiraya vermek istiyorum', 'landlord'], ['Alıcı rehberi', 'guide']],
+    moreT: 'Okumaya devam edin', more: [['Neden güvenilir bir emlak ofisiyiz', 'trust'], ['Antalya satılık daire', 'flatSale'], ['Antalya kiralık daire', 'flatRent'], ['Antalya’da nereden ev alınır', 'where'], ['Ev alırken dikkat edilecekler', 'check'], ['Evimi kiraya vermek istiyorum', 'landlord'], ['Alıcı rehberi', 'guide']],
     formT: 'Kısa bir görüşmeyle başlayalım', formL: 'Ne aradığınızı yazın; aynı gün dönüş yaparım.',
   },
   en: {
@@ -114,7 +118,7 @@ export const AGENT = (G) => ({
       ['Can you help me find a home to rent?', 'Yes. We show you suitable homes from the ACC HOMES rental portfolio and support you through the contract and handover.'],
       ['Can we work together if I am abroad?', 'Yes. We offer online meetings and live video viewings, and can manage a remote purchase with a power of attorney if you prefer.'],
     ],
-    moreT: 'Keep reading', more: [['Where to buy in Antalya', 'where'], ['What to check before buying', 'check'], ['Letting your home in Antalya', 'landlord'], ['Buyer’s guide', 'guide']],
+    moreT: 'Keep reading', more: [['Why clients trust us', 'trust'], ['Apartments for sale in Antalya', 'flatSale'], ['Apartments for rent in Antalya', 'flatRent'], ['Where to buy in Antalya', 'where'], ['What to check before buying', 'check'], ['Letting your home in Antalya', 'landlord'], ['Buyer’s guide', 'guide']],
     formT: 'Let’s start with a short call', formL: 'Tell me what you are looking for; I reply the same day.',
   },
   ru: {
@@ -159,7 +163,7 @@ export const AGENT = (G) => ({
       ['Поможете снять квартиру?', 'Да. Подберём жильё из арендного портфеля ACC HOMES и сопроводим при заключении договора и передаче.'],
       ['Можно работать, если я за границей?', 'Да. Проводим онлайн-встречи и видеопоказы, а при желании — покупку удалённо по доверенности.'],
     ],
-    moreT: 'Читать дальше', more: [['Где купить жильё в Анталии', 'where'], ['Что проверить перед покупкой', 'check'], ['Сдать квартиру в Анталии', 'landlord'], ['Гид покупателя', 'guide']],
+    moreT: 'Читать дальше', more: [['Почему нам доверяют', 'trust'], ['Квартиры на продажу в Анталии', 'flatSale'], ['Аренда квартир в Анталии', 'flatRent'], ['Где купить жильё в Анталии', 'where'], ['Что проверить перед покупкой', 'check'], ['Сдать квартиру в Анталии', 'landlord'], ['Гид покупателя', 'guide']],
     formT: 'Начнём с короткого звонка', formL: 'Напишите, что вы ищете; отвечу в тот же день.',
   },
 });

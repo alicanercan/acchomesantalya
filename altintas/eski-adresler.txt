@@ -13,3 +13,17 @@
 /insights/ /
 /privacy/ /iletisim/
 /ornek-sayfa/ /
+# 08.12.2026 — Search Console 404 listesinden gerçek eski sayfalar
+/blog-haberler-analiz/ /bolge-haberleri/
+/emlak-ilanlari/ /satilik-daireler/
+/projeden-topraktan-muteahhitten/ /altintas-topraktan-ve-taksitli-daire/
+/hakkimizda/ /altintas-emlakci/
+/ekibimiz/ /altintas-emlakci/
+/en/our-team/ /en/real-estate-agent-altintas/
+/en/about-us-antalya-aksu-altintas-apartments-for-sale-acc-homes/ /en/real-estate-agent-altintas/
+/en/antalya-aksu-altintas-shops-offices-for-sale-rent-land-in-exchange-for-construction/ /en/shops-and-commercial/
+/en/antalya-aksu-altintas-blog-market-news-analysis/ /en/area-news/
+/en/antalya-aksu-altintas-off-plan-sales-residential-projects/ /en/off-plan-apartments-altintas/
+/en/antalya-aksu-altintas-ready-to-move-in-flats-for-rent-sale/ /en/apartments-for-sale/
+/status/altintas-satilik/ /satilik-daireler/
+/status/altintas-kiralik/ /kiralik-daireler/

@@ -5,6 +5,7 @@ import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
+import { LARA, LARA_LINKS, laraMah } from './lara.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 import { luxCluster } from '../luxury-seo.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
@@ -63,6 +64,7 @@ const SEG = {
   luxury: { tr: 'antalya-luks-konut-ve-villa-uzmani', en: 'luxury-real-estate-agent-antalya', ru: 'elitnaya-nedvizhimost-antalii' },
   agent: { tr: 'antalya-gayrimenkul-danismani', en: 'real-estate-agent-antalya', ru: 'rieltor-v-antalii' },
   invest: { tr: 'antalya-gayrimenkul-yatirim-danismani', en: 'property-investment-consultant-antalya', ru: 'investicii-v-nedvizhimost-antalii' },
+  lara: { tr: 'lara-emlak-danismani', en: 'real-estate-agent-lara-antalya', ru: 'rieltor-v-lare' },
   letting: { tr: 'antalyada-evimi-kiraya-vermek', en: 'letting-agent-antalya', ru: 'sdat-kvartiru-v-antalii' },
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
@@ -424,7 +426,8 @@ const PKW = {
 };
 
 const AG = AGENT(G);
-for (const l of LANGS) { T[l].nav.gv = 'Golden Visa'; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; T[l].nav.letting = LET[l].nav; }
+for (const l of LANGS) { T[l].nav.gv = 'Golden Visa'; T[l].nav.agent = AG[l].nav; T[l].nav.invest = INVEST[l].nav; T[l].nav.luxury = LUX[l].nav; T[l].nav.letting = LET[l].nav; T[l].nav.lara = LARA[l].nav; }
+PKW.lara = Object.fromEntries(LANGS.map((l) => [l, LARA[l].kw]));
 PKW.letting = Object.fromEntries(LANGS.map((l) => [l, KIRA[l].kw]));
 PKW.gv = { tr: 'antalya golden visa, türk vatandaşlığı gayrimenkul, yatırımla vatandaşlık danışmanı, oturum izni antalya, yunanistan golden visa, dubai golden visa', en: 'golden visa antalya, turkey golden visa, turkish citizenship by investment advisor, residence permit antalya, greece golden visa, dubai golden visa', ru: 'золотая виза анталия, гражданство турции за инвестиции, внж турции, золотая виза греции, золотая виза оаэ' };
 PKW.luxury = Object.fromEntries(LANGS.map((l) => [l, LUX[l].kw + ({ tr: ', lüks gayrimenkul antalya, lüks daire, lüks villa, luxury real estate antalya', en: ', luxury real estate antalya, luxury homes antalya, luxury apartments antalya, luxury villas antalya, luxury property turkey', ru: ', элитная недвижимость анталия, элитные квартиры, элитные виллы' }[l])]));
@@ -466,7 +469,7 @@ function footer(lang) {
   return `<section class="ctaband"><div class="wrap cb"><div><h2>${t.ctaT}</h2><p>${t.ctaL}</p></div><div class="cbb"><a class="btn" href="${url(lang, 'contact')}#randevu">${t.cta}</a><a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa}${t.wa}</a></div></div></section>
 <section class="nl"><div class="wrap nlg"><div><h2>${t.nlT}</h2><p>${t.nlL}</p></div><form class="nlf" method="POST" action="/form.php"><input type="hidden" name="form-name" value="bulten"><input type="hidden" name="_next" value="${url(lang, 'home')}?bulten=1"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="alicanercan.com"><p class="hpf"><input name="bot" tabindex="-1" autocomplete="off"></p><div class="nlrow"><input name="eposta" type="email" required placeholder="${t.form.email} *" autocomplete="email" aria-label="${t.form.email}"><button class="btn" type="submit">${t.nlBtn}</button></div><label class="chk"><input type="checkbox" name="kvkk_onay" value="evet" required> <span>${t.form.consent} <a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.form.kvkk}</a> *</span></label><p class="okmsg nlok" hidden>${t.nlOk}</p></form></div></section>
 <footer class="ft"><div class="wrap fg"><div><img class="flogo" src="/img/logo-acc-ali-caner-can.webp" alt="ACC · Ali Caner Can" width="520" height="46" loading="lazy"><p class="muted">${t.footNote}</p><p class="soc">${SOCIAL.map(([k, n, , u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ICO[k]}</a>`).join('')}</p></div>
-<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a><a href="${url(lang, 'letting')}">${t.nav.letting}</a></div>
+<div><p class="fh">ALİ CANER CAN</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'luxsell')}">${t.nav.luxsell}</a><a href="${url(lang, 'luxury')}">${t.nav.luxury}</a><a href="${url(lang, 'agent')}">${t.nav.agent}</a><a href="${url(lang, 'invest')}">${t.nav.invest}</a><a href="${url(lang, 'letting')}">${t.nav.letting}</a><a href="${url(lang, 'lara')}">${t.nav.lara}</a></div>
 <div><p class="fh">ACC</p><a href="${ACC.home[lang]}" target="_blank" rel="noopener">ACC HOMES</a><a href="${ACC.villas[lang]}" target="_blank" rel="noopener">ACC VILLAS</a><a href="${ACC.antalle[lang]}" target="_blank" rel="noopener">Antalle Concept Houses</a><a href="${ACC.news[lang]}" target="_blank" rel="noopener">ACC NEWS</a><a href="https://www.instagram.com/acchomesantalya/" target="_blank" rel="noopener">Instagram @acchomesantalya</a><a href="https://www.instagram.com/acc.villas/" target="_blank" rel="noopener">Instagram @acc.villas</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${G.url}" target="_blank" rel="noopener">${t.office}</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} Ali Caner Can · ACC HOMES International Real Estate · ${trustLine(lang)}</span><span><a href="${ACC.kvkk[lang]}" target="_blank" rel="noopener">${t.privacy}</a></span></div></footer>
@@ -586,6 +589,15 @@ ${reviews(lang)}`; };
 const sitesBlock = (lang) => { const x = SITES[lang]; return `<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow">${x.e}</p><h2>${x.t}</h2><p class="lead">${x.l}</p></div></div><div class="now">${x.s.map(([h, p, u], i) => `<a class="nc rv" href="${u}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${h} →</span></a>`).join('')}</div></div></section>`; };
 const sitesLd = (lang) => SITES[lang].s.map(([h, p, u]) => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: h, url: u, description: p, inLanguage: ['tr', 'en', 'ru'], author: { '@id': `${DOMAIN}/#person` }, publisher: { '@type': 'RealEstateAgent', name: 'ACC HOMES International Real Estate', url: ACC.home[lang], founder: { '@id': `${DOMAIN}/#person` } } }));
 const luxHref = (lang, k) => (k === 'invest' || k === 'luxsell' ? url(lang, k) : (SU2[k] || SU[k])[lang]);
+const laraBody = (lang) => { const q = LARA[lang], t = T[lang]; const href = (k) => LARA_LINKS[k][lang];
+  return `<section class="phero lx"><div class="wrap ag"><div><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#lara-gorusme">${q.cta}</a><a class="btn ghost" href="${href('hub')}" target="_blank" rel="noopener">ACC HOMES · Lara →</a></div></div></div></section>
+<section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><div class="sh"><div><h2>${q.svcT}</h2></div></div><div class="now">${q.svc.map(([h, p, l, k], i) => `<a class="nc rv" href="${href(k)}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div></div></section>
+<section class="sec bg2"><div class="wrap narrow"><h2>${q.chT}</h2><p class="lead">${q.chL}</p><ol class="tl">${q.ch.map(([h, p], i) => `<li class="rv"><span class="ty">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
+<section class="sec"><div class="wrap narrow"><h2>${q.mahT}</h2><p class="qk">${laraMah(lang).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} →</a>`).join('')}</p></div></section>
+<section class="sec bg2" id="lara-gorusme"><div class="wrap two"><div><h2>${q.formT}</h2><p class="lead">${q.formL}</p></div>${form(lang, 'lara-gorusme', url(lang, 'lara'))}</div></section>
+${faqHtml(q)}
+${reviews(lang)}`; };
 const luxuryBody = (lang) => { const q = LUX[lang], t = T[lang];
   return `<section class="phero lx"><div class="wrap ag"><div><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p><div class="ctas"><a class="btn" href="#ozel-gorusme">${q.cta}</a><a class="btn ghost" href="${SU2.villas[lang]}" target="_blank" rel="noopener">${q.cta2} →</a></div></div><img src="/img/satilik-daire-konyaalti-liman-ali-caner-can-1200.webp" alt="${esc(q.h1)} – Ali Caner Can" width="1080" height="1920" fetchpriority="high"></div></section>
 <section class="stats"><div class="wrap sg">${t.stats.map(([n, l]) => `<div class="st"><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
@@ -659,6 +671,7 @@ ${reviews(lang)}` });
 <section class="sec"><div class="wrap"><div class="now">${t.adv.map(([h, p, k, l], i) => `<a class="nc rv" href="${ACC[k][lang]}" target="_blank" rel="noopener"><span class="nn">0${i + 1}</span><h3>${h}</h3><p>${p}</p><span class="more">${l} →</span></a>`).join('')}</div></div></section>
 <section class="sec bg2"><div class="wrap"><h2>${t.valT}</h2><div class="vals">${t.vals.map(([h, p]) => `<div class="val rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>` });
 
+  page({ lang, key: 'lara', title: LARA[lang].title, desc: LARA[lang].desc, ld: [PERSON(lang), crumbs(lang, 'lara'), { ...svcLd(lang, 'lara', LARA[lang], lang === 'tr' ? 'Lara emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора в Ларе' : 'Real estate agent services in Lara'), areaServed: ['Lara', 'Yeşilbahçe', 'Fener', 'Şirinyalı', 'Güzeloba', 'Çağlayan', 'Barınaklar', 'Karpuzkaldıran', 'Güzeloluk', 'Demircikara', 'Kundu'].map((n) => ({ '@type': 'Place', name: `${n}, Antalya` })) }, faqLd(LARA[lang])], body: laraBody(lang) });
   // Arama odaklı: lüks konut / villa uzmanı / luxury realtor
   page({ lang, key: 'luxury', title: LUX[lang].title, desc: LUX[lang].desc, ld: [PERSON(lang), crumbs(lang, 'luxury'), svcLd(lang, 'luxury', LUX[lang], lang === 'tr' ? 'Lüks konut ve villa emlak danışmanlığı' : lang === 'ru' ? 'Услуги риелтора элитной недвижимости и вилл' : 'Luxury real estate and villa brokerage'), faqLd(LUX[lang]), ...sitesLd(lang)], body: luxuryBody(lang) + `<section class="sec"><div class="wrap narrow"><h2>${{ tr: 'Antalya lüks gayrimenkul: daire, rezidans ve villa', en: 'Luxury real estate in Antalya: apartments, residences and villas', ru: 'Элитная недвижимость Анталии: квартиры, резиденции, виллы' }[lang]}</h2>${luxCluster(lang, 'https://alicanercan.com')}</div></section>` });
   // ACC GLOBAL: Golden Visa danışmanı

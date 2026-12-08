@@ -2,6 +2,15 @@
 // "Fener satılık daire", "Güzeloba kiralık daire", "Lara satılık villa" gibi. Yalnız ≥3 aktif ilanı olan bileşim üretilir (ince sayfa yok).
 // Metindeki tüm rakamlar o anki portföyden hesaplanır; fiyat tahmini, getiri vaadi yok.
 export const LARA_MAH = ['Yeşilbahçe', 'Fener', 'Şirinyalı', 'Güzeloba', 'Çağlayan', 'Barınaklar', 'Güzeloluk', 'Demircikara', 'Karpuzkaldıran', 'Kundu'];
+// Kundu: resmi mahalle küçük; günlük kullanımda Güzeloba'nın altından Kemerağzı'na uzanan turizm yolu (Yaşar Sobutay Bulvarı) bandının adı.
+// Bu yüzden Kundu bir bölge olarak toplanır: Kundu + Kemerağzı mahalleleri ve başlığında Kundu / turizm yolu geçen ilanlar (Caner, 08.12.2026).
+const titleOf = (l) => (typeof l.baslik === 'string' ? l.baslik : (l.baslik && l.baslik.tr) || '');
+export const isKundu = (l) => ['Kundu', 'Kemerağzı'].includes(l.mahalle) || /kundu|turizm yolu|yaşar sobutay|martılı/i.test(titleOf(l));
+const KUNDU_DESC = {
+  tr: 'Kundu, günlük kullanımda Güzeloba’nın altından Kemerağzı’na kadar uzanan Lara turizm yolu (Yaşar Sobutay Bulvarı) bandının adıdır; eski kullanımda Martılı diye de anılır. Resmi adreste bu bandın bir kısmı Aksu’nun Kundu ve Kemerağzı mahallelerinde yer alır. Bu sayfada iki mahalledeki ve turizm yolu üzerindeki ilanlarımız birlikte listelenir.',
+  en: 'In everyday use, Kundu is the Lara tourism road (Yaşar Sobutay Boulevard) strip running from below Güzeloba to Kemerağzı. On official addresses part of it falls in the Kundu and Kemerağzı neighbourhoods of Aksu. This page lists our homes in both neighbourhoods and along the tourism road.',
+  ru: 'Кунду в обиходе — полоса туристической дороги Лары (бульвар Яшар Собутай) от Гюзелобы до Кемерагзы. В официальных адресах часть её относится к кварталам Кунду и Кемерагзы района Аксу. Здесь собраны наши объекты в обоих кварталах и вдоль туристической дороги.',
+};
 export const FC_KIND = {
   'satilik-daire': { kat: 'satilik', g: 'daire', tr: 'Satılık Daire', en: 'Apartments for Sale', ru: 'Квартиры на продажу', enS: 'apartments-for-sale', ruS: 'kvartiry-na-prodazhu' },
   'kiralik-daire': { kat: 'kiralik', g: 'daire', tr: 'Kiralık Daire', en: 'Apartments for Rent', ru: 'Аренда квартир', enS: 'apartments-for-rent', ruS: 'arenda-kvartir' },
@@ -23,7 +32,9 @@ export function buildFacets({ LISTINGS, slugify, ruName }) {
   const areas = pairs.map((p) => { const [ilce, m] = p.split('|'); return { key: slugify(multi(m) ? `${m}-${ilce}` : m), ilce, n: { tr: m, en: m, ru: ruName(m) || m }, test: (l) => l.mahalle === m && l.ilce === ilce, lara: LARA_MAH.includes(m) }; });
   // Altıntaş satılık/kiralık daire aramalarının sahibi altintassatilikdaire.com (anahtar kelime haritası, 06.12.2026): ana sitede ayrı sayfa yok
   for (let i = areas.length - 1; i >= 0; i--) if (areas[i].n.tr === 'Altıntaş' && areas[i].ilce === 'Aksu') areas.splice(i, 1);
-  areas.push({ key: 'lara', ilce: 'Muratpaşa', n: { tr: 'Lara', en: 'Lara', ru: 'Лара' }, test: (l) => LARA_MAH.includes(l.mahalle), hub: true });
+  for (let i = areas.length - 1; i >= 0; i--) if (['Kundu', 'Kemerağzı'].includes(areas[i].n.tr)) areas.splice(i, 1);
+  areas.push({ key: 'kundu', ilce: 'Aksu', n: { tr: 'Kundu', en: 'Kundu', ru: 'Кунду' }, test: isKundu, lara: true, region: true, desc: KUNDU_DESC, locL: { tr: 'Kundu (Lara turizm yolu, Kemerağzı dahil)', en: 'Kundu (Lara tourism road, incl. Kemerağzı)', ru: 'Кунду (туристическая дорога Лары, включая Кемерагзы)' } });
+  areas.push({ key: 'lara', ilce: 'Muratpaşa', n: { tr: 'Lara', en: 'Lara', ru: 'Лара' }, test: (l) => LARA_MAH.includes(l.mahalle) || isKundu(l), hub: true });
   // İlçe ve Antalya geneli (08.12.2026, Caner: ilçe ve mahalle bazında satılık/kiralık). Villa aramalarının sahibi accvillas: burada yalnız daire.
   // Mahalle adı ilçe adıyla aynıysa (ör. "Muratpaşa" mahallesi) adres ilçe sayfasına bırakılır
   for (const il of Object.keys(FC_ILCE)) for (let i = areas.length - 1; i >= 0; i--) if (areas[i].key === slugify(il)) areas.splice(i, 1);

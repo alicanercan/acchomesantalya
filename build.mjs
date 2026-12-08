@@ -1409,7 +1409,7 @@ function pageFacets(lang) {
   for (const fc of FACETS()) {
     const { a, f, list } = fc; const st = fcStats(list); const nm = a.n[lang] || a.n.tr; const rent = f.kat === 'kiralik';
     const noIl = a.hub || a.lvl; const ant = a.lvl === 'top' ? '' : lang === 'ru' ? ', Анталия' : ', Antalya';
-    const loc = lang === 'tr' ? `${nm}${noIl ? '' : `, ${a.ilce}`}` : `${nm}${noIl ? '' : `, ${a.ilce}`}${ant}`;
+    const loc = a.locL ? a.locL[lang] : lang === 'tr' ? `${nm}${noIl ? '' : `, ${a.ilce}`}` : `${nm}${noIl ? '' : `, ${a.ilce}`}${ant}`;
     const h1 = lang === 'tr' ? `${nm} ${f.tr} İlanları` : lang === 'ru' ? `${f.ru}: ${nm}${ant}` : `${f.en} in ${nm}${ant}`;
     const per = rent ? { tr: ' (aylık)', en: ' (monthly)', ru: ' (в месяц)' }[lang] : '';
     const statTxt = !st ? '' : lang === 'tr'
@@ -1439,7 +1439,7 @@ function pageFacets(lang) {
     const talep = `${fcLabel(fc, 'tr')} – ${rent ? 'kiracı' : 'alıcı'} talebi`;
     const ask = `<div class="callout"><b>${esc(Q[0])}</b> ${esc(Q[1])}</div><form class="box form sellform" name="ilan-talep" method="POST" data-netlify="true" netlify-honeypot="bot" action="${url(lang, 'contact')}?ok=1"><input type="hidden" name="form-name" value="ilan-talep"><input type="hidden" name="dil" value="${lang}"><input type="hidden" name="site" value="acchomesantalya.com"><input type="hidden" name="talep" value="${esc(talep)}"><input type="hidden" name="sayfa" value="${fc.url[lang]}"><p hidden><input name="bot"></p><input name="ad" placeholder="${Q[2]} *" required autocomplete="name">${telIn(lang, Q[3])}<input name="mesaj" placeholder="${Q[4]}">${kvkkIn(lang)}<button class="btn" type="submit">${Q[5]}</button> <a class="btn ghost" href="${waLink(`${fcLabel(fc, lang)}: `)}" target="_blank" rel="noopener">${Q[6]}</a></form>`;
     const body = `<section class="wrap sec lpage">${crumbs}<div class="lhead"><h1>${esc(h1)}</h1><span class="rcount">${list.length}</span></div>
-<p class="sub">${esc(statTxt)}</p>
+${a.desc ? `<p class="sub">${esc(a.desc[lang])}</p>` : ''}<p class="sub">${esc(statTxt)}</p>
 ${grid(list, lang)}
 <div class="callout"><b>${esc(ownerTxt)}</b> ${esc(ownerP)} <a href="${url(lang, ownerKey)}">${{ tr: 'Ayrıntılar', en: 'Details', ru: 'Подробнее' }[lang]} →</a></div>
 ${ask}

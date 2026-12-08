@@ -1618,6 +1618,13 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,NE]
 RewriteRule ^wp-admin(/.*)?$ / [R=301,L]
 RewriteRule ^wp-login\\.php$ / [R=301,L]
 RewriteRule ^(xmlrpc|wp-cron|wp-config)\\.php$ - [F,L]
+# Eski WordPress (Houzez) arşiv/etiket sayfaları kalıcı olarak kaldırıldı: 410 ile Google'dan hızlı düşsün (08.12.2026)
+RewriteRule ^agent(/.*)?$ /ekibimiz/ [R=301,L]
+RewriteRule ^en/agent(/.*)?$ /en/our-team/ [R=301,L]
+RewriteRule ^ru/agent(/.*)?$ /ru/komanda/ [R=301,L]
+RewriteRule ^(page-sitemap|post-sitemap|sitemap_index)\\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^en/sitemap_index\\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(?:[a-z]{2}/)?(?:feature|area|property|property-type|state|city|ilce|mahalle|Характеристики|Тип-недвижимости|20[0-9]{2})(?:/.*)?$ - [G,L,NC]
 # Güvenlik: form.php dışında hiçbir PHP dosyası çalıştırılamaz (eski WordPress eklenti açıklarına karşı)
 RewriteCond %{REQUEST_URI} !^/form\\.php$
 RewriteRule \\.(php[0-9]?|phtml|phar)$ - [F,L,NC]

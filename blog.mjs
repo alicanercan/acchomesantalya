@@ -98,6 +98,18 @@ export const monthName = (ym, L) => { const [y, m] = ym.split('-'); return `${MO
 const pct = (v, L) => (L === 'tr' ? `%${v.toFixed(2).replace('.', ',')}` : `${v.toFixed(2)}%`);
 const num = (v, L) => (v == null ? '—' : v.toLocaleString(L === 'tr' ? 'tr-TR' : 'en-GB'));
 
+function rentFaq(L) {
+  const f = (n) => new Intl.NumberFormat(L === 'tr' ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 0 }).format(n);
+  const rows = [...RENT].reverse().slice(0, 12);
+  const q = rows.map(([m, v]) => (L === 'tr'
+    ? [`${monthName(m, L)} kira artış oranı ne kadar?`, `${monthName(m, L)} döneminde yenilenen konut ve iş yeri kiralarında yasal üst sınır ${pct(v, L)}. 20.000 TL kira en fazla ${f(20000 * (1 + v / 100))} TL olur.`]
+    : [`What is the rent increase cap for ${monthName(m, L)}?`, `For leases renewing in ${monthName(m, L)} the legal cap is ${pct(v, L)}. A rent of 20,000 TRY can rise to at most ${f(20000 * (1 + v / 100))} TRY.`]));
+  const nx = L === 'tr'
+    ? [`${monthName(RENT_NEXT.month, L)} kira artış oranı ne zaman açıklanacak?`, `TÜİK’in ${RENT_NEXT.date.split('-').reverse().join('.')} tarihinde yayımlayacağı enflasyon verisiyle belli olacak; bu sayfayı aynı gün güncelliyoruz.`]
+    : [`When will the ${monthName(RENT_NEXT.month, L)} rent cap be announced?`, `With TurkStat’s inflation release on ${RENT_NEXT.date.split('-').reverse().join('.')}; we update this page the same day.`];
+  return [nx, ...q];
+}
+
 function rentHtml(L) {
   const cur = RENT[RENT.length - 1]; const prev = RENT[RENT.length - 2];
   const diff = (cur[1] - prev[1]).toFixed(2);
@@ -130,10 +142,6 @@ ${T.intro}
 <script>(function(){var b=document.querySelector('[data-rentcalc]');if(!b)return;var r=b.querySelector('[data-rent]'),s=b.querySelector('[data-rate]'),i=b.querySelector('[data-inc]'),n=b.querySelector('[data-new]'),f=new Intl.NumberFormat('${L === 'tr' ? 'tr-TR' : 'en-GB'}',{maximumFractionDigits:0});function c(){var v=+r.value||0,p=+s.value;i.textContent=f.format(v*p/100)+' TL';n.textContent=f.format(v*(1+p/100))+' TL';}r.addEventListener('input',c);s.addEventListener('change',c);c();})();</script>
 <h2>${T.tableH}</h2><table class="spec dtable"><thead><tr><th>${T.mcol}</th><th>${T.rcol}</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="note">${T.next}</p>
-<h2>${L === 'tr' ? 'Ay ay 2026 kira artış oranları' : 'Rent increase cap by month, 2026'}</h2>
-${[...RENT].reverse().map(([m, v]) => L === 'tr'
-  ? `<h3>${monthName(m, L)} kira artış oranı ne kadar?</h3><p>${monthName(m, L)} döneminde yenilenen konut ve iş yeri kira sözleşmelerinde uygulanabilecek en yüksek artış <b>${pct(v, L)}</b>. Örneğin 20.000 TL kira en fazla ${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(20000 * (1 + v / 100))} TL olabilir.</p>`
-  : `<h3>What is the rent increase cap for ${monthName(m, L)}?</h3><p>For residential and commercial leases renewing in ${monthName(m, L)}, the maximum increase is <b>${pct(v, L)}</b>. For example, a rent of 20,000 TRY can rise to at most ${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(20000 * (1 + v / 100))} TRY.</p>`).join('\n')}
 <h2>${T.howH}</h2><ul class="ticks">${T.how.map((x) => `<li>${x}</li>`).join('')}</ul>
 ${T.inv}
 <p class="srcs"><b>${L === 'tr' ? 'Kaynak' : 'Source'}:</b> ${T.src}</p>`;
@@ -183,9 +191,9 @@ ${T.inv}
 const lastRent = RENT[RENT.length - 1]; const lastSale = SALES[SALES.length - 1];
 export const BLOG_POSTS = [
   {
-    slug: 'kira-artis-orani', cat: 'kiralama', live: true, stat: { tr: pct(lastRent[1], 'tr'), en: pct(lastRent[1], 'en'), lab: { tr: `${monthName(lastRent[0], 'tr')} kira artış oranı`, en: `Rent cap, ${monthName(lastRent[0], 'en')}` } }, date: '2026-01-05', updated: '2026-11-03', icon: '🏷️',
-    tr: { title: `Kira Artış Oranı 2026 Ay Ay: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, desc: `2026 kira artış oranları: ${RENT.slice(-12).filter(([m]) => m.startsWith('2026')).reverse().slice(0, 6).map(([m, v]) => `${monthName(m, 'tr').replace(/ \d{4}$/, '')} ${pct(v, 'tr')}`).join(', ')}… Tüm aylar ve kira artışı hesaplama.`, html: rentHtml('tr') },
-    en: { title: `Türkiye Rent Increase Cap ${monthName(lastRent[0], 'en')}: ${pct(lastRent[1], 'en')}`, desc: `The rent increase cap for ${monthName(lastRent[0], 'en')} is ${pct(lastRent[1], 'en')}. Monthly table, calculator and what landlords and tenants need to know.`, html: rentHtml('en') },
+    slug: 'kira-artis-orani', cat: 'kiralama', live: true, stat: { tr: pct(lastRent[1], 'tr'), en: pct(lastRent[1], 'en'), lab: { tr: `${monthName(lastRent[0], 'tr')} kira artış oranı`, en: `Rent cap, ${monthName(lastRent[0], 'en')}` } }, date: '2026-01-05', updated: '2026-12-03', icon: '🏷️',
+    tr: { title: `Kira Artış Oranı 2026 Ay Ay: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, desc: `2026 kira artış oranları: ${RENT.slice(-12).filter(([m]) => m.startsWith('2026')).reverse().slice(0, 6).map(([m, v]) => `${monthName(m, 'tr').replace(/ \d{4}$/, '')} ${pct(v, 'tr')}`).join(', ')}… Tüm aylar ve kira artışı hesaplama.`, html: rentHtml('tr'), faq: rentFaq('tr') },
+    en: { title: `Türkiye Rent Increase Cap ${monthName(lastRent[0], 'en')}: ${pct(lastRent[1], 'en')}`, desc: `The rent increase cap for ${monthName(lastRent[0], 'en')} is ${pct(lastRent[1], 'en')}. Monthly table, calculator and what landlords and tenants need to know.`, html: rentHtml('en'), faq: rentFaq('en') },
   },
   {
     slug: 'antalya-konut-satis-istatistikleri', cat: 'veri', live: true, stat: { tr: num(lastSale[1], 'tr'), en: num(lastSale[1], 'en'), lab: { tr: `${monthName(lastSale[0], 'tr')} · Antalya’da satılan konut`, en: `${monthName(lastSale[0], 'en')} · homes sold in Antalya` } }, date: '2026-07-18', updated: '2026-10-19', icon: '🏘️',

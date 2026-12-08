@@ -1,5 +1,45 @@
 # Eski WordPress (Houzez) sitesinden yeni siteye 301 yönlendirmeleri.
 # Netlify'da mevcut dosya varsa yönlendirme uygulanmaz (çakışma olmaz).
+# --- Tek tek eşlemeler (08.12.2026, Search Console'da trafik alan eski /emlak/ ilanları) ---
+/emlak/aura-maris-residence/ /projeler/aura-maris-residence-pinarbasi-konyaalti/
+/en/emlak/aura-maris-residence/ /en/projects/aura-maris-residence-pinarbasi-konyaalti/
+/emlak/__trashed-2/ /ilanlar/
+/emlak/antalyanin-en-prestijlisi-lara-hillde-ozel-satilik-41-villa-antalya-aksu-kemeragzi/ https://accvillas.com/antalya-villa-siteleri/lara-hill/
+/en/emlak/exclusive-41-villa-for-sale-at-lara-hill-antalya-aksu-kemeragzi/ https://accvillas.com/en/
+/emlak/lara-hillste-esyali-havuzlu-340-m²-51-kiralik-villa/ https://accvillas.com/antalya-villa-siteleri/lara-hill/
+/emlak/altintas-cross-twinste-amerikan-mutfakli-150-m²-31-satilik-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintas-cross-twinste-ayri-mutfakli-110-m²-21-satilik-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/vali-konaklari-1-ara-katta-170-m²-31-satilik-daire/ /ilan/satilik-dosemealti-altinkale-vali-konaklari-3-1-daire-acc-0004/
+/emlak/acc-homestan-dosemealti-decus-villada-51-luks-kiralik-villa/ /ilan/kiralik-dosemealti-altinkale-decus-villalari-5-1-villa-acc-0006/
+/emlak/fener-mahallesinde-muhsin-adiyaman-sitesinde-ozel-plajli-ve-deniz-manzarali-satilik-31-daire/ /ilan/satilik-muratpasa-fener-muhsin-adiyaman-sitesi-deniz-manzarali-3-1-daire-acc-0009/
+/emlak/antalya-lara-fener-ulker-sitesinde-deniz-manzarali-31-satilik-daire/ /ilan/satilik-muratpasa-fener-ulker-sitesi-eski-lara-yolu-3-1-daire-acc-0010/
+/emlak/arso-labella-ayricaligiyla-luks-yasam-satilik-41-villa-antalya-aksu-altintas/ /projeler/la-bella-altintas-arso/
+/emlak/acc-homestan-bordo-the-love-collectionda-11-satilik-daire/ /projeler/the-love-collection-altintas/
+/emlak/molla-yusufta-satilik-41-tripleks-villa-koru-antalya-bolgesinde-luks-yasam/ https://accvillas.com/antalya-villa-siteleri/koru-antalya-villalari/
+/emlak/dosemealtinda-villa-yasami-nemden-uzak-dogayla-ic-ice-luks-bir-hayat/ https://accvillas.com/
+/emlak/dosemealti-altinkalede-site-ici-41-luks-villa-21-teras-ev-genis-aile-yasami/ /bolge-rehberleri/altinkale-yesilbayir/
+/emlak/altintasta-lotus-suite-sitesinde-havuzlu-55-m²-kiralik-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/antalya-altintas-antoryum-residenceta-iskanli-tasinmaya-hazir-85-m²-21-luks-daire-satilik/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintas-may-vision-projesinde-terasli-ve-esyali-satilik-21-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintas-altinay-konutlarinda-52-m²-11-satilik-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintas-site-icinde-11-kiralik-daire-antalya-aksu-altintas/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintasta-site-ici-premium-70-m²-21-kiralik-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/altintasta-kardes-kentler-caddesine-yurume-mesafesinde-site-ici-daire/ /bolge-rehberleri/aksu-altintas/
+/emlak/meltem-cagri-1-sitesinde-ara-katta-145-m²-31-satilik-daire/ /bolge-rehberleri/muratpasa/
+/emlak/meltemde-arpet-sitesi-onu-acik-ferah-140-m²-satilik-daire/ /bolge-rehberleri/muratpasa/
+/emlak/yesilbahcede-portakal-cicegi-bulvarinda-onu-acik-ferah-31-satilik-daire-antalya-muratpasa-yesilbahce/ /bolge-rehberleri/yesilbahce/
+/emlak/sirinyali-2-tankerler-sitesinde-ici-yapili-180-m²-kiralik-daire/ /bolge-rehberleri/sirinyali/
+/emlak/sirinyali-2-tankerler-sitesinde-ici-yapili-180-m²-satilik-daire/ /bolge-rehberleri/sirinyali/
+/emlak/sirinyalida-site-ici-onu-acik-ferah-165-m²-31-satilik-daire/ /bolge-rehberleri/sirinyali/
+/emlak/duden-parkinda-deniz-manzarali-genis-160-m²-31-satilik-daire/ /bolge-rehberleri/fener/
+/emlak/eski-larada-sitede-denize-sifir-ozel-plajli-ve-havuzlu-luks-31-satilik-daire/ /bolge-rehberleri/fener/
+/emlak/eski-lara-yolunda-deniz-manzarali-satilik-daire/ /bolge-rehberleri/fener/
+/emlak/guzeloba-tuccarlar-sitesinde-esyali-150-m²-31-satilik-daire/ /bolge-rehberleri/lara-guzeloba/
+/emlak/muratpasa-ali-cetinkaya-caddesi-uzerinde-120-m²-31-satilik-daire/ /bolge-rehberleri/muratpasa/
+/emlak/caglayan-selenyumda-ara-kat-170-m²-31-satilik-daire/ /bolge-rehberleri/caglayan/
+/emlak/defne-2-sitesinde-guney-cephe-ferah-31-satilik-daire-antalya-konyaalti-siteler/ /bolge-rehberleri/konyaalti/
+/emlak/kepez-suryapi-turkuazda-amerikan-mutfakli-ara-kat-94-m²-21-kiralik-daire/ /bolge-rehberleri/kepez/
+/emlak/ulucun-prestijli-evleri-ata-sitesi-tripleks-villa/ https://accvillas.com/
 # --- Toplu kurallar ---
 /emlak/* /ilanlar/
 /en/emlak/* /en/listings/

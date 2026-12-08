@@ -108,7 +108,7 @@ if ((process.env.SITE_HOST || 'netlify') === 'turhost') {
   try {
     // Sunucu bir seferde en fazla 1000 satır verir; liste sayfa sayfa alınır (08.12.2026)
     for (let bas = 0; bas < 50000; bas += 1000) {
-      const r = await fetch(`${PANEL.url}/rest/v1/rpc/foto_ayna_liste`, { method: 'POST', headers: { apikey: PANEL.key, 'Content-Type': 'application/json', Range: `${bas}-${bas + 999}` }, body: '{}', signal: AbortSignal.timeout(20000) });
+      const r = await fetch(`${PANEL.url}/rest/v1/rpc/foto_ayna_liste?limit=1000&offset=${bas}`, { method: 'POST', headers: { apikey: PANEL.key, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(20000) });
       if (!r.ok) break;
       const parca = (await r.json()).map((x) => (typeof x === 'string' ? x : Object.values(x)[0])).filter(Boolean);
       PANEL_AYNA.push(...parca); if (parca.length < 1000) break;

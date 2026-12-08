@@ -901,6 +901,23 @@ fs.writeFileSync(path.join(OUT, 'form.php'), php2);
   }
   console.log('kırık bölge×tip linki düzeltildi:', fixed);
 }
+// Kart görselleri (lazy) için ana sitedeki 640px küçük sürüm kullanılır; yalnızca o sürüm yayında ise (08.12.2026)
+{
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  const files = walk(OUT); const RE = new RegExp(`<img[^>]*loading="lazy"[^>]*>`, 'g'); const SRC = /src="(https:\/\/acchomesantalya\.com\/img\/([^"]+)\.(?:webp|jpe?g))"/;
+  const small = (rel) => `${MAIN}/r/img-${rel.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-640.webp`;
+  const need = new Set();
+  for (const f of files) for (const t of fs.readFileSync(f, 'utf8').match(RE) || []) { const m = t.match(SRC); if (m) need.add(m[2]); }
+  const live = new Set(); const list = [...need];
+  for (let i = 0; i < list.length; i += 12) await Promise.all(list.slice(i, i + 12).map(async (rel) => { try { const r = await fetch(small(rel), { method: 'HEAD', signal: AbortSignal.timeout(8000) }); if (r.ok) live.add(rel); } catch {} }));
+  let n = 0;
+  if (live.size) for (const f of files) {
+    const h = fs.readFileSync(f, 'utf8');
+    const x = h.replace(RE, (t) => { const m = t.match(SRC); if (!m || !live.has(m[2])) return t; n++; return t.replace(m[1], small(m[2])); });
+    if (x !== h) fs.writeFileSync(f, x);
+  }
+  console.log(`küçük kart görseli: ${live.size}/${need.size} hazır, ${n} etiket`);
+}
 fs.writeFileSync(path.join(OUT, '404.html'), layout({ lang: 'tr', title: 'Sayfa bulunamadı | ACC VILLAS', desc: 'Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.', canon: '/404.html', alts: null, body: `<section class="rhero"><div class="wrap"><p class="eyebrow dark">404</p><h1>Aradığınız sayfa bulunamadı</h1><p class="lead">Sayfa taşınmış ya da kaldırılmış olabilir. / This page may have moved. / Страница могла быть перемещена.</p><p class="acts"><a class="btn" href="/">Ana sayfa</a><a class="btn ghost dark" href="/satilik-villalar/">Satılık villalar</a><a class="btn ghost dark" href="/en/">English</a><a class="btn ghost dark" href="/ru/">Русский</a></p></div></section>` }).replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex,follow'));
 fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: 'ACC VILLAS', short_name: 'ACC VILLAS', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }], theme_color: '#ffffff', background_color: '#ffffff', display: 'browser', start_url: '/' }));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt(DOMAIN));

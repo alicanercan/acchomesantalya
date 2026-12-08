@@ -1666,6 +1666,11 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 `);
   // form işleyici
   fs.copyFileSync(path.join(ROOT, 'server/form.php'), path.join(OUT, 'form.php'));
+  // ACC VILLAS kartlarında kullanılan görsellerin 640px küçük sürümleri (accvillas.com /r/ adreslerini kullanır, 08.12.2026)
+  for (const d of fs.readdirSync(path.join(OUT, 'img'))) {
+    if (!/^(ACC-\d+|antalle|bveridian|kemerald|knovacorner|primelara|sosyal|tdoga)$/.test(d)) continue;
+    for (const f of fs.readdirSync(path.join(OUT, 'img', d))) if (/\.(webp|jpe?g)$/i.test(f) && !/-\d{3,4}\.webp$/.test(f)) rimg(`/img/${d}/${f}`, 640);
+  }
   // görselleri küçült (sharp varsa)
   let sharp = null; try { sharp = (await import('sharp')).default; } catch { console.warn('sharp yok: görseller küçültülmeden kopyalanacak'); }
   let ok = 0;

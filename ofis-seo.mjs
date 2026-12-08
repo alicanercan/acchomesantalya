@@ -34,6 +34,7 @@ const D = [
 const guideUrl = (lang, g) => (lang === 'tr' ? `/bolge-rehberleri/${g}/` : lang === 'en' ? `/en/area-guides/${g}/` : '/ru/rayony/');
 const NOCOM = L3('Ev sahibinden kiralama komisyonu almıyoruz; fotoğraf ve ilan masraflarını ACC HOMES karşılıyor.', 'We charge landlords no letting commission; ACC HOMES covers photography and listing costs.', 'С владельцев комиссию за сдачу не берём; съёмку и объявления оплачивает ACC HOMES.');
 
+const FCK = { muratpasa: 'ILCE:Muratpaşa', lara: 'LARA', konyaalti: 'ILCE:Konyaaltı', kepez: 'ILCE:Kepez', dosemealti: 'ILCE:Döşemealtı', altintas: 'ILCE:Aksu', belek: 'ILCE:Serik', kemer: 'ILCE:Kemer' };
 function districtPage(d) {
   const tr = { title: `${d.n.tr} Emlakçı ve Emlak Ofisi: Satılık, Kiralık, Değerleme`, desc: `${d.loc} ev almak, evinizi satmak ya da kiraya vermek için ACC HOMES: ücretsiz değerleme, güncel ilanlar, yetki belgeli ofis ve 12 dilde hizmet.`.slice(0, 158),
     lead: `${d.loc} emlakçı arıyorsanız: ev almak, evinizi satmak, kiralamak ya da kiraya vermek için yanınızdayız.`,
@@ -68,6 +69,7 @@ function districtPage(d) {
 </div>
 <h2>${d.n.tr} için neden ACC HOMES</h2><ul><li>Taşınmaz Ticareti Yetki Belgeli, kayıtlı ofis: <a href="{{URL:licences}}">belgeler</a></li><li>ACC Plaza’da 1.000 m² genel merkez ve 12 dilde hizmet veren ekip</li><li>Google’da {{RATING}}</li><li>Her ilanı yerinde görür, süreci yazılı yürütürüz</li></ul>
 ${W.tr ? `<p>${W.tr}</p>` : ''}<p><a href="${guideUrl('tr', d.g)}">${d.n.tr} bölge rehberi →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">Emlak ofisi nasıl seçilir: 10 kriter →</a></p>${extra('tr')}
+{{FACETS:${FCK[d.k]}}}
 <h2 id="degerleme">${d.loc} ücretsiz değerleme</h2>
 {{SELLFORM}}
 <h2>Sık sorulan sorular</h2>${det(c.faq)}
@@ -80,6 +82,7 @@ ${W.tr ? `<p>${W.tr}</p>` : ''}<p><a href="${guideUrl('tr', d.g)}">${d.n.tr} bö
 </div>
 <h2>Why ACC HOMES in ${d.n.en}</h2><ul><li>A licensed, registered office: <a href="{{URL:licences}}">credentials</a></li><li>A 1,000 m² headquarters at ACC Plaza and a team serving 12 languages</li><li>Google: {{RATING}}</li><li>We see every listing in person and run the process in writing</li></ul>
 ${W.en ? `<p>${W.en}</p>` : ''}<p><a href="${guideUrl('en', d.g)}">${d.n.en} area guide →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">How to choose an agency: 10 criteria →</a></p>${extra('en')}
+{{FACETS:${FCK[d.k]}}}
 <h2 id="valuation">Free valuation in ${d.n.en}</h2>
 {{SELLFORM}}
 <h2>Frequently asked questions</h2>${det(c.faq)}
@@ -92,6 +95,7 @@ ${W.en ? `<p>${W.en}</p>` : ''}<p><a href="${guideUrl('en', d.g)}">${d.n.en} are
 </div>
 <h2>Почему ACC HOMES</h2><ul><li>Лицензированное агентство: <a href="{{URL:licences}}">документы</a></li><li>Штаб-квартира ACC Plaza 1 000 м² и команда на 12 языках</li><li>Google: {{RATING}}</li><li>Каждый объект смотрим лично, всё фиксируем письменно</li></ul>
 ${W.ru ? `<p>${W.ru}</p>` : ''}<p><a href="${guideUrl('ru', d.g)}">Гиды по районам →</a> · <a href="{{URL:blog}}antalya-emlak-ofisi-nasil-secilir/">Как выбрать агентство: 10 критериев →</a></p>${extra('ru')}
+{{FACETS:${FCK[d.k]}}}
 <h2 id="ocenka">Бесплатная оценка: ${d.n.ru}</h2>
 {{SELLFORM}}
 <h2>Частые вопросы</h2>${det(c.faq)}

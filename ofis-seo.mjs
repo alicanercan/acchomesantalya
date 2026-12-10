@@ -253,33 +253,33 @@ luxAntalya.ru.html = `<div class="cards3"><div><h3>Квартиры с видо�
 const trustAntalya = {
   seg: { tr: 'antalya-guvenilir-emlakci', en: 'trusted-real-estate-agent-antalya', ru: 'nadezhnyj-rieltor-antalya' },
   nav: { tr: 'Güvenilir emlakçı', en: 'Trusted real estate agent', ru: 'Надёжный риелтор' },
-  tr: { title: 'Antalya’da Güvenilir Emlakçı ve Emlak Ofisi',
-    desc: 'Antalya’da güvenilir emlakçı arıyorsanız: yetki belgeli ofis, 290+ işlem, Google’da 4,9 puan, 10 dilde 50 iş ortağı. Sorunuzu yazın, hızlıca dönelim.',
+  tr: { title: 'Antalya’da Güvenilir Emlakçı: ACC HOMES Güvencesi',
+    desc: 'Antalya’da güvenilir emlakçı arıyorsanız: yetki belgeli ofis, 290+ işlem, Google’da 4,9 puan, 12 dilde 50 iş ortağı. Sorunuzu yazın, hızlıca dönelim.',
     lead: 'Gayrimenkulde güven bir slogan değil, kanıtla gösterilen bir alışkanlık. Biz işi doğru, hızlı ve yazılı yapıyor; kısa bir satış değil, yıllarca sürecek bir iş ilişkisi kuruyoruz.',
     faq: [
       ['Antalya’da güvenilir emlakçı nasıl anlaşılır?', 'Taşınmaz Ticareti Yetki Belgesi’ne, ziyaret edebileceğiniz gerçek bir ofise, doğrulanabilir Google yorumlarına, fiyatı emsalle açıklayıp açıklamadığına ve tapu, imar ve iskân kontrolünü işlemden önce yapıp yapmadığına bakın. ACC HOMES’un belge numarası 0705041; belgelerimiz sitemizde.'],
       ['Güvenilir emlak ofisi ile sıradan bir ilan aracısı arasındaki fark nedir?', 'Güvenilir ofis fiyatı tahminle değil emsalle söyler, riskleri işlemden önce yazılı anlatır ve işlem bittikten sonra da ulaşılabilir kalır. Biz her alım ve satışta bu adımları standart olarak uyguluyoruz.'],
       ['Ali Caner Can kimdir?', 'ACC HOMES’un kurucusu ve broker’ı. Antalya doğumlu; Kuleli Askeri Lisesi’nin ardından Yıldız Teknik Üniversitesi Makine Mühendisliği’ni onur derecesiyle bitirdi. Kraft Heinz, Nestlé, Hasbro, Reckitt ve Bosch gibi çok uluslu şirketlerde satış yöneticiliği yaptı; Antalya’da 290’ı aşkın işlemi bizzat gerçekleştirdi.'],
       ['Sorumu sorarsam ne kadar sürede dönüş alırım?', 'Mesai saatlerinde yazdığınız sorulara 30 dakika içinde dönmeyi hedefliyoruz. WhatsApp en hızlı yol; formdan yazarsanız ilgili bölgedeki iş ortağımız sizi arar.'],
-      ['Yabancı alıcılarla çalışıyor musunuz?', 'Evet. İş ortaklarımız 10 dilde hizmet veriyor; tapu, vergi numarası, banka hesabı ve oturum izni süreçlerini alıcının kendi dilinde yürütüyoruz.'],
+      ['Yabancı alıcılarla çalışıyor musunuz?', 'Evet. İş ortaklarımız 12 dilde hizmet veriyor; tapu, vergi numarası, banka hesabı ve oturum izni süreçlerini alıcının kendi dilinde yürütüyoruz.'],
     ] },
   en: { title: 'Trusted Real Estate Agent in Antalya',
-    desc: 'Looking for a trustworthy real estate agent in Antalya? Licensed office, 290+ transactions, 4.9 on Google, 50 partners in 10 languages. Ask us anything.',
+    desc: 'Looking for a trustworthy real estate agent in Antalya? Licensed office, 290+ transactions, 4.9 on Google, 50 partners in 12 languages. Ask us anything.',
     lead: 'In property, trust is not a slogan but a habit you can verify. We work correctly, quickly and in writing, and we build lasting business relationships rather than one-off sales.',
     faq: [
       ['How can I tell if a real estate agent in Antalya is trustworthy?', 'Check the Real Estate Trade Authorisation Certificate, a real office you can visit, verifiable Google reviews, whether prices are explained with comparables, and whether title deed, zoning and occupancy checks are done before the deal. ACC HOMES’ certificate number is 0705041; our documents are on our website.'],
       ['Who is Ali Caner Can?', 'The founder and broker of ACC HOMES. Born in Antalya, he graduated with honours in Mechanical Engineering from Yıldız Technical University after Kuleli Military High School, worked as a sales manager at multinationals such as Kraft Heinz, Nestlé, Hasbro, Reckitt and Bosch, and has personally closed more than 290 transactions in Antalya.'],
       ['How quickly will I get an answer?', 'During office hours we aim to reply within 30 minutes. WhatsApp is the fastest way; if you use the form, a partner who covers your area will call you.'],
-      ['Do you work with international buyers?', 'Yes. Our partners serve clients in 10 languages, and we handle the title deed, tax number, bank account and residence permit steps in the buyer’s own language.'],
+      ['Do you work with international buyers?', 'Yes. Our partners serve clients in 12 languages, and we handle the title deed, tax number, bank account and residence permit steps in the buyer’s own language.'],
     ] },
   ru: { title: 'Надёжный риелтор в Анталии',
-    desc: 'Ищете надёжного риелтора в Анталии? Лицензированное агентство, более 290 сделок, 4,9 в Google, 50 партнёров на 10 языках. Задайте вопрос.',
+    desc: 'Ищете надёжного риелтора в Анталии? Лицензированное агентство, более 290 сделок, 4,9 в Google, 50 партнёров на 12 языках. Задайте вопрос.',
     lead: 'Доверие в недвижимости — не лозунг, а привычка, которую можно проверить. Мы работаем точно, быстро и письменно и строим долгие деловые отношения, а не разовые сделки.',
     faq: [
       ['Как понять, что риелтор в Анталии надёжный?', 'Проверьте лицензию на сделки с недвижимостью, реальный офис, отзывы в Google, оценку цены по аналогам и проверку тапу, зонирования и разрешения на заселение до сделки. Номер лицензии ACC HOMES — 0705041; документы опубликованы на сайте.'],
       ['Кто такой Али Джанер Джан?', 'Основатель и брокер ACC HOMES. Родился в Анталии, с отличием окончил машиностроительный факультет Технического университета Йылдыз, работал менеджером по продажам в международных компаниях (Kraft Heinz, Nestlé, Hasbro, Reckitt, Bosch) и лично провёл более 290 сделок в Анталии.'],
       ['Как быстро я получу ответ?', 'В рабочее время мы стараемся ответить в течение 30 минут. Быстрее всего — WhatsApp; по форме с вами свяжется партнёр, работающий в вашем районе.'],
-      ['Вы работаете с иностранными покупателями?', 'Да. Наши партнёры работают на 10 языках; оформление тапу, налогового номера, банковского счёта и ВНЖ сопровождаем на родном языке покупателя.'],
+      ['Вы работаете с иностранными покупателями?', 'Да. Наши партнёры работают на 12 языках; оформление тапу, налогового номера, банковского счёта и ВНЖ сопровождаем на родном языке покупателя.'],
     ] },
 };
 const DEV = 'Antalle Concept Houses, Pera Yapı, Arso Group, BLN Group, Pınarlar Grup, Keleşoğlu Başaran, Rengi Antalya';
@@ -288,7 +288,7 @@ trustAntalya.tr.html = `<h2>Neden güvenilir bir emlak ofisiyiz: kanıtlar</h2>
 <li><b>Doğrulanabilir müşteri yorumları:</b> Google’da {{RATING}}. <a href="{{URL:reviews}}">Yorumları okuyun →</a></li>
 <li><b>Gerçek işlem geçmişi:</b> Broker’ımız Ali Caner Can Antalya’da 290’ı aşkın satış ve kiralama işlemini bizzat gerçekleştirdi.</li>
 <li><b>Gerçek ofis:</b> Mayıs 2024’te 60 m²’lik bir ofiste kurulan ACC HOMES bugün Lara’ya yakın ACC Plaza’daki 1.000 m² genel merkezinde ve Altıntaş ofisinde çalışıyor.</li>
-<li><b>Ekip:</b> 10 dilde hizmet veren yaklaşık 50 iş ortağı. <a href="{{URL:team}}">Ekibimiz →</a></li></ul>
+<li><b>Ekip:</b> 12 dilde hizmet veren yaklaşık 50 iş ortağı. <a href="{{URL:team}}">Ekibimiz →</a></li></ul>
 <h2>Kurucumuz: mühendis bakışıyla gayrimenkul</h2>
 <p>Ali Caner Can Antalya doğumlu. Kuleli Askeri Lisesi’nin ardından Yıldız Teknik Üniversitesi Makine Mühendisliği bölümünü onur derecesiyle bitirdi. Kraft Heinz, Nestlé, Hasbro, Reckitt ve Bosch gibi çok uluslu şirketlerde satış yöneticiliği yaptı, yurt dışında da çalıştı. Kurumsal hayatta öğrendiği disiplini, veriyle karar vermeyi ve etik çalışmayı gayrimenkule taşımak için ACC HOMES’u kurdu. ANTİAD (Antalya İş İnsanları Derneği) üyesi.</p>
 <p>Amacımız emlakçılığa farklı bir bakış getirmek: fiyatı tahminle değil emsal ve veriyle konuşmak, her adımı yazılı yürütmek ve müşteriyle tek bir işlemde değil yıllar boyu süren bir ilişkide buluşmak. <a href="{{URL:broker}}">Ali Caner Can’ın hikâyesi →</a></p>
@@ -321,7 +321,7 @@ trustAntalya.en.html = `<h2>Why we are a trustworthy agency: the evidence</h2>
 <li><b>Verifiable reviews:</b> {{RATING}} on Google. <a href="{{URL:reviews}}">Read reviews →</a></li>
 <li><b>A real track record:</b> our broker Ali Caner Can has personally closed more than 290 sales and rental transactions in Antalya.</li>
 <li><b>A real office:</b> founded in May 2024 in a 60 m² office, ACC HOMES now works from its 1,000 m² ACC Plaza headquarters near Lara and its Altıntaş office.</li>
-<li><b>Team:</b> around 50 partners serving clients in 10 languages. <a href="{{URL:team}}">Our team →</a></li></ul>
+<li><b>Team:</b> around 50 partners serving clients in 12 languages. <a href="{{URL:team}}">Our team →</a></li></ul>
 <h2>Our founder: an engineer’s view of property</h2>
 <p>Ali Caner Can was born in Antalya. After Kuleli Military High School he graduated with honours in Mechanical Engineering from Yıldız Technical University. He worked as a sales manager at multinationals such as Kraft Heinz, Nestlé, Hasbro, Reckitt and Bosch, including work abroad. He founded ACC HOMES to bring corporate discipline, data-driven decisions and ethical practice to real estate. He is a member of ANTİAD (Antalya Business People’s Association).</p>
 <p>Our aim is a different approach to real estate: prices discussed with comparables and data rather than guesswork, every step in writing, and relationships that last for years rather than a single deal. <a href="{{URL:broker}}">Ali Caner Can’s story →</a></p>
@@ -354,7 +354,7 @@ trustAntalya.ru.html = `<h2>Почему нам доверяют: факты</h2
 <li><b>Проверяемые отзывы:</b> {{RATING}} в Google. <a href="{{URL:reviews}}">Отзывы →</a></li>
 <li><b>Реальный опыт:</b> наш брокер Али Джанер Джан лично провёл в Анталии более 290 сделок купли-продажи и аренды.</li>
 <li><b>Реальный офис:</b> основанное в мае 2024 года в офисе 60 м², сегодня ACC HOMES работает в головном офисе ACC Plaza площадью 1 000 м² рядом с Ларой и в офисе в Алтынташе.</li>
-<li><b>Команда:</b> около 50 партнёров, работающих на 10 языках. <a href="{{URL:team}}">Команда →</a></li></ul>
+<li><b>Команда:</b> около 50 партнёров, работающих на 12 языках. <a href="{{URL:team}}">Команда →</a></li></ul>
 <h2>Основатель: инженерный подход к недвижимости</h2>
 <p>Али Джанер Джан родился в Анталии. После военного лицея Кулели с отличием окончил машиностроительный факультет Технического университета Йылдыз. Работал менеджером по продажам в международных компаниях (Kraft Heinz, Nestlé, Hasbro, Reckitt, Bosch), в том числе за рубежом. Основал ACC HOMES, чтобы перенести в недвижимость корпоративную дисциплину, решения на основе данных и этичную работу. Член ассоциации предпринимателей Анталии ANTİAD.</p>
 <p>Наша цель — другой подход к недвижимости: цена по аналогам и данным, а не на глаз, каждый шаг письменно и отношения на годы, а не на одну сделку. <a href="{{URL:broker}}">История Али Джанера Джана →</a></p>

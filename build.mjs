@@ -132,7 +132,7 @@ const T = {
     htmlLang: 'tr', locale: 'tr_TR',
     nav: { home: 'Ana Sayfa', list: 'İlanlar', guide: 'Altıntaş Rehberi', contact: 'İletişim' },
     seg: { list: 'ilanlar', listing: 'ilan', guide: 'altintas-rehberi', contact: 'iletisim' },
-    heroTitle: 'Antalya’da Satılık ve Kiralık Gayrimenkul',
+    heroTitle: 'Antalya Emlak Ofisi: Satılık ve Kiralık Gayrimenkul',
     heroSub: 'ACC Plaza’dan 50 iş ortağı ve 12 dilde hizmetle; konut, villa, yetkili projeler ve ticari yatırımlarda kurumsal, şeffaf ve veriye dayalı danışmanlık',
     heroCta: 'İlanları İncele', heroCta2: 'WhatsApp ile Sor',
     featured: 'Öne Çıkan İlanlar', all: 'Tüm İlanlar', seeAll: 'Tüm ilanları gör',
@@ -171,8 +171,8 @@ const T = {
     projects: 'Projeler', projectsLead: 'ACC HOMES’un yetkili satış ofisi olduğu projeler', projectsCta: 'Projeyi incele',
     company: 'Kurumsal', blog: 'Blog', blogLead: 'Antalya gayrimenkul piyasası, bölgeler ve yatırım üzerine rehberler ve analizler', readMore: 'Devamını oku', menu: 'Menü',
     gReviews: (n) => `${n} Google yorumu`, readReviews: 'Yorumları oku', igFollow: 'Instagram’da takip edin', mapTitle: 'Ofisimiz haritada', directions: 'Yol tarifi al', trustTitle: 'Müşterilerimiz bizi anlatıyor',
-    homeTitle: 'Antalya Emlak Ofisi: Satılık Daire, Villa ve Lüks Konut | ACC HOMES',
-    metaHome: 'Antalya emlak ofisi ACC HOMES | Real Estate Agency: 50 iş ortağı, 12 dilde hizmet. Satılık ve kiralık daire, villa, lüks konut. English-speaking realtors.',
+    homeTitle: 'Antalya Emlak Ofisi ve Emlakçı: Satılık, Kiralık | ACC HOMES',
+    metaHome: 'Antalya emlak ofisi ve emlakçı ACC HOMES: ACC Plaza’da 50 iş ortağı, 12 dil. Satılık ve kiralık daire, villa, lüks konut, ücretsiz değerleme.',
   },
   en: {
     htmlLang: 'en', locale: 'en_GB',
@@ -302,7 +302,9 @@ const priceAttrs = (l) => (l.fiyat ? ` data-amt="${l.fiyat}" data-ccy="${({ TL: 
 const tipLabel = (l, lang) => (l.tip === 'Kiralık' ? T[lang].rent : T[lang].sale);
 const statusBadge = (l, lang) => l.durum === 'Satıldı' ? `<span class="badge sold">${T[lang].sold}</span>` : l.durum === 'Opsiyonlu' ? `<span class="badge opt">${T[lang].option}</span>` : '';
 const segOf = (lang, seg) => (PAGES[seg] ? (PAGES[seg].seg[lang] || PAGES[seg].seg.en) : seg === 'blog' ? 'blog' : seg === 'projects' ? SEGS.projects[lang] : seg === 'buyersguide' ? GUIDE_SEG[lang] : seg === 'downloads' ? (SEGS.downloads[lang] || 'free-guides') : seg === 'events' ? (EVENTS.seg[lang] || EVENTS.seg.en) : seg === 'areas' ? (SEGS.areas[lang] || SEGS.areas.en) : seg === 'favorites' ? (SEGS.favorites[lang] || 'favorites') : seg === 'reviews' ? SEGS.reviews[lang] : T[lang].seg[seg]);
-const url = (lang, seg, slug) => `${BASE[lang]}/${segOf(lang, seg)}/${slug ? slug + '/' : ''}`;
+// 10.12.2026: TR "antalya emlak ofisi / emlakçı" aramasının tek sahibi ana sayfa; /antalya-emlak-ofisi/ ana sayfaya 301 (yamyamlık)
+const HOME_OWNED = { tr: ['agentAntalya'] };
+const url = (lang, seg, slug) => (!slug && (HOME_OWNED[lang] || []).includes(seg) ? `${BASE[lang]}/` : `${BASE[lang]}/${segOf(lang, seg)}/${slug ? slug + '/' : ''}`);
 const home = (lang) => `${BASE[lang]}/`;
 const waLink = (text) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 const NLB = {"tr": ["ACC NEWS bültenine abone olun", "Antalya gayrimenkul gündemi, piyasa analizleri ve yeni projeler; haftada bir e-posta.", "Abone ol", "Teşekkürler, bültene kaydoldunuz.", "E-posta adresiniz"], "en": ["Subscribe to the ACC NEWS bulletin", "The Antalya property agenda, market analysis and new projects; one e-mail a week.", "Subscribe", "Thank you, you are subscribed.", "Your e-mail"], "de": ["ACC NEWS abonnieren", "Immobilienmarkt Antalya, Analysen und neue Projekte; eine E-Mail pro Woche.", "Abonnieren", "Danke, Sie sind angemeldet.", "Ihre E-Mail"], "ru": ["Подпишитесь на ACC NEWS", "Рынок недвижимости Анталии, аналитика и новые проекты; одно письмо в неделю.", "Подписаться", "Спасибо, вы подписаны.", "Ваш e-mail"], "fa": ["عضویت در خبرنامه ACC NEWS", "اخبار املاک آنتالیا، تحلیل بازار و پروژه‌های جدید؛ هفته‌ای یک ایمیل.", "عضویت", "سپاس، عضویت شما ثبت شد.", "ایمیل شما"], "pl": ["Zapisz się do biuletynu ACC NEWS", "Rynek nieruchomości w Antalyi, analizy i nowe projekty; jeden e-mail tygodniowo.", "Zapisz się", "Dziękujemy, zapisano.", "Twój e-mail"], "fr": ["Abonnez-vous au bulletin ACC NEWS", "L’immobilier à Antalya, analyses de marché et nouveaux projets ; un e-mail par semaine.", "S’abonner", "Merci, vous êtes inscrit.", "Votre e-mail"], "es": ["Suscríbase al boletín ACC NEWS", "El mercado inmobiliario de Antalya, análisis y nuevos proyectos; un correo por semana.", "Suscribirse", "Gracias, ya está suscrito.", "Su e-mail"], "nl": ["Abonneer op de ACC NEWS-nieuwsbrief", "Vastgoed in Antalya, marktanalyses en nieuwe projecten; één e-mail per week.", "Abonneren", "Bedankt, u bent ingeschreven.", "Uw e-mail"], "sv": ["Prenumerera på ACC NEWS", "Fastighetsmarknaden i Antalya, analyser och nya projekt; ett mejl i veckan.", "Prenumerera", "Tack, du är anmäld.", "Din e-post"], "ar": ["اشترك في نشرة ACC NEWS", "سوق العقارات في أنطاليا والتحليلات والمشاريع الجديدة؛ رسالة واحدة أسبوعيًا.", "اشترك", "شكرًا، تم اشتراكك.", "بريدك الإلكتروني"], "zh": ["订阅 ACC NEWS 简报", "安塔利亚房地产动态、市场分析与新项目；每周一封邮件。", "订阅", "谢谢，您已成功订阅。", "您的邮箱"]};
@@ -1265,6 +1267,12 @@ function homeLocs(lang) {
   const mah = MAHALLELER.map((m) => `<a href="${mUrl(L, m)}">${m.icon} ${esc(m[L].name)}</a>`).join('');
   return `<section class="wrap sec"><div class="sechead"><h2>${x.locs}</h2><a href="${L === 'tr' ? `/${SEGS.areas.tr}/` : `/en/${SEGS.areas.en}/`}">${x.guide} →</a></div><div class="hlocs">${cards.map(([i, t, u, c, g]) => `<a href="${u}"><span>${i}</span><b>${esc(t)}</b><small>${c ? x.n(c) : g || x.see}</small></a>`).join('')}</div><p class="hmah"><b>${x.mah}:</b> ${mah}</p></section>`;
 }
+// 10.12.2026: eski /antalya-emlak-ofisi/ içeriği (hizmetler, ofis seçimi, ilçe emlakçıları, SSS) TR ana sayfada
+function homeAgency(lang) {
+  if (!(HOME_OWNED[lang] || []).includes('agentAntalya')) return '';
+  const c = PAGES.agentAntalya[lang];
+  return `<section class="wrap sec page" id="emlak-ofisi"><h2>${c.title}</h2><p class="sub">${c.lead}</p>${fill(c.html, lang)}</section>`;
+}
 // ---------- sayfalar ----------
 function pageHome(lang) {
   const t = T[lang];
@@ -1275,6 +1283,7 @@ function pageHome(lang) {
 ${show.length ? `<section class="wrap sec"><div class="sechead"><h2>${t.featured}</h2><a href="${url(lang, 'list')}">${t.seeAll} →</a></div>${areaTabs(lang, 'filter')}${grid(show, lang).replace('<div class="grid">', '<div class="grid g4">')}</section>` : ''}
 ${homeCats(lang)}
 ${homeLocs(lang)}
+${homeAgency(lang)}
 <section class="wrap sec"><div class="sechead"><h2>${t.projects}</h2><a href="${url(lang, 'projects')}">${t.projectsCta} →</a></div>${projectCards(lang)}</section>
 ${consultBar(lang)}
 ${trustStrip(lang)}
@@ -1287,7 +1296,9 @@ ${plazaBlock(lang)}
 <section class="wrap sec">${joinBlock(lang)}</section>
 ${blogStrip(lang)}
 ${igBlock(lang)}`;
-  write(path.join(BASE[lang], 'index.html'), layout({ lang, title: t.homeTitle || `${t.heroTitle} | ACC HOMES`, desc: t.metaHome, canonical: home(lang), alternates: alts('home'), body }));
+  const ag = (HOME_OWNED[lang] || []).includes('agentAntalya') ? PAGES.agentAntalya[lang] : null;
+  const schema = ag && ag.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ag.faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) }] : undefined;
+  write(path.join(BASE[lang], 'index.html'), layout({ lang, title: t.homeTitle || `${t.heroTitle} | ACC HOMES`, desc: t.metaHome, canonical: home(lang), alternates: alts('home'), body, ...(schema ? { schema } : {}) }));
 }
 
 // ---------- İlan arama: Sahibinden uyumlu kategori sayfaları ve detaylı filtre ----------
@@ -1650,7 +1661,7 @@ for (const lang of LANGS) {
   if (lang === 'de') { for (const a of AREA_GUIDES) { pageAreaItem(a, 'de'); urls.push(aUrl('de', a)); } for (const m of MAHALLELER) { pageMahalle(m, 'de'); urls.push(mUrl('de', m)); } }
   if (lang === 'ru') { for (const a of AREA_GUIDES) if (a.ru) { pageAreaItem(a, 'ru'); urls.push(aUrl('ru', a)); } for (const m of MAHALLELER) if (m.ru) { pageMahalle(m, 'ru'); urls.push(mUrl('ru', m)); } }
   pageAreaHub(lang); urls.push(url(lang, 'areas'));
-  for (const k of Object.keys(PAGES)) { pageCorporate(k, lang); urls.push(url(lang, k)); }
+  for (const k of Object.keys(PAGES)) { if ((HOME_OWNED[lang] || []).includes(k)) continue; pageCorporate(k, lang); urls.push(url(lang, k)); }
   urls.push(home(lang), url(lang, 'list'), url(lang, 'guide'), url(lang, 'contact'), url(lang, 'blog'), ...ALLPOSTS.map((p) => url(lang, 'blog', p.slug)));
   for (const l of LISTINGS) { pageListing(l, lang); urls.push(url(lang, 'listing', slugOf(l))); }
   for (const l of PREVIEW) pageListing(l, lang);
@@ -1672,6 +1683,7 @@ write('_redirects', oldBlog.join('\n') + '\n' + LANGS.flatMap((l) => { const to 
 // ---- Çeviri kalite kontrolü: TR/EN dışındaki dillerde içeriği İngilizce kalan sayfalar indekslenmez ----
 const OLD_SITE = fs.readFileSync(path.join(ROOT, 'data/old-site-redirects.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).flatMap((l) => { const [u, t] = l.split(/\s+/); const forms = new Set([u, encodeURI(u)]); if (u.endsWith('/') && u.length > 1) { forms.add(u.slice(0, -1)); forms.add(encodeURI(u.slice(0, -1))); } return [...forms].map((f) => `${f} ${t} 301`); });
 fs.appendFileSync(path.join(OUT, '_redirects'), OLD_SITE.join('\n') + '\n');
+fs.appendFileSync(path.join(OUT, '_redirects'), Object.entries(HOME_OWNED).flatMap(([lg, ks]) => ks.map((k) => `${BASE[lg]}/${segOf(lg, k)}/ ${BASE[lg]}/ 301`)).join('\n') + '\n');
 fs.appendFileSync(path.join(OUT, '_redirects'), SEO_REDIR.flatMap(([eski, l]) => LANGS.map((lg) => `${url(lg, 'listing', eski)} ${url(lg, 'listing', slugOf(l))} 301`)).join('\n') + '\n');
 
 // ---- Turhost (Apache/LiteSpeed) için .htaccess ve görsel küçültme ----

@@ -21,7 +21,7 @@ export const MAHALLELER = ['Altıntaş', 'Ermenek', 'Kemerağzı'];
 
 export const NEWS = [
   {
-    date: '2026-12-10', slug: 'altintas-serh-kalkacak-mi-iskanli-yapilar',
+    date: '2026-12-10', slug: 'altintas-serh-kalkacak-mi-iskanli-yapilar', img: '/img/altintas-imar/altintas-imar-konut-alanlari-emsal.webp',
     tr: { seo: 'Altıntaş Şerh Kalkacak mı? İskânlı Yapılar Son Durum 2026', t: 'Altıntaş’ta tapu şerhi kalkacak mı? İskânlı yapılar için son durum (Aralık 2026)', s: 'Altıntaş’taki parselasyon şerhinin iskânlı yapılarda kaldırılacağı konuşuluyor. Resmi durum, iskânlı ve iskânsız yapılar arasındaki fark, alıcı ve satıcı için kontrol listesi.',
       html: `<p>Altıntaş’ta en çok sorulan soru şu: <b>tapulardaki şerh ne zaman kalkacak?</b> Bölgede son günlerde, önce <b>iskânı alınmış yapılarda</b> şerhin kaldırılacağı konuşuluyor. Bu yazıda konuşulanı resmi olarak açıklananlardan ayırıyor, iskânlı ve iskânsız yapılar arasındaki farkı ve şimdiden yapılabilecekleri anlatıyoruz.</p>
 <h2>Kısa cevap</h2><ul class="ticks"><li><b>Konuşulan:</b> Şerhin önce iskânlı yapılarda kaldırılması. Sektörde önümüzdeki günler için bir takvim konuşuluyor.</li><li><b>Resmi olan:</b> 10 Aralık 2026 itibarıyla iskânlı yapılardaki şerhin kaldırıldığına ya da kaldırılacağı tarihe ilişkin <b>yayımlanmış resmi bir karar veya duyuru yok</b>.</li><li><b>İskânı olmayan ya da inşaatı süren yapılar</b> için konuşulan bir kaldırma yok; bu yapılar için çözüm yeni parselasyon ya da Büyükşehir’in yürüttüğü hukuki süreçle bağlantılı.</li></ul>
@@ -48,7 +48,7 @@ export const NEWS = [
 <p class="note">Информационный материал, не юридическая консультация.</p>`, src: null },
   },
   {
-    date: '2026-12-03', slug: 'aralik-2026-kira-artis-orani-altintas',
+    date: '2026-12-03', slug: 'aralik-2026-kira-artis-orani-altintas', img: '/img/falez/salon-11.webp',
     tr: { t: 'Aralık 2026 kira artış oranı %31,13: Altıntaş’ta ev sahibi ve kiracı için hesaplama', s: 'TÜİK Kasım verisiyle Aralık’ta yenilenen kiralarda yasal üst sınır %31,13 oldu. Altıntaş’ta örnek hesap ve pratik notlar.',
       html: `<p>TÜİK’in 3 Aralık 2026’da açıkladığı Kasım enflasyonuyla <b>Aralık 2026 kira artış oranı %31,13</b> oldu (Kasım’da %31,23). Aralık’ta yenilenen konut ve çatılı iş yeri kiralarında uygulanabilecek en yüksek artış bu orandır.</p>
 <h2>Altıntaş’ta örnek hesap</h2><ul class="ticks"><li>18.000 TL kira → en fazla 23.603,40 TL</li><li>22.000 TL kira → en fazla 28.848,60 TL</li><li>28.000 TL kira → en fazla 36.716,40 TL</li></ul>
@@ -69,7 +69,7 @@ export const NEWS = [
 <p class="note">Информационный материал, не юридическая консультация. Источник: TÜİK, ИПЦ ноябрь 2026.</p>`, src: null },
   },
   {
-    date: '2026-11-30', slug: 'tapuda-guvenli-odeme-sistemi-altintas',
+    date: '2026-11-30', slug: 'tapuda-guvenli-odeme-sistemi-altintas', img: 'photo-1521791055366-0d553872125f',
     tr: { t: 'Tapuda Güvenli Ödeme Sistemi: Altıntaş’ta alıcı ve satıcı rehberi', s: 'Güvenli Ödeme Sistemi 1 Aralık 2026’da isteğe bağlı başladı. Altıntaş’ta ev alıp satanlar için işleyiş, bankalar ve dikkat edilecekler.',
       html: `<p>Ticaret Bakanlığı’nın taşınmaz satışları için geliştirdiği Güvenli Ödeme Sistemi 1 Aralık 2026’da kullanıma açıldı. Bakanlığın 30 Kasım duyurusuna göre sistem <b>ilk aşamada isteğe bağlı</b>; zorunlu kullanım için yeni bir tarih açıklanmadı. Altıntaş’ta hem yeni projelerden hem ikinci el dairelerden yoğun alım-satım yapıldığı için bu değişiklik bölgedeki alıcı ve satıcıları doğrudan ilgilendiriyor.</p>
 <h2>Kısaca nasıl işliyor?</h2><ul class="ticks"><li>Satıcı Web Tapu başvurusunda havuz hesabı bankasını (Ziraat, VakıfBank veya Halkbank), tutarı ve IBAN’ını girer.</li><li>TKGM bir referans numarasını SMS ile iki tarafa gönderir.</li><li>Alıcı kendi bankasının mobil ya da internet bankacılığından bu numarayla ödemeyi yapar; para tapu devrine kadar bloke kalır.</li><li>Tapu müdürlüğü paranın güvencede olduğunu görmeden satışı tamamlamaz; devirden sonra para satıcıya geçer. Satış iptal olursa alıcıya iade edilir.</li></ul>
@@ -94,7 +94,7 @@ export const NEWS = [
 <p class="note">Материал носит информационный характер и не является юридической консультацией. Основан на объявлениях Министерства торговли на 30 ноября 2026 года и будет обновляться.</p>`, src: null },
   },
   {
-    date: '2026-11-22', slug: 'altintas-parselasyon-iptali-tapu-serhi',
+    date: '2026-11-22', slug: 'altintas-parselasyon-iptali-tapu-serhi', img: '/img/altintas-imar/altintas-imar-plani-lejant.webp',
     tr: { t: 'Altıntaş’ta parselasyon iptali ve tapulara şerh: alıcılar ve mülk sahipleri ne bilmeli', s: 'Çalkaya bölgesindeki 2018 parselasyonunun yargı kararıyla iptali, tapulara konan şerhler, ruhsat ve iskân süreçlerindeki duraklama ve son gelişmeler.',
       html: `<p>Antalya Bölge İdare Mahkemesi 2. İdari Dava Dairesi, Aksu’daki Çalkaya Bölgesi Kentsel Dönüşüm ve Gelişim Proje Alanı’na ait 2018 tarihli parselasyon planını 24 Eylül 2026 tarihli kararıyla (E. 2026/2439, K. 2026/2004) iptal etti. Karar Altıntaş, Güzelyurt, Karaçallı ve Mandırlar mahallelerini etkiliyor ve Danıştay’ın 29 Nisan 2026 tarihli kararının ardından geldi.</p>
 <h2>Ne değişti?</h2><ul class="ticks"><li>Bölgedeki taşınmazların tapu kayıtlarına parselasyonun iptal edildiğini gösteren şerhler işlenmeye başladı.</li><li>Yeni ruhsat, imar çapı, iskân ve bazı tapu işlemlerinde ciddi aksamalar yaşanıyor; inşaatı süren ya da biten projeler bu süreçten etkileniyor.</li><li>Önemli ayrım: iptal edilen imar planları değil, parselasyon işlemidir. Bölgedeki imar planları yürürlükte; sorun, imarın uygulanması için gereken belgelerde yaşanıyor.</li></ul>

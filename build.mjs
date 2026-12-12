@@ -853,6 +853,8 @@ const BLOG_COVERS = {
   'antalya-konut-piyasasi-kasim-2026': 'antalya-konut-piyasasi-kasim-2026',
   'altin-mi-doviz-mi-fon-mu-gayrimenkul-mu-2026': 'altin-doviz-fon-gayrimenkul',
   'tapuda-guvenli-odeme-sistemi-2026': 'tapuda-guvenli-odeme',
+  'altintas-imar-plani-calkaya': 'altintas-imar-plani',
+  'antalya-emlak-ofisi-nasil-secilir': 'emlak-ofisi-nasil-secilir',
 };
 // Kendi görseli olmayan yazılar için stok kapaklar (Unsplash Lisansı, ücretsiz; Caner, 05.12.2026). Kendi görsel gelince BLOG_COVERS'a taşınır.
 const BLOG_STOCK = {
@@ -871,6 +873,18 @@ const BLOG_STOCK = {
   'yabanciya-ev-satarken-dikkat-edilecekler': 'photo-1781229771042-2a859f8f8022',
   'konyaalti-mahalleleri-rehberi': 'photo-1663574629085-c89823932a4e',
   'antalyada-butceye-gore-hangi-ilceden-ev-alinir': 'photo-1648644770258-7a9fa3bb53f0',
+  'divan-talya-oteli-acildi-genclik-mahallesi-emlak': 'photo-1648325129746-abcc1b872380',
+  'lara-ev-fiyatlari-2026-mahalle-mahalle': 'photo-1673011526724-66438670ecb4',
+  'lara-kiralik-ev-piyasasi-fener-guzeloba-sirinyali': 'photo-1641934420700-11feab347ed1',
+  'kentsel-donusumde-kiracinin-haklari': 'photo-1768055974455-16aaa51698ec',
+  'altinova-math-uno-dos-yatirim-analizi': 'photo-1786618315992-ec3e8db387b6',
+  'degerli-konut-vergisi-2026': 'photo-1613977257363-707ba9348227',
+  'yabancilar-icin-vergi-numarasi-ve-banka-hesabi': 'photo-1593781493303-d7b13f162af6',
+  'kundu-turizm-yolu-ev-alma-rehberi': 'photo-1677177947418-cbc3df281457',
+  'site-aidati-nasil-belirlenir-neye-bakilmali': 'photo-1564013799919-ab600027ffc6',
+  'ev-alirken-tapu-harci-ve-masraflar-2026': 'photo-1521791055366-0d553872125f',
+  'ev-satarken-yapilan-10-hata': 'photo-1560518883-ce09059eeffa',
+  'ekspertiz-raporu-nedir-nasil-okunur': 'photo-1692681725146-726864095f15',
 };
 const UNS = (id, w) => `https://images.unsplash.com/${id}?w=${w}&h=${Math.round(w * 9 / 16)}&q=75&auto=format&fit=crop`;
 const withCover = (p) => (!BLOG_COVERS[p.slug] ? (BLOG_STOCK[p.slug] && !p.cover ? { ...p, cover: UNS(BLOG_STOCK[p.slug], 600), coverL: UNS(BLOG_STOCK[p.slug], 1200), coverH: 675 } : p) : { ...p, cover: `/img/blog/${BLOG_COVERS[p.slug]}-600.webp`, coverL: `/img/blog/${BLOG_COVERS[p.slug]}.webp`, coverH: p.slug === 'kira-artis-orani' ? 640 : 675 });

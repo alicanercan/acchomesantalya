@@ -2,6 +2,7 @@ import { PIN_TR } from './projects-pinarlar.mjs';
 import { RENGI_TR } from './projects-rengi.mjs';
 import { KEL_TR } from './projects-kelesoglu.mjs';
 import { PERA_TR } from './projects-pera.mjs';
+import { LOOKS_TR } from './projects-looks.mjs';
 import { ARSO_TR } from './projects-arso.mjs';
 import { BLN_TR } from './projects-bln.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
@@ -279,7 +280,7 @@ export const PROJECTS = [
     walk: [['🏖️', 'Sahil şeridi (falezler)', '450 m'], ['🏊', 'Plajlar ve yüzme platformları', '500 m'], ['🏥', 'Hastane', '500 m'], ['🎓', 'Okul bölgesi', '500 m']],
     drive: [['🛍️', 'Laura AVM', '1,5 km'], ['🛍️', 'TerraCity AVM', '2,5 km'], ['🌊', 'Düden Şelalesi Parkı', '5 km'], ['✈️', 'Antalya Havalimanı', '12 km']],
     tabs: [
-      { id: 'sirinyali', name: 'Şirinyalı', kicker: 'Lara’nın en prestijli adreslerinden', text: 'Şirinyalı, Muratpaşa’nın Lara aksında, falezlere ve sahil yürüyüş yoluna yürüme mesafesinde yer alan köklü bir yerleşim mahallesidir. Hastaneler, okullar, kafe ve restoranlar ile günlük ihtiyaçların tamamı birkaç dakika içindedir. Looks One, Şirinyalı 1492 Sokak’ta, denize yaklaşık 500 metre mesafededir.', units: ['24 rezidans', '3 ticari alan', '1+1, 1+1 loft ve 2+1 dubleks'], feats: ['Sahil şeridine 450 m, plajlara 500 m', 'Hastane ve okullara 500 m', 'Laura AVM 1,5 km, havalimanı 12 km'] },
+      { id: 'sirinyali', name: 'Şirinyalı', kicker: 'Lara’nın en prestijli adreslerinden', text: 'Şirinyalı, Muratpaşa’nın Lara aksında, falezlere ve sahil yürüyüş yoluna yürüme mesafesinde yer alan köklü bir yerleşim mahallesidir. Hastaneler, okullar, kafe ve restoranlar ile günlük ihtiyaçların tamamı birkaç dakika içindedir. Looks One, Şirinyalı 1492 Sokak’ta, denize yaklaşık 500 metre mesafededir.', units: ['24 rezidans', '3 ticari alan', '1+1 ve 2+1 dubleks'], feats: ['Sahil şeridine 450 m, plajlara 500 m', 'Hastane ve okullara 500 m', 'Laura AVM 1,5 km, havalimanı 12 km'] },
       { id: 'yasam', name: 'Rezidans Yaşamı', kicker: 'Otel konforu, ev sıcaklığı', text: 'Looks One; akıllı ev sistemleri, yerden ısıtma, klima, ankastre mutfak, Hilton banyo düzeni, vestiyer ve gardırop gibi donanımlarla teslim edilen, otel konforunu ev özgürlüğüyle buluşturan bir yaşam konsepti sunar. Kapalı otopark, fitness merkezi, tam kapasite jeneratör ve uzaktan erişimli güvenli giriş projenin ortak donatılarıdır.', units: ['Akıllı ev, yerden ısıtma, klima', 'Ankastre mutfak, Hilton banyo', 'Vestiyer, gardırop, LED aydınlatma'], feats: ['Kapalı otopark ve asansör', 'Fitness merkezi', 'Jeneratör, kamera ve güvenli giriş'] },
       { id: 'yatirim', name: 'Yatırım', kicker: 'Lara’da kompakt ve likit daireler', text: 'Denize yürüme mesafesindeki kompakt 1+1 ve 2+1 dubleks daireler, Lara bölgesinde hem oturum hem de kiralama amaçlı alıcıların en çok aradığı tiplerdendir. Kira getirisi beklentisi ve bölgedeki emsal fiyatlar için ACC HOMES’tan ücretsiz değerleme ve karşılaştırma isteyebilirsiniz.', units: ['1+1 daire: peşin 7.000.000 TL', '2+1 dubleks: peşin 12.000.000 TL', '%35 peşinat + 18 ay taksit'], feats: ['Denize yürüme mesafesi', 'Kompakt, kiralamaya uygun planlar', 'Lara’da sınırlı sayıda yeni proje daire'] },
     ],
@@ -287,21 +288,20 @@ export const PROJECTS = [
     features: [['📱', 'Akıllı ev sistemleri'], ['♨️', 'Yerden ısıtma ve kombi'], ['❄️', 'Klima'], ['🍳', 'Ankastre mutfak seti'], ['🛁', 'Hilton banyo düzeni'], ['🧥', 'Vestiyer, TV ünitesi ve gardırop'], ['💡', 'Spot ve LED aydınlatma'], ['🚘', 'Kapalı otopark'], ['🛗', 'Asansör'], ['💪', 'Fitness merkezi'], ['⚡', 'Tam kapasite jeneratör'], ['🛡️', 'Güvenli giriş, uzaktan erişim ve kamera sistemi'], ['💧', 'Merkezi su arıtma ve hidrofor'], ['📡', 'Merkezi uydu sistemi']],
     phasesTitle: 'Daire Tipleri ve Lansman Fiyatları',
     phases: [
-      { tag: '1+1', name: '1+1 Daire (köşe ve orta)', status: '44 m² brüt · 31,10 m² net', items: ['Salon + açık mutfak 19 m²', 'Yatak odası 9 m², banyo 3,10 m²', '1., 2. ve 3. katlarda müsait daireler'], price: 'Peşin 7.000.000 TL' },
-      { tag: '2+1 DUBLEKS', name: '2+1 Dubleks Daire', status: '72 m² brüt · 52,25 m² net', items: ['Alt kat: salon + mutfak 24,60 m², banyo', 'Üst kat: 13,80 m² ve 7,70 m² iki yatak odası', '3. kat ve çatı katında 5 adet müsait'], price: 'Peşin 12.000.000 TL' },
-      { tag: 'LOFT', name: '1+1 Loft Dubleks', status: 'Projede tek adet (No: 17)', items: ['3. kat ve çatı katında dubleks kullanım', 'Sınırlı sayıda özel daire'], price: 'Fiyat için arayın' },
+      { tag: '1+1', name: '1+1 Daire (köşe ve orta)', status: '44 m² brüt · 31,10 m² net', items: ['Salon + açık mutfak 19 m²', 'Yatak odası 9 m², banyo 3,10 m²', 'Müsait: No 2, 3, 4, 8 (1. kat), 10, 12, 13 (2. kat), 20, 24 (3. kat)'], price: 'Peşin 7.000.000 TL' },
+      { tag: '2+1 DUBLEKS', name: '2+1 Dubleks Daire', status: '72 m² brüt · 52,25 m² net', items: ['Alt kat: salon + mutfak 24,60 m², banyo', 'Üst kat: 13,80 m² ve 7,70 m² iki yatak odası', 'Müsait: No 17, 19, 21, 22, 23 (3. kat ve çatı)'], price: 'Peşin 12.000.000 TL' },
     ],
     payTitle: 'Lansmana Özel Ödeme Seçenekleri',
     pay: [
-      { tag: 'PEŞİN', name: 'Peşin Ödeme', items: ['1+1: 7.000.000 TL', '2+1 dubleks: 12.000.000 TL', 'Liste fiyatı: 1+1 8.750.000 TL, 2+1 dubleks 14.550.000 TL'] },
-      { tag: '18 AY TAKSİT', name: '%35 + 18 Ay + %35', items: ['1+1 (8.750.000 TL): 3.062.500 TL peşinat, 18 × 145.833 TL, teslimde 3.062.000 TL', '2+1 dubleks (14.500.000 TL): 5.075.000 TL peşinat, 18 × 241.667 TL, teslimde 5.075.000 TL'] },
+      { tag: 'PEŞİN', name: 'Peşin Ödeme', items: ['1+1: 7.000.000 TL', '2+1 dubleks: 12.000.000 TL', 'Vadeli fiyat: 1+1 8.750.000 TL, 2+1 dubleks 14.500.000 TL'] },
+      { tag: '18 AY VADE', name: '%35 Peşinat + %35 Ara Ödeme + 18 Ay', items: ['1+1 (8.750.000 TL): 3.062.500 TL peşinat, 3.062.500 TL ara ödeme, kalan 18 ay vade', '2+1 dubleks (14.500.000 TL): 5.075.000 TL peşinat, 5.075.000 TL ara ödeme, kalan 18 ay vade'] },
     ],
-    payNote: 'Lansman fiyatları sınırlı süre ve stokla geçerlidir; fiyatlar proje sahibi tarafından değiştirilebilir. Tapu ve diğer masraflar alıcıya aittir.',
+    payNote: 'Lansman fiyatları sınırlı süre ve stokla geçerlidir; fiyatlar proje sahibi tarafından değiştirilebilir. Proje sahibinin listesine göre tapu masrafsızdır; Looks One bir kentsel dönüşüm projesidir.',
     plans: [
       { name: '1+1 Daire', area: '44 m² brüt · 31,10 m² net', rows: [['Salon + mutfak', '19,00 m²'], ['Yatak odası', '9,00 m²'], ['Banyo', '3,10 m²']], note: 'Köşe ve orta cephe seçenekleri; açık mutfaklı salon, gömme dolaplı yatak odası.' },
       { name: '2+1 Dubleks Daire', area: '72 m² brüt · 52,25 m² net', rows: [['Salon + mutfak (alt kat)', '24,60 m²'], ['Banyo (alt kat)', '3,15 m²'], ['Merdiven holü', '3,00 m²'], ['Yatak odası (üst kat)', '13,80 m²'], ['Yatak odası (üst kat)', '7,70 m²']], note: 'Döner merdivenli iki katlı yaşam; üst katta iki yatak odası.' },
     ],
-    progress: { title: 'Müsait Daireler', text: '24 dairenin 10’u satıldı (Aralık 2026). Satışta: 1. kat No: 2, 3, 4, 8 · 2. kat No: 10, 12, 13 · 3. kat No: 20 (1+1), 17 (1+1 loft dubleks), 19, 21, 22, 23, 24 (2+1 dubleks). Güncel durum için ACC HOMES’u arayın.', imgs: ['/img/looksone/looks-one-kat-plani-musait-daireler.webp'] },
+    progress: { title: 'Müsait Daireler', text: 'Satışta (Aralık 2026 listesi): 1+1 No 2, 3, 4, 8 (1. kat), 10, 12, 13 (2. kat), 20, 24 (3. kat) · 2+1 dubleks No 17, 19, 21, 22, 23 (3. kat ve çatı). Teslim: Mart 2028. Tapu masrafsız. Aynı ekibin Şirinyalı’daki ikinci projesi Looks Effect (teslim Aralık 2027) için de bilgi alabilirsiniz. Güncel durum için ACC HOMES’u arayın.', imgs: ['/img/looksone/looks-one-kat-plani-musait-daireler.webp'] },
     devTitle: 'Looks × ACC HOMES',
     devText: 'Looks One, Şirinyalı’da Looks markası tarafından geliştirilen butik bir rezidans projesidir. ACC HOMES International Real Estate, genel merkezi ACC Plaza ile aynı bölgede (Yeşilbahçe, Muratpaşa) bulunan bir ofis olarak projede daire seçimi, yerinde gösterim, ödeme planı ve tapu süreçlerinde alıcılara danışmanlık verir. Şirinyalı, Yeşilbahçe ve Lara’daki ikinci el ve proje daireleri karşılaştırmalı olarak sunar.',
     locTitle: 'Konum',
@@ -354,7 +354,7 @@ export const PROJECTS = [
     ],
     progress: { title: 'Müsait Daireler', text: 'Satışta (Aralık 2026): 1+1 katta No: 7 (2. kat), 12, 13, 14 (3. kat), 17 (4. kat), 21, 22 (5. kat) · 1+1 swim-up No: 24, 25, 28, 31 (giriş kat). Teslim: Kasım 2026. Güncel durum için ACC HOMES’u arayın.', imgs: ['/img/looksplus/looks-plus-vaziyet-ustten.webp'] },
     devTitle: 'Looks × ACC HOMES',
-    devText: 'Looks Plus, Looks markası tarafından Altıntaş’ta geliştirilen havuzlu butik site projesidir. ACC HOMES International Real Estate, Kardeş Kentler Caddesi’ndeki ACC HOMES Altıntaş ofisiyle projede daire seçimi, yerinde gösterim, ödeme planı ve tapu süreçlerinde alıcılara danışmanlık verir; Altıntaş’taki diğer projeler ve ikinci el dairelerle karşılaştırmalı sunum yapar.',
+    devText: 'Looks Plus, Looks markası tarafından Altıntaş’ta geliştirilen havuzlu butik site projesidir; RBA Mimarlık’ın proje listesinde Looks Plus Residence (5.400 m² inşaat alanı) olarak yer alır. Aynı ekibin Yeşilbahçe’deki Referans 09 ve Referans Park projeleri de ACC HOMES’ta satışta. ACC HOMES International Real Estate, Kardeş Kentler Caddesi’ndeki ACC HOMES Altıntaş ofisiyle projede daire seçimi, yerinde gösterim, ödeme planı ve tapu süreçlerinde alıcılara danışmanlık verir; Altıntaş’taki diğer projeler ve ikinci el dairelerle karşılaştırmalı sunum yapar.',
     locTitle: 'Konum',
     locText: 'Altıntaş Mahallesi, Aksu / Antalya. Antalya Havalimanı’na 5 km, Lara merkeze 5,5 km, Lara sahiline 6,5 km, Kundu oteller bölgesine 7,5 km. ACC HOMES Altıntaş ofisine araçla birkaç dakika.',
     mapQuery: 'Altıntaş Mahallesi, Aksu, Antalya',
@@ -396,8 +396,8 @@ export const PROJECTS = [
     ],
     payTitle: 'Lansmana Özel Ödeme Seçenekleri',
     pay: [
-      { tag: 'PEŞİN', name: 'Peşin Ödeme', items: ['2+1: 7.000.000 TL', '3+1 dubleks: 10.500.000 TL', 'Liste peşin fiyatı: 2+1 8.500.000 TL, 3+1 dubleks 12.750.000 TL'] },
-      { tag: '18 AY TAKSİT', name: '%35 + 18 Ay + %35', items: ['2+1 (8.750.000 TL): 3.062.500 TL peşinat, 18 × 145.833 TL, kalan 3.062.500 TL', '3+1 dubleks (12.500.000 TL): 4.375.000 TL peşinat, 18 × 208.333 TL, kalan 4.375.000 TL'] },
+      { tag: 'PEŞİN', name: 'Peşin Ödeme', items: ['2+1: 7.000.000 TL', '3+1 dubleks: 10.500.000 TL', 'Vadeli fiyat: 2+1 8.000.000 TL, 3+1 dubleks 12.750.000 TL'] },
+      { tag: '18 AY VADE', name: '%35 Peşinat + %35 Ara Ödeme + 18 Ay', items: ['2+1 (8.000.000 TL): 2.800.000 TL peşinat, 2.800.000 TL ara ödeme, kalan 18 ay vade', '3+1 dubleks (12.750.000 TL): 4.462.500 TL peşinat, 4.462.500 TL ara ödeme, kalan 18 ay vade'] },
     ],
     payNote: 'Lansman fiyatları sınırlı süre ve stokla geçerlidir; fiyatlar proje sahibi tarafından değiştirilebilir. Tapu masrafı proje sahibine aittir.',
     plans: [
@@ -1107,6 +1107,7 @@ export const PROJECTS = [
   ...RENGI_TR,
   ...KEL_TR,
   ...PERA_TR,
+  ...LOOKS_TR,
   ...ARSO_TR,
   ...BLN_TR,
 ];

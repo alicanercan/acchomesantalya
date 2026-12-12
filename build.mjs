@@ -15,6 +15,7 @@ import { PAGES, POSTS, TEAM, LANGS_SPOKEN, PLAZA, TIMELINE } from './content.mjs
 import { PROJECTS } from './projects.mjs';
 import { PROJECTS_EN } from './projects-en.mjs';
 import { PIN_HUB } from './projects-pinarlar-hub.mjs';
+import { LOOKS_HUB } from './projects-looks.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
 import { DAVET_AKTIF, davetSection, davetTx } from './antalle-davet.mjs';
@@ -574,9 +575,30 @@ ${H.groups.map((g) => `<h2>${esc(t.g[g.k])}</h2><div class="pcards">${g.keys.map
   write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
   urls.push(canon);
 }
+// Looks Project / RBA Mimarlık hub sayfası (TR/EN) — 12.12.2026
+function pageLooksHub(lang) {
+  const H = LOOKS_HUB; const t = H.t[lang]; const L2 = ['tr', 'en'];
+  const href = (l, slug) => (l === 'tr' ? `/projeler/${slug}/` : url(l, 'projects', slug));
+  const byKey = Object.fromEntries(PROJECTS.map((p) => [p.key, p]));
+  const card = (p) => { const c = cdn(p.cover, 800); const C = PROJECTS_EN[p.key]; const en = lang !== 'tr' && C; const txt = lang === 'tr' ? p.card : p.cardEn; const area = en ? C.area : p.area; const link = lang === 'tr' || C ? href(lang, p.slug) : `/projeler/${p.slug}/`; return `<a class="pcard" href="${link}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : ''}</div><div class="pcbody"><small>${esc(area)}</small><h3>${esc(p.name)}</h3><p>${esc(txt)}</p></div></a>`; };
+  const money = (n) => (n ? (lang === 'tr' ? H.tl(n) : H.tlEn(n)) : '–');
+  const extra = H.extra.map((e) => `<h3>${esc(e.name)} <small>· ${esc(e.mah)}</small></h3><p class="sub">${esc(e.st[lang === 'tr' ? 0 : 1])}</p><table class="spec"><tr>${t.th.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${e.rows.map((r, i) => `<tr><td>${esc(lang === 'tr' ? r[0] : e.rowsEn[i])}</td><td>${esc(r[1].replace('brüt', lang === 'tr' ? 'brüt' : 'gross'))}</td><td>${money(r[2])}</td><td>${money(r[3])}</td></tr>`).join('')}</table>`).join('\n');
+  const refs = `<ul class="ticks">${H.refs.map(([n, m]) => `<li>${esc(n)} · ${m.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')} m²</li>`).join('')}</ul>`;
+  const body = `<section class="wrap sec page"><p class="crumb"><a href="${url(lang, 'projects')}">${t.crumb}</a> / Looks Project · RBA Mimarlık</p><h1>${t.h1}</h1><p class="sub">${esc(t.lead)}</p>
+<h2>${esc(t.g1)}</h2><div class="pcards">${H.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>
+<h2>${esc(t.g2)}</h2>${extra}<p class="sub">${esc(t.pay)}</p>
+<h2>${esc(t.g3)}</h2><p class="sub">${esc(t.refsLead)}</p>${refs}
+<p class="sub"><small>${esc(t.note)}</small></p></section>
+<section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
+  const canon = href(lang, H.slug);
+  const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.crumb, item: SITE.domain + url(lang, 'projects') }, { '@type': 'ListItem', position: 2, name: 'Looks Project · RBA Mimarlık', item: SITE.domain + canon }] }, { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url: SITE.domain + canon }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L2.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
+  urls.push(canon);
+}
 function pageProjects(lang) {
   const t = T[lang];
-  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
+  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
   write(path.join(url(lang, 'projects'), 'index.html'), layout({ lang, title: `${t.projects} | ACC HOMES`, desc: t.projectsLead, canonical: url(lang, 'projects'), alternates: alts('projects'), body }));
 }
 // Galeri görsel alt metni: dosya adından (ör. la-mare-lara-spa-kapali-havuz → "La Mare Lara spa kapali havuz") (06.12.2026)
@@ -1691,6 +1713,7 @@ if (DAVET_AKTIF) {
 }
 for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); if (PROJECTS_EN[p.key]) for (const lang of LANGS.filter((l) => l !== 'tr')) { pageProjectML(p, lang); urls.push(url(lang, 'projects', p.slug)); } } }
 for (const lang of ['tr', 'en', 'ru']) pagePinarlarHub(lang);
+for (const lang of ['tr', 'en']) pageLooksHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);
 write('_redirects', oldBlog.join('\n') + '\n' + LANGS.flatMap((l) => { const to = evUrl(l, EVENTS.events.find((e) => e.id === 'acc-day-2025')); const from = `${BASE[l]}/${OLD_SOCIAL[l] || OLD_SOCIAL.en}`; return [`${from} ${to} 301`, `${from}/* ${to} 301`]; }).join('\n') + '\n');

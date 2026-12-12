@@ -24,7 +24,7 @@ export const POSTS21 = [
     slug: 'aralik-2026-kira-artis-orani-antalya', cat: 'kiralama', date: '2026-12-03', icon: '🏠',
     tr: {
       title: 'Aralık 2026 Kira Artış Oranı %31,13: Antalya’da Ev Sahibi ve Kiracı Ne Yapmalı',
-      seo: 'Aralık 2026 Kira Artış Oranı %31,13: Antalya Kira Zammı',
+      seo: 'Aralık 2026 Kira Artış Oranı Belli Oldu: %31,13 ve Hesaplama',
       desc: 'TÜİK Kasım verisiyle Aralık 2026 kira artış oranı %31,13 oldu. Antalya’da kira zammı hesaplama, örnek tablo, sözleşme yenileme ve ev sahibi-kiracı için pratik notlar.',
       html: `
 <p>TÜİK 3 Aralık 2026’da Kasım ayı enflasyonunu açıkladı: TÜFE aylık %1,11, yıllık %30,08 arttı. Kira artışında esas alınan <b>12 aylık ortalama TÜFE değişimi %31,13</b> oldu. Böylece Aralık 2026’da yenilenen konut ve çatılı iş yeri kira sözleşmelerinde uygulanabilecek en yüksek artış %31,13. Kasım’da bu oran %31,23’tü.</p>

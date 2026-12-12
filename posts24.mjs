@@ -260,7 +260,7 @@ ${NOTE.ru}
     slug: 'konyaalti-mahalleleri-rehberi', cat: 'bolge', date: '2026-12-05', icon: '🏖️',
     tr: {
       title: 'Konyaaltı Mahalleleri Rehberi 2026: Liman, Hurma, Sarısu, Uncalı, Gürsu ve Diğerleri',
-      seo: 'Konyaaltı Mahalleleri: Nerede Ev Alınır, Nerede Kiralanır?',
+      seo: 'Konyaaltı Mahalleleri Listesi 2026: Nerede Ev Alınır?',
       desc: 'Konyaaltı’nın mahallelerini yaşam, ulaşım, alıcı profili ve Kasım 2026 ilan fiyatı ortalamalarıyla karşılaştırdık: Liman, Hurma, Sarısu, Uncalı, Gürsu, Arapsuyu, Altınkum, Pınarbaşı ve daha fazlası.',
       html: `
 <p>Konyaaltı, Antalya’nın batı yakasında, Beydağları ile deniz arasında uzanan ilçesi. Yaklaşık 196 bin nüfusuyla hem kalabalık bir şehir ilçesi hem de sahil yaşamının merkezi. Ama “Konyaaltı’nda ev” dediğimizde sahile yürüme mesafesindeki bir daire ile Uncalı’daki bir site dairesi ya da Geyikbayırı’ndaki bir müstakil ev çok farklı yaşamlar sunar. Bu rehberde mahalleleri yaşam ve alıcı profiline göre gruplandırdık.</p>

@@ -10,7 +10,7 @@ export const POSTS8 = [
     slug: 'antalya-hastaneler-rehberi', cat: 'bolge', date: '2026-11-20', icon: '🏥',
     tr: {
       title: 'Antalya Hastaneler Rehberi: Devlet ve Özel Hastaneler, Yakın Mahalleler',
-      seo: 'Antalya Hastaneleri 2026: Devlet ve Özel Hastaneler Listesi, İlçe İlçe',
+      seo: 'Antalya Hastaneleri Listesi 2026: Devlet ve Özel',
       desc: 'Antalya’daki devlet, üniversite ve özel hastaneler; bulundukları ilçe ve yakın konut bölgeleri. Yabancılar için sağlık sigortası ve Türkiye’de sağlık sistemi.',
       html: `
 <p>Ev seçerken hastaneye yakınlık; özellikle aileler, emekliler ve Antalya’ya yeni taşınanlar için önemli bir ölçüt. Bu rehberde Antalya’nın başlıca devlet, üniversite ve özel hastanelerini, bulundukları bölge ve çevresindeki konut alanlarıyla birlikte derledik. Ayrıca yabancılar için sağlık sigortası ve Türkiye’deki sağlık sistemi hakkında temel bilgileri bulacaksınız.</p>

@@ -194,7 +194,7 @@ const lastRent = RENT[RENT.length - 1]; const lastSale = SALES[SALES.length - 1]
 export const BLOG_POSTS = [
   {
     slug: 'kira-artis-orani', cat: 'kiralama', live: true, stat: { tr: pct(lastRent[1], 'tr'), en: pct(lastRent[1], 'en'), lab: { tr: `${monthName(lastRent[0], 'tr')} kira artış oranı`, en: `Rent cap, ${monthName(lastRent[0], 'en')}` } }, date: '2026-01-05', updated: '2026-12-03', icon: '🏷️',
-    tr: { title: `Kira Artış Oranı 2026 Ay Ay: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, desc: `2026 kira artış oranları: ${RENT.slice(-12).filter(([m]) => m.startsWith('2026')).reverse().slice(0, 6).map(([m, v]) => `${monthName(m, 'tr').replace(/ \d{4}$/, '')} ${pct(v, 'tr')}`).join(', ')}… Tüm aylar ve kira artışı hesaplama.`, html: rentHtml('tr'), faq: rentFaq('tr') },
+    tr: { seo: `Aylara Göre Kira Artış Oranı 2026: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, title: `Kira Artış Oranı 2026 Ay Ay: ${monthName(lastRent[0], 'tr').replace(/ \d{4}$/, '')} ${pct(lastRent[1], 'tr')}`, desc: `2026 kira artış oranları: ${RENT.slice(-12).filter(([m]) => m.startsWith('2026')).reverse().slice(0, 6).map(([m, v]) => `${monthName(m, 'tr').replace(/ \d{4}$/, '')} ${pct(v, 'tr')}`).join(', ')}… Tüm aylar ve kira artışı hesaplama.`, html: rentHtml('tr'), faq: rentFaq('tr') },
     en: { title: `Türkiye Rent Increase Cap ${monthName(lastRent[0], 'en')}: ${pct(lastRent[1], 'en')}`, desc: `The rent increase cap for ${monthName(lastRent[0], 'en')} is ${pct(lastRent[1], 'en')}. Monthly table, calculator and what landlords and tenants need to know.`, html: rentHtml('en'), faq: rentFaq('en') },
   },
   {

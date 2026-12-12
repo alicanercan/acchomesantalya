@@ -201,7 +201,7 @@ export const LOOKS_HUB = {
   cover: R9('yesilbahce-dis-cephe'),
   keys: ['referanspark', 'referans09', 'looksone', 'looksvita', 'looksplus'],
   extra: [
-    { name: 'Looks Effect', mah: 'Şirinyalı · Muratpaşa (Lara)', st: ['Teslim Aralık 2027 · 10 daire · tapu masrafsız', 'Handover December 2027 · 10 flats · no title deed costs'],
+    { name: 'Looks Effect', mah: 'Şirinyalı · Muratpaşa (Lara)', st: ['Teslim Aralık 2027 · 10 daire · kentsel dönüşüm · tapu masrafsız, tapular Şubat 2027’de hazır (planlanan)', 'Handover December 2027 · 10 flats · urban renewal · no title deed costs, title deeds planned for February 2027'],
       rows: [['1+1 (No 5, 1. kat, güney)', '41 m² brüt', 7000000, 8000000], ['3+1 dubleks (No 8 ve 9, 2. kat, güney)', '90 m² brüt', 16500000, 18000000]],
       rowsEn: ['1+1 (No 5, floor 1, south)', '3+1 duplex (No 8 and 9, floor 2, south)'] },
     { name: 'Confort Villa’s', mah: 'Güzeloba · Muratpaşa (Lara)', st: ['İkiz villa · teslim Mart 2028', 'Semi-detached villa · handover March 2028'],
@@ -229,6 +229,7 @@ export const LOOKS_HUB = {
         ['Looks Project ve RBA Mimarlık’ın hangi projeleri satışta?', 'Aralık 2026 itibarıyla Referans Park ve Referans 09 (Yeşilbahçe), Looks One ve Looks Effect (Şirinyalı), Looks Vita (Zerdalilik), Looks Plus (Altıntaş), Confort Villa’s (Güzeloba), Downtown 1 (Varlık) ve Downtown 3 (Yıldız) projelerinde satışta daire veya dükkân var.'],
         ['Ödeme planı nasıl?', 'Peşin fiyatların yanında vadeli seçenek sunuluyor; genel plan %35 peşinat, %35 ara ödeme ve kalanın 18 ay vadeyle ödenmesidir. Referans 09’da 8 ay vadeli fiyat uygulanıyor.'],
         ['Tapu masrafı kime ait?', 'Looks One, Looks Effect, Looks Vita, Downtown 1 ve Downtown 3 listelerinde tapu masrafsız olarak belirtilmiştir. Diğer projelerde ACC HOMES’tan teyit edin.'],
+        ['Looks One ve Looks Effect’te tapu ne zaman?', 'Şirinyalı’daki bu iki kentsel dönüşüm projesinde proje sahibinin bilgisine göre tapuların Şubat 2027’de hazır olması planlanıyor.'],
         ['En yakın teslim hangi projede?', 'Downtown 1 ve Downtown 3 Ekim 2026, Looks Plus Kasım 2026 teslimlidir; Referans 09’da yaşam başlangıcı Haziran 2027’dir.'],
       ],
       cta: 'Looks Project ve RBA Mimarlık projelerinde güncel fiyat listesi, kat planı ve yerinde gösterim için ACC HOMES’a yazın.', ctaB: 'WhatsApp’tan bilgi alın',

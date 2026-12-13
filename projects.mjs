@@ -5,6 +5,7 @@ import { PERA_TR } from './projects-pera.mjs';
 import { LOOKS_TR } from './projects-looks.mjs';
 import { ARSO_TR } from './projects-arso.mjs';
 import { BLN_TR } from './projects-bln.mjs';
+import { ILT_TR } from './projects-iltemir.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1110,4 +1111,5 @@ export const PROJECTS = [
   ...LOOKS_TR,
   ...ARSO_TR,
   ...BLN_TR,
+  ...ILT_TR,
 ];

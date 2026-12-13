@@ -4,6 +4,7 @@ import { KEL_EN } from './projects-kelesoglu-en.mjs';
 import { PERA_EN } from './projects-pera.mjs';
 import { ARSO_EN } from './projects-arso.mjs';
 import { BLN_EN } from './projects-bln.mjs';
+import { ILT_EN } from './projects-iltemir.mjs';
 import { LOOKS_EN } from './projects-looks.mjs';
 // Proje sayfalarının İngilizce içeriği. EN sayfaları bu metinden üretilir; diğer diller (de, ru, fa, ar, es, fr, nl, pl, sv, zh)
 // çeviri belleği (data/tm/<dil>.json) ile EN metinden çevrilir. Bilgiler TR kaydıyla (projects.mjs) birebir aynı tutulmalıdır.
@@ -360,4 +361,5 @@ export const PROJECTS_EN = {
   ...LOOKS_EN,
   ...ARSO_EN,
   ...BLN_EN,
+  ...ILT_EN,
 };

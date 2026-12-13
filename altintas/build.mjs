@@ -16,6 +16,7 @@ import { NEWS, GUIDE, PROJELER, FIRMALAR } from './content.mjs';
 import { IMAR } from './imar.mjs';
 import { LAND, HOMESEO, POP, SEOFAQ_T, dataFaq } from './seo-pages.mjs';
 import { LAND2, LP, LSEG as LPSEG, EXT, INTENT2 } from './lead-pages.mjs';
+import { G2 as GUIDES2, G2SEG } from './guides2.mjs';
 import { yerliHtml } from '../yerli-marka.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 import { ALUX, luxCluster } from '../luxury-seo.mjs';
@@ -62,7 +63,7 @@ const SEG = {
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
 };
 for (const L of LAND) SEG[L.k] = L.seg;
-Object.assign(SEG, LPSEG, { lux: ALUX.seg, gv: Object.fromEntries(Object.entries(GV_SITE.altintas.path).map(([l, x]) => [l, x.split('/').filter(Boolean).pop()])) });
+Object.assign(SEG, LPSEG, G2SEG, { lux: ALUX.seg, gv: Object.fromEntries(Object.entries(GV_SITE.altintas.path).map(([l, x]) => [l, x.split('/').filter(Boolean).pop()])) });
 const url = (lang, k) => (SEG[k][lang] ? `${BASE[lang]}/${SEG[k][lang]}/` : `${BASE[lang]}/`);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sitemap = [];
@@ -365,7 +366,7 @@ function header(lang, alt, cur) {
 function footer(lang) {
   const t = T[lang];
   return `${newsBand({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'home') + '?bulten=1' })}${popBand(lang)}<footer class="ft"><div class="wrap fg"><div><a class="acclogo flogo" href="${url(lang, 'home')}" aria-label="ACC ALTINTAŞ"><img src="/acc-kirmizi.svg" alt="ACC" width="62" height="44"><span class="lg-v">ALTINTAŞ</span></a><p class="muted">${t.foot}</p></div>
-<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'lux')}">${ALUX.h1[lang]}</a></div>
+<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${Object.keys(GUIDES2).map((k) => `<a href="${url(lang, k)}">${GUIDES2[k][lang].h1}</a>`).join('')}${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'lux')}">${ALUX.h1[lang]}</a></div>
 <div><p class="fh">${t.other}</p><a href="${MAIN}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC HOMES</a><a href="${VILLAS}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS</a><a href="https://alicanercan.com${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">Ali Caner Can</a><a href="${t.guideUrl}" target="_blank" rel="noopener">${t.guide}</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate · ${trustLine(lang)} · <a href="${TOOL_PATH.hub[lang]}">${{ tr: 'Hesaplama araçları', en: 'Property calculators', ru: 'Калькуляторы' }[lang]}</a></span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
@@ -546,6 +547,24 @@ ${reviews(lang)}` }); }
 <section class="sec bg2"><div class="wrap narrow"><h2>${{ tr: 'Antalya’da lüks gayrimenkul', en: 'Luxury real estate in Antalya', ru: 'Элитная недвижимость Анталии' }[lang]}</h2>${luxCluster(lang, 'https://altintassatilikdaire.com')}</div></section>
 ${formSec(ALUX.h1[lang], 0)}
 ${faqHtml(lpFaqT, ALUX.faq[lang])}` }); }
+  // Rehber sayfaları (Search Console boşlukları, 13.12.2026)
+  for (const [k, G] of Object.entries(GUIDES2)) {
+    const q = G[lang]; const isV = (l) => /villa|müstakil/i.test(l.altTip || '') && !/imarlı/i.test(l.altTip || '');
+    const list = G.list === 'villa' ? SALE.filter(isV) : G.list === 'rent' ? RENT : SALE;
+    const mbox = G.list === 'rent' ? marketBox(lang, RENT, 'rent', MDATE[lang]) : G.list === 'sale' ? marketBox(lang, SALE, 'sale', MDATE[lang]) : '';
+    const proj = k === 'g_projeler' ? `<section class="sec bg2"><div class="wrap"><h2>${{ tr: 'Bölgede takip ettiğimiz projeler ve firmalar', en: 'Projects and developers we follow in the area', ru: 'Проекты и застройщики, за которыми мы следим' }[lang]}</h2><p class="qk">${PROJELER.map(([n, f]) => `<span class="btn ghost sm">${esc(n)}${f && f !== 1 && f !== true ? ` · ${esc(f)}` : ''}</span>`).join(' ')}</p></div></section>` : '';
+    const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: T[lang].brand, item: DOMAIN + url(lang, 'home') }, { '@type': 'ListItem', position: 2, name: q.h1, item: DOMAIN + url(lang, k) }] };
+    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: q.h1, description: q.desc, inLanguage: lang, author: { '@type': 'Person', name: 'Ali Caner Can', url: 'https://alicanercan.com/' }, publisher: { '@id': `${DOMAIN}/#org` }, dateModified: new Date().toISOString().slice(0, 10) };
+    const others = Object.keys(GUIDES2).filter((x) => x !== k).map((x) => `<a class="btn ghost sm" href="${url(lang, x)}">${GUIDES2[x][lang].h1} →</a>`).join(' ');
+    page({ lang, key: k, title: q.title, desc: q.desc, ld: [crumb, art, ...(list.length ? [itemList(list, lang)] : []), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
+${list.length ? `<section class="sec"><div class="wrap"><div class="sh"><div><h2>${{ tr: 'Güncel ilanlar', en: 'Current listings', ru: 'Актуальные объявления' }[lang]} (${list.length})</h2></div><a class="all" href="${url(lang, G.list === 'rent' ? 'rent' : 'sale')}">${t.all} →</a></div>${igrid(list, lang, 9)}</div></section>` : ''}
+<section class="sec tight"><div class="wrap narrow prose">${q.secs.map(([h, b]) => `<h2>${h}</h2>${b}`).join('\n')}</div></section>
+${mbox}${proj}
+<section class="sec"><div class="wrap"><h2>${{ tr: 'Diğer Altıntaş rehberleri', en: 'More Altıntaş guides', ru: 'Другие гиды по Алтынташу' }[lang]}</h2><p class="qk">${others} <a class="btn ghost sm" href="${url(lang, 'guide')}">${t.nav.guide} →</a> <a class="btn ghost sm" href="${url(lang, 'news')}">${t.newsT} →</a></p></div></section>
+${formSec(q.h1, 0)}
+${faqHtml(lpFaqT, q.faq)}
+${reviews(lang)}` });
+  }
   { const q = LP.buy[lang]; const links = q.links.filter(([, k]) => !k.startsWith('l_') || LIVE.some((L) => L.k === k));
     page({ lang, key: 'buy', title: q.title, desc: q.desc, kw: q.kw, ld: [crumbs(lang, 'buy'), itemList(SALE, lang), faqLdOf(q.faq)], body: `${phero(q.e, q.h1, q.lead)}
 <section class="sec"><div class="wrap"><h2>${q.linksT}</h2><p class="qk">${links.map(([n, k]) => `<a class="btn ghost sm" href="${url(lang, k)}">${n} →</a>`).join('')}</p></div></section>

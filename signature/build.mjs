@@ -5,6 +5,7 @@ import { gaHead, gaBanner } from '../ga-consent.mjs';
 import { enSpan } from '../en-span.mjs';
 import { callPop } from '../callpop.mjs';
 import { SU, AGENT, INVEST, SU2, LUX, SITES } from './seo-pages.mjs';
+import { ARTS, ARTSEG } from './articles.mjs';
 import { LARA, LARA_LINKS, laraMah } from './lara.mjs';
 import { GV_SITE, gvSiteBody, gvSiteFaq, gvFormPhp } from '../golden-visa.mjs';
 import { luxCluster } from '../luxury-seo.mjs';
@@ -67,6 +68,7 @@ const SEG = {
   lara: { tr: 'lara-emlak-danismani', en: 'real-estate-agent-lara-antalya', ru: 'rieltor-v-lare' },
   letting: { tr: 'antalyada-evimi-kiraya-vermek', en: 'letting-agent-antalya', ru: 'sdat-kvartiru-v-antalii' },
   contact: { tr: 'iletisim', en: 'contact', ru: 'kontakty' },
+  ...ARTSEG,
 };
 const BASE = { tr: '', en: '/en', ru: '/ru' };
 const url = (lang, k) => (SEG[k][lang] ? `${BASE[lang]}/${SEG[k][lang]}/` : `${BASE[lang]}/`);
@@ -294,6 +296,8 @@ const T = {
 // Yazılar: yayımlanmış, Caner imzalı içerik (ACC HOMES / ACC VILLAS)
 const LI = 'https://www.linkedin.com/in/alicanercantherealtor/recent-activity/all/';
 const POSTS = [
+  { tag: { tr: 'Alıcı rehberi', en: 'Buyer’s guide', ru: 'Гид покупателя' }, t: { tr: ARTS.escrow.tr.h1, en: ARTS.escrow.en.h1, ru: ARTS.escrow.ru.h1 }, d: { tr: ARTS.escrow.tr.desc, en: ARTS.escrow.en.desc, ru: ARTS.escrow.ru.desc }, u: { tr: '/' + ARTSEG.escrow.tr + '/', en: '/en/' + ARTSEG.escrow.en + '/', ru: '/ru/' + ARTSEG.escrow.ru + '/' }, img: 'tapu-teslim-3', self: true },
+  { tag: { tr: 'Yabancı alıcı', en: 'Foreign buyers', ru: 'Иностранцам' }, t: { tr: ARTS.remote.tr.h1, en: ARTS.remote.en.h1, ru: ARTS.remote.ru.h1 }, d: { tr: ARTS.remote.tr.desc, en: ARTS.remote.en.desc, ru: ARTS.remote.ru.desc }, u: { tr: '/' + ARTSEG.remote.tr + '/', en: '/en/' + ARTSEG.remote.en + '/', ru: '/ru/' + ARTSEG.remote.ru + '/' }, img: 'tapu-teslim-5', self: true },
   { tag: { tr: 'Piyasa analizi · LinkedIn', en: 'Market analysis · LinkedIn', ru: 'Аналитика · LinkedIn' }, t: { tr: 'BDDK’nın 19 Kasım kararı: ikinci konutta kredi kısıtı gevşedi', en: 'BDDK’s 19 November decision: the second-home loan limit eases', ru: 'Решение BDDK от 19 ноября: смягчение ипотеки на второе жильё' }, d: { tr: 'Tek evi olan alıcı için azami kredi 1,125 milyon TL’den 4,5 milyon TL’ye çıkıyor. Kimler yeniden alıcı oluyor, talep nerede güçlenir?', en: 'For a buyer with one home, the maximum loan on a TRY 5m home rises from TRY 1.125m to TRY 4.5m. Who returns to the market and where demand strengthens.', ru: 'Для владельца одного жилья максимум кредита на жильё за 5 млн TL растёт с 1,125 до 4,5 млн TL. Кто возвращается на рынок и где вырастет спрос.' }, u: { tr: LI, en: LI, ru: LI }, img: 'acc-plaza-ofis' },
   { tag: { tr: 'Alıcı rehberi', en: 'Buyer’s guide', ru: 'Гид покупателя' }, t: { tr: 'Ev alırken pişman olmamak için dikkat edilecekler', en: 'Buying a home without regrets', ru: 'Как не пожалеть о покупке жилья' }, d: { tr: 'Daireden villaya ya da büyük siteye geçerken bakım bütçesi, aidat, vergi ve yaşam değişimi.', en: 'Upkeep, service charges, tax and lifestyle change when moving to a villa or large complex.', ru: 'Содержание, взносы, налог и образ жизни при переезде в виллу или большой комплекс.' }, u: { tr: `${MAIN}/alici-rehberi/ev-aldiktan-sonra-pisman-olmamak/`, en: `${MAIN}/en/buyers-guide/buying-a-home-without-regrets/`, ru: `${MAIN}/ru/buyers-guide/kak-ne-pozhalet-o-pokupke/` }, img: 'antalle-concept-houses-villalar' },
   { tag: { tr: 'ACC VILLAS', en: 'ACC VILLAS', ru: 'ACC VILLAS' }, t: { tr: 'Villa alırken pişman olmamak için dikkat edilecekler', en: 'Buying a villa without regrets: what to check first', ru: 'Как не пожалеть о покупке виллы' }, d: { tr: 'Havuz, bahçe, yalıtım, ısınma, güvenlik ve villa sitesi yönetimi; yıllık bakım bütçesiyle.', en: 'Pool, garden, insulation, heating, security and complex management, with a yearly upkeep budget.', ru: 'Бассейн, сад, утепление, отопление, безопасность и управление комплексом, с годовым бюджетом.' }, u: { tr: `${VILLAS}/blog/villa-aldiktan-sonra-pisman-olmamak/`, en: `${VILLAS}/en/blog/avoid-regret-after-buying-a-villa/`, ru: `${VILLAS}/ru/blog/kak-ne-pozhalet-o-pokupke-villy/` }, img: 'antalle-concept-houses' },
@@ -498,7 +502,7 @@ const PERSON = (lang) => ({
 });
 
 // ---------- bileşenler ----------
-const postCard = (p, lang) => `<a class="pc rv" href="${p.u[lang]}" target="_blank" rel="noopener"><div class="pci"><img src="${img(p.img, 800)}" alt="${esc(p.t[lang])}" loading="lazy" width="800" height="450"></div><div class="pcb"><p class="tag">${esc(p.tag[lang])}</p><h3>${esc(p.t[lang])}</h3><p>${esc(p.d[lang])}</p><span class="more">${T[lang].read} →</span></div></a>`;
+const postCard = (p, lang) => `<a class="pc rv" href="${p.u[lang]}"${p.self ? '' : ' target="_blank" rel="noopener"'}><div class="pci"><img src="${img(p.img, 800)}" alt="${esc(p.t[lang])}" loading="lazy" width="800" height="450"></div><div class="pcb"><p class="tag">${esc(p.tag[lang])}</p><h3>${esc(p.t[lang])}</h3><p>${esc(p.d[lang])}</p><span class="more">${T[lang].read} →</span></div></a>`;
 const galCard = ([n, c], lang) => `<figure class="gi rv"><img src="${img(n, 800)}" alt="${esc(c[lang])}" loading="lazy"><figcaption>${esc(c[lang])}</figcaption></figure>`;
 const reviews = (lang) => {
   const list = REVIEWS.filter((r) => /Ali|Caner/.test(r.text)).sort((a, b) => (lang === 'tr' ? (a.lang === 'tr' ? -1 : 1) : (a.lang === 'en' ? -1 : 1)));
@@ -689,6 +693,16 @@ ${faqHtml(q)}
 ${reviews(lang)}` }); }
   page({ lang, key: 'invest', title: INVEST[lang].title, desc: INVEST[lang].desc, ld: [crumbs(lang, 'invest'), svcLd(lang, 'invest', INVEST[lang], lang === 'tr' ? 'Gayrimenkul yatırım danışmanlığı' : lang === 'ru' ? 'Консультации по инвестициям в недвижимость' : 'Real estate investment consulting'), faqLd(INVEST[lang])], body: investBody(lang) });
 
+  // Rehber yazıları (13.12.2026)
+  for (const [k, A] of Object.entries(ARTS)) {
+    const q = A[lang]; T[lang].nav[k] = q.h1; PKW[k] = PKW[k] || {}; PKW[k][lang] = q.title;
+    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: q.h1, description: q.desc, inLanguage: lang, author: { '@id': `${DOMAIN}/#person` }, publisher: { '@id': `${DOMAIN}/#person` }, datePublished: '2026-12-13', dateModified: '2026-12-13', mainEntityOfPage: DOMAIN + url(lang, k) };
+    const other = Object.keys(ARTS).filter((x) => x !== k).map((x) => `<a href="${url(lang, x)}">${ARTS[x][lang].h1} →</a>`).join('');
+    page({ lang, key: k, title: q.title, desc: q.desc, type: 'article', ld: [PERSON(lang), crumbs(lang, k), art, faqLd(q)], body: `<section class="phero sm"><div class="wrap"><p class="eyebrow">${q.e}</p><h1>${q.h1}</h1><p class="lead">${q.lead}</p></div></section>
+<section class="sec"><div class="wrap narrow prose">${q.secs.map(([h, b]) => `<h2>${h}</h2>${b}`).join('\n')}<p class="sig">— Ali Caner Can, Broker · ACC HOMES International Real Estate</p></div></section>
+${faqHtml(q)}
+<section class="sec bg2"><div class="wrap narrow"><h2>${{ tr: 'Birlikte konuşalım', en: 'Let’s talk', ru: 'Давайте обсудим' }[lang]}</h2><p class="qk"><a class="btn" href="${url(lang, 'contact')}">${T[lang].nav.contact} →</a> <a class="btn ghost" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a></p><p class="qk">${other}<a href="${url(lang, 'insights')}">${T[lang].nav.insights} →</a></p></div></section>` });
+  }
   // İletişim
   page({ lang, key: 'contact', title: t.contactTitle, desc: t.contactDesc, ld: [PERSON(lang), crumbs(lang, 'contact'), { '@context': 'https://schema.org', '@type': 'ContactPage', url: DOMAIN + url(lang, 'contact'), about: { '@id': `${DOMAIN}/#person` } }], body: `
 <section class="phero sm"><div class="wrap"><p class="eyebrow">${t.nav.contact}</p><h1>${t.contactH}</h1><p class="lead">${t.contactLead}</p></div></section>

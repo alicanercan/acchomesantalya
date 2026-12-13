@@ -3,6 +3,7 @@
 const B = (s, t) => `<a href="{{URL:blog}}${s}/">${t}</a>`;
 const WA = (t) => `<a href="{{WA}}" target="_blank" rel="noopener">${t}</a>`;
 const L = (u, t) => `<li><a href="${u}" target="_blank" rel="noopener nofollow">${t}</a></li>`;
+const FIG = (f, alt, w, h) => `<figure class="pressfig" style="max-width:860px"><img src="/img/blog/${f}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy"><figcaption>${alt}</figcaption></figure>`;
 const SRC = (...a) => `<ol class="nsources">${a.join('')}</ol>`;
 const TB = (head, rows) => `<div class="tblw"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const S_ARS = L('https://dergipark.org.tr/tr/pub/asead/article/496194', 'Recep Arslan, “Atatürk’ün Antalya Ziyaretleri”, Avrasya Sosyal ve Ekonomi Araştırmaları Dergisi 5/8 (2018)');
@@ -32,6 +33,7 @@ export const POSTS31 = [
 <li><b>Narenciye bahçesi:</b> 9 Mart’ta Aspendos dönüşünde, şehre girişte Osman Ağa’nın o yıllarda Türkiye’ye örnek gösterilen narenciye bahçesini gezdi.</li>
 <li><b>Bugün:</b> Bahçeden geriye tarihi kapısı kaldı; kapı Meydankavağı’nda, semt pazarının ortasında duruyor.</li>
 </ul>
+${FIG('ataturk-arsiv', 'Mustafa Kemal Atatürk (arşiv fotoğrafı)', 750, 422)}
 <h2>Atatürk neden Antalya’ya geldi</h2>
 <p>Antalyalılar, Cumhuriyet’in ilk yıllarında Gazi’yi şehirlerinde görebilmek için Ankara’ya birkaç kez heyet göndermişti; Atatürk de ilk fırsatta geleceğini söylemişti. Fırsat 1930 Mart’ının başında doğdu. Atatürk İzmir’deydi ve havalar soğuktu; Antalya’nın ılık ikliminde bir hafta dinlenmeye karar verdi. İçişleri Bakanı Şükrü Kaya ve yakın arkadaşlarıyla 5 Mart’ta karayoluyla yola çıktı, Isparta ve Burdur üzerinden 6 Mart öğleden sonra Antalya’ya ulaştı.</p>
 <h2>Bir haftalık Antalya günlüğü</h2>
@@ -52,6 +54,7 @@ ${TB(['Tarih', 'Atatürk’ün programı'], [
 <p>Antalya tarihçisi Hüseyin Cimrin’in anlattığına göre Osman Ağa’nın bahçe ve evi, Meydankavağı Mahallesi’nin kuzeydoğu sınırında, eski mezarlığın karşısındaydı. Osman Ağa’nın bir bahçesi daha vardı: Birinci Dönem Antalya Milletvekili, sonradan noter olan Halil İbrahim Bey’in (Özkaya) bahçesinden İstiklal İlkokulu’na doğru uzanan bu bahçe, <b>Demircikara Mahallesi</b> sınırları içindeydi.</p>
 <p>Yani 1930’ların Antalya’sında bugünkü Meydankavağı’ndan Demircikara’ya uzanan alan, portakal ve limon bahçeleriyle kaplı, şehrin en yeşil semtlerinden biriydi. Bugün ofisimizin bulunduğu sokakların hikâyesi de bu bahçelerle başlıyor.</p>
 <h2>Bahçeden geriye kalan: pazar yerindeki kapı</h2>
+${FIG('osman-aga-bahce-kapisi-genis', 'Osman Ağa’nın narenciye bahçesinin tarihi kapısı, Meydankavağı', 860, 645)}
 <p>Osman Ağa’nın bahçesinden bugün geriye tarihi kapısı kaldı. Kapı Meydankavağı Mahallesi’nde, cuma ve pazar günleri kurulan semt pazarının ortasında duruyor. Üzerindeki işlemelerin bir kısmı hâlâ seçilebiliyor; çevresi yakın zamanda tel örgüyle korumaya alındı.</p>
 <p>Araştırmacı-yazar Boran Eser Kavaz’a göre bu kapı yalnızca bir bahçenin girişi değil: kaynaklara göre bahçe, Milli Mücadele yıllarında Antalya Müdafaa-i Hukuk Cemiyeti’nin toplantılarına ev sahipliği yaptı. Yani aynı kapıdan hem Kurtuluş Savaşı’na destek veren Antalyalılar hem de yıllar sonra Cumhuriyet’in kurucusu geçti.</p>
 <p>Pazar günü alışverişe gittiğinizde tezgâhların arasında bu kapıyı görürseniz bir dakikanızı ayırın: Antalya’nın narenciye tarihinin ve Cumhuriyet hafızasının ayakta kalan küçük ama değerli bir parçası.</p>
@@ -97,6 +100,7 @@ ${TB(['Tarih', 'Atatürk’ün programı'], [
 <li><b>The citrus garden:</b> on 9 March, returning from Aspendos, he toured Osman Ağa’s citrus garden, then held up as a model for the whole country.</li>
 <li><b>Today:</b> only the garden’s historic gate survives, in the middle of the Meydankavağı street market.</li>
 </ul>
+${FIG('ataturk-arsiv', 'Mustafa Kemal Atatürk (archive photo)', 750, 422)}
 <h2>The week in Antalya</h2>
 ${TB(['Date', 'Programme'], [
   ['6 March 1930', 'Arrived via Isparta and Burdur, reached Tophane Square around 16:00, greeted the crowd from the villa balcony and met young people at the Turkish Hearth in the evening.'],
@@ -108,6 +112,7 @@ ${TB(['Date', 'Programme'], [
 ])}
 <h2>Osman Ağa’s garden, from Meydankavağı to Demircikara</h2>
 <p>According to Antalya historian Hüseyin Cimrin, Osman Ağa’s house and garden stood on the north-eastern edge of Meydankavağı. He owned a second garden that stretched towards İstiklal Primary School within the boundaries of <b>Demircikara</b>. In the 1930s the whole area was covered with orange and lemon groves.</p>
+${FIG('osman-aga-bahce-kapisi-genis', 'The historic gate of Osman Ağa’s citrus garden, Meydankavağı', 860, 645)}
 <p>The garden’s historic gate still stands in the middle of the Friday and Sunday street market in Meydankavağı. According to researcher Boran Eser Kavaz, the garden also hosted meetings of the Antalya Defence of Rights Society during the War of Independence.</p>
 <h2>From gardens to a research institute</h2>
 <p>In 1934 the “Hot Climate Plants Station” was founded in Aksu; in 1936 it became the Antalya Citrus Station, known today as BATEM. Most commercial citrus varieties grown in Turkey were introduced through it in the 1930s, and in 1938 150 saplings from six countries were planted in its Demircikara garden. That garden gave its name to Narenciye (Citrus) Street and Portakal Çiçeği (Orange Blossom) Boulevard, where ACC Plaza stands today.</p>
@@ -146,6 +151,7 @@ ${TB(['Дата', 'Программа'], [
   ['12 марта', 'Отъезд в Анкару.'],
 ])}
 <h2>Сад Осман-аги: от Мейданкавагы до Демирджикары</h2>
+${FIG('osman-aga-bahce-kapisi-genis', 'Исторические ворота цитрусового сада Осман-аги, Мейданкавагы', 860, 645)}
 <p>По словам историка Хюсейина Джимрина, сады Осман-аги тянулись от района Мейданкавагы до <b>Демирджикары</b>, где сегодня находится наш офис. От сада сохранились лишь исторические ворота — они стоят посреди рынка в Мейданкавагы, который работает по пятницам и воскресеньям.</p>
 <p>В 1934 году в Анталии была основана станция теплолюбивых растений (сегодня BATEM); через неё в 1930-е годы в Турцию попало большинство коммерческих сортов цитрусовых. Её сад в Демирджикаре дал имена улице Наренджие и бульвару Портакал Чичеги, где расположен ACC Plaza.</p>
 <p>${WA('Напишите нам')}, если знаете историю своего района. Гиды по районам: <a href="/ru/rieltor-yeshilbahche/">Йешильбахче</a> · <a href="/ru/rieltor-demirdzhikara/">Демирджикара</a>.</p>

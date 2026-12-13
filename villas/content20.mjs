@@ -15,7 +15,7 @@ export const DOSEMEALTI_SITES_POST = {
   cat: 'bolge', date: '2026-12-13', img: 'havadan-dag-manzarasi',
   slug: 'dosemealti-villa-siteleri-rehberi', slugEn: 'dosemealti-villa-complexes-guide', slugRu: 'kottedzhnye-poselki-dyoshemealty',
   tr: {
-    t: `Döşemealtı villa siteleri: ${N} sitenin rehberi ve doğru siteyi seçmek`,
+    t: `Döşemealtı villa siteleri: ${N} sitenin rehberi (2026)`,
     d: `Döşemealtı’ndaki ${N} villa sitesi tek sayfada: Altınkale, Düzlerçamı, Çıplaklı ve Tomalar’daki siteler, site seçerken bakılacaklar, aidat, güvenlik, tapu ve satılık villalar.`,
     b: [
       ['Döşemealtı neden villa siteleriyle anılıyor?', '<p>Döşemealtı, Antalya’nın kuzeyinde, şehir merkezine ve Konyaaltı’na araçla ulaşılabilen, havası daha serin ve yeşil bir ilçe. Geniş parseller ve villa imarı, son yıllarda Altınkale başta olmak üzere çok sayıda villa sitesinin yapılmasını sağladı. Bugün Antalya’da “villa sitesi” denince akla gelen bölgelerin başında Döşemealtı geliyor.</p><p>ACC HOMES’un Döşemealtı ofisi Altınkale’de; bölgedeki sitelerin çoğunu yerinde tanıyor, sitelerdeki satış ve kiralamaları takip ediyoruz.</p>'],

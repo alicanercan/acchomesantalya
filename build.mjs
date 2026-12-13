@@ -1734,6 +1734,15 @@ if (HOST === 'turhost') {
     if (from.endsWith('/*')) rules.push(`RewriteRule ^${reEsc(from.slice(1, -2))}(/.*)?$ ${to} [R=301,L,NE]`);
     else rules.push(`RewriteRule ^${reEsc(from.slice(1).replace(/\/$/, ''))}/?$ ${to} [R=301,L,NE]`);
   }
+  // 404 temizliği (13.12.2026): olmayan adresler en yakın sayfaya. Kalkan ilan → o dilin ilan listesi; diğerleri → bir üst sayfa.
+  const FALL = [];
+  for (const lg of LANGS) {
+    const ls = url(lg, 'listing').replace(/^\/|\/$/g, ''); const to = url(lg, 'list');
+    if (ls && to) FALL.push(`RewriteRule ^${reEsc(decodeURI(ls))}/.+$ ${to} [R=301,L,NE]`);
+    const bk = `${BASE[lg] ? BASE[lg].slice(1) + '/' : ''}blog/kategori`;
+    if (fs.existsSync(path.join(OUT, bk)) && !fs.existsSync(path.join(OUT, bk, 'index.html'))) FALL.push(`RewriteRule ^${reEsc(bk)}(/.*)?$ ${url(lg, 'blog')} [R=301,L,NE]`);
+  }
+  const fallback = `# Kalkan ilan ve olmayan alt sayfalar (13.12.2026)\n${FALL.join('\n')}\nRewriteCond $1 !^(img|r|assets|media|wp-content|wp-includes)(/|$)\nRewriteCond %{DOCUMENT_ROOT}/$1/index.html -f\nRewriteRule ^(.+?)/[^/]+/?$ /$1/ [R=301,L,NE]`;
   const host = SITE.domain.replace(/^https?:\/\//, '');
   fs.writeFileSync(path.join(OUT, '.htaccess'), `# ACC HOMES — yeni site (otomatik üretilir, elle değiştirmeyin)
 Options -Indexes
@@ -1782,6 +1791,7 @@ RewriteRule ^ru/agent(/.*)?$ /ru/komanda/ [R=301,L]
 RewriteRule ^(page-sitemap|post-sitemap|sitemap_index)\\.xml$ /sitemap.xml [R=301,L]
 RewriteRule ^en/sitemap_index\\.xml$ /sitemap.xml [R=301,L]
 RewriteRule ^(?:[a-z]{2}/)?(?:feature|area|property|property-type|state|city|ilce|mahalle|Характеристики|Тип-недвижимости|20[0-9]{2})(?:/.*)?$ - [G,L,NC]
+${fallback}
 </IfModule>
 <IfModule mod_headers.c>
 <FilesMatch "\\.(webp|jpg|jpeg|png|svg|woff2|css|js)$">

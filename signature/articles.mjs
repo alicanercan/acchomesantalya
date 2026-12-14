@@ -9,11 +9,71 @@ const CIT = { tr: `${MAIN}/blog/gayrimenkul-ile-turk-vatandasligi-ve-ikamet-2026
 const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 export const ARTSEG = {
+  tapu: { tr: 'tapu-kaydi-nasil-kontrol-edilir', en: 'how-to-check-turkish-title-record', ru: 'kak-proverit-vypisku-iz-tapu' },
   escrow: { tr: 'antalya-guvenli-odeme-escrow', en: 'antalya-property-escrow-safe-payment', ru: 'eskrou-bezopasnaya-oplata-nedvizhimosti-antaliya' },
   remote: { tr: 'yabanci-alici-vekaletle-uzaktan-ev-alma', en: 'buy-property-in-antalya-remotely-power-of-attorney', ru: 'pokupka-nedvizhimosti-v-antalii-distancionno' },
 };
 
 export const ARTS = {
+  tapu: {
+    tr: {
+      title: 'Tapu Kaydı Nasıl Kontrol Edilir? Bir Brokerın Kontrol Listesi',
+      desc: 'Antalya’da ev almadan önce tapu kaydını nasıl kontrol ediyorum: takyidat belgesi, şerh, beyan ve ipotek, imzadan önce sorduğum 4 soru. Broker Ali Caner Can anlatıyor.',
+      e: 'Alıcı rehberi · Tapu kontrolü', h1: 'Ev almadan önce tapu kaydını nasıl kontrol ediyorum',
+      lead: 'Bir müşterim için ev beğenildiğinde ilk istediğim belge tapu senedi değil, güncel tapu kaydı olur. Çünkü bir alıcının bilmesi gerekenlerin çoğu senette yazmaz.',
+      secs: [
+        ['Senet değil, güncel kayıt', '<p>Taşınmaz üzerindeki şerh, beyan ve rehinlerin tamamına <b>tapu takyidatı</b> denir. Bunlar senette değil, güncel tapu kaydında görünür. Malik bu kaydı Web Tapu’dan PDF olarak indirir ya da Web Tapu üzerinden alıcıya veya ofisimize görüntüleme yetkisi verir. Ben belgenin tarihine bakarım: bugüne ya da düne ait olmalı.</p>'],
+        ['Kayda üç bölümde bakıyorum', '<ul><li><b>Şerhler:</b> satış vaadi, kira, dava, ihtiyati tedbir, haciz, aile konutu, vekaletle satılamaz. Bir şerh varsa ne olduğunu ve satıştan önce nasıl kaldırılacağını yazılı hale getiririz.</li><li><b>Beyanlar:</b> yönetim planı, riskli yapı, afete maruz bölge, kentsel dönüşüm, sit alanı, kıyı kenar çizgisi, yapı kayıt belgesi, 18. madde. Beyan satışı her zaman engellemez ama değeri ve kullanımı etkileyebilir.</li><li><b>Rehinler:</b> banka ipoteği, konut kredisi, şahıs ya da satıcı lehine ipotek. İpoteğin satış günü nasıl kapatılacağını baştan planlarız.</li></ul>'],
+        ['İmzadan önce sorduğum 4 soru', '<ol><li>Kayıtta şerh var mı, varsa ne?</li><li>Beyanlar bölümünde imar ya da afet notu var mı?</li><li>İpotek varsa kapanış nasıl yapılacak?</li><li>Aidat ya da ek ödeme borcu var mı? Bu tapuda görünmez; site yönetiminden yazılı teyit alırım.</li></ol><p>Dört sorunun cevabı netse imzaya hazırız.</p>'],
+        ['Yabancı alıcılar için', '<p>Belge Türkçedir ve terimleri yabancı alıcılar için yabancıdır. Kaydı müşterimin dilinde satır satır anlatırım; davalı, hacizli ya da tedbirli bir kayıtta avukat görüşü alınmasını öneririm.</p>'],
+        ['Ayrıntılı rehber', '<p>Şerh, beyan ve rehinlerin tam listesini ve her birinin alıcı için anlamını ACC HOMES sitesinde yazdık: <a href="https://acchomesantalya.com/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Tapu takyidatı nedir? Şerh, beyan ve rehin nasıl okunur</a>.</p><p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>'],
+      ],
+      faqT: 'Sık sorulan sorular',
+      faq: [
+        ['Tapu kaydını alıcı kendisi alabilir mi?', 'Hayır. Kaydı malik Web Tapu’dan alır ya da alıcıya Web Tapu üzerinden görüntüleme yetkisi verir.'],
+        ['Şerhli ev alınır mı?', 'Şerhin türüne bağlıdır. Kira şerhi satışı engellemez; haciz veya tedbir ise satıştan önce kaldırılmalıdır.'],
+        ['İpotekli ev alınır mı?', 'Evet; borç tapu günü ödenip ipotek kaldırılarak. Banka yazısı ve ödeme sırası önceden planlanır.'],
+      ],
+    },
+    en: {
+      title: 'How to Check a Turkish Title Record: A Broker’s Checklist',
+      desc: 'How I check the title record before a client buys in Antalya: the title record document, annotations, notes and mortgages, and the 4 questions I ask before signing. Broker Ali Caner Can.',
+      e: 'Buyer’s guide · Title check', h1: 'How I check the title record before you buy',
+      lead: 'When a client likes a home, the first document I ask for is not the title deed but the current title record, because most of what a buyer needs to know is not on the deed.',
+      secs: [
+        ['The current record, not the deed', '<p>All annotations (şerh), notes (beyan) and mortgages on a property are called <b>tapu takyidatı</b>. They appear in the current title record, not on the deed. The owner downloads it as a PDF from Web Tapu or authorises the buyer or our office to view it there. I check the date: it should be today or yesterday.</p>'],
+        ['I read the record in three parts', '<ul><li><b>Annotations:</b> a promise to sell, a lease, a lawsuit, an injunction, a seizure, a family home or a ban on sale by power of attorney. If there is one, we agree in writing what it is and how it will be removed before the sale.</li><li><b>Notes:</b> management plan, risky building, disaster area, urban renewal, protected site, coastal line, building registration certificate, Article 18. A note does not always prevent a sale but can affect value and use.</li><li><b>Mortgages:</b> a bank mortgage, a home loan or a mortgage in favour of a private person or the seller. We plan from the start how it will be closed on the day of sale.</li></ul>'],
+        ['The 4 questions I ask before signing', '<ol><li>Is there an annotation on the record, and what is it?</li><li>Is there a zoning or disaster note?</li><li>If there is a mortgage, how will it be closed?</li><li>Are there unpaid fees or extra payments? These do not appear on the title; I get written confirmation from the complex management.</li></ol><p>If all four answers are clear, we are ready to sign.</p>'],
+        ['For foreign buyers', '<p>The document is in Turkish and its terms are unfamiliar. I explain the record line by line in my client’s language, and for a record with a lawsuit, seizure or injunction I recommend a lawyer’s opinion.</p>'],
+        ['The detailed guide', '<p>The full list of annotations, notes and mortgages and what each means for a buyer is on the ACC HOMES site: <a href="https://acchomesantalya.com/en/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Turkish title deed annotations: how to read şerh, beyan and mortgages</a>.</p><p><small>General information, not legal advice.</small></p>'],
+      ],
+      faqT: 'Frequently asked questions',
+      faq: [
+        ['Can the buyer get the title record?', 'No. The owner gets it from Web Tapu or authorises the buyer to view it there.'],
+        ['Can I buy a property with an annotation?', 'It depends on the annotation. A lease does not prevent a sale; a seizure or injunction must be removed first.'],
+        ['Can I buy a mortgaged property?', 'Yes; the debt is paid and the mortgage lifted on the transfer day, with the bank letter and payment order planned in advance.'],
+      ],
+    },
+    ru: {
+      title: 'Как проверить выписку из тапу: чек-лист брокера',
+      desc: 'Как я проверяю выписку из реестра перед покупкой в Анталии: шерхи, беяны и ипотека, и 4 вопроса перед подписанием. Брокер Али Джанер Джан.',
+      e: 'Гид покупателя · Проверка тапу', h1: 'Как я проверяю выписку из тапу перед покупкой',
+      lead: 'Когда клиенту нравится объект, первым я прошу не тапу, а актуальную выписку из реестра: большей части того, что нужно знать покупателю, в тапу нет.',
+      secs: [
+        ['Не тапу, а актуальная выписка', '<p>Все шерхи, беяны и залоги на объекте называются <b>«тапу такйидаты»</b>. Они видны в актуальной выписке, а не в тапу. Собственник скачивает её в PDF в Web Tapu или даёт покупателю или нашему офису доступ к просмотру. Я смотрю на дату: сегодня или вчера.</p>'],
+        ['Я читаю выписку в три шага', '<ul><li><b>Шерхи:</b> обещание продажи, аренда, иск, обеспечительная мера, арест, семейное жильё, запрет продажи по доверенности. Если шерх есть, письменно фиксируем, что это и как он будет снят до сделки.</li><li><b>Беяны:</b> план управления, аварийное здание, зона бедствия, реновация, охранная зона, береговая линия, свидетельство о регистрации постройки, статья 18. Беян не всегда мешает сделке, но может влиять на стоимость и использование.</li><li><b>Залоги:</b> ипотека банка, жилищный кредит, залог в пользу частного лица или продавца. Сразу планируем, как ипотека будет закрыта в день сделки.</li></ul>'],
+        ['4 вопроса, которые я задаю перед подписанием', '<ol><li>Есть ли в выписке шерх и какой?</li><li>Есть ли пометка о застройке или бедствии?</li><li>Если есть ипотека, как она будет закрыта?</li><li>Есть ли долг по аидату или доплатам? В тапу его не видно; беру письменное подтверждение у управления комплекса.</li></ol><p>Если ответы ясны, можно подписывать.</p>'],
+        ['Для иностранных покупателей', '<p>Документ на турецком, термины незнакомы. Я объясняю выписку построчно на языке клиента, а при иске, аресте или обеспечительной мере рекомендую мнение юриста.</p>'],
+        ['Подробный гид', '<p>Полный список шерхов, беянов и залогов и их смысл для покупателя — на сайте ACC HOMES: <a href="https://acchomesantalya.com/ru/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Обременения в тапу: как читать шерхи, беяны и ипотеку</a>.</p><p><small>Общая информация, не юридическая консультация.</small></p>'],
+      ],
+      faqT: 'Частые вопросы',
+      faq: [
+        ['Может ли покупатель сам получить выписку?', 'Нет. Её получает собственник в Web Tapu или даёт покупателю доступ к просмотру.'],
+        ['Можно ли купить объект с шерхом?', 'Зависит от шерха. Аренда не мешает сделке; арест или обеспечительную меру нужно снять заранее.'],
+        ['Можно ли купить объект в ипотеке?', 'Да; долг гасится и ипотека снимается в день сделки, письмо банка и порядок платежей планируются заранее.'],
+      ],
+    },
+  },
   escrow: {
     tr: {
       title: 'Antalya’da Ev Alırken Güvenli Ödeme (Escrow): Para Tapuda Nasıl Korunur',

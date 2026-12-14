@@ -21,6 +21,51 @@ export const MAHALLELER = ['Altıntaş', 'Ermenek', 'Kemerağzı'];
 
 export const NEWS = [
   {
+    date: '2026-12-14', slug: 'altintas-ev-alirken-tapu-kaydi-kontrolu-serh-beyan-ipotek', img: '/img/blog/tapu-takyidat.webp',
+    tr: { seo: 'Altıntaş’ta Ev Alırken Tapu Kaydı Kontrolü: Şerh, Beyan, İpotek', t: 'Altıntaş’ta ev alırken tapu kaydı nasıl kontrol edilir? Şerh, beyan ve ipotek', s: 'Altıntaş’ta daire alırken güncel tapu kaydında nelere bakılır: parselasyon şerhi, kat irtifakı, yönetim planı, ipotek ve imzadan önce sorulacak 4 soru.',
+      html: `<p>Altıntaş’ta bir daire alırken tapu senedine bakmak yetmez. Taşınmaz üzerindeki <b>şerh, beyan ve ipotekler</b>, yani <b>tapu takyidatı</b>, yalnızca güncel tapu kaydında görünür. Bölgede son aylarda en çok konuşulan konu da zaten bir şerh: Çalkaya parselasyon iptali sonrası tapulara işlenen şerh.</p>
+<h2>Güncel kaydı nereden alırsınız</h2><p>Malik, e-Devlet bilgileriyle <b>Web Tapu</b>’ya girip tapu kayıt belgesini PDF olarak indirir ya da alıcıya Web Tapu üzerinden görüntüleme yetkisi verir. Belgenin tarihi bugüne ya da düne ait olsun; eski bir belge sonradan eklenen bir kaydı göstermez.</p>
+<h2>Altıntaş’ta tapu kaydında özellikle bakılacaklar</h2><ul class="ticks">
+<li><b>Parselasyon şerhi:</b> Çalkaya bölgesindeki parselasyon iptaliyle ilgili şerhin kayıtta olup olmadığını ve son durumu kontrol edin. Ayrıntı: <a href="/bolge-haberleri/altintas-serh-kalkacak-mi-iskanli-yapilar/">Altıntaş’ta tapu şerhi kalkacak mı?</a></li>
+<li><b>Kat irtifakı mı, kat mülkiyeti mi:</b> Yeni projelerde tapu çoğunlukla kat irtifaklıdır; iskân alındıktan sonra kat mülkiyetine geçilir. Hangisinin olduğunu kayıttan görün.</li>
+<li><b>Yönetim planı beyanı:</b> Havuzlu sitelerde kısa dönem kiralama, ortak alan ve aidat kuralları yönetim planında yazar.</li>
+<li><b>İmar uygulaması (18. madde) beyanı:</b> Bölgedeki parsellerin önemli kısmı imar uygulamasıyla oluştu; beyan varsa anlamını sorun.</li>
+<li><b>İpotek:</b> Müteahhit kredisi ya da satıcının konut kredisi olabilir; tapu günü nasıl kapatılacağı baştan planlanmalı.</li>
+<li><b>Haciz, tedbir, aile konutu:</b> Satıştan önce kaldırılması ya da eş rızası gerekir.</li></ul>
+<h2>İmzadan önce 4 soru</h2><ol><li>Kayıtta şerh var mı, varsa ne?</li><li>Beyanlar bölümünde imar ya da afet notu var mı?</li><li>İpotek varsa kapanış nasıl yapılacak?</li><li>Aidat ya da ek ödeme borcu var mı? Site yönetiminden kontrol edin.</li></ol>
+<p>Dört sorunun cevabı netse imzaya hazırsınız. Şerh, beyan ve rehinlerin tam listesi için ana sitemizdeki rehbere bakabilirsiniz: <a href="https://acchomesantalya.com/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Tapu takyidatı nedir? Şerh, beyan ve rehin nasıl okunur</a>.</p>
+<h2>Kaydı birlikte okuyalım</h2><p>Altıntaş’ta almayı düşündüğünüz dairenin tapu kaydını alımdan önce birlikte inceleyelim; ACC HOMES Altıntaş ofisi Kardeş Kentler Caddesi’nde. WhatsApp’tan ya da formdan yazın.</p>
+<p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>` },
+    en: { seo: 'Altıntaş Property: How to Check the Title Record Before Buying', t: 'Buying in Altıntaş: how to check the title record (annotations, notes, mortgages)', s: 'What to look for in the current title record when buying a flat in Altıntaş: the parcelling annotation, construction servitude, management plan, mortgages and 4 questions before signing.',
+      html: `<p>When you buy a flat in Altıntaş, the title deed alone is not enough. The <b>annotations (şerh), notes (beyan) and mortgages</b> on a property, known as <b>tapu takyidatı</b>, appear only in the current title record. The most discussed topic in the area in recent months is itself an annotation: the one registered after the Çalkaya parcelling was cancelled.</p>
+<h2>Where to get the current record</h2><p>The owner logs in to <b>Web Tapu</b> and downloads the title record as a PDF, or authorises the buyer to view it there. It should be dated today or yesterday; an old copy will not show a record added since.</p>
+<h2>What to look for in Altıntaş</h2><ul class="ticks">
+<li><b>Parcelling annotation:</b> check whether the annotation linked to the Çalkaya parcelling cancellation is on the record and its latest status. See: <a href="/en/area-news/altintas-serh-kalkacak-mi-iskanli-yapilar/">Will the Altıntaş title deed annotation be lifted?</a></li>
+<li><b>Construction servitude or full condominium title:</b> new projects usually have kat irtifakı; it becomes kat mülkiyeti after the occupancy permit. Check which one applies.</li>
+<li><b>Management plan note:</b> in complexes with pools, the rules on short-term letting, shared areas and fees are in the management plan.</li>
+<li><b>Zoning application (Article 18) note:</b> many plots in the area were formed by land readjustment; if the note is there, ask what it means.</li>
+<li><b>Mortgage:</b> it may be a developer loan or the seller’s home loan; plan how it will be closed on the transfer day.</li>
+<li><b>Seizure, injunction, family home:</b> these must be lifted, or the spouse must consent, before the sale.</li></ul>
+<h2>4 questions before signing</h2><ol><li>Is there an annotation on the record, and what is it?</li><li>Is there a zoning or disaster note?</li><li>If there is a mortgage, how will it be closed?</li><li>Are there unpaid fees or extra payments? Check with the complex management.</li></ol>
+<p>If all four answers are clear, you are ready to sign. For the full list of annotations, notes and mortgages, see our guide on the main site: <a href="https://acchomesantalya.com/en/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Turkish title deed annotations: how to read şerh, beyan and mortgages</a>.</p>
+<h2>Let’s read the record together</h2><p>Before you buy in Altıntaş, let us read the property’s title record with you, in English or Russian. The ACC HOMES Altıntaş office is on Kardeş Kentler Avenue. Message us on WhatsApp or use the form.</p>
+<p><small>General information, not legal advice.</small></p>` },
+    ru: { seo: 'Алтынташ: как проверить выписку из тапу перед покупкой', t: 'Покупка в Алтынташе: как проверить выписку из тапу (шерхи, беяны, ипотека)', s: 'Что смотреть в актуальной выписке при покупке квартиры в Алтынташе: шерх по межеванию, кат иртифакы, план управления, ипотека и 4 вопроса перед подписанием.',
+      html: `<p>При покупке квартиры в Алтынташе одного тапу недостаточно. <b>Шерхи, беяны и ипотека</b> на объекте («тапу такйидаты») видны только в актуальной выписке из реестра. Самая обсуждаемая тема района последних месяцев — как раз шерх, внесённый после отмены межевания Чалкаи.</p>
+<h2>Где получить актуальную выписку</h2><p>Собственник входит в <b>Web Tapu</b> и скачивает выписку в PDF или даёт покупателю доступ к просмотру. Дата — сегодня или вчера; старая выписка не покажет запись, внесённую позже.</p>
+<h2>На что смотреть в Алтынташе</h2><ul class="ticks">
+<li><b>Шерх по межеванию:</b> проверьте, есть ли в выписке отметка, связанная с отменой межевания Чалкаи, и её текущий статус. Подробнее: <a href="/ru/novosti-rajona/altintas-serh-kalkacak-mi-iskanli-yapilar/">Снимут ли отметку в тапу в Алтынташе?</a></li>
+<li><b>Кат иртифакы или кат мюлькийети:</b> в новых проектах обычно кат иртифакы; после разрешения на заселение тапу переходит в кат мюлькийети.</li>
+<li><b>Беян о плане управления:</b> в комплексах с бассейном правила краткосрочной аренды, общих зон и взносов прописаны в плане управления.</li>
+<li><b>Беян о землеустройстве (статья 18):</b> многие участки района образованы перераспределением земель; если пометка есть, уточните её смысл.</li>
+<li><b>Ипотека:</b> кредит застройщика или жилищный кредит продавца; заранее спланируйте её закрытие в день сделки.</li>
+<li><b>Арест, обеспечительная мера, семейное жильё:</b> до сделки их нужно снять или получить согласие супруга.</li></ul>
+<h2>4 вопроса перед подписанием</h2><ol><li>Есть ли в выписке шерх и какой?</li><li>Есть ли пометка о застройке или бедствии?</li><li>Если есть ипотека, как она будет закрыта?</li><li>Есть ли долг по аидату или доплатам? Проверьте в управлении комплекса.</li></ol>
+<p>Если ответы ясны, можно подписывать. Полный список шерхов, беянов и залогов — в нашем гиде на основном сайте: <a href="https://acchomesantalya.com/ru/blog/tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur/">Обременения в тапу: как читать шерхи, беяны и ипотеку</a>.</p>
+<h2>Проверим выписку вместе</h2><p>Перед покупкой в Алтынташе давайте вместе прочитаем выписку на русском языке. Офис ACC HOMES Altıntaş — на проспекте Кардеш Кентлер. Пишите в WhatsApp или через форму.</p>
+<p><small>Общая информация, не юридическая консультация.</small></p>` },
+  },
+  {
     date: '2026-12-10', slug: 'altintas-serh-kalkacak-mi-iskanli-yapilar', img: '/img/altintas-imar/altintas-imar-konut-alanlari-emsal.webp',
     tr: { seo: 'Altıntaş Şerh Kalkacak mı? İskânlı Yapılar Son Durum 2026', t: 'Altıntaş’ta tapu şerhi kalkacak mı? İskânlı yapılar için son durum (Aralık 2026)', s: 'Altıntaş’taki parselasyon şerhinin iskânlı yapılarda kaldırılacağı konuşuluyor. Resmi durum, iskânlı ve iskânsız yapılar arasındaki fark, alıcı ve satıcı için kontrol listesi.',
       html: `<p>Altıntaş’ta en çok sorulan soru şu: <b>tapulardaki şerh ne zaman kalkacak?</b> Bölgede son günlerde, önce <b>iskânı alınmış yapılarda</b> şerhin kaldırılacağı konuşuluyor. Bu yazıda konuşulanı resmi olarak açıklananlardan ayırıyor, iskânlı ve iskânsız yapılar arasındaki farkı ve şimdiden yapılabilecekleri anlatıyoruz.</p>

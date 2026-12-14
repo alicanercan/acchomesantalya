@@ -866,6 +866,7 @@ function pageCorporate(key, lang) {
 const postFor = (p, lang) => p[lang] || p.en || p.tr;
 // Blog kapakları (Derya, 19.11.2026; ACC filigranlı, static/img/blog: 1200 ve -600)
 const BLOG_COVERS = {
+  'tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur': 'tapu-takyidat',
   'ataturk-antalya-ziyareti-6-mart-1930-osman-aga-bahcesi': 'osman-aga-bahce-kapisi',
   'antalya-kentsel-donusum-rehberi-muratpasa-konyaalti': 'antalya-kentsel-donusum-rehberi',
   'cop31-antalya-iklim-zirvesi-gayrimenkul-etkisi': 'cop31-antalya-iklim-zirvesi',

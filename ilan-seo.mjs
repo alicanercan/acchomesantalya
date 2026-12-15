@@ -69,7 +69,7 @@ export function temizle(t, loc = 'tr-TR') {
   return String(t).replace(/\r/g, '').replace(PHONE, '').replace(EMAIL, '').replace(LINK, '')
     .split('\n').map((s) => s.trim()).map((s) => {
       const letters = s.replace(/[^A-Za-zÇĞİÖŞÜÄçğıöşüäßА-Яа-яЁё]/g, ''); const up = letters.replace(/[^A-ZÇĞİÖŞÜÄА-ЯЁ]/g, '').length;
-      return letters.length > 10 && up / letters.length > 0.7 ? yerAdlari(ust1(alt(s))) : s;
+      return loc !== 'de-DE' && letters.length > 10 && up / letters.length > 0.7 ? yerAdlari(ust1(alt(s))) : s; // Almancada isimler büyük harfle yazıldığından küçültülmez
     }).filter((s) => !/^(tel|telefon|gsm|whatsapp|iletişim|irtibat)\s*[:：]?\s*$/i.test(s))
     .join('\n').replace(/\n{2,}/g, '\n').trim();
 }

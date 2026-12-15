@@ -63,12 +63,13 @@ const PHONE = /(\+?90[\s.-]?)?\(?0?\s?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 const LINK = /(https?:\/\/|www\.)\S+/gi;
 // Panel (Sahibinden) metnini sitede yayına uygun hale getirir
-export function temizle(t) {
+export function temizle(t, loc = 'tr-TR') {
   if (!t) return '';
+  const alt = (x) => x.toLocaleLowerCase(loc); const ust1 = (x) => x.charAt(0).toLocaleUpperCase(loc) + x.slice(1);
   return String(t).replace(/\r/g, '').replace(PHONE, '').replace(EMAIL, '').replace(LINK, '')
     .split('\n').map((s) => s.trim()).map((s) => {
-      const letters = s.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, ''); const up = letters.replace(/[^A-ZÇĞİÖŞÜ]/g, '').length;
-      return letters.length > 10 && up / letters.length > 0.7 ? yerAdlari(trUpper1(trLower(s))) : s;
+      const letters = s.replace(/[^A-Za-zÇĞİÖŞÜÄçğıöşüäßА-Яа-яЁё]/g, ''); const up = letters.replace(/[^A-ZÇĞİÖŞÜÄА-ЯЁ]/g, '').length;
+      return letters.length > 10 && up / letters.length > 0.7 ? yerAdlari(ust1(alt(s))) : s;
     }).filter((s) => !/^(tel|telefon|gsm|whatsapp|iletişim|irtibat)\s*[:：]?\s*$/i.test(s))
     .join('\n').replace(/\n{2,}/g, '\n').trim();
 }
@@ -169,6 +170,10 @@ export function enrich(l, slugify) {
   const P = ozet(l);
   const notlar = temizle(l.aciklama && l.aciklama.tr);
   l._kaynakTR = notlar;
+  // Panelde otomatik çevrilmiş (Google, 105) ya da elle girilmiş EN/RU/DE metinler: eksik diller bunlarla tamamlanır
+  const LOC = { en: 'en-US', ru: 'ru-RU', de: 'de-DE' };
+  const PA = Object.fromEntries(['en', 'ru', 'de'].map((k) => [k, temizle(l.aciklama && l.aciklama[k], LOC[k])]).filter(([, v]) => v));
+  const PB = Object.fromEntries(['de'].map((k) => [k, temizle(l.baslik && l.baslik[k], LOC[k]).replace(/\.$/, '')]).filter(([, v]) => v));
   if (c && c.aciklama) {
     // Fiyat panelde değiştiyse özgün metindeki eski fiyat yenisiyle değiştirilir (TR/EN/RU yazımları)
     if (c.fiyat && l.fiyat && c.fiyat !== l.fiyat) {
@@ -176,18 +181,19 @@ export function enrich(l, slugify) {
       const fix = (o) => o && Object.fromEntries(Object.entries(o).map(([k, t]) => [k, eski.reduce((x, e, i) => x.split(e).join(yeni[i]), t)]));
       Object.assign(c, { aciklama: fix(c.aciklama), meta: fix(c.meta), baslik: fix(c.baslik) });
     }
-    l.baslik = { ...B, ...(c.baslik || {}) };
-    l.aciklama = c.aciklama;
+    l.baslik = { ...PB, ...B, ...(c.baslik || {}) };
+    l.aciklama = { ...PA, ...c.aciklama };
     l.meta = (c.meta && c.meta.tr) || metaOf(l, l.baslik).tr;
     l.metaI18n = { ...metaOf(l, l.baslik), ...(c.meta || {}) };
     l.nedenler = c.nedenler || nedenler(l);
     l._seo = 'ozgun';
   } else {
-    l.baslik = B;
+    l.baslik = { ...PB, ...B };
     l.aciklama = {
       tr: [...P.T, ...(notlar ? ['İlan notları:', notlar] : [])].join('\n'),
-      en: P.E.join('\n'),
-      ru: P.R.join('\n'),
+      en: [...P.E, ...(PA.en ? ['Listing notes:', PA.en] : [])].join('\n'),
+      ru: [...P.R, ...(PA.ru ? ['Примечания к объявлению:', PA.ru] : [])].join('\n'),
+      ...(PA.de ? { de: PA.de } : {}),
     };
     const M = metaOf(l, B); l.meta = M.tr; l.metaI18n = M;
     l.nedenler = l.nedenler || nedenler(l);

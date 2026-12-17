@@ -16,6 +16,7 @@ import { PROJECTS } from './projects.mjs';
 import { PROJECTS_EN } from './projects-en.mjs';
 import { PIN_HUB } from './projects-pinarlar-hub.mjs';
 import { ILT_HUB } from './projects-iltemir.mjs';
+import { DOV_HUB } from './projects-dovec.mjs';
 import { LOOKS_HUB } from './projects-looks.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
@@ -594,6 +595,24 @@ function pageIltemirHub(lang) {
   write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
   urls.push(canon);
 }
+// Kuzey Kıbrıs (Döveç) projeleri hub sayfası (TR/EN/RU) — 17.12.2026
+function pageKibrisHub(lang) {
+  const H = DOV_HUB; const t = H.t[lang]; const L3 = ['tr', 'en', 'ru']; const li = L3.indexOf(lang);
+  const href = (l, slug) => (l === 'tr' ? `/projeler/${slug}/` : url(l, 'projects', slug));
+  const byKey = Object.fromEntries(PROJECTS.map((p) => [p.key, p]));
+  const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key]; const txt = lang === 'tr' ? p.card : lang === 'en' ? p.cardEn : H.ruCard[p.key]; const area = lang === 'tr' ? p.area : lang === 'en' ? C.area : C.area; return `<a class="pcard" href="${href(lang, p.slug)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(H.st[p.key][li])} · Döveç</small><h3>${esc(p.name)}</h3><p><b>${esc(H.price[lang][p.key])}</b></p><p>${esc(txt)}</p><span class="more">${t.see} →</span></div></a>`; };
+  const items = H.groups.flatMap((g) => g.keys).map((k) => byKey[k]).filter(Boolean);
+  const body = `<section class="wrap sec page"><p class="crumb"><a href="${url(lang, 'projects')}">${t.crumb}</a> / ${esc(t.h1)}</p><h1>${t.h1}</h1><p class="sub">${esc(t.lead)}</p>
+${H.groups.map((g) => `<h2>${esc(H.regName[g.k][li])}</h2><p class="sub">${esc(H.regText[g.k][li])}</p><div class="pcards">${g.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>`).join('\n')}
+<p class="sub"><small>${esc(t.note)}</small></p>
+<h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p><p class="sub">${esc(t.pay)}</p></section>
+<section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
+  const canon = href(lang, H.slug);
+  const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.crumb, item: SITE.domain + url(lang, 'projects') }, { '@type': 'ListItem', position: 2, name: t.h1, item: SITE.domain + canon }] }, { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(lang, p.slug) })) } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
+  urls.push(canon);
+}
 // Looks Project / RBA Mimarlık hub sayfası (TR/EN) — 12.12.2026
 function pageLooksHub(lang) {
   const H = LOOKS_HUB; const t = H.t[lang]; const L2 = ['tr', 'en'];
@@ -617,7 +636,7 @@ function pageLooksHub(lang) {
 }
 function pageProjects(lang) {
   const t = T[lang];
-  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
+  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a> · <a href="/projeler/kuzey-kibris-projeleri/">Kuzey Kıbrıs projeleri (Döveç) →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a> · <a href="/en/projects/kuzey-kibris-projeleri/">North Cyprus projects (Döveç) →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a> · <a href="/ru/proekty/kuzey-kibris-projeleri/">Проекты на Северном Кипре (Döveç) →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
   write(path.join(url(lang, 'projects'), 'index.html'), layout({ lang, title: `${t.projects} | ACC HOMES`, desc: t.projectsLead, canonical: url(lang, 'projects'), alternates: alts('projects'), body }));
 }
 // Galeri görsel alt metni: dosya adından (ör. la-mare-lara-spa-kapali-havuz → "La Mare Lara spa kapali havuz") (06.12.2026)
@@ -654,7 +673,7 @@ ${p.badges ? `<div class="lbadges">${p.badges.map(([i, h, d]) => `<div><span>${i
   const contacts = p.contacts.length ? p.contacts : p.phone ? [['Proje satış ofisi', p.phone, p.phoneText]] : [['ACC HOMES', SITE.phoneRaw, SITE.phone]];
   S.push(`<section class="lcta" id="form"><div class="wrap lctagrid"><div><h2>Bilgi ve Fiyat Listesi</h2><p>${esc(p.cta)}</p><div class="cbtns">${contacts.map(([n, num, txt]) => `<a class="wabtn" href="${wa(num, n)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>WhatsApp · ${esc(txt)}</span></a>`).join('')}</div>${p.instagram ? `<p><a href="${p.instagram}" target="_blank" rel="noopener">Instagram’da projeyi takip edin →</a></p>` : ''}</div>
 <form class="box form" name="proje-talep" method="POST" data-netlify="true" netlify-honeypot="bot" action="/iletisim/?ok=1"><input type="hidden" name="form-name" value="proje-talep"><input type="hidden" name="proje" value="${esc(p.name)}"><p hidden><input name="bot"></p><input type="hidden" name="dil" value="tr"><h3>Beni arayın</h3><input name="ad" placeholder="Ad Soyad *" required autocomplete="name">${telIn('tr', 'Telefon')}<input name="eposta" type="email" placeholder="E-posta"><small>Bilgileriniz yalnızca sizinle iletişim için kullanılır.</small>${kvkkIn('tr')}<button class="btn" type="submit">Beni arayın</button></form></div></section>`);
-  const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: p.desc, address: { '@type': 'PostalAddress', addressLocality: p.area, addressRegion: 'Antalya', addressCountry: 'TR' } }];
+  const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: p.desc, address: { '@type': 'PostalAddress', addressLocality: p.area, addressRegion: p.region || 'Antalya', addressCountry: p.country || 'TR' } }];
   if (p.faq && p.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const og = p.media.hero && MEDIA[p.media.hero] ? MEDIA[p.media.hero] : '/img/acc-plaza-og.jpg';
   write(path.join('/projeler', p.slug, 'index.html'), layout({ lang, title: p.seoTitle || `${p.name} | ${p.area} | ACC HOMES`, desc: p.desc, canonical: `/projeler/${p.slug}/`, alternates: PROJECTS_EN[p.key] ? projAlts(p) : null, body: S.join('\n'), schema, ogImage: og }));
@@ -679,14 +698,14 @@ ${C.badges ? `<div class="lbadges">${C.badges.map(([i, h, d]) => `<div><span>${i
   if (C.progress) S.push(`<section class="wrap sec"><h2>${esc(C.progress.title)}</h2><p>${esc(C.progress.text)}</p></section>`);
   if (C.phases) S.push(`<section class="wrap sec"><h2>${esc(C.phasesTitle)}</h2><div class="phases">${C.phases.map((x) => `<div class="phase${x.hot ? ' hot' : ''}"><span class="ptag">${esc(tx(lang, x.tag))}</span><h3>${esc(x.name)}</h3><p class="pstat">${esc(x.status)}</p><ul class="ticks">${x.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><div class="pprice">${esc(tx(lang, x.price))}</div><a class="btn ${x.hot ? '' : 'ghost'}" href="#form">${esc(tx(lang, 'Request an offer'))}</a></div>`).join('')}</div></section>`);
   const gal = (p.media.gallery || []).filter((id) => MEDIA[id]);
-  if (gal.length) S.push(`<section class="wrap sec"><h2>Gallery</h2><div class="lgal">${gal.map((id) => `<a href="${cdn(id, 1800)}" target="_blank" rel="noopener">${pimg(id, 900, `${p.name} Antalya`)}</a>`).join('')}</div></section>`);
+  if (gal.length) S.push(`<section class="wrap sec"><h2>Gallery</h2><div class="lgal">${gal.map((id) => `<a href="${cdn(id, 1800)}" target="_blank" rel="noopener">${pimg(id, 900, `${p.name}, ${p.region ? C.area : 'Antalya'}`)}</a>`).join('')}</div></section>`);
   if (C.faq && C.faq.length) S.push(`<section class="wrap sec"><h2>Frequently Asked Questions about ${esc(p.name)}</h2><div class="faq">${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`);
   if (C.devTitle) S.push(`<section class="ldev"><div class="wrap"><h2>${esc(C.devTitle)}</h2><p>${esc(C.devText)}</p></div></section>`);
   if (p.mapQuery) S.push(`<section class="wrap sec"><div class="sechead"><h2>${esc(C.locTitle || 'Location')}</h2></div>${C.locText ? `<p>${esc(C.locText)}</p>` : ''}<div class="map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery)}&output=embed" loading="lazy" title="${esc(p.name)}"></iframe></div></section>`);
   const contacts = p.contacts.length ? p.contacts : [['ACC HOMES', SITE.phoneRaw, SITE.phone]];
   S.push(`<section class="lcta" id="form"><div class="wrap lctagrid"><div><h2>Information and Price List</h2><p>${esc(C.cta)}</p><div class="cbtns">${contacts.map(([n, num, txt]) => `<a class="wabtn" href="${wa(num)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>WhatsApp · ${esc(txt)}</span></a>`).join('')}</div></div>
 <form class="box form" name="proje-talep" method="POST" data-netlify="true" netlify-honeypot="bot" action="${url(lang, 'contact')}?ok=1"><input type="hidden" name="form-name" value="proje-talep"><input type="hidden" name="proje" value="${esc(p.name)} (${lang.toUpperCase()})"><p hidden><input name="bot"></p><input type="hidden" name="dil" value="${lang}"><h3>Call me back</h3><input name="ad" placeholder="${esc(tx(lang, 'Full name'))} *" required autocomplete="name">${telIn(lang, esc(tx(lang, 'Phone')))}<input name="eposta" type="email" placeholder="${esc(tx(lang, 'Email'))}"><small>${esc(tx(lang, 'Your details are used only to contact you.'))}</small>${kvkkIn(lang)}<button class="btn" type="submit">Call me back</button></form></div></section>`);
-  const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: C.desc, address: { '@type': 'PostalAddress', addressLocality: C.area, addressRegion: 'Antalya', addressCountry: 'TR' } }];
+  const schema = [{ '@context': 'https://schema.org', '@type': 'Residence', name: p.name, description: C.desc, address: { '@type': 'PostalAddress', addressLocality: C.area, addressRegion: p.region || 'Antalya', addressCountry: p.country || 'TR' } }];
   if (C.faq && C.faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const og = p.media.hero && MEDIA[p.media.hero] ? MEDIA[p.media.hero] : '/img/acc-plaza-og.jpg';
   write(path.join(here, 'index.html'), layout({ lang, title: C.seoTitle, desc: C.desc, canonical: here, alternates: projAlts(p), body: S.join('\n'), schema, ogImage: og }));
@@ -1735,6 +1754,7 @@ if (DAVET_AKTIF) {
 for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) => ANTALLE[l])) { pageProjectI18n(p, lang); urls.push(url(lang, 'projects', p.slug)); } } else { pageProject(p); urls.push(`/projeler/${p.slug}/`); if (PROJECTS_EN[p.key]) for (const lang of LANGS.filter((l) => l !== 'tr')) { pageProjectML(p, lang); urls.push(url(lang, 'projects', p.slug)); } } }
 for (const lang of ['tr', 'en', 'ru']) pagePinarlarHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageIltemirHub(lang);
+for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang);
 for (const lang of ['tr', 'en']) pageLooksHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);

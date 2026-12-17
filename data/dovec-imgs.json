@@ -1,0 +1,33 @@
+{
+ "dquerencia": [
+  "querencia-iskele-genel-gorunum",
+  "querencia-iskele-giris",
+  "querencia-iskele-bahce-ve-lobi",
+  "querencia-iskele-a-blok-deniz-yonu"
+ ],
+ "ddpoint": [
+  "d-point-iskele-long-beach-havadan",
+  "d-point-iskele-meydan-ve-bloklar"
+ ],
+ "dcyplatinum": [
+  "courtyard-platinum-iskele-havuz-basi",
+  "courtyard-platinum-iskele-avlu-havadan",
+  "courtyard-platinum-iskele-bina-cephesi"
+ ],
+ "dnatulux": [
+  "natulux-tatlisu-deniz-kiyisi-villalar",
+  "natulux-tatlisu-denizden-gorunum"
+ ],
+ "dlaisla": [
+  "la-isla-villas-iskele-site-ici",
+  "la-isla-villas-iskele-havadan",
+  "la-isla-villas-iskele-apartman-girisi"
+ ],
+ "dpanorama": [
+  "panorama-long-beach-havuz-havadan",
+  "panorama-long-beach-havuz-ve-blok"
+ ],
+ "dskysakarya": [
+  "sky-sakarya-gazimagusa-cephe-ve-dukkanlar"
+ ]
+}

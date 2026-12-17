@@ -6,6 +6,7 @@ import { ARSO_EN } from './projects-arso.mjs';
 import { BLN_EN } from './projects-bln.mjs';
 import { ILT_EN } from './projects-iltemir.mjs';
 import { DOV_EN } from './projects-dovec.mjs';
+import { IPK_EN } from './projects-ipekten.mjs';
 import { LOOKS_EN } from './projects-looks.mjs';
 // Proje sayfalarının İngilizce içeriği. EN sayfaları bu metinden üretilir; diğer diller (de, ru, fa, ar, es, fr, nl, pl, sv, zh)
 // çeviri belleği (data/tm/<dil>.json) ile EN metinden çevrilir. Bilgiler TR kaydıyla (projects.mjs) birebir aynı tutulmalıdır.
@@ -364,4 +365,5 @@ export const PROJECTS_EN = {
   ...BLN_EN,
   ...ILT_EN,
   ...DOV_EN,
+  ...IPK_EN,
 };

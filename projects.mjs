@@ -7,6 +7,7 @@ import { ARSO_TR } from './projects-arso.mjs';
 import { BLN_TR } from './projects-bln.mjs';
 import { ILT_TR } from './projects-iltemir.mjs';
 import { DOV_TR } from './projects-dovec.mjs';
+import { IPK_TR } from './projects-ipekten.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1114,4 +1115,5 @@ export const PROJECTS = [
   ...BLN_TR,
   ...ILT_TR,
   ...DOV_TR,
+  ...IPK_TR,
 ];

@@ -17,6 +17,7 @@ import { PROJECTS_EN } from './projects-en.mjs';
 import { PIN_HUB } from './projects-pinarlar-hub.mjs';
 import { ILT_HUB } from './projects-iltemir.mjs';
 import { DOV_HUB } from './projects-dovec.mjs';
+import { IPK_HUB } from './projects-ipekten.mjs';
 import { LOOKS_HUB } from './projects-looks.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
@@ -596,16 +597,15 @@ function pageIltemirHub(lang) {
   urls.push(canon);
 }
 // Kuzey Kıbrıs (Döveç) projeleri hub sayfası (TR/EN/RU) — 17.12.2026
-function pageKibrisHub(lang) {
-  const H = DOV_HUB; const t = H.t[lang]; const L3 = ['tr', 'en', 'ru']; const li = L3.indexOf(lang);
+function pageKibrisHub(lang, H = DOV_HUB) { const t = H.t[lang]; const L3 = ['tr', 'en', 'ru']; const li = L3.indexOf(lang);
   const href = (l, slug) => (l === 'tr' ? `/projeler/${slug}/` : url(l, 'projects', slug));
   const byKey = Object.fromEntries(PROJECTS.map((p) => [p.key, p]));
-  const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key]; const txt = lang === 'tr' ? p.card : lang === 'en' ? p.cardEn : H.ruCard[p.key]; const area = lang === 'tr' ? p.area : lang === 'en' ? C.area : C.area; return `<a class="pcard" href="${href(lang, p.slug)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(H.st[p.key][li])} · Döveç</small><h3>${esc(p.name)}</h3><p><b>${esc(H.price[lang][p.key])}</b></p><p>${esc(txt)}</p><span class="more">${t.see} →</span></div></a>`; };
+  const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key]; const txt = lang === 'tr' ? p.card : lang === 'en' ? p.cardEn : H.ruCard[p.key]; const area = lang === 'tr' ? p.area : lang === 'en' ? C.area : C.area; return `<a class="pcard" href="${href(lang, p.slug)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(H.st[p.key][li])} · ${esc(H.dev || 'Döveç')}</small><h3>${esc(p.name)}</h3><p><b>${esc(H.price[lang][p.key])}</b></p><p>${esc(txt)}</p><span class="more">${t.see} →</span></div></a>`; };
   const items = H.groups.flatMap((g) => g.keys).map((k) => byKey[k]).filter(Boolean);
   const body = `<section class="wrap sec page"><p class="crumb"><a href="${url(lang, 'projects')}">${t.crumb}</a> / ${esc(t.h1)}</p><h1>${t.h1}</h1><p class="sub">${esc(t.lead)}</p>
 ${H.groups.map((g) => `<h2>${esc(H.regName[g.k][li])}</h2><p class="sub">${esc(H.regText[g.k][li])}</p><div class="pcards">${g.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>`).join('\n')}
 <p class="sub"><small>${esc(t.note)}</small></p>
-<h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p><p class="sub">${esc(t.pay)}</p></section>
+<h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p>${t.pay ? `<p class="sub">${esc(t.pay)}</p>` : ''}</section>
 <section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
   const canon = href(lang, H.slug);
@@ -636,7 +636,7 @@ function pageLooksHub(lang) {
 }
 function pageProjects(lang) {
   const t = T[lang];
-  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a> · <a href="/projeler/kuzey-kibris-projeleri/">Kuzey Kıbrıs projeleri (Döveç) →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a> · <a href="/en/projects/kuzey-kibris-projeleri/">North Cyprus projects (Döveç) →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a> · <a href="/ru/proekty/kuzey-kibris-projeleri/">Проекты на Северном Кипре (Döveç) →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
+  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a> · <a href="/projeler/kuzey-kibris-projeleri/">Kuzey Kıbrıs projeleri (Döveç) →</a> · <a href="/projeler/ipekten-mimarlik-projeleri/">İpekten Mimarlık projeleri →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a> · <a href="/en/projects/kuzey-kibris-projeleri/">North Cyprus projects (Döveç) →</a> · <a href="/en/projects/ipekten-mimarlik-projeleri/">İpekten Mimarlık projects →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a> · <a href="/ru/proekty/kuzey-kibris-projeleri/">Проекты на Северном Кипре (Döveç) →</a> · <a href="/ru/proekty/ipekten-mimarlik-projeleri/">Проекты İpekten Mimarlık →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
   write(path.join(url(lang, 'projects'), 'index.html'), layout({ lang, title: `${t.projects} | ACC HOMES`, desc: t.projectsLead, canonical: url(lang, 'projects'), alternates: alts('projects'), body }));
 }
 // Galeri görsel alt metni: dosya adından (ör. la-mare-lara-spa-kapali-havuz → "La Mare Lara spa kapali havuz") (06.12.2026)
@@ -1755,6 +1755,7 @@ for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) =>
 for (const lang of ['tr', 'en', 'ru']) pagePinarlarHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageIltemirHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang);
+for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang, IPK_HUB);
 for (const lang of ['tr', 'en']) pageLooksHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);

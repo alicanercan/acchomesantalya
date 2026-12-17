@@ -1,0 +1,14 @@
+{
+ "ipberraport": [
+  "berra-port-sarisu-konyaalti-render",
+  "berra-port-insaat-cephe-1",
+  "berra-port-insaat-cephe-2",
+  "berra-port-insaat-cephe-3",
+  "berra-port-insaat-cephe-4",
+  "berra-port-insaat-cephe-5",
+  "berra-port-insaat-cephe-6"
+ ],
+ "ipberracity": [
+  "berra-city-altintas-render"
+ ]
+}

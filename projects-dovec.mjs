@@ -215,7 +215,7 @@ export const DOV_HUB = {
   st: Object.fromEntries(Object.entries(P).map(([k, p]) => [k, p.st])),
   t: {
     tr: {
-      title: 'Kuzey Kıbrıs Satılık Daire ve Villa Projeleri | Döveç',
+      title: 'Döveç Group Projeleri Kuzey Kıbrıs | Fiyat Listesi 2026',
       desc: 'Kuzey Kıbrıs’ta Döveç Group projeleri: Querencia, D-Point, Courtyard Platinum, Natulux, La Isla Villas, Panorama (Long Beach), Sky Sakarya. Güncel fiyatlar ve satın alma süreci.',
       crumb: 'Projeler', h1: 'Kuzey Kıbrıs Satılık Daire ve Villa Projeleri',
       lead: 'ACC HOMES, Antalya’nın yanı sıra Kuzey Kıbrıs’ta da alıcılara proje seçimi ve satın alma sürecinde destek veriyor. Bu sayfada 1989’dan bu yana Kuzey Kıbrıs’ta 4.000’i aşkın konut teslim etmiş Döveç Group’un satıştaki projelerini bölgelere göre bulabilirsiniz. Fiyatlar Döveç’in 14.12.2026 tarihli fiyat listesinden alınmıştır ve İngiliz sterlini (£) cinsindendir.',
@@ -234,7 +234,7 @@ export const DOV_HUB = {
       cta: 'Kuzey Kıbrıs projelerinde müsait birimler, güncel fiyat listesi ve ödeme planı için ACC HOMES ile iletişime geçin.', ctaB: 'WhatsApp’tan yazın',
     },
     en: {
-      title: 'North Cyprus Property for Sale | Döveç Projects and Prices',
+      title: 'Döveç Group Projects in North Cyprus | 2026 Price List',
       desc: 'Döveç Group projects in Northern Cyprus: Querencia, D-Point, Courtyard Platinum, Natulux, La Isla Villas, Panorama (Long Beach) and Sky Sakarya. Current prices and the buying process.',
       crumb: 'Projects', h1: 'North Cyprus Apartments and Villas for Sale',
       lead: 'Besides Antalya, ACC HOMES supports buyers with project selection and the purchase process in Northern Cyprus. On this page you will find the projects on sale by Döveç Group, which has delivered more than 4,000 homes in Northern Cyprus since 1989, grouped by area. Prices are taken from Döveç’s price list of 14.12.2026 and are in British pounds (£).',
@@ -253,7 +253,7 @@ export const DOV_HUB = {
       cta: 'Contact ACC HOMES for available units, the current price list and payment plans in Northern Cyprus.', ctaB: 'Message us on WhatsApp',
     },
     ru: {
-      title: 'Недвижимость на Северном Кипре | Проекты Döveç, цены',
+      title: 'Проекты Döveç Group на Северном Кипре | Цены 2026',
       desc: 'Проекты Döveç Group на Северном Кипре: Querencia, D-Point, Courtyard Platinum, Natulux, La Isla Villas, Panorama (Long Beach) и Sky Sakarya. Актуальные цены и процесс покупки.',
       crumb: 'Проекты', h1: 'Квартиры и виллы на Северном Кипре',
       lead: 'Помимо Антальи, ACC HOMES помогает покупателям с выбором проекта и процессом покупки на Северном Кипре. Здесь собраны проекты в продаже от Döveç Group, которая с 1989 года сдала на Северном Кипре более 4 000 квартир, по районам. Цены взяты из прайс-листа Döveç от 14.12.2026 и указаны в фунтах стерлингов (£).',

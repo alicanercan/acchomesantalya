@@ -138,6 +138,8 @@ const ALL_LISTINGS = LISTINGS; const INTL = LISTINGS.filter(isIntl);
 LISTINGS = LISTINGS.filter((l) => !isIntl(l));
 const intlUrl = (lang) => (['tr', 'en', 'ru'].includes(lang) ? `${BASE[lang]}/international/` : '/en/international/');
 const isIntlProject = (p) => p.country && p.country !== 'TR';
+const KKTC_GUIDES = ['kuzey-kibrista-ev-almak-rehber', 'kuzey-kibris-ev-alma-masraflari', 'kuzey-kibris-bolge-rehberi-iskele-gazimagusa-girne', 'antalya-mi-kuzey-kibris-mi-konut-yatirimi'];
+const intlGuides = (lang) => { const k = lang === 'tr' ? 0 : lang === 'ru' ? 2 : 1; return `<section class="wrap sec"><h2>${['Kuzey Kıbrıs’ta satın alma rehberleri', 'North Cyprus buying guides', 'Гиды по покупке на Северном Кипре'][k]}</h2><ul class="ticks">${KKTC_GUIDES.map((s) => { const P = BLOG_POSTS.find((x) => x.slug === s); const T2 = P && (P[lang] || P.en); return T2 ? `<li><a href="${url(lang, 'blog')}${s}/">${esc(T2.title)}</a></li>` : ''; }).join('')}</ul><p><a href="${intlUrl(lang)}">${['Tüm Kuzey Kıbrıs projeleri →', 'All North Cyprus projects →', 'Все проекты на Северном Кипре →'][k]}</a></p></section>`; };
 const AGENT_ILAN = new Map(); for (const l of ALL_LISTINGS) { const a = l.danisman?.ad || 'Ali Caner Can'; if (!AGENT_ILAN.has(a)) AGENT_ILAN.set(a, []); AGENT_ILAN.get(a).push(l); }
 
 const VER = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/style.css')) + fs.readFileSync(path.join(ROOT, 'assets/app.js'))).digest('hex').slice(0, 8);
@@ -612,8 +614,30 @@ function pageIltemirHub(lang) {
 function pageInternational(lang) {
   const L3 = ['tr', 'en', 'ru']; const li = L3.indexOf(lang); const t = T[lang];
   const X = {
-    title: ['International Gayrimenkul: Kuzey Kıbrıs Projeleri | ACC HOMES', 'International Property: North Cyprus Projects | ACC HOMES', 'Зарубежная недвижимость: проекты на Северном Кипре | ACC HOMES'],
-    h1: ['International gayrimenkul', 'International property', 'Зарубежная недвижимость'],
+    title: ['Kuzey Kıbrıs Satılık Daire ve Villa Projeleri | ACC HOMES', 'North Cyprus Property for Sale: Apartments & Villas | ACC HOMES', 'Недвижимость на Северном Кипре: квартиры и виллы | ACC HOMES'],
+    h1: ['Kuzey Kıbrıs’ta satılık daire ve villa projeleri', 'North Cyprus property for sale: apartments and villas', 'Недвижимость на Северном Кипре: квартиры и виллы'],
+    desc: ['Kuzey Kıbrıs’ta satılık daire ve villa: İskele/Long Beach, Gazimağusa, Girne ve Lefkoşa’da Döveç, Noyanlar, Cyprus Constructions ve Erbatu projeleri, fiyatlar.', 'North Cyprus apartments and villas for sale in İskele/Long Beach, Famagusta, Kyrenia and Nicosia: Döveç, Noyanlar, Cyprus Constructions and Erbatu projects.', 'Квартиры и виллы на Северном Кипре: Искеле/Лонг-Бич, Фамагуста, Кирения, Никосия. Проекты Döveç, Noyanlar, Cyprus Constructions и Erbatu, цены.'],
+    eyebrow: ['International · Kuzey Kıbrıs', 'International · North Cyprus', 'International · Северный Кипр'],
+    guidesT: ['Kuzey Kıbrıs rehberleri', 'North Cyprus guides', 'Гиды по Северному Кипру'],
+    regT: ['Bölgeler', 'Areas', 'Районы'],
+    regs: [['İskele · Long Beach', 'Gazimağusa', 'Girne · Esentepe', 'Lefkoşa', 'Tatlısu · Karpaz'], ['İskele · Long Beach', 'Famagusta', 'Kyrenia · Esentepe', 'Nicosia', 'Tatlısu · Karpaz'], ['Искеле · Лонг-Бич', 'Фамагуста', 'Кирения · Эсентепе', 'Никосия', 'Татлысу · Карпас']],
+    faqT: ['Sık sorulan sorular', 'Frequently asked questions', 'Частые вопросы'],
+    faq: [[
+      ['TC vatandaşları Kuzey Kıbrıs’ta ev alabilir mi?', 'Evet. TC vatandaşları KKTC’de yabancı sayılır ve Bakanlar Kurulu satın alma izniyle konut alır. Mayıs 2025 düzenlemesine göre 6 daireye veya 3 müstakil eve kadar hak tanınmıştır; güncel kuralları avukatla teyit edin.'],
+      ['Kuzey Kıbrıs’ta fiyatlar hangi para biriminde?', 'Projelerin çoğu İngiliz sterlini (£) ile fiyatlanır. Geliştiricilerin listelerinde KDV çoğunlukla dahil değildir.'],
+      ['Antalya’dan Kuzey Kıbrıs’a nasıl gidilir?', 'Antalya–Ercan arasında Pegasus, SunExpress ve AJet’in direkt uçuşları var; uçuş yaklaşık bir saat sürüyor.'],
+      ['ACC HOMES Kuzey Kıbrıs’ta nasıl destek veriyor?', 'Geliştiricilerin güncel fiyat listelerini, müsait birimleri ve ödeme planlarını paylaşıyor, projeleri karşılaştırıyor ve geliştiriciyle iletişimde yanınızda oluyoruz. Hukuki süreci bağımsız bir KKTC avukatıyla yürütmenizi öneriyoruz.'],
+    ], [
+      ['Can foreigners buy property in North Cyprus?', 'Yes. Non-citizens, including Turkish citizens, buy with a Permission to Purchase from the Council of Ministers. Under the May 2025 decree, foreigners other than Turkish citizens can buy up to 3 apartments or 2 detached houses; confirm current rules with a lawyer.'],
+      ['What currency are North Cyprus prices in?', 'Most projects are priced in British pounds (£). Developers’ price lists usually exclude VAT.'],
+      ['How do I get to North Cyprus from Antalya?', 'Pegasus, SunExpress and AJet fly direct between Antalya and Ercan; the flight takes about an hour.'],
+      ['How does ACC HOMES help in North Cyprus?', 'We share developers’ current price lists, available units and payment plans, compare projects with you and support communication with the developer. We recommend an independent North Cyprus lawyer for the legal process.'],
+    ], [
+      ['Могут ли иностранцы купить недвижимость на Северном Кипре?', 'Да. Все, кроме граждан Северного Кипра, включая граждан Турции, покупают с разрешением Совета министров. По указу мая 2025 года иностранцы (кроме граждан Турции) — до 3 квартир или 2 домов; уточняйте у юриста.'],
+      ['В какой валюте цены на Северном Кипре?', 'Большинство проектов — в фунтах стерлингов (£). НДС в прайс-листах застройщиков обычно не включён.'],
+      ['Как добраться из Антальи на Северный Кипр?', 'Прямые рейсы Анталья–Эрджан выполняют Pegasus, SunExpress и AJet; полёт около часа.'],
+      ['Чем помогает ACC HOMES на Северном Кипре?', 'Мы предоставляем актуальные прайс-листы, свободные объекты и планы оплаты, сравниваем проекты и помогаем со связью с застройщиком. Юридическое сопровождение рекомендуем независимому юристу Северного Кипра.'],
+    ]],
     lead: ['ACC HOMES’un Türkiye dışındaki projeleri ve ilanları bu sayfada. Kuzey Kıbrıs’ın önde gelen geliştiricilerinin projelerini tek yerde sunuyoruz; süreç, fiyat listesi ve ödeme planı için ACC Plaza’daki ekibimiz yanınızda.', 'ACC HOMES’s projects and listings outside Türkiye are gathered here. We offer projects by leading North Cyprus developers in one place; our team at ACC Plaza helps with the process, price lists and payment plans.', 'Проекты и объекты ACC HOMES за пределами Турции собраны на этой странице. Мы представляем проекты ведущих застройщиков Северного Кипра в одном месте; наша команда в ACC Plaza поможет с процессом, прайс-листами и планами оплаты.'],
     proj: ['Kuzey Kıbrıs projeleri', 'North Cyprus projects', 'Проекты на Северном Кипре'],
     hub: ['Bölgeler, satın alma süreci ve SSS: Kuzey Kıbrıs projeleri sayfası →', 'Regions, buying process and FAQ: North Cyprus projects page →', 'Регионы, порядок покупки и FAQ: страница проектов на Северном Кипре →'],
@@ -629,13 +653,16 @@ function pageInternational(lang) {
   const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key] || {}; const area = lang === 'tr' ? p.area : C.area || p.area; const txt = lang === 'tr' ? p.card : p.cardEn || p.card; return `<a class="pcard" href="${href(p)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(txt)}</p><span class="more">${g('see')} →</span></div></a>`; };
   const hubHref = lang === 'tr' ? '/projeler/kuzey-kibris-projeleri/' : url(lang, 'projects', 'kuzey-kibris-projeleri');
   const ilan = INTL.filter((l) => l.durum !== 'Satıldı');
-  const body = `<section class="wrap sec page"><p class="crumb"><a href="${home(lang)}">${t.nav.home}</a> / International</p><h1>${g('h1')}</h1><p class="sub">${esc(g('lead'))}</p>
+  const GUIDES = ['kuzey-kibrista-ev-almak-rehber', 'kuzey-kibris-ev-alma-masraflari', 'kuzey-kibris-bolge-rehberi-iskele-gazimagusa-girne', 'antalya-mi-kuzey-kibris-mi-konut-yatirimi'];
+  const body = `<section class="wrap sec page"><p class="crumb"><a href="${home(lang)}">${t.nav.home}</a> / International</p><p class="eyebrow">${g('eyebrow')}</p><h1>${g('h1')}</h1><p class="sub">${esc(g('lead'))}</p>
+<h2>${g('guidesT')}</h2><ul class="ticks">${GUIDES.map((s) => { const P = BLOG_POSTS.find((x) => x.slug === s); const T2 = P && (P[lang] || P.en); return T2 ? `<li><a href="${url(lang, 'blog')}${s}/">${esc(T2.title)}</a></li>` : ''; }).join('')}</ul>
 ${DEVS.map(([d, slug]) => { const l = pr.filter((p) => p.developer === d); if (!l.length) return ''; const hh = lang === 'tr' ? `/projeler/${slug}/` : url(lang, 'projects', slug); return `<h2>${esc(d)} · ${g('proj')}</h2><div class="pcards">${l.map(card).join('')}</div><p class="sub"><a href="${hh}">${esc(d)}: ${g('hubShort')} →</a></p>`; }).join('\n')}
 ${ilan.length ? `<h2>${g('ilan')}</h2>${grid(ilan, lang)}` : ''}</section>
+<section class="wrap sec faq"><h2>${g('faqT')}</h2>${g('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><p><a class="btn" href="${waLink(g('cta'))}" target="_blank" rel="noopener">${g('cta')}</a></p></section>`;
   const canon = intlUrl(lang);
-  const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: g('h1'), description: g('lead'), url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: pr.length, itemListElement: pr.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(p) })) } }];
-  write(path.join(canon, 'index.html'), layout({ lang, title: g('title'), desc: g('lead').slice(0, 155), canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, intlUrl(l)])), body, schema }));
+  const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: g('h1'), description: g('lead'), url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: pr.length, itemListElement: pr.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(p) })) } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g('faq').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: SITE.domain + home(lang) }, { '@type': 'ListItem', position: 2, name: 'International', item: SITE.domain + canon }] }];
+  write(path.join(canon, 'index.html'), layout({ lang, title: g('title'), desc: g('desc'), canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, intlUrl(l)])), body, schema }));
   urls.push(canon);
 }
 // Kuzey Kıbrıs (Döveç) projeleri hub sayfası (TR/EN/RU) — 17.12.2026
@@ -648,6 +675,7 @@ function pageKibrisHub(lang, H = DOV_HUB) { const t = H.t[lang]; const L3 = ['tr
 ${H.groups.map((g) => `<h2>${esc(H.regName[g.k][li])}</h2><p class="sub">${esc(H.regText[g.k][li])}</p><div class="pcards">${g.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>`).join('\n')}
 <p class="sub"><small>${esc(t.note)}</small></p>
 <h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p>${t.pay ? `<p class="sub">${esc(t.pay)}</p>` : ''}${H.refs ? `<h2>${esc(t.refsT)}</h2><p class="sub">${esc(t.refsLead)}</p><ul class="ticks">${H.refs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>
+${H.slug === 'ipekten-mimarlik-projeleri' ? '' : `<section class="wrap sec"><h2>${['Kuzey Kıbrıs rehberleri', 'North Cyprus guides', 'Гиды по Северному Кипру'][li]}</h2><ul class="ticks">${['kuzey-kibrista-ev-almak-rehber', 'kuzey-kibris-ev-alma-masraflari', 'kuzey-kibris-bolge-rehberi-iskele-gazimagusa-girne', 'antalya-mi-kuzey-kibris-mi-konut-yatirimi'].map((s) => { const P = BLOG_POSTS.find((x) => x.slug === s); const T2 = P && (P[lang] || P.en); return T2 ? `<li><a href="${url(lang, 'blog')}${s}/">${esc(T2.title)}</a></li>` : ''; }).join('')}</ul><p><a href="${intlUrl(lang)}">${['Tüm Kuzey Kıbrıs projeleri →', 'All North Cyprus projects →', 'Все проекты на Северном Кипре →'][li]}</a></p></section>`}
 <section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
   const canon = href(lang, H.slug);
@@ -711,6 +739,7 @@ ${p.badges ? `<div class="lbadges">${p.badges.map(([i, h, d]) => `<div><span>${i
   if (p.tours && p.tours.length) S.push(`<section class="wrap sec"><h2>Sanal Tur</h2>${p.tours.map(([n, u]) => `<h3>${esc(n)}</h3><div class="tour"><iframe src="${esc(u)}" loading="lazy" allowfullscreen title="${esc(n)}"></iframe></div>`).join('')}</section>`);
   if (p.faq && p.faq.length) S.push(`<section class="wrap sec"><h2>${esc(p.name)} Hakkında Sık Sorulan Sorular</h2><div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`);
   if (p.devTitle) S.push(`<section class="ldev"><div class="wrap"><h2>${esc(p.devTitle)}</h2><p>${esc(p.devText)}</p></div></section>`);
+  if (isIntlProject(p)) S.push(intlGuides('tr'));
   if (p.mapQuery) S.push(`<section class="wrap sec"><div class="sechead"><h2>${esc(p.locTitle || 'Konum')}</h2></div>${p.locText ? `<p>${esc(p.locText)}</p>` : ''}<div class="map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery)}&output=embed" loading="lazy" title="${esc(p.name)} konum"></iframe></div>${p.links ? `<div class="ctas">${p.links.map(([n, u]) => `<a class="btn ghost" href="${u}" target="_blank" rel="noopener">📍 ${esc(n)}</a>`).join('')}</div>` : ''}</section>`);
   const contacts = p.contacts.length ? p.contacts : p.phone ? [['Proje satış ofisi', p.phone, p.phoneText]] : [['ACC HOMES', SITE.phoneRaw, SITE.phone]];
   S.push(`<section class="lcta" id="form"><div class="wrap lctagrid"><div><h2>Bilgi ve Fiyat Listesi</h2><p>${esc(p.cta)}</p><div class="cbtns">${contacts.map(([n, num, txt]) => `<a class="wabtn" href="${wa(num, n)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>WhatsApp · ${esc(txt)}</span></a>`).join('')}</div>${p.instagram ? `<p><a href="${p.instagram}" target="_blank" rel="noopener">Instagram’da projeyi takip edin →</a></p>` : ''}</div>
@@ -743,6 +772,7 @@ ${C.badges ? `<div class="lbadges">${C.badges.map(([i, h, d]) => `<div><span>${i
   if (gal.length) S.push(`<section class="wrap sec"><h2>Gallery</h2><div class="lgal">${gal.map((id) => `<a href="${cdn(id, 1800)}" target="_blank" rel="noopener">${pimg(id, 900, `${p.name}, ${p.region ? C.area : 'Antalya'}`)}</a>`).join('')}</div></section>`);
   if (C.faq && C.faq.length) S.push(`<section class="wrap sec"><h2>Frequently Asked Questions about ${esc(p.name)}</h2><div class="faq">${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`);
   if (C.devTitle) S.push(`<section class="ldev"><div class="wrap"><h2>${esc(C.devTitle)}</h2><p>${esc(C.devText)}</p></div></section>`);
+  if (isIntlProject(p)) S.push(intlGuides(lang));
   if (p.mapQuery) S.push(`<section class="wrap sec"><div class="sechead"><h2>${esc(C.locTitle || 'Location')}</h2></div>${C.locText ? `<p>${esc(C.locText)}</p>` : ''}<div class="map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery)}&output=embed" loading="lazy" title="${esc(p.name)}"></iframe></div></section>`);
   const contacts = p.contacts.length ? p.contacts : [['ACC HOMES', SITE.phoneRaw, SITE.phone]];
   S.push(`<section class="lcta" id="form"><div class="wrap lctagrid"><div><h2>Information and Price List</h2><p>${esc(C.cta)}</p><div class="cbtns">${contacts.map(([n, num, txt]) => `<a class="wabtn" href="${wa(num)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>WhatsApp · ${esc(txt)}</span></a>`).join('')}</div></div>

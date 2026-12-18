@@ -25,7 +25,7 @@ export function kibrisDev(spec) {
     const U = p.units; const priced = U.filter((u) => u[3]); const min = priced.length ? Math.min(...priced.map((u) => u[3])) : 0;
     const cnt = U.reduce((a, u) => a + (u[7] || 0), 0);
     const im = IMGS[key] || []; const hero = im.length ? img(key, im[0]) : undefined; const gal = im.slice(1).map((i) => img(key, i));
-    const prc = (u, L) => (!u[3] ? NA[L] : u[3] === u[4] ? F[L](u[3]) : `${F[L](u[3])} – ${F[L](u[4])}`);
+    const prc = (u, L) => (!u[3] ? NA[L] : !u[4] ? [`${F[0](u[3])}’den`, `from ${F[1](u[3])}`, `от ${F[2](u[3])}`][L] : u[3] === u[4] ? F[L](u[3]) : `${F[L](u[3])} – ${F[L](u[4])}`);
     const m2 = (u, L, m) => (has(u) ? ` (${range(u, L)} ${m})` : '');
     const unitsTr = U.map((u) => `${u[0]}${m2(u, 0, 'm²')}`).join(', ');
     const fromTr = min ? `${F[0](min)}’den` : NA[0];

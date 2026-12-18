@@ -17,9 +17,11 @@ const cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
 // spec: { dev, devWho[3], devShort, devText[3], pay[3], listDate?, imgs, P, REG, REGN, hub: { slug, cover, groups, t, refs? } }
 export function kibrisDev(spec) {
   const { dev, devShort = dev, devText, pay, listDate, imgs: IMGS, P, REG, REGN } = spec;
+  const devGen = spec.devGen || `${dev}’un`;
   const TR = []; const EN = {}; const RU = {};
   const NA = ['Fiyat için danışın', 'Price on request', 'Цена по запросу'];
   for (const [key, p] of Object.entries(P)) {
+    const LD = p.list || listDate;
     const U = p.units; const priced = U.filter((u) => u[3]); const min = priced.length ? Math.min(...priced.map((u) => u[3])) : 0;
     const cnt = U.reduce((a, u) => a + (u[7] || 0), 0);
     const im = IMGS[key] || []; const hero = im.length ? img(key, im[0]) : undefined; const gal = im.slice(1).map((i) => img(key, i));
@@ -29,26 +31,26 @@ export function kibrisDev(spec) {
     const fromTr = min ? `${F[0](min)}’den` : NA[0];
     const areas = U.filter(has); const aMin = areas.length ? Math.min(...areas.map((u) => u[5])) : 0; const aMax = areas.length ? Math.max(...areas.map((u) => u[6])) : 0;
     const aTxt = (L, m) => (aMin ? `${num(aMin, L)}–${num(aMax, L)} ${m}` : '');
-    const listNote = (L) => (min ? [`${listDate} tarihli fiyat listesi`, `Price list ${listDate}`, `прайс-лист ${listDate}`][L] : ['Güncel liste için danışın', 'Ask for the current list', 'актуальный список по запросу'][L]);
+    const listNote = (L) => (min ? [`${LD} tarihli fiyat listesi`, `Price list ${LD}`, `прайс-лист ${LD}`][L] : ['Güncel liste için danışın', 'Ask for the current list', 'актуальный список по запросу'][L]);
     const kind = p.kind || ['konut', 'homes', 'жильё'];
     const unitsCount = (L) => (cnt ? [`${cnt} müsait birim`, `${cnt} units available`, `в продаже: ${cnt}`][L] : p.total ? [`${p.total.toLocaleString('tr-TR')} birimlik proje`, `${p.total.toLocaleString('en-US')}-unit project`, `${p.total} объектов в проекте`][L] : devShort);
     TR.push({
       key, slug: p.slug, name: p.name, area: `${p.place[0]}, ${KKTC[0]}`, developer: dev, region: KKTC[1], country: 'CY',
-      card: `${p.name}, ${dev}’un ${p.place[0]} (Kuzey Kıbrıs) projesi. ${p.st[0]}${min ? `; fiyatlar ${fromTr} başlıyor` : ''}.`,
+      card: `${p.name}, ${devGen} ${p.place[0]} (Kuzey Kıbrıs) projesi. ${p.st[0]}${min ? `; fiyatlar ${fromTr} başlıyor` : ''}.`,
       cardEn: `${p.name} by ${dev} in ${p.place[1]}, Northern Cyprus. ${p.st[1]}${min ? `; from ${F[1](min)}` : ''}.`,
       cover: hero, media: { hero, gallery: gal },
       title: `${p.name} ${p.place[0]}: Kuzey Kıbrıs’ta Satılık ${cap(kind[0])}`,
       eyebrow: `${p.place[0]} · Kuzey Kıbrıs · ${devShort}`,
-      sub: `${p.name}, ${dev} tarafından Kuzey Kıbrıs’ta ${p.place[0]} bölgesinde geliştirilen bir projedir. ${p.note[0]}${min ? ` ${listDate} tarihli fiyat listesine göre fiyatlar ${fromTr} başlıyor.` : ''}`,
+      sub: `${p.name}, ${dev} tarafından Kuzey Kıbrıs’ta ${p.place[0]} bölgesinde geliştirilen bir projedir. ${p.note[0]}${min ? ` ${LD} tarihli fiyat listesine göre fiyatlar ${fromTr} başlıyor.` : ''}`,
       desc: `${p.name} ${p.place[0]}, Kuzey Kıbrıs (${devShort}): satılık ${kind[0]}${min ? `, ${fromTr}` : ''}. Birim tipleri, ödeme planı ve satın alma süreci: ACC HOMES.`,
       badges: [['💷', min ? fromTr : NA[0], listNote(0)], ['🏗️', p.st[0], unitsCount(0)], ['🔑', [...new Set(U.map((u) => u[0]))].slice(0, 3).join(', '), aTxt(0, 'm²') || devShort]],
-      badgeNote: min ? `Fiyatlar ${dev}’un ${listDate} tarihli listesinden alınmıştır (İngiliz sterlini). Stok ve fiyatlar değişebilir; güncel liste, ödeme planı ve birim seçimi için ACC HOMES’a danışın.` : `Güncel fiyat listesi, müsait birimler ve ödeme planı için ACC HOMES’a danışın. Görseller geliştiricinin tanıtım çalışmasıdır.`,
+      badgeNote: min ? `Fiyatlar ${devGen} ${LD} tarihli listesinden alınmıştır (İngiliz sterlini). Stok ve fiyatlar değişebilir; güncel liste, ödeme planı ve birim seçimi için ACC HOMES’a danışın.` : `Güncel fiyat listesi, müsait birimler ve ödeme planı için ACC HOMES’a danışın. Görseller geliştiricinin tanıtım çalışmasıdır.`,
       seoTitle: `${p.name} ${p.place[0]} Kıbrıs | ${min ? `${F[0](min)}’den Satılık` : `${devShort} Satılık ${cap(kind[0])}`}`,
       faq: [
         [`${p.name} nerede?`, `Kuzey Kıbrıs’ta, ${p.place[0]} bölgesindedir. ${REG[p.reg][0]}`],
         [`${p.name} hangi firmanın projesi?`, `${p.name}, ${spec.devWho[0]}.`],
         [`${p.name} projesinde hangi birimler var?`, `${unitsTr}.`],
-        [`${p.name} fiyatları ne kadar?`, min ? `${U.map((u) => `${u[0]} ${prc(u, 0)}`).join('; ')}. Fiyatlar ${listDate} tarihli listedendir; güncel liste için ACC HOMES’a danışın.` : 'Güncel fiyat listesi ve müsait birimler için ACC HOMES’a danışın.'],
+        [`${p.name} fiyatları ne kadar?`, min ? `${U.map((u) => `${u[0]} ${prc(u, 0)}`).join('; ')}. Fiyatlar ${LD} tarihli listedendir; güncel liste için ACC HOMES’a danışın.` : 'Güncel fiyat listesi ve müsait birimler için ACC HOMES’a danışın.'],
         [`${p.name} projesinde hangi olanaklar var?`, `${p.ol.join(', ')}.`],
         ['Kuzey Kıbrıs’ta yabancılar ve Türk vatandaşları nasıl mülk alır?', BUY[0]],
         ['Taksitli ödeme var mı?', p.pay ? p.pay[0] : pay[0]],
@@ -75,16 +77,16 @@ export function kibrisDev(spec) {
         area: `${p.place[li]}, ${KKTC[li]}`,
         title: en ? `${p.name} ${p.place[1]}: ${cap(kind[1])} for Sale in North Cyprus` : `${p.name} ${p.place[2]}: ${kind[2]} на Северном Кипре`,
         eyebrow: `${p.place[li]} · ${KKTC[li]} · ${devShort}`,
-        sub: en ? `${p.name} is a project by ${dev} in ${p.place[1]}, Northern Cyprus. ${p.note[1]}${min ? ` According to the price list of ${listDate}, prices start ${from}.` : ''}` : `${p.name} — проект ${dev} в районе ${p.place[2]}, Северный Кипр. ${p.note[2]}${min ? ` По прайс-листу от ${listDate} цены ${from}.` : ''}`,
+        sub: en ? `${p.name} is a project by ${dev} in ${p.place[1]}, Northern Cyprus. ${p.note[1]}${min ? ` According to the price list of ${LD}, prices start ${from}.` : ''}` : `${p.name} — проект ${dev} в районе ${p.place[2]}, Северный Кипр. ${p.note[2]}${min ? ` По прайс-листу от ${LD} цены ${from}.` : ''}`,
         desc: en ? `${p.name}, ${p.place[1]}, North Cyprus (${devShort}): ${kind[1]} for sale${min ? ` ${from}` : ''}. Unit types, payment plan and buying process with ACC HOMES.` : `${p.name}, ${p.place[2]}, Северный Кипр (${devShort}): ${kind[2]}${min ? ` ${from}` : ''}. Типы объектов, рассрочка и порядок покупки — ACC HOMES.`,
         badges: [['💷', min ? (en ? `From ${F[1](min)}` : `От ${F[2](min)}`) : NA[li], listNote(li)], ['🏗️', p.st[li], unitsCount(li)], ['🔑', [...new Set(U.map(t))].slice(0, 3).join(', '), aTxt(li, m) || devShort]],
-        badgeNote: en ? (min ? `Prices are taken from ${dev}’s list of ${listDate} (British pounds). Availability and prices may change; ask ACC HOMES for the current list, payment plan and unit selection.` : 'Ask ACC HOMES for the current price list, available units and payment plan. Visuals are the developer’s marketing material.') : (min ? `Цены взяты из прайс-листа ${dev} от ${listDate} (фунты стерлингов). Наличие и цены могут меняться; актуальный список, план оплаты и выбор объекта — в ACC HOMES.` : 'Актуальный прайс-лист, свободные объекты и план оплаты уточняйте в ACC HOMES. Изображения — рекламные материалы застройщика.'),
+        badgeNote: en ? (min ? `Prices are taken from ${dev}’s list of ${LD} (British pounds). Availability and prices may change; ask ACC HOMES for the current list, payment plan and unit selection.` : 'Ask ACC HOMES for the current price list, available units and payment plan. Visuals are the developer’s marketing material.') : (min ? `Цены взяты из прайс-листа ${dev} от ${LD} (фунты стерлингов). Наличие и цены могут меняться; актуальный список, план оплаты и выбор объекта — в ACC HOMES.` : 'Актуальный прайс-лист, свободные объекты и план оплаты уточняйте в ACC HOMES. Изображения — рекламные материалы застройщика.'),
         seoTitle: en ? `${p.name} ${p.place[1]}, North Cyprus | ${min ? `From ${F[1](min)}` : `${devShort} ${cap(kind[1])}`}` : `${p.name} ${p.place[2]}, Северный Кипр | ${min ? `от ${F[2](min)}` : devShort}`,
         faq: en ? [
           [`Where is ${p.name}?`, `In ${p.place[1]}, Northern Cyprus. ${REG[p.reg][1]}`],
           [`Who is the developer of ${p.name}?`, `${p.name} is ${spec.devWho[1]}.`],
           [`Which units are available at ${p.name}?`, `${list}.`],
-          [`What are the prices at ${p.name}?`, min ? `${U.map((u) => `${t(u)} ${prc(u, 1)}`).join('; ')}. Prices are from the list of ${listDate}; ask ACC HOMES for the current list.` : 'Ask ACC HOMES for the current price list and available units.'],
+          [`What are the prices at ${p.name}?`, min ? `${U.map((u) => `${t(u)} ${prc(u, 1)}`).join('; ')}. Prices are from the list of ${LD}; ask ACC HOMES for the current list.` : 'Ask ACC HOMES for the current price list and available units.'],
           [`What amenities does ${p.name} have?`, `${ol.join(', ')}.`],
           ['How do foreigners buy property in Northern Cyprus?', BUY[1]],
           ['Is there an instalment plan?', p.pay ? p.pay[1] : pay[1]],
@@ -92,7 +94,7 @@ export function kibrisDev(spec) {
           [`Где находится ${p.name}?`, `${p.place[2]}, Северный Кипр. ${REG[p.reg][2]}`],
           [`Кто застройщик ${p.name}?`, `${p.name} — ${spec.devWho[2]}.`],
           [`Какие объекты есть в ${p.name}?`, `${list}.`],
-          [`Какие цены в ${p.name}?`, min ? `${U.map((u) => `${t(u)} ${prc(u, 2)}`).join('; ')}. Цены по прайс-листу от ${listDate}; актуальный список уточняйте в ACC HOMES.` : 'Актуальный прайс-лист и свободные объекты уточняйте в ACC HOMES.'],
+          [`Какие цены в ${p.name}?`, min ? `${U.map((u) => `${t(u)} ${prc(u, 2)}`).join('; ')}. Цены по прайс-листу от ${LD}; актуальный список уточняйте в ACC HOMES.` : 'Актуальный прайс-лист и свободные объекты уточняйте в ACC HOMES.'],
           [`Какая инфраструктура в ${p.name}?`, `${ol.join(', ')}.`],
           ['Как иностранцу купить недвижимость на Северном Кипре?', BUY[2]],
           ['Есть ли рассрочка?', p.pay ? p.pay[2] : pay[2]],

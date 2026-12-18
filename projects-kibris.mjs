@@ -30,7 +30,7 @@ export function kibrisDev(spec) {
     const unitsTr = U.map((u) => `${u[0]}${m2(u, 0, 'm²')}`).join(', ');
     const fromTr = min ? `${F[0](min)}’den` : NA[0];
     const areas = U.filter(has); const aMin = areas.length ? Math.min(...areas.map((u) => u[5])) : 0; const aMax = areas.length ? Math.max(...areas.map((u) => u[6])) : 0;
-    const aTxt = (L, m) => (aMin ? `${num(aMin, L)}–${num(aMax, L)} ${m}` : '');
+    const aTxt = (L, m) => (aMin ? (aMin === aMax ? `${num(aMin, L)} ${m}` : `${num(aMin, L)}–${num(aMax, L)} ${m}`) : '');
     const listNote = (L) => (min ? [`${LD} tarihli fiyat listesi`, `Price list ${LD}`, `прайс-лист ${LD}`][L] : ['Güncel liste için danışın', 'Ask for the current list', 'актуальный список по запросу'][L]);
     const kind = p.kind || ['konut', 'homes', 'жильё'];
     const unitsCount = (L) => (cnt ? [`${cnt} müsait birim`, `${cnt} units available`, `в продаже: ${cnt}`][L] : p.total ? [`${p.total.toLocaleString('tr-TR')} birimlik proje`, `${p.total.toLocaleString('en-US')}-unit project`, `${p.total} объектов в проекте`][L] : devShort);

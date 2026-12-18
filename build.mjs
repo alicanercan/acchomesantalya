@@ -126,7 +126,15 @@ const PREVIEW = LISTINGS.filter((l) => l.durum === 'Onay Bekliyor').map((l) => (
 LISTINGS = LISTINGS.filter((l) => ['Yayında', 'Opsiyonlu', 'Satıldı'].includes(l.durum));
 // "🛋️ Eşyalı" etiketi panelin eşya alanından otomatik gelir (24.11.2026: Sahibinden'den gelen eşyalı ilanlar etiket filtresinde görünmüyordu)
 for (const l of LISTINGS) { const e = new Set(l.etiketler || []); const es = String(l.esya || '').trim(); if (es === 'Eşyalı') e.add('esyali'); else if (es === 'Eşyasız') e.delete('esyali'); l.etiketler = [...e]; }
-const AGENT_ILAN = new Map(); for (const l of LISTINGS) { const a = l.danisman?.ad || 'Ali Caner Can'; if (!AGENT_ILAN.has(a)) AGENT_ILAN.set(a, []); AGENT_ILAN.get(a).push(l); }
+// International (18.12.2026, Caner): yurt dışı (Kuzey Kıbrıs) ilanlar Antalya ilan listelerine karışmaz; /international/ sayfasında toplanır.
+// İlan detay sayfaları, iş ortağı sayfaları ve favoriler hepsini kapsar.
+const INTL_ILCE = new Set(['İskele', 'Gazimağusa', 'Tatlısu', 'Girne', 'Lefkoşa', 'Güzelyurt', 'Lefke', 'Esentepe', 'Bafra']);
+const isIntl = (l) => INTL_ILCE.has(l.ilce);
+const ALL_LISTINGS = LISTINGS; const INTL = LISTINGS.filter(isIntl);
+LISTINGS = LISTINGS.filter((l) => !isIntl(l));
+const intlUrl = (lang) => (['tr', 'en', 'ru'].includes(lang) ? `${BASE[lang]}/international/` : '/en/international/');
+const isIntlProject = (p) => p.country && p.country !== 'TR';
+const AGENT_ILAN = new Map(); for (const l of ALL_LISTINGS) { const a = l.danisman?.ad || 'Ali Caner Can'; if (!AGENT_ILAN.has(a)) AGENT_ILAN.set(a, []); AGENT_ILAN.get(a).push(l); }
 
 const VER = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/style.css')) + fs.readFileSync(path.join(ROOT, 'assets/app.js'))).digest('hex').slice(0, 8);
 const LANGS = ['tr', 'en', 'de', 'ru', 'fa', ...PACKS.map((p) => p.code)];
@@ -513,8 +521,8 @@ ${[agentSchema, ...(canonical === home(lang) ? [websiteSchema] : []), ...(schema
 ${DEMO ? `<div class="demo">${t.demo}</div>` : ''}
 <header class="top"><div class="tbar"><div class="wrap tbin"><span class="tloc">📍 ACC Plaza · Yeşilbahçe, Muratpaşa / Antalya</span><span class="tcon"><a class="tphone" href="tel:${SITE.phoneRaw}" aria-label="${t.call} ${SITE.phone}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><b dir="ltr">${SITE.phone}</b></a><a class="twa" href="${waLink(t.waGeneral)}" target="_blank" rel="noopener">WhatsApp</a><a class="tmail" href="mailto:${SITE.email}">${SITE.email}</a><a class="tcrm" href="${SITE.crmUrl}" target="_blank" rel="noopener">👤 ${GL(lang) === 'tr' ? 'İş Ortağı Girişi' : 'Partner Login'}</a><a class="tfav" href="${url(lang, 'favorites')}">♡ <span data-fav-count>0</span></a></span></div></div><div class="wrap nav">
 <a class="logo" href="${home(lang)}"><img src="/img/logo/acc-siyah.svg" alt="ACC HOMES International Real Estate" width="154" height="45"></a>
-<nav class="menu"><a href="${url(lang, 'list')}">${t.nav.list}</a><a href="${url(lang, 'projects')}">${t.projects}</a><a href="${url(lang, 'buyersguide')}">${GUIDE_TITLE[lang]}</a><a href="${url(lang, 'services')}">${PAGES.services.nav[lang]}</a><div class="dd"><button type="button">Golden Visa ▾</button><div class="ddm">${['gv_hub', 'gv_tr', 'gv_gr', 'gv_eu', 'gv_uae', 'gv_plan'].map((k) => `<a href="${url(lang, k)}">${PAGES[k].nav[lang] || PAGES[k].nav.en}</a>`).join('')}</div></div><div class="dd"><button type="button">${t.company} ▾</button><div class="ddm"><a href="${url(lang, 'about')}">${PAGES.about.nav[lang]}</a><a href="${url(lang, 'broker')}">${PAGES.broker.nav[lang]}</a><a href="${url(lang, 'team')}">${PAGES.team.nav[lang]}</a><a href="${url(lang, 'reviews')}">${t.revTitle}</a><a href="${url(lang, 'licences')}">${PAGES.licences.nav[lang] || PAGES.licences.nav.en}</a><a href="${url(lang, 'events')}">${EVENTS.nav[lang] || EVENTS.nav.en}</a><a href="${url(lang, 'join')}">${PAGES.join.nav[lang]}</a></div></div><a href="${url(lang, 'blog')}">${t.blog}</a><a href="${url(lang, 'contact')}">${t.nav.contact}</a></nav>
-<details class="mnav"><summary aria-label="${t.menu}">☰</summary><div class="mpanel"><a href="${url(lang, 'list')}">${t.nav.list}</a><a href="${url(lang, 'projects')}">${t.projects}</a><a href="${url(lang, 'buyersguide')}">${GUIDE_TITLE[lang]}</a><a href="${url(lang, 'services')}">${PAGES.services.nav[lang]}</a><a href="${url(lang, 'gv_hub')}">🌍 Golden Visa</a><a href="${url(lang, 'luxAntalya')}">${PAGES.luxAntalya.nav[lang] || PAGES.luxAntalya.nav.en}</a><a href="${url(lang, 'about')}">${PAGES.about.nav[lang]}</a><a href="${url(lang, 'broker')}">${PAGES.broker.nav[lang]}</a><a href="${url(lang, 'team')}">${PAGES.team.nav[lang]}</a><a href="${url(lang, 'sell')}">${PAGES.sell.nav[lang] || PAGES.sell.nav.en}</a><a href="${url(lang, 'join')}">${PAGES.join.nav[lang]}</a><a href="${url(lang, 'guide')}">${t.nav.guide}</a><a href="${url(lang, 'blog')}">${t.blog}</a><a href="${url(lang, 'contact')}">${t.nav.contact}</a><a class="mcrm" href="${SITE.crmUrl}" target="_blank" rel="noopener">👤 ${GL(lang) === 'tr' ? 'İş Ortağı Girişi' : 'Partner Login'}</a></div></details>
+<nav class="menu"><a href="${url(lang, 'list')}">${t.nav.list}</a><a href="${url(lang, 'projects')}">${t.projects}</a><a href="${intlUrl(lang)}">🌍 International</a><a href="${url(lang, 'buyersguide')}">${GUIDE_TITLE[lang]}</a><a href="${url(lang, 'services')}">${PAGES.services.nav[lang]}</a><div class="dd"><button type="button">Golden Visa ▾</button><div class="ddm">${['gv_hub', 'gv_tr', 'gv_gr', 'gv_eu', 'gv_uae', 'gv_plan'].map((k) => `<a href="${url(lang, k)}">${PAGES[k].nav[lang] || PAGES[k].nav.en}</a>`).join('')}</div></div><div class="dd"><button type="button">${t.company} ▾</button><div class="ddm"><a href="${url(lang, 'about')}">${PAGES.about.nav[lang]}</a><a href="${url(lang, 'broker')}">${PAGES.broker.nav[lang]}</a><a href="${url(lang, 'team')}">${PAGES.team.nav[lang]}</a><a href="${url(lang, 'reviews')}">${t.revTitle}</a><a href="${url(lang, 'licences')}">${PAGES.licences.nav[lang] || PAGES.licences.nav.en}</a><a href="${url(lang, 'events')}">${EVENTS.nav[lang] || EVENTS.nav.en}</a><a href="${url(lang, 'join')}">${PAGES.join.nav[lang]}</a></div></div><a href="${url(lang, 'blog')}">${t.blog}</a><a href="${url(lang, 'contact')}">${t.nav.contact}</a></nav>
+<details class="mnav"><summary aria-label="${t.menu}">☰</summary><div class="mpanel"><a href="${url(lang, 'list')}">${t.nav.list}</a><a href="${url(lang, 'projects')}">${t.projects}</a><a href="${intlUrl(lang)}">🌍 International</a><a href="${url(lang, 'buyersguide')}">${GUIDE_TITLE[lang]}</a><a href="${url(lang, 'services')}">${PAGES.services.nav[lang]}</a><a href="${url(lang, 'gv_hub')}">🌍 Golden Visa</a><a href="${url(lang, 'luxAntalya')}">${PAGES.luxAntalya.nav[lang] || PAGES.luxAntalya.nav.en}</a><a href="${url(lang, 'about')}">${PAGES.about.nav[lang]}</a><a href="${url(lang, 'broker')}">${PAGES.broker.nav[lang]}</a><a href="${url(lang, 'team')}">${PAGES.team.nav[lang]}</a><a href="${url(lang, 'sell')}">${PAGES.sell.nav[lang] || PAGES.sell.nav.en}</a><a href="${url(lang, 'join')}">${PAGES.join.nav[lang]}</a><a href="${url(lang, 'guide')}">${t.nav.guide}</a><a href="${url(lang, 'blog')}">${t.blog}</a><a href="${url(lang, 'contact')}">${t.nav.contact}</a><a class="mcrm" href="${SITE.crmUrl}" target="_blank" rel="noopener">👤 ${GL(lang) === 'tr' ? 'İş Ortağı Girişi' : 'Partner Login'}</a></div></details>
 ${settingsBtn(lang)}
 <a class="btn sm" href="tel:${SITE.phoneRaw}">${t.call}</a>
 </div>${settingsPanel(lang, alternates)}</header>
@@ -559,7 +567,7 @@ const officeGallery = (n = 8) => `<div class="ogal">${OFFICE.slice(0, n).map(([f
 
 function projectCards(lang) {
   const t = T[lang];
-  return `<div class="pcards">${PROJECTS.map((p) => { const I = p.i18n && ANTALLE[lang]; const c = p.i18n ? rimg(ANTALLE_SHARED.hero, 800) : p.cover && cdn(p.cover, 800); return `<a class="pcard" href="${p.i18n || (PROJECTS_EN[p.key] && lang !== 'tr') ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(p.area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(I ? I.card : (lang !== 'tr' && PROJECTS_EN[p.key] && p.cardEn) ? p.cardEn : (lang === 'en' && p.cardEn) ? p.cardEn : p.card)}</p><span class="more">${t.projectsCta} →</span></div></a>`; }).join('')}</div>`;
+  return `<div class="pcards">${PROJECTS.filter((p) => !isIntlProject(p)).map((p) => { const I = p.i18n && ANTALLE[lang]; const c = p.i18n ? rimg(ANTALLE_SHARED.hero, 800) : p.cover && cdn(p.cover, 800); return `<a class="pcard" href="${p.i18n || (PROJECTS_EN[p.key] && lang !== 'tr') ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(p.area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(I ? I.card : (lang !== 'tr' && PROJECTS_EN[p.key] && p.cardEn) ? p.cardEn : (lang === 'en' && p.cardEn) ? p.cardEn : p.card)}</p><span class="more">${t.projectsCta} →</span></div></a>`; }).join('')}</div>`;
 }
 // Pınarlar Grup hub sayfası (TR/EN/RU) — 06.12.2026
 function pagePinarlarHub(lang) {
@@ -594,6 +602,34 @@ function pageIltemirHub(lang) {
   const canon = href(lang, H.slug);
   const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.crumb, item: SITE.domain + url(lang, 'projects') }, { '@type': 'ListItem', position: 2, name: 'İsmail İltemir', item: SITE.domain + canon }] }, { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.h1, description: t.desc, url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(lang, p.slug) })) } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
   write(path.join(canon, 'index.html'), layout({ lang, title: t.title, desc: t.desc, canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, href(l, H.slug)])), body, schema, ogImage: H.cover }));
+  urls.push(canon);
+}
+// International sayfası (TR/EN/RU) — 18.12.2026, Caner: yurt dışı projeler ve ilanlar ayrı bölümde
+function pageInternational(lang) {
+  const L3 = ['tr', 'en', 'ru']; const li = L3.indexOf(lang); const t = T[lang];
+  const X = {
+    title: ['International Gayrimenkul: Kuzey Kıbrıs Projeleri | ACC HOMES', 'International Property: North Cyprus Projects | ACC HOMES', 'Зарубежная недвижимость: проекты на Северном Кипре | ACC HOMES'],
+    h1: ['International gayrimenkul', 'International property', 'Зарубежная недвижимость'],
+    lead: ['ACC HOMES’un Türkiye dışındaki projeleri ve ilanları bu sayfada. Şu an Kuzey Kıbrıs’ta Döveç Group projeleri ve bu projelerden satılık birimler sunuyoruz; süreç, fiyat listesi ve ödeme planı için ACC Plaza’daki ekibimiz yanınızda.', 'ACC HOMES’s projects and listings outside Türkiye are gathered here. We currently offer Döveç Group projects in North Cyprus and units for sale in them; our team at ACC Plaza helps with the process, price lists and payment plans.', 'Проекты и объекты ACC HOMES за пределами Турции собраны на этой странице. Сейчас мы предлагаем проекты Döveç Group на Северном Кипре и квартиры в них; наша команда в ACC Plaza поможет с процессом, прайс-листами и планами оплаты.'],
+    proj: ['Kuzey Kıbrıs projeleri', 'North Cyprus projects', 'Проекты на Северном Кипре'],
+    hub: ['Bölgeler, satın alma süreci ve SSS: Kuzey Kıbrıs projeleri sayfası →', 'Regions, buying process and FAQ: North Cyprus projects page →', 'Регионы, порядок покупки и FAQ: страница проектов на Северном Кипре →'],
+    ilan: ['Kuzey Kıbrıs’ta satılık birimler', 'Units for sale in North Cyprus', 'Объекты на продажу на Северном Кипре'],
+    cta: ['Kuzey Kıbrıs projeleri hakkında bilgi alın', 'Ask about North Cyprus projects', 'Узнать о проектах на Северном Кипре'],
+    see: ['İncele', 'View', 'Подробнее'],
+  };
+  const g = (k) => X[k][li];
+  const href = (p) => (lang === 'tr' ? `/projeler/${p.slug}/` : PROJECTS_EN[p.key] ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`);
+  const pr = PROJECTS.filter(isIntlProject);
+  const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key] || {}; const area = lang === 'tr' ? p.area : C.area || p.area; const txt = lang === 'tr' ? p.card : p.cardEn || p.card; return `<a class="pcard" href="${href(p)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(txt)}</p><span class="more">${g('see')} →</span></div></a>`; };
+  const hubHref = lang === 'tr' ? '/projeler/kuzey-kibris-projeleri/' : url(lang, 'projects', 'kuzey-kibris-projeleri');
+  const ilan = INTL.filter((l) => l.durum !== 'Satıldı');
+  const body = `<section class="wrap sec page"><p class="crumb"><a href="${home(lang)}">${t.nav.home}</a> / International</p><h1>${g('h1')}</h1><p class="sub">${esc(g('lead'))}</p>
+<h2>${g('proj')}</h2><div class="pcards">${pr.map(card).join('')}</div><p class="sub"><a href="${hubHref}">${g('hub')}</a></p>
+${ilan.length ? `<h2>${g('ilan')}</h2>${grid(ilan, lang)}` : ''}</section>
+<section class="wrap sec"><p><a class="btn" href="${waLink(g('cta'))}" target="_blank" rel="noopener">${g('cta')}</a></p></section>`;
+  const canon = intlUrl(lang);
+  const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: g('h1'), description: g('lead'), url: SITE.domain + canon, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: pr.length, itemListElement: pr.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE.domain + href(p) })) } }];
+  write(path.join(canon, 'index.html'), layout({ lang, title: g('title'), desc: g('lead').slice(0, 155), canonical: canon, alternates: Object.fromEntries(L3.map((l) => [l, intlUrl(l)])), body, schema }));
   urls.push(canon);
 }
 // Kuzey Kıbrıs (Döveç) projeleri hub sayfası (TR/EN/RU) — 17.12.2026
@@ -636,7 +672,7 @@ function pageLooksHub(lang) {
 }
 function pageProjects(lang) {
   const t = T[lang];
-  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a> · <a href="/projeler/kuzey-kibris-projeleri/">Kuzey Kıbrıs projeleri (Döveç) →</a> · <a href="/projeler/ipekten-mimarlik-projeleri/">İpekten Mimarlık projeleri →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a> · <a href="/en/projects/kuzey-kibris-projeleri/">North Cyprus projects (Döveç) →</a> · <a href="/en/projects/ipekten-mimarlik-projeleri/">İpekten Mimarlık projects →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a> · <a href="/ru/proekty/kuzey-kibris-projeleri/">Проекты на Северном Кипре (Döveç) →</a> · <a href="/ru/proekty/ipekten-mimarlik-projeleri/">Проекты İpekten Mimarlık →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
+  const body = `<section class="wrap sec page"><h1>${t.projects}</h1><p class="sub">${t.projectsLead}</p><p class="sub"><a class="btn ikincil" href="${intlUrl(lang)}">🌍 International: ${{ tr: 'Kuzey Kıbrıs projeleri ve ilanları', en: 'North Cyprus projects and listings', ru: 'Проекты и объекты на Северном Кипре' }[lang] || 'North Cyprus projects and listings'} →</a></p>${{ tr: '<p class="sub"><a href="/projeler/pinarlar-grup/">Pınarlar Grup projeleri: 8 proje tek sayfada →</a> · <a href="/projeler/looks-project-rba-mimarlik/">Looks Project ve RBA Mimarlık projeleri →</a> · <a href="/projeler/ismail-iltemir-insaat/">İsmail İltemir İnşaat Nefes projeleri →</a> · <a href="/projeler/kuzey-kibris-projeleri/">Kuzey Kıbrıs projeleri (Döveç) →</a> · <a href="/projeler/ipekten-mimarlik-projeleri/">İpekten Mimarlık projeleri →</a></p>', en: '<p class="sub"><a href="/en/projects/pinarlar-grup/">Pınarlar Grup projects: all 8 on one page →</a> · <a href="/en/projects/looks-project-rba-mimarlik/">Looks Project and RBA Mimarlık projects →</a> · <a href="/en/projects/ismail-iltemir-insaat/">İsmail İltemir Nefes projects →</a> · <a href="/en/projects/kuzey-kibris-projeleri/">North Cyprus projects (Döveç) →</a> · <a href="/en/projects/ipekten-mimarlik-projeleri/">İpekten Mimarlık projects →</a></p>', ru: '<p class="sub"><a href="/ru/proekty/pinarlar-grup/">Проекты Pınarlar Grup: все 8 на одной странице →</a> · <a href="/ru/proekty/ismail-iltemir-insaat/">Проекты Nefes от İsmail İltemir →</a> · <a href="/ru/proekty/kuzey-kibris-projeleri/">Проекты на Северном Кипре (Döveç) →</a> · <a href="/ru/proekty/ipekten-mimarlik-projeleri/">Проекты İpekten Mimarlık →</a></p>' }[lang] || ''}${projectCards(lang)}</section>`;
   write(path.join(url(lang, 'projects'), 'index.html'), layout({ lang, title: `${t.projects} | ACC HOMES`, desc: t.projectsLead, canonical: url(lang, 'projects'), alternates: alts('projects'), body }));
 }
 // Galeri görsel alt metni: dosya adından (ör. la-mare-lara-spa-kapali-havuz → "La Mare Lara spa kapali havuz") (06.12.2026)
@@ -1306,8 +1342,8 @@ function pageFavorites(lang) {
   const t = T[lang];
   const body = `<section class="wrap sec page"><h1>♡ ${s('favTitle', lang)}</h1><p class="sub">${s('favLead', lang)}</p>
 <p class="empty" data-fav-empty>${s('favEmpty', lang)} <a href="${url(lang, 'list')}">${t.seeAll} →</a></p>
-<div data-favpage>${grid(LISTINGS, lang)}</div>
-<h2 id="karsilastir">⇄ ${s('compareTitle', lang)}</h2><p class="sub sm">${s('compareHint', lang)}</p><div class="cmpwrap" data-cmptable></div>${cmpData(LISTINGS, lang)}</section>`;
+<div data-favpage>${grid(ALL_LISTINGS, lang)}</div>
+<h2 id="karsilastir">⇄ ${s('compareTitle', lang)}</h2><p class="sub sm">${s('compareHint', lang)}</p><div class="cmpwrap" data-cmptable></div>${cmpData(ALL_LISTINGS, lang)}</section>`;
   write(path.join(url(lang, 'favorites'), 'index.html'), layout({ lang, title: `${s('favTitle', lang)} | ACC HOMES`, desc: s('favLead', lang), canonical: url(lang, 'favorites'), alternates: alts('favorites'), body, noindex: true }));
 }
 
@@ -1554,7 +1590,7 @@ function joinBlock(lang) {
 }
 
 function similar(l, lang) {
-  const pool = LISTINGS.filter((x) => x !== l && x.tip === l.tip && x.durum !== 'Satıldı');
+  const pool = (isIntl(l) ? INTL : LISTINGS).filter((x) => x !== l && x.tip === l.tip && x.durum !== 'Satıldı');
   const list = [...pool.filter((x) => x.ilce === l.ilce && x.tur === l.tur), ...pool.filter((x) => !(x.ilce === l.ilce && x.tur === l.tur))].slice(0, 3);
   return list.length ? `<section class="wrap sec"><div class="sechead"><h2>${s('similar', lang)}</h2><a href="${url(lang, 'list')}">${T[lang].seeAll} →</a></div>${grid(list, lang)}</section>` : '';
 }
@@ -1739,7 +1775,7 @@ for (const lang of LANGS) {
   pageAreaHub(lang); urls.push(url(lang, 'areas'));
   for (const k of Object.keys(PAGES)) { if ((HOME_OWNED[lang] || []).includes(k)) continue; pageCorporate(k, lang); urls.push(url(lang, k)); }
   urls.push(home(lang), url(lang, 'list'), url(lang, 'guide'), url(lang, 'contact'), url(lang, 'blog'), ...ALLPOSTS.map((p) => url(lang, 'blog', p.slug)));
-  for (const l of LISTINGS) { pageListing(l, lang); urls.push(url(lang, 'listing', slugOf(l))); }
+  for (const l of ALL_LISTINGS) { pageListing(l, lang); urls.push(url(lang, 'listing', slugOf(l))); }
   for (const l of PREVIEW) pageListing(l, lang);
   for (const [ad, list] of AGENT_ILAN) { pageAgent(ad, list, lang); urls.push(url(lang, 'team', slugify(ad))); }
 }
@@ -1755,6 +1791,7 @@ for (const p of PROJECTS) { if (p.i18n) { for (const lang of LANGS.filter((l) =>
 for (const lang of ['tr', 'en', 'ru']) pagePinarlarHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageIltemirHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang);
+for (const lang of ['tr', 'en', 'ru']) pageInternational(lang);
 for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang, IPK_HUB);
 for (const lang of ['tr', 'en']) pageLooksHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
@@ -1916,7 +1953,7 @@ toolPages({ LANGS: ['tr', 'en', 'ru'], DOMAIN: SITE.domain, BASE: { tr: '', en: 
 const SITEMAP_URLS = [...new Set(urls)].filter((u) => !FALLBACK.has(u) && !NOINDEX_PATHS(u));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${SITEMAP_URLS.map((u) => `<url><loc>${SITE.domain}${u}</loc></url>`).join('')}</urlset>`);
 // Diğer sitelerimiz (altintassatilikdaire.com vb.) için herkese açık ilan dizini: yalnız yayındaki ilanlar, kişisel veri yok
-write('ilan-index.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 10), ilanlar: LISTINGS.filter((l) => l.durum !== 'Satıldı').map((l) => ({
+write('ilan-index.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 10), ilanlar: ALL_LISTINGS.filter((l) => l.durum !== 'Satıldı').map((l) => ({
   id: l.id, tip: l.tip, kategori: l.kategori, emlakTipi: l.emlakTipi, altTip: l.altTip || '', ilce: l.ilce, mahalle: l.mahalle, proje: l.proje || '',
   fiyat: l.teklifAl ? 0 : l.fiyat, para: l.para, oda: l.oda || '', brut: l.brut || '', net: l.net || '', etiketler: l.etiketler || [],
   baslik: Object.fromEntries(['tr', 'en', 'ru'].map((g) => [g, pick(l.baslik, g)])),

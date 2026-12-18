@@ -18,6 +18,7 @@ import { PIN_HUB } from './projects-pinarlar-hub.mjs';
 import { ILT_HUB } from './projects-iltemir.mjs';
 import { DOV_HUB } from './projects-dovec.mjs';
 import { IPK_HUB } from './projects-ipekten.mjs';
+import { NOY_HUB } from './projects-noyanlar.mjs';
 import { LOOKS_HUB } from './projects-looks.mjs';
 import { ANTALLE, ANTALLE_SHARED } from './antalle-content.mjs';
 import { ANTALLE_SEO } from './antalle-seo.mjs';
@@ -610,9 +611,10 @@ function pageInternational(lang) {
   const X = {
     title: ['International Gayrimenkul: Kuzey Kıbrıs Projeleri | ACC HOMES', 'International Property: North Cyprus Projects | ACC HOMES', 'Зарубежная недвижимость: проекты на Северном Кипре | ACC HOMES'],
     h1: ['International gayrimenkul', 'International property', 'Зарубежная недвижимость'],
-    lead: ['ACC HOMES’un Türkiye dışındaki projeleri ve ilanları bu sayfada. Şu an Kuzey Kıbrıs’ta Döveç Group projeleri ve bu projelerden satılık birimler sunuyoruz; süreç, fiyat listesi ve ödeme planı için ACC Plaza’daki ekibimiz yanınızda.', 'ACC HOMES’s projects and listings outside Türkiye are gathered here. We currently offer Döveç Group projects in North Cyprus and units for sale in them; our team at ACC Plaza helps with the process, price lists and payment plans.', 'Проекты и объекты ACC HOMES за пределами Турции собраны на этой странице. Сейчас мы предлагаем проекты Döveç Group на Северном Кипре и квартиры в них; наша команда в ACC Plaza поможет с процессом, прайс-листами и планами оплаты.'],
+    lead: ['ACC HOMES’un Türkiye dışındaki projeleri ve ilanları bu sayfada. Kuzey Kıbrıs’ın önde gelen geliştiricilerinin projelerini tek yerde sunuyoruz; süreç, fiyat listesi ve ödeme planı için ACC Plaza’daki ekibimiz yanınızda.', 'ACC HOMES’s projects and listings outside Türkiye are gathered here. We offer projects by leading North Cyprus developers in one place; our team at ACC Plaza helps with the process, price lists and payment plans.', 'Проекты и объекты ACC HOMES за пределами Турции собраны на этой странице. Мы представляем проекты ведущих застройщиков Северного Кипра в одном месте; наша команда в ACC Plaza поможет с процессом, прайс-листами и планами оплаты.'],
     proj: ['Kuzey Kıbrıs projeleri', 'North Cyprus projects', 'Проекты на Северном Кипре'],
     hub: ['Bölgeler, satın alma süreci ve SSS: Kuzey Kıbrıs projeleri sayfası →', 'Regions, buying process and FAQ: North Cyprus projects page →', 'Регионы, порядок покупки и FAQ: страница проектов на Северном Кипре →'],
+    hubShort: ['tüm projeler, bölgeler, satın alma süreci ve SSS', 'all projects, regions, buying process and FAQ', 'все проекты, регионы, порядок покупки и FAQ'],
     ilan: ['Kuzey Kıbrıs’ta satılık birimler', 'Units for sale in North Cyprus', 'Объекты на продажу на Северном Кипре'],
     cta: ['Kuzey Kıbrıs projeleri hakkında bilgi alın', 'Ask about North Cyprus projects', 'Узнать о проектах на Северном Кипре'],
     see: ['İncele', 'View', 'Подробнее'],
@@ -620,11 +622,12 @@ function pageInternational(lang) {
   const g = (k) => X[k][li];
   const href = (p) => (lang === 'tr' ? `/projeler/${p.slug}/` : PROJECTS_EN[p.key] ? url(lang, 'projects', p.slug) : `/projeler/${p.slug}/`);
   const pr = PROJECTS.filter(isIntlProject);
+  const DEVS = [['Döveç Group', 'kuzey-kibris-projeleri'], ['Noyanlar Group', 'noyanlar-group-projeleri'], ...(typeof CYC_HUB !== 'undefined' ? [['Cyprus Constructions', CYC_HUB.slug]] : [])];
   const card = (p) => { const c = p.cover && cdn(p.cover, 800); const C = PROJECTS_EN[p.key] || {}; const area = lang === 'tr' ? p.area : C.area || p.area; const txt = lang === 'tr' ? p.card : p.cardEn || p.card; return `<a class="pcard" href="${href(p)}"><div class="pcimg">${c ? `<img src="${c}" alt="${esc(p.name)}, ${esc(area)}" width="800" height="500" loading="lazy">` : `<div class="ph pname"><span>${esc(p.name)}</span></div>`}</div><div class="pcbody"><small>${esc(area)} · ${esc(p.developer)}</small><h3>${esc(p.name)}</h3><p>${esc(txt)}</p><span class="more">${g('see')} →</span></div></a>`; };
   const hubHref = lang === 'tr' ? '/projeler/kuzey-kibris-projeleri/' : url(lang, 'projects', 'kuzey-kibris-projeleri');
   const ilan = INTL.filter((l) => l.durum !== 'Satıldı');
   const body = `<section class="wrap sec page"><p class="crumb"><a href="${home(lang)}">${t.nav.home}</a> / International</p><h1>${g('h1')}</h1><p class="sub">${esc(g('lead'))}</p>
-<h2>${g('proj')}</h2><div class="pcards">${pr.map(card).join('')}</div><p class="sub"><a href="${hubHref}">${g('hub')}</a></p>
+${DEVS.map(([d, slug]) => { const l = pr.filter((p) => p.developer === d); if (!l.length) return ''; const hh = lang === 'tr' ? `/projeler/${slug}/` : url(lang, 'projects', slug); return `<h2>${esc(d)} · ${g('proj')}</h2><div class="pcards">${l.map(card).join('')}</div><p class="sub"><a href="${hh}">${esc(d)}: ${g('hubShort')} →</a></p>`; }).join('\n')}
 ${ilan.length ? `<h2>${g('ilan')}</h2>${grid(ilan, lang)}` : ''}</section>
 <section class="wrap sec"><p><a class="btn" href="${waLink(g('cta'))}" target="_blank" rel="noopener">${g('cta')}</a></p></section>`;
   const canon = intlUrl(lang);
@@ -641,7 +644,7 @@ function pageKibrisHub(lang, H = DOV_HUB) { const t = H.t[lang]; const L3 = ['tr
   const body = `<section class="wrap sec page"><p class="crumb"><a href="${url(lang, 'projects')}">${t.crumb}</a> / ${esc(t.h1)}</p><h1>${t.h1}</h1><p class="sub">${esc(t.lead)}</p>
 ${H.groups.map((g) => `<h2>${esc(H.regName[g.k][li])}</h2><p class="sub">${esc(H.regText[g.k][li])}</p><div class="pcards">${g.keys.map((k) => byKey[k]).filter(Boolean).map(card).join('')}</div>`).join('\n')}
 <p class="sub"><small>${esc(t.note)}</small></p>
-<h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p>${t.pay ? `<p class="sub">${esc(t.pay)}</p>` : ''}</section>
+<h2>${esc(t.buyT)}</h2><p class="sub">${esc(t.buy)}</p>${t.pay ? `<p class="sub">${esc(t.pay)}</p>` : ''}${H.refs ? `<h2>${esc(t.refsT)}</h2><p class="sub">${esc(t.refsLead)}</p><ul class="ticks">${H.refs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>
 <section class="wrap sec faq"><h2>${t.faqT}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="wrap sec"><p class="sub">${esc(t.cta)}</p><p><a class="btn" href="${waLink(t.h1)}" target="_blank" rel="noopener">${t.ctaB}</a></p></section>`;
   const canon = href(lang, H.slug);
@@ -1793,6 +1796,7 @@ for (const lang of ['tr', 'en', 'ru']) pageIltemirHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang);
 for (const lang of ['tr', 'en', 'ru']) pageInternational(lang);
 for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang, IPK_HUB);
+for (const lang of ['tr', 'en', 'ru']) pageKibrisHub(lang, NOY_HUB);
 for (const lang of ['tr', 'en']) pageLooksHub(lang);
 const OLD_BLOG_TO = { kira: url('tr', 'blog', 'kira-artis-orani'), tuik: url('tr', 'blog', 'antalya-konut-satis-istatistikleri'), about: url('tr', 'about'), accday: url('tr', 'events', 'acc-day-2025'), blog: url('tr', 'blog') };
 const oldBlog = fs.readFileSync(path.join(ROOT, 'data/old-blog-urls.txt'), 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/)).filter(([u, k]) => OLD_BLOG_TO[k] || k.startsWith('/')).map(([u, k]) => `${u.replace(/\/$/, '')} ${OLD_BLOG_TO[k] || k} 301\n${u} ${OLD_BLOG_TO[k] || k} 301`);

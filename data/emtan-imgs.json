@@ -1,0 +1,14 @@
+{
+ "mspectra": [
+  "emtan-spectra-lapta-havadan",
+  "emtan-spectra-lapta-villa"
+ ],
+ "mreflection": [
+  "emtan-reflection-tatlisu-havuz-ve-villalar",
+  "emtan-reflection-tatlisu-havadan"
+ ],
+ "molivehill": [
+  "emtan-olive-hill-alsancak-havadan",
+  "emtan-olive-hill-alsancak-bahce"
+ ]
+}

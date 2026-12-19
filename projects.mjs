@@ -13,6 +13,7 @@ import { CYC_TR } from './projects-cyc.mjs';
 import { ERB_TR } from './projects-erbatu.mjs';
 import { TUN_TR } from './projects-tunali.mjs';
 import { EMT_TR } from './projects-emtan.mjs';
+import { SIF_TR } from './projects-sifa.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1126,4 +1127,5 @@ export const PROJECTS = [
   ...ERB_TR,
   ...TUN_TR,
   ...EMT_TR,
+  ...SIF_TR,
 ];

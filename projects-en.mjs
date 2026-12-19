@@ -12,6 +12,7 @@ import { CYC_EN } from './projects-cyc.mjs';
 import { ERB_EN } from './projects-erbatu.mjs';
 import { TUN_EN } from './projects-tunali.mjs';
 import { EMT_EN } from './projects-emtan.mjs';
+import { SIF_EN } from './projects-sifa.mjs';
 import { LOOKS_EN } from './projects-looks.mjs';
 // Proje sayfalarının İngilizce içeriği. EN sayfaları bu metinden üretilir; diğer diller (de, ru, fa, ar, es, fr, nl, pl, sv, zh)
 // çeviri belleği (data/tm/<dil>.json) ile EN metinden çevrilir. Bilgiler TR kaydıyla (projects.mjs) birebir aynı tutulmalıdır.
@@ -376,4 +377,5 @@ export const PROJECTS_EN = {
   ...ERB_EN,
   ...TUN_EN,
   ...EMT_EN,
+  ...SIF_EN,
 };

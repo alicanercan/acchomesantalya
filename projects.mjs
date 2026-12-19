@@ -17,6 +17,7 @@ import { SIF_TR } from './projects-sifa.mjs';
 import { NLD_TR } from './projects-northernland.mjs';
 import { AKL_TR } from './projects-akol.mjs';
 import { ADR_TR } from './projects-aderans.mjs';
+import { AZI_TR } from './projects-azizi.mjs';
 // ACC HOMES — yetkili proje varış sayfaları (önce TR)
 // Görseller Google Drive'dan derleme sırasında indirilir (media), Netlify Image CDN ile WebP olarak sunulur.
 
@@ -1134,4 +1135,5 @@ export const PROJECTS = [
   ...NLD_TR,
   ...AKL_TR,
   ...ADR_TR,
+  ...AZI_TR,
 ];

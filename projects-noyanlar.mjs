@@ -135,6 +135,78 @@ const P = {
     olEn: ['Natural coastline of Karpaz', 'Swimming pool', 'Beach volleyball court', 'Café', 'Children’s playground', 'Cycle path'],
     olRu: ['Природное побережье Карпаса', 'Бассейн', 'Площадка для пляжного волейбола', 'Кафе', 'Детская площадка', 'Велодорожка'],
   },
+  nrse: {
+    slug: 'royal-sun-elite-long-beach-iskele-kibris', name: 'Royal Sun Elite', kind: ['daire ve penthouse', 'apartments and penthouses', 'квартиры и пентхаусы'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 114000, 141500, 55, 60, 7), q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 139500, 139500, 75, 75, 1), q('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1', 115500, 129000, 41, 55, 5), q('2+1 penthouse', 'two-bedroom penthouse', 'пентхаус 2+1', 205000, 257000, 77, 90, 17)],
+    note: ['Long Beach’te, Noyanlar’ın Royal Sun projesinin devamı olarak inşa edilen, değerli taş adlı bloklardan (Onyx, Garnet, Carnelian, Jasper vb.) oluşan tamamlanmış site. Penthouse ağırlıklı, hemen teslim birimler.', 'A completed complex in Long Beach built as the continuation of Noyanlar’s Royal Sun, with blocks named after gemstones (Onyx, Garnet, Carnelian, Jasper and more). Mostly penthouses, ready to move in.', 'Сданный комплекс на Лонг-Бич — продолжение проекта Royal Sun, корпуса названы в честь драгоценных камней (Onyx, Garnet, Carnelian, Jasper и др.). В основном пентхаусы, готовые к заселению.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nrpoint: {
+    slug: 'royal-point-long-beach-iskele-kibris', name: 'Royal Point', kind: ['1+1 ve 2+1 daire', 'one- and two-bedroom flats', 'квартиры 1+1 и 2+1'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 106500, 131000, 46, 50, 11), q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 129000, 150000, 56, 56, 17)],
+    note: ['Long Beach’te tamamlanmış, kompakt 1+1 ve 2+1 dairelerden oluşan blok. Kiralama yatırımı için uygun fiyatlı, hemen teslim birimler.', 'A completed block of compact one- and two-bedroom flats in Long Beach; affordable, ready-to-move units suited to rental investment.', 'Сданный дом с компактными квартирами 1+1 и 2+1 на Лонг-Бич; доступные готовые объекты для сдачи в аренду.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nroyallife: {
+    slug: 'royal-life-long-beach-iskele-kibris', name: 'Royal Life Residence', kind: ['stüdyo daire', 'studio apartments', 'студии'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 78000, 91000, 41, 41, 21), q('Stüdyo penthouse', 'studio penthouse', 'студия-пентхаус', 110500, 110500, 41, 41, 1)],
+    note: ['Long Beach’te gün doğumu manzaralı, sosyal alanlara sahip tamamlanmış site. Noyanlar’ın en uygun fiyatlı hazır stüdyoları burada.', 'A completed complex in Long Beach with sunrise views and social facilities, home to Noyanlar’s most affordable ready studios.', 'Сданный комплекс на Лонг-Бич с видом на восход и инфраструктурой; здесь самые доступные готовые студии Noyanlar.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  npark: {
+    slug: 'long-beach-park-residence-iskele-kibris', name: 'Long Beach Park Residence', kind: ['stüdyo, 1+1 ve penthouse', 'studios, one-bedroom flats and penthouses', 'студии, 1+1 и пентхаусы'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 85500, 150000, 41, 47, 6), q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 135500, 152500, 69, 76, 14), q('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1', 164000, 180000, 60, 60, 3)],
+    note: ['Long Beach’te havuzlu, yaklaşık 550 konutluk büyük ölçekli tamamlanmış site. Stüdyo, 1+1 ve penthouse seçenekleri hemen teslim.', 'A large completed complex of around 550 homes with pools in Long Beach; studios, one-bedroom flats and penthouses ready to move in.', 'Крупный сданный комплекс примерно на 550 домов с бассейнами на Лонг-Бич; студии, квартиры 1+1 и пентхаусы готовы к заселению.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nsealife: {
+    slug: 'sea-life-plus-long-beach-iskele-kibris', name: 'Sea Life Plus', kind: ['stüdyo ve penthouse', 'studios and penthouses', 'студии и пентхаусы'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 78500, 78500, 39, 39, 1), q('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1', 139500, 143500, 43, 43, 4)],
+    note: ['Long Beach yakınında, Sea Star ve Sea Shell bloklarından oluşan tamamlanmış site; son stüdyo ve 1+1 penthouse’lar hemen teslim.', 'A completed complex near Long Beach with Sea Star and Sea Shell blocks; the last studio and one-bedroom penthouses are ready to move in.', 'Сданный комплекс рядом с Лонг-Бич (корпуса Sea Star и Sea Shell); последние студия и пентхаусы 1+1 готовы к заселению.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nseaview: {
+    slug: 'sea-view-long-beach-iskele-kibris', name: 'Sea View', kind: ['1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1'],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1', 130500, 130500, 51, 51, 1)],
+    note: ['Long Beach’te tamamlanmış Sea View bloklarında satışta kalan son 1+1 penthouse.', 'The last one-bedroom penthouse available in the completed Sea View blocks in Long Beach.', 'Последний пентхаус 1+1 в сданных корпусах Sea View на Лонг-Бич.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nseapearl: {
+    slug: 'sea-pearl-residence-iskele-kibris', name: 'Sea Pearl Residence', kind: ['1+1 ve 3+1 daire', 'one- and three-bedroom flats', 'квартиры 1+1 и 3+1'],
+    reg: 'iskele', place: ['İskele', 'İskele', 'Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 134000, 134000, 64, 64, 1), q('3+1 daire', 'three-bedroom flat', 'квартира 3+1', 178500, 178500, 123, 123, 1)],
+    note: ['İskele’de deniz manzaralı villa ve dairelerden oluşan tamamlanmış Sea Pearl sitesinde son 1+1 ve 3+1 daireler.', 'The last one- and three-bedroom flats in the completed Sea Pearl complex of sea-view villas and apartments in İskele.', 'Последние квартиры 1+1 и 3+1 в сданном комплексе Sea Pearl с видом на море в Искеле.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
+  nangel: {
+    slug: 'angel-towers-gazimagusa-kibris', name: 'Angel Towers', kind: ['penthouse ve dükkan', 'penthouses and shops', 'пентхаусы и магазины'],
+    reg: 'magusa', place: ['Gazimağusa Merkez', 'Famagusta centre', 'центр Фамагусты'], map: 'Famagusta, Northern Cyprus', st: READY,
+    list: L, units: [q('3+1 penthouse', 'three-bedroom penthouse', 'пентхаус 3+1', 272000, 272000, 97, 97, 2), q('Dükkan', 'shop', 'магазин', 125000, 1200000, 69, 638, 18)],
+    note: ['Gazimağusa şehir merkezinde, 11–13 katlı iki kuleden oluşan tamamlanmış proje. Satışta 3+1 penthouse’lar ve zemin kat dükkanlar var.', 'A completed project of two 11–13-storey towers in Famagusta city centre, with three-bedroom penthouses and ground-floor shops available.', 'Сданный проект из двух 11–13-этажных башен в центре Фамагусты; в продаже пентхаусы 3+1 и магазины на первом этаже.'],
+    ol: ['Teslime hazır', 'Ortak yüzme havuzu', 'Site içi sosyal alanlar', 'Plaja yakın konum', 'Noyanlar site yönetimi'],
+    olEn: ['Ready to move in', 'Shared swimming pool', 'On-site social facilities', 'Close to the beach', 'Noyanlar site management'],
+    olRu: ['Готово к заселению', 'Общий бассейн', 'Инфраструктура на территории', 'Близко к пляжу', 'Управление комплексом Noyanlar'],
+  },
 };
 // Elysian: birim tipleri yerine m² aralığı (38–190 m²) yeterli; ara satır yerine tek satır
 P.nelysian.units = [u('Stüdyo ve daireler', 'studios and apartments', 'студии и квартиры', 38, 190)];
@@ -149,14 +221,14 @@ const REGN = { iskele: ['İskele · Long Beach', 'İskele · Long Beach', 'Ис�
 const DEVT = ['Noyanlar Group, 1973’ten bu yana Kuzey Kıbrıs’ta faaliyet gösteren köklü bir inşaat grubudur. 11.000’i aşkın konut teslim etmiş, 10.000’i aşkın müşteriye hizmet vermiştir; projeleri İskele / Long Beach, Boğaz, Gazimağusa ve Karpaz bölgelerinde yoğunlaşır. ACC HOMES International Real Estate, Noyanlar projelerinde Türkiye’den ve yurt dışından alıcılara proje seçimi, ödeme planı ve satın alma sürecinde destek verir.', 'Noyanlar Group is a long-established construction group operating in Northern Cyprus since 1973. It has delivered more than 11,000 homes and served more than 10,000 customers; its projects are concentrated in İskele / Long Beach, Bogaz, Famagusta and Karpaz. ACC HOMES International Real Estate supports buyers from Türkiye and abroad with project selection, payment plans and the purchase process in Noyanlar projects.', 'Noyanlar Group — давно работающая строительная группа на Северном Кипре (с 1973 года). Сдано более 11 000 объектов, более 10 000 клиентов; проекты сосредоточены в Искеле / Лонг-Бич, Богазе, Фамагусте и на Карпасе. ACC HOMES International Real Estate помогает покупателям из Турции и других стран с выбором проекта, планом оплаты и процессом покупки.'];
 const PAY = ['Noyanlar projelerinde inşaat süresince taksitli ödeme sunulur; geliştiricinin yayımladığı örnek planda %35 peşinat, aylık £2.500’den başlayan 48 ay taksit ve teslimde %15 ödeme yer alır. Koşullar projeye ve birime göre değişir; güncel plan için ACC HOMES’a danışın.', 'Noyanlar offers instalment plans during construction; the developer’s published example is a 35% down payment, 48 monthly instalments from £2,500 and 15% on delivery. Terms vary by project and unit; ask ACC HOMES for the current plan.', 'Noyanlar предлагает рассрочку на период строительства; пример застройщика: 35% первоначальный взнос, 48 ежемесячных платежей от £2 500 и 15% при сдаче. Условия зависят от проекта и объекта; актуальный план — в ACC HOMES.'];
 
-const REFS = ['Royal Sun Elite', 'Royal Sun', 'Royal Life', 'Royal Point', 'Angel Towers', 'Sea Pearl', 'Sea Life Plus', 'Sea View 5', 'Park Residence'];
+const REFS = ['Royal Sun'];
 
 const NOY = kibrisDev({
   dev: DEV, devShort: 'Noyanlar', devText: DEVT, pay: PAY, listDate: '19.12.2026', imgs: IMGS, P, REG, REGN,
   devWho: ['1973’ten bu yana Kuzey Kıbrıs’ta konut üreten Noyanlar Group’un projesidir', 'a project by Noyanlar Group, building homes in Northern Cyprus since 1973', 'проект Noyanlar Group, строящей жильё на Северном Кипре с 1973 года'],
   hub: {
     slug: 'noyanlar-group-projeleri', cover: '/img/nocean/ocean-life-iskele-long-beach-havadan.webp',
-    groups: [{ k: 'iskele', keys: ['nocean', 'nseabreeze', 'nbellagio', 'nblue', 'nmiracle'] }, { k: 'bogaz', keys: ['nfs3', 'nlapalazzo', 'nsolmaris'] }, { k: 'magusa', keys: ['nauralux', 'ncitylife2', 'nolea'] }, { k: 'karpaz', keys: ['nskydiora', 'nelysian'] }],
+    groups: [{ k: 'iskele', keys: ['nocean', 'nseabreeze', 'nbellagio', 'nblue', 'nmiracle', 'nrse', 'nrpoint', 'nroyallife', 'npark', 'nsealife', 'nseaview', 'nseapearl'] }, { k: 'bogaz', keys: ['nfs3', 'nlapalazzo', 'nsolmaris'] }, { k: 'magusa', keys: ['nauralux', 'ncitylife2', 'nolea', 'nangel'] }, { k: 'karpaz', keys: ['nskydiora', 'nelysian'] }],
     refs: REFS,
     t: {
       tr: {

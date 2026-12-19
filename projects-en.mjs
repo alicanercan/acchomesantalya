@@ -15,6 +15,7 @@ import { EMT_EN } from './projects-emtan.mjs';
 import { SIF_EN } from './projects-sifa.mjs';
 import { NLD_EN } from './projects-northernland.mjs';
 import { AKL_EN } from './projects-akol.mjs';
+import { ADR_EN } from './projects-aderans.mjs';
 import { LOOKS_EN } from './projects-looks.mjs';
 // Proje sayfalarının İngilizce içeriği. EN sayfaları bu metinden üretilir; diğer diller (de, ru, fa, ar, es, fr, nl, pl, sv, zh)
 // çeviri belleği (data/tm/<dil>.json) ile EN metinden çevrilir. Bilgiler TR kaydıyla (projects.mjs) birebir aynı tutulmalıdır.
@@ -382,4 +383,5 @@ export const PROJECTS_EN = {
   ...SIF_EN,
   ...NLD_EN,
   ...AKL_EN,
+  ...ADR_EN,
 };

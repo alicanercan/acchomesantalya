@@ -116,7 +116,7 @@ ${ASK.ru}
     tr: {
       title: 'Ev Alırken Tapu Harcı ve Tüm Masraflar 2026: Harç, Döner Sermaye, DASK ve Ödeme',
       seo: 'Tapu Harcı 2026 ve Ev Alırken Tüm Masraflar',
-      desc: 'Ev alırken kim ne öder? 2026’da tapu harcı (%2 + %2), döner sermaye, zorunlu deprem sigortası, yabancı alıcıda değerleme raporu ve döviz alım belgesi; örnek hesap ve sık yapılan hatalar.',
+      desc: 'Tapu harcı 2026: alıcı ve satıcı %2’şer, toplam %4. Döner sermaye, DASK, değerleme raporu ve örnek hesapla ev alırken ödeyeceğiniz tüm masraflar.',
       html: `
 <p>Bir evin fiyatı üzerinde anlaşmak işin yarısı; tapu günü ödenecek kalemleri önceden bilmek bütçe sürprizini önler. Aşağıda 2026’da Antalya’da bir konut alımında karşınıza çıkacak masrafları sırayla anlatıyoruz.</p>
 <h2>1. Tapu harcı: alıcı %2, satıcı %2</h2>

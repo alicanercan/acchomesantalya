@@ -1,6 +1,6 @@
 // Noyanlar Group (Kuzey Kıbrıs) projeleri (TR + EN + RU) ve Noyanlar hub sayfası. 18.12.2026
 // Kaynak: Noyanlar'ın acente Drive klasörleri (render ve planlar), noyanlar.com proje sayfaları (konum, durum, teslim, birim sayısı,
-// birim tipleri, mesafeler, olanaklar, ödeme planı), emlakjet proje kartları (m² aralıkları). Fiyat listesi yok: "Fiyat için danışın".
+// birim tipleri, mesafeler, olanaklar, ödeme planı), emlakjet proje kartları (m² aralıkları). 19.12.2026 stok listeleri (Ocean Life 1-3. etap, Olea 1-2. etap, Blue, Sea Breeze, Sky Diora, hazır teslim listesi: Bellagio, Miracle) ile fiyatlı; diğerleri "Fiyat için danışın".
 // Telefon, ada/parsel, tam adres, firma yetkilisi yazılmaz.
 import fs from 'node:fs';
 import { kibrisDev } from './projects-kibris.mjs';
@@ -8,6 +8,9 @@ import { kibrisDev } from './projects-kibris.mjs';
 const IMGS = JSON.parse(fs.readFileSync(new URL('./data/noyanlar-imgs.json', import.meta.url), 'utf8'));
 const DEV = 'Noyanlar Group';
 const u = (tr, en, ru, a = 0, b = 0) => [tr, en, ru, 0, 0, a, b || a, 0];
+const q = (tr, en, ru, mn, mx, a, b, n) => [tr, en, ru, mn, mx, a, b, n];
+const L = '19.12.2026';
+const READY = ['Teslime hazır', 'Ready to move in', 'Готово к заселению'];
 const ST = {
   y2028: ['Ön satışta · teslim 2028', 'Pre-sale · delivery 2028', 'Предпродажа · сдача в 2028'],
   y2027: ['Ön satışta · teslim 2027', 'Pre-sale · delivery 2027', 'Предпродажа · сдача в 2027'],
@@ -18,7 +21,7 @@ const P = {
   nocean: {
     slug: 'ocean-life-residence-long-beach-iskele-kibris', name: 'Ocean Life Residence', total: 1560, kind: ['daire ve penthouse', 'apartments and penthouses', 'квартиры и пентхаусы'],
     reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: ST.y2028,
-    units: [u('Stüdyo', 'studio', 'студия'), u('1+1 daire', 'one-bedroom flat', 'квартира 1+1'), u('2+1 daire', 'two-bedroom flat', 'квартира 2+1'), u('Lüks penthouse', 'luxury penthouse', 'пентхаус')],
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 101500, 165500, 36, 45, 197), q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 161000, 215000, 86, 103, 196), q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 201500, 227000, 125, 125, 71), u('Lüks penthouse', 'luxury penthouse', 'пентхаус')],
     note: ['İskele Long Beach’te, denize yaklaşık 800 m mesafede, 1.560 konuttan oluşan büyük ölçekli bir resort site. Kuleler arasında havuzlar, spor sahaları, göletler ve geniş yeşil alanlar planlanmış; plaja servis ve bisiklet yolu bulunuyor.', 'A large resort complex of 1,560 homes in İskele Long Beach, about 800 m from the sea. Pools, sports courts, ponds and extensive green areas are planned between the towers, with a beach shuttle and a cycle path.', 'Крупный курортный комплекс на 1 560 квартир в Лонг-Бич (Искеле), примерно в 800 м от моря. Между башнями запланированы бассейны, спортивные площадки, пруды и зелёные зоны; есть трансфер на пляж и велодорожка.'],
     ol: ['Denize yaklaşık 800 m', 'Yüzme havuzları', 'Fitness salonu', 'Kapalı otopark', 'Çok amaçlı spor alanları ve çocuk oyun alanı', 'Plaja servis ve bisiklet yolu', 'Restoran, bar ve aktivite merkezleri', 'Elektrikli araç şarj üniteleri', '7/24 güvenlik'],
     olEn: ['About 800 m to the sea', 'Swimming pools', 'Gym', 'Underground parking', 'Multi-purpose sports areas and children’s playground', 'Beach shuttle and cycle path', 'Restaurant, bar and activity centres', 'EV charging units', '24/7 security'],
@@ -27,7 +30,7 @@ const P = {
   nseabreeze: {
     slug: 'sea-breeze-long-beach-iskele-kibris', name: 'Sea Breeze', total: 228, kind: ['stüdyo daire', 'studio apartments', 'студии'],
     reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: ST.y2028,
-    units: [u('Stüdyo', 'studio', 'студия', 38), u('Stüdyo penthouse', 'studio penthouse', 'студия-пентхаус')],
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 96000, 124500, 38, 40, 95), u('Stüdyo penthouse', 'studio penthouse', 'студия-пентхаус')],
     note: ['İskele Long Beach’te, denize yaklaşık 900 m mesafede, 228 stüdyo ve stüdyo penthouse’tan oluşan bir proje. Kiralama yatırımı için kompakt birimler; havuz, kapalı otopark ve alışveriş caddesi bulunuyor.', 'A project of 228 studios and studio penthouses in İskele Long Beach, about 900 m from the sea. Compact units suited to rental investment, with a pool, underground parking and a shopping street.', 'Проект из 228 студий и студий-пентхаусов в Лонг-Бич (Искеле), примерно в 900 м от моря. Компактные объекты для сдачи в аренду; бассейн, подземный паркинг и торговая улица.'],
     ol: ['Denize yaklaşık 900 m', 'Yüzme havuzu', 'Kapalı otopark', 'Alışveriş caddesi', 'İskele merkezine yaklaşık 4 km'],
     olEn: ['About 900 m to the sea', 'Swimming pool', 'Underground parking', 'Shopping street', 'About 4 km to İskele centre'],
@@ -35,8 +38,8 @@ const P = {
   },
   nbellagio: {
     slug: 'bellagio-long-beach-iskele-kibris', name: 'Bellagio', total: 281, kind: ['daire', 'apartments', 'квартиры'],
-    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: ST.y2027,
-    units: [u('Stüdyo', 'studio', 'студия'), u('1+1 daire', 'one-bedroom flat', 'квартира 1+1'), u('2+1 daire', 'two-bedroom flat', 'квартира 2+1')],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: READY,
+    list: L, units: [q('Stüdyo', 'studio', 'студия', 107000, 161000, 39, 48, 12), q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 157000, 189000, 72, 74, 3)],
     note: ['İskele Long Beach’te, denize yaklaşık 400 m mesafede, 281 konutluk bir proje. Klasik çizgili cephe, deniz manzaralı teraslar, açık ve kapalı havuz ile sosyal alanlar sunuyor.', 'A 281-home project in İskele Long Beach, about 400 m from the sea, with a classic façade, sea-view terraces, outdoor and indoor pools and social areas.', 'Проект на 281 квартиру в Лонг-Бич (Искеле), примерно в 400 м от моря: классический фасад, террасы с видом на море, открытый и крытый бассейны и общественные зоны.'],
     ol: ['Denize yaklaşık 400 m', 'Açık ve kapalı havuz', 'Çocuk oyun alanı', 'Sosyal alanlar', '7/24 güvenlik'],
     olEn: ['About 400 m to the sea', 'Outdoor and indoor pools', 'Children’s playground', 'Social areas', '24/7 security'],
@@ -45,7 +48,7 @@ const P = {
   nblue: {
     slug: 'the-blue-residence-iskele-kibris', name: 'The Blue Residence', total: 160, kind: ['daire ve penthouse', 'apartments and penthouses', 'квартиры и пентхаусы'],
     reg: 'iskele', place: ['İskele Merkez', 'İskele centre', 'центр Искеле'], map: 'İskele, Northern Cyprus', st: ST.y2027,
-    units: [u('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 51), u('2+1 daire', 'two-bedroom flat', 'квартира 2+1'), u('3+1 daire', 'three-bedroom flat', 'квартира 3+1', 0), u('Penthouse', 'penthouse', 'пентхаус', 124)],
+    list: L, units: [q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 117500, 137500, 51, 63, 18), q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 145000, 170500, 77, 87, 64), q('3+1 daire', 'three-bedroom flat', 'квартира 3+1', 237500, 250000, 123, 123, 6), q('2+1 penthouse', 'two-bedroom penthouse', 'пентхаус 2+1', 350000, 365000, 97, 97, 4), q('3+1 penthouse', 'three-bedroom penthouse', 'пентхаус 3+1', 550000, 550000, 143, 150, 5)],
     note: ['İskele merkezde, denize yürüme mesafesinde, 160 konuttan oluşan blok tipi bir site. Havuz, plaj servisi, spor salonu, kafe ve bar bulunuyor; Gazimağusa’ya yaklaşık 18 dakika.', 'A 160-home complex in İskele centre, within walking distance of the sea, with a pool, beach service, gym, café and bar; about 18 minutes to Famagusta.', 'Комплекс на 160 квартир в центре Искеле, в пешей доступности от моря: бассейн, пляжный сервис, фитнес-зал, кафе и бар; около 18 минут до Фамагусты.'],
     ol: ['Denize yürüme mesafesi', 'Yüzme havuzu', 'Plaj servisi', 'Spor salonu', 'Kafe ve bar', 'Yeşil alanlar'],
     olEn: ['Walking distance to the sea', 'Swimming pool', 'Beach service', 'Gym', 'Café and bar', 'Green areas'],
@@ -53,8 +56,8 @@ const P = {
   },
   nmiracle: {
     slug: 'miracle-villa-residence-long-beach-iskele-kibris', name: 'Miracle Villa & Residence', total: 52, kind: ['villa ve daire', 'villas and apartments', 'виллы и квартиры'],
-    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: ['Teslim 2025', 'Delivered in 2025', 'Сдан в 2025'],
-    units: [u('1+1 daire', 'one-bedroom flat', 'квартира 1+1'), u('2+1 daire', 'two-bedroom flat', 'квартира 2+1'), u('2+1 penthouse', 'two-bedroom penthouse', 'пентхаус 2+1'), u('2+1 ikiz villa', 'two-bedroom semi-detached villa', 'вилла-дуплекс 2+1'), u('3+1 ikiz villa', 'three-bedroom semi-detached villa', 'вилла-дуплекс 3+1')],
+    reg: 'iskele', place: ['Long Beach, İskele', 'Long Beach, İskele', 'Лонг-Бич, Искеле'], map: 'Long Beach, İskele, Northern Cyprus', st: ['Teslim edildi (2025) · hemen teslim', 'Delivered (2025) · ready to move in', 'Сдан (2025) · готово к заселению'],
+    list: L, units: [q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 152500, 200000, 70, 90, 6)],
     note: ['İskele Long Beach’te, denize yaklaşık 450 m mesafede, ikiz villalar ve dairelerden oluşan 52 konutluk butik bir proje. Sitede havuz, pastane ve eczane bulunuyor.', 'A boutique 52-home project of semi-detached villas and apartments in İskele Long Beach, about 450 m from the sea, with a pool, pastry shop and pharmacy.', 'Бутиковый проект на 52 объекта (виллы-дуплексы и квартиры) в Лонг-Бич (Искеле), примерно в 450 м от моря: бассейн, кондитерская и аптека.'],
     ol: ['Denize yaklaşık 450 m', 'Yüzme havuzu', 'Pastane ve eczane', '7/24 güvenlik'],
     olEn: ['About 450 m to the sea', 'Swimming pool', 'Pastry shop and pharmacy', '24/7 security'],
@@ -108,7 +111,7 @@ const P = {
   nolea: {
     slug: 'olea-residence-gecitkale-kibris', name: 'Olea Residence', total: 650, kind: ['daire ve penthouse', 'apartments and penthouses', 'квартиры и пентхаусы'],
     reg: 'magusa', place: ['Geçitkale, Gazimağusa', 'Gecitkale, Famagusta', 'Гечиткале, Фамагуста'], map: 'Geçitkale, Gazimağusa, Northern Cyprus', st: ST.y2027,
-    units: [u('1+1 daire', 'one-bedroom flat', 'квартира 1+1'), u('2+1 daire', 'two-bedroom flat', 'квартира 2+1'), u('3+1 daire', 'three-bedroom flat', 'квартира 3+1'), u('Penthouse', 'penthouse', 'пентхаус')],
+    list: L, units: [q('1+1 daire', 'one-bedroom flat', 'квартира 1+1', 73000, 83000, 59, 64, 30), q('2+1 daire', 'two-bedroom flat', 'квартира 2+1', 92500, 96000, 72, 85, 2), q('2+1 penthouse', 'two-bedroom penthouse', 'пентхаус 2+1', 132000, 144000, 78, 95, 15)],
     note: ['Geçitkale’de, zeytin ağaçlarıyla çevrili, doğayla iç içe 650 konutluk bir site. Kafe, bar ve dükkanların bulunduğu sosyal merkez, havuz ve oyun alanları sunuyor; plaja servis var. Ercan Havalimanı’na yaklaşık 30 dakika.', 'A 650-home complex in Gecitkale, set among olive trees and close to nature, with a social hub of café, bar and shops, a pool and play areas, plus a beach shuttle. About 30 minutes to Ercan Airport.', 'Комплекс на 650 квартир в Гечиткале среди оливковых деревьев: общественный центр с кафе, баром и магазинами, бассейн и игровые площадки, трансфер на пляж. Около 30 минут до аэропорта Эрджан.'],
     ol: ['Yüzme havuzu', 'Kafe, bar ve dükkanlar', 'Çocuk ve çok amaçlı oyun alanları', 'Plaja servis', 'Bisiklet yolu', 'Korunaklı site', 'Ercan Havalimanı’na yaklaşık 30 dakika'],
     olEn: ['Swimming pool', 'Café, bar and shops', 'Children’s and multi-purpose play areas', 'Beach shuttle', 'Cycle path', 'Gated complex', 'About 30 minutes to Ercan Airport'],
@@ -117,7 +120,7 @@ const P = {
   nskydiora: {
     slug: 'sky-diora-yenierenkoy-karpaz-kibris', name: 'Sky Diora', total: 80, kind: ['loft ve penthouse', 'lofts and penthouses', 'лофты и пентхаусы'],
     reg: 'karpaz', place: ['Yenierenköy, Karpaz', 'Yenierenkoy, Karpaz', 'Ени-Эренкёй, Карпас'], map: 'Yenierenköy, Northern Cyprus', st: ST.y2027,
-    units: [u('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1'), u('2+1 loft', 'two-bedroom loft', 'лофт 2+1', 95)],
+    list: L, units: [q('2+1 loft', 'two-bedroom loft', 'лофт 2+1', 145000, 164000, 94, 94, 29), u('1+1 penthouse', 'one-bedroom penthouse', 'пентхаус 1+1')],
     note: ['Karpaz’ın girişinde, Yenierenköy’de, plajlara ve marinaya yakın 80 konutluk bir site. Çatı teraslı birimler, büyük havuz ve havuz bar, spor salonu ve oyun alanları sunuyor.', 'An 80-home complex in Yenierenkoy at the gateway to the Karpaz peninsula, close to beaches and the marina, with roof-terrace units, a large pool with pool bar, a gym and play areas.', 'Комплекс на 80 объектов в Ени-Эренкёе у въезда на полуостров Карпас, рядом пляжи и марина: объекты с террасами на крыше, большой бассейн с баром, фитнес-зал и игровые площадки.'],
     ol: ['Plajlara ve marinaya yakın', 'Denize yaklaşık 2,8 km', 'Yüzme havuzu ve havuz bar', 'Spor salonu', 'Çocuk oyun alanı', 'Bisiklet ve yürüyüş yolu'],
     olEn: ['Close to beaches and the marina', 'About 2.8 km to the sea', 'Swimming pool and pool bar', 'Gym', 'Children’s playground', 'Cycle and walking path'],
@@ -149,7 +152,7 @@ const PAY = ['Noyanlar projelerinde inşaat süresince taksitli ödeme sunulur; 
 const REFS = ['Royal Sun Elite', 'Royal Sun', 'Royal Life', 'Royal Point', 'Angel Towers', 'Sea Pearl', 'Sea Life Plus', 'Sea View 5', 'Park Residence'];
 
 const NOY = kibrisDev({
-  dev: DEV, devShort: 'Noyanlar', devText: DEVT, pay: PAY, imgs: IMGS, P, REG, REGN,
+  dev: DEV, devShort: 'Noyanlar', devText: DEVT, pay: PAY, listDate: '19.12.2026', imgs: IMGS, P, REG, REGN,
   devWho: ['1973’ten bu yana Kuzey Kıbrıs’ta konut üreten Noyanlar Group’un projesidir', 'a project by Noyanlar Group, building homes in Northern Cyprus since 1973', 'проект Noyanlar Group, строящей жильё на Северном Кипре с 1973 года'],
   hub: {
     slug: 'noyanlar-group-projeleri', cover: '/img/nocean/ocean-life-iskele-long-beach-havadan.webp',
@@ -158,16 +161,16 @@ const NOY = kibrisDev({
     t: {
       tr: {
         title: 'Noyanlar Projeleri Kıbrıs | Ocean Life, Four Seasons 3, La Palazzo',
-        desc: 'Kuzey Kıbrıs’ta Noyanlar Group projeleri: Ocean Life, Sea Breeze, Bellagio, The Blue, Four Seasons 3, La Palazzo, Solmaris, Olea, Auralux, Sky Diora ve diğerleri. Ödeme planı ve satın alma süreci.',
+        desc: 'Kuzey Kıbrıs’ta Noyanlar Group projeleri: Ocean Life, Sea Breeze, Bellagio, The Blue, Four Seasons 3, La Palazzo, Solmaris, Olea, Auralux, Sky Diora ve diğerleri. Fiyatlar £73.000’den; ödeme planı ve satın alma süreci.',
         crumb: 'Projeler', h1: 'Noyanlar Group Projeleri · Kuzey Kıbrıs',
         lead: DEVT[0], see: 'Projeyi incele',
-        note: 'Bilgiler Noyanlar Group’un tanıtım materyallerinden derlenmiştir; teslim tarihleri ve stok değişebilir. Güncel fiyat listesi için ACC HOMES’a danışın.',
+        note: 'Fiyatlar Noyanlar Group’un 19.12.2026 tarihli stok listelerinden alınmıştır (Ocean Life, Sea Breeze, Bellagio, The Blue, Miracle, Olea, Sky Diora); diğer projeler için fiyat ACC HOMES’tan istenir. Stok hızla değişebilir.',
         buyT: 'Kuzey Kıbrıs’ta satın alma süreci', buy: BUY_TR(), pay: PAY[0],
         refsT: 'Noyanlar’ın tamamlanan projelerinden', refsLead: 'Noyanlar Group’un teslim ettiği referans projelerden bazıları:',
         faqT: 'Sık sorulan sorular',
         faq: [
           ['Noyanlar’ın denize sıfır projeleri hangileri?', 'Four Seasons 3 (özel plajlı) ve Solmaris (20 tripleks villa) Boğaz’da denize sıfır konumdadır. Long Beach’te Bellagio denize yaklaşık 400 m, Miracle yaklaşık 450 m mesafededir.'],
-          ['Hemen teslim alınabilecek proje var mı?', 'City Life 2 (Gazimağusa) tamamlanmıştır; Miracle Villa & Residence 2025’te teslim edilmiştir. Güncel stok için ACC HOMES’a danışın.'],
+          ['Hemen teslim alınabilecek proje var mı?', 'Bellagio (Long Beach) ve Miracle Villa & Residence teslime hazırdır; Bellagio’da stüdyolar £107.000’den, Miracle’da 2+1 daireler £152.500’den başlıyor (19.12.2026). City Life 2 (Gazimağusa) da tamamlanmıştır.'],
           ['Villa seçenekleri hangi projelerde?', 'La Palazzo’da havuzlu müstakil ve ikiz villalar, Solmaris’te denize sıfır 4+1 tripleks villalar, Miracle’da ikiz villalar bulunur.'],
           ['Ödeme planı nasıl?', PAY[0]],
           ['Projeleri ACC HOMES ile nasıl değerlendirebilirim?', 'Formu doldurun ya da WhatsApp’tan yazın; güncel fiyat listesini, müsait birimleri ve ödeme planını sizinle paylaşalım.'],
@@ -176,16 +179,16 @@ const NOY = kibrisDev({
       },
       en: {
         title: 'Noyanlar Projects North Cyprus | Ocean Life, Four Seasons 3',
-        desc: 'Noyanlar Group projects in Northern Cyprus: Ocean Life, Sea Breeze, Bellagio, The Blue, Four Seasons 3, La Palazzo, Solmaris, Olea, Auralux, Sky Diora and more. Payment plans and the buying process.',
+        desc: 'Noyanlar Group projects in Northern Cyprus: Ocean Life, Sea Breeze, Bellagio, The Blue, Four Seasons 3, La Palazzo, Solmaris, Olea, Auralux, Sky Diora and more. Prices from £73,000; payment plans and the buying process.',
         crumb: 'Projects', h1: 'Noyanlar Group Projects · North Cyprus',
         lead: DEVT[1], see: 'View the project',
-        note: 'Information is compiled from Noyanlar Group’s marketing materials; delivery dates and availability may change. Ask ACC HOMES for the current price list.',
+        note: 'Prices are from Noyanlar Group’s availability lists of 19.12.2026 (Ocean Life, Sea Breeze, Bellagio, The Blue, Miracle, Olea, Sky Diora); ask ACC HOMES for prices of the other projects. Availability changes quickly.',
         buyT: 'Buying property in Northern Cyprus', buy: BUY_EN(), pay: PAY[1],
         refsT: 'Completed Noyanlar projects', refsLead: 'Some of the reference projects delivered by Noyanlar Group:',
         faqT: 'Frequently asked questions',
         faq: [
           ['Which Noyanlar projects are beachfront?', 'Four Seasons 3 (with a private beach) and Solmaris (20 triplex villas) are beachfront in Bogaz. In Long Beach, Bellagio is about 400 m and Miracle about 450 m from the sea.'],
-          ['Are there ready-to-move-in projects?', 'City Life 2 (Famagusta) is completed and Miracle Villa & Residence was delivered in 2025. Ask ACC HOMES for current availability.'],
+          ['Are there ready-to-move-in projects?', 'Bellagio (Long Beach) and Miracle Villa & Residence are ready to move in: studios at Bellagio from £107,000 and two-bedroom apartments at Miracle from £152,500 (19.12.2026). City Life 2 (Famagusta) is also completed.'],
           ['Which projects offer villas?', 'La Palazzo has detached villas with private pools and semi-detached villas, Solmaris has beachfront four-bedroom triplex villas and Miracle has semi-detached villas.'],
           ['What is the payment plan?', PAY[1]],
           ['How can I review the projects with ACC HOMES?', 'Fill in the form or message us on WhatsApp; we will share the current price list, available units and payment plans.'],
@@ -197,13 +200,13 @@ const NOY = kibrisDev({
         desc: 'Проекты Noyanlar Group на Северном Кипре: Ocean Life, Sea Breeze, Bellagio, The Blue, Four Seasons 3, La Palazzo, Solmaris, Olea, Auralux, Sky Diora и другие. Рассрочка и порядок покупки.',
         crumb: 'Проекты', h1: 'Проекты Noyanlar Group · Северный Кипр',
         lead: DEVT[2], see: 'Смотреть проект',
-        note: 'Информация собрана из рекламных материалов Noyanlar Group; сроки сдачи и наличие могут меняться. Актуальный прайс-лист — по запросу в ACC HOMES.',
+        note: 'Цены — по спискам наличия Noyanlar Group от 19.12.2026 (Ocean Life, Sea Breeze, Bellagio, The Blue, Miracle, Olea, Sky Diora); цены на другие проекты уточняйте в ACC HOMES. Наличие быстро меняется.',
         buyT: 'Покупка недвижимости на Северном Кипре', buy: BUY_RU(), pay: PAY[2],
         refsT: 'Сданные проекты Noyanlar', refsLead: 'Некоторые референсные проекты, сданные Noyanlar Group:',
         faqT: 'Частые вопросы',
         faq: [
           ['Какие проекты Noyanlar на первой линии?', 'Four Seasons 3 (с собственным пляжем) и Solmaris (20 вилл-триплексов) — на первой линии в Богазе. В Лонг-Бич Bellagio примерно в 400 м, Miracle — примерно в 450 м от моря.'],
-          ['Есть ли готовые к заселению проекты?', 'City Life 2 (Фамагуста) сдан, Miracle Villa & Residence сдан в 2025 году. Наличие уточняйте в ACC HOMES.'],
+          ['Есть ли готовые к заселению проекты?', 'Bellagio (Лонг-Бич) и Miracle Villa & Residence готовы к заселению: студии в Bellagio от £107 000, квартиры 2+1 в Miracle от £152 500 (19.12.2026). City Life 2 (Фамагуста) также сдан.'],
           ['В каких проектах есть виллы?', 'В La Palazzo — отдельные виллы с бассейном и виллы-дуплексы, в Solmaris — виллы-триплексы 4+1 на первой линии, в Miracle — виллы-дуплексы.'],
           ['Какая рассрочка?', PAY[2]],
           ['Как изучить проекты вместе с ACC HOMES?', 'Заполните форму или напишите в WhatsApp — мы пришлём актуальный прайс-лист, свободные объекты и планы оплаты.'],

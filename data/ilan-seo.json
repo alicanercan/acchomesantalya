@@ -16805,5 +16805,44 @@
   },
   "kaynak": "2026-12-19T09:28:51.5373+00:00",
   "fiyat": 14500000
+ },
+ "ACC-1503": {
+  "baslik": {
+   "tr": "Burdur Yeşilova Harmanlı, Başmakçı’da Satılık Tarla, 2.940 m²",
+   "en": "Farmland for Sale in Harmanlı, Başmakçı, Burdur, 2,940 m²",
+   "ru": "Продажа: поле 2 940 м², Харманлы, Башмакчы, Бурдур"
+  },
+  "meta": {
+   "tr": "Burdur’da Yeşilova Harmanlı ve Merkez Başmakçı Köyü konumunda satılık 2.940 m² tarla: müstakil tapulu, doğa içinde. Fiyat 200.000 TL.",
+   "en": "2,940 m² farmland for sale in Burdur, at Harmanlı (Yeşilova) and Başmakçı village: separate title deed, natural setting. Price TRY 200,000.",
+   "ru": "Поле 2 940 м² на продажу в Бурдуре, Харманлы (Ешилова) и деревня Башмакчы: отдельный тапу, природное окружение. Цена 200 000 TRY."
+  },
+  "aciklama": {
+   "tr": "Burdur’da, Yeşilova Harmanlı ve Burdur Merkez Başmakçı Köyü konumunda satılık tarla. Arazinin yüzölçümü 2.940 m².\nTapudaki niteliği tarla, imar durumu da tarla olarak kayıtlı. Müstakil tapulu olduğu için hisseli bir satış söz konusu değil; arazinin tamamı tek tapuyla devrediliyor.\nArazi doğayla iç içe, kırsal bir çevrede ve Afyonkarahisar il sınırına yakın. Burdur, tarım ve hayvancılığın öne çıktığı, Göller Yöresi’nde yer alan bir il. Şehir merkezinden uzakta, doğa içinde arazi arayanlar için değerlendirilebilir.\nTarla nitelikli arazilerde kullanım ve yapılaşma koşulları ilgili mevzuata tabidir; satın almadan önce ilgili kurumlardan güncel bilgi alınmasını öneririz. Takas düşünülmüyor. Fiyat 200.000 TL.\nGösterim için ACC HOMES iş ortağımız Fatma Yazır ile iletişime geçebilirsiniz. İlan no: ACC-1503.",
+   "en": "Farmland for sale in Burdur, at Harmanlı in Yeşilova and Başmakçı village in central Burdur. The land measures 2,940 m².\nIt is registered as a field (tarla) both on the title deed and in its zoning status. The title is separate rather than shared, so the whole plot is transferred under a single deed.\nThe land is in a rural, natural setting close to the Afyonkarahisar provincial border. Burdur is a province in Türkiye’s Lakes Region where farming and livestock play a leading role. The plot may suit buyers looking for land in nature, away from the city centre.\nUse of and building on farmland are subject to the relevant legislation; we recommend obtaining current information from the authorities before buying. Exchange is not considered. Price: TRY 200,000.\nContact our ACC HOMES partner Fatma Yazır for a viewing. Listing no: ACC-1503.",
+   "ru": "Поле на продажу в провинции Бурдур: Харманлы, Ешилова, и деревня Башмакчы, центральный район Бурдура. Площадь участка 2 940 м².\nИ в тапу, и по градостроительному статусу участок числится как поле (тарла). Тапу отдельный, не долевой: весь участок передаётся по одному документу.\nУчасток расположен в сельской местности, среди природы, недалеко от границы с провинцией Афьонкарахисар. Бурдур находится в Озёрном крае Турции, здесь развиты земледелие и животноводство. Вариант для тех, кто ищет землю на природе, вдали от центра города.\nИспользование и застройка сельскохозяйственной земли регулируются законодательством; перед покупкой рекомендуем уточнить актуальные условия в профильных ведомствах. Обмен не рассматривается. Цена: 200 000 TRY.\nДля просмотра свяжитесь с партнёром ACC HOMES Фатма Языр. Номер объявления: ACC-1503."
+  },
+  "nedenler": {
+   "tr": [
+    "2.940 m² yüzölçümü",
+    "Müstakil tapulu",
+    "Doğa içinde konum",
+    "Afyonkarahisar sınırına yakın"
+   ],
+   "en": [
+    "2,940 m² of land",
+    "Separate title deed",
+    "Natural setting",
+    "Close to the Afyonkarahisar border"
+   ],
+   "ru": [
+    "Площадь 2 940 м²",
+    "Отдельный тапу",
+    "Природное окружение",
+    "Близко к границе Афьонкарахисара"
+   ]
+  },
+  "kaynak": "2026-12-19T08:58:50.050099+00:00",
+  "fiyat": 200000
  }
 }

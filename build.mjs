@@ -72,10 +72,13 @@ const telYaz = (t) => { const d = String(t || '').replace(/\D/g, '').replace(/^9
 const panelFoto = (u) => (!u ? '' : u.startsWith('/site-ekip/') ? u.replace('/site-ekip/', '/ekip/') : u.startsWith('/site-img/') ? u.replace('/site-img/', '/img/') : u);
 const ilanFoto = (u) => (/^https?:\/\//.test(u) && (process.env.SITE_HOST || 'netlify') !== 'turhost' ? `/.netlify/images?url=${encodeURIComponent(u)}&w=1600&fm=webp&q=78` : u);
 const trTarih = (d) => { const t = new Date(d); return isNaN(t) ? '' : `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}.${t.getFullYear()}`; };
+// Aynı kişinin paneldeki farklı yazımları sitede tek isimde birleşir (ilanlar, ekip sayfası, profil, yorumlar)
+const AD_ALIAS = { 'Fatma Yazır': 'Fatoş Yazır' };
+const adNorm = (a) => AD_ALIAS[String(a || '').trim()] || String(a || '').trim();
 function panelDanisman(v) {
   if (!v.danisman) return null;
   const tel = String(v.danisman_tel || '').replace(/[^\d+]/g, '');
-  return { ad: v.danisman, unvan: v.danisman_unvan || 'Gayrimenkul Profesyoneli', tel: tel ? (tel.startsWith('+') ? tel : '+90' + tel.replace(/^0/, '')) : SITE.phoneRaw, telText: tel ? telYaz(tel) : SITE.phone, foto: panelFoto(v.danisman_foto) };
+  return { ad: adNorm(v.danisman), unvan: v.danisman_unvan || 'Gayrimenkul Profesyoneli', tel: tel ? (tel.startsWith('+') ? tel : '+90' + tel.replace(/^0/, '')) : SITE.phoneRaw, telText: tel ? telYaz(tel) : SITE.phone, foto: panelFoto(v.danisman_foto) };
 }
 function panelIlan(v) {
   const e = v.ekstra || {}; const ac = v.aciklama || {}; const bas = v.baslik || {};
@@ -116,8 +119,8 @@ const EKIP_PROFIL = new Map(); const EKIP_YORUM = new Map();
 try {
   const h = { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) };
   const [pr, yr] = await Promise.all([fetch(`${PANEL.url}/rest/v1/site_ekip_profil?select=*`, h), fetch(`${PANEL.url}/rest/v1/site_ekip_yorum?select=*&order=tarih.desc`, h)]);
-  if (pr.ok) for (const r of await pr.json()) if (r.ad && r.profil) EKIP_PROFIL.set(r.ad, r);
-  if (yr.ok) for (const r of await yr.json()) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); }
+  if (pr.ok) for (const r of await pr.json()) if (r.ad && r.profil) { r.ad = adNorm(r.ad); EKIP_PROFIL.set(r.ad, r); }
+  if (yr.ok) for (const r of await yr.json()) { r.ad = adNorm(r.ad); if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); }
   console.log(`Ekip profilleri: ${EKIP_PROFIL.size} profil, ${[...EKIP_YORUM.values()].flat().length} yorum`);
 } catch (e) { console.warn('Ekip profilleri okunamadı:', e.message); }
 if (process.env.EKIP_TEST && fs.existsSync(process.env.EKIP_TEST)) { const t = JSON.parse(fs.readFileSync(process.env.EKIP_TEST, 'utf8')); for (const r of t.profil || []) EKIP_PROFIL.set(r.ad, r); for (const r of t.yorum || []) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); } }

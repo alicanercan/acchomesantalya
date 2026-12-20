@@ -110,6 +110,17 @@ try {
   } else console.warn('Panel senkronu atlandı, portfoy.json kullanılıyor:', e.message);
 }
 const DEMO = LISTINGS.length === 0 && !SITE.live;
+// İş ortağı site profilleri ve onaylı Google yorumları (panel: Profilim → Site profilim; Yönetim → Site profilleri & yorumlar)
+const YORUM_LINK = 'https://search.google.com/local/writereview?placeid=ChIJi9xDHR2bwxQRyulsuqk46-o';
+const EKIP_PROFIL = new Map(); const EKIP_YORUM = new Map();
+try {
+  const h = { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) };
+  const [pr, yr] = await Promise.all([fetch(`${PANEL.url}/rest/v1/site_ekip_profil?select=*`, h), fetch(`${PANEL.url}/rest/v1/site_ekip_yorum?select=*&order=tarih.desc`, h)]);
+  if (pr.ok) for (const r of await pr.json()) if (r.ad && r.profil) EKIP_PROFIL.set(r.ad, r);
+  if (yr.ok) for (const r of await yr.json()) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); }
+  console.log(`Ekip profilleri: ${EKIP_PROFIL.size} profil, ${[...EKIP_YORUM.values()].flat().length} yorum`);
+} catch (e) { console.warn('Ekip profilleri okunamadı:', e.message); }
+if (process.env.EKIP_TEST && fs.existsSync(process.env.EKIP_TEST)) { const t = JSON.parse(fs.readFileSync(process.env.EKIP_TEST, 'utf8')); for (const r of t.profil || []) EKIP_PROFIL.set(r.ad, r); for (const r of t.yorum || []) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); } }
 if (DEMO) LISTINGS = read('data/demo.json');
 const KAT_OF = { 'Satılık': 'satilik', 'Kiralık': 'kiralik', 'Devren': 'devren' };
 for (const l of LISTINGS) {
@@ -148,6 +159,7 @@ const isIntlProject = (p) => p.country && p.country !== 'TR';
 const KKTC_GUIDES = ['kuzey-kibrista-ev-almak-rehber', 'kuzey-kibris-ev-alma-masraflari', 'kuzey-kibris-bolge-rehberi-iskele-gazimagusa-girne', 'antalya-mi-kuzey-kibris-mi-konut-yatirimi'];
 const intlGuides = (lang) => { const k = lang === 'tr' ? 0 : lang === 'ru' ? 2 : 1; return `<section class="wrap sec"><h2>${['Kuzey Kıbrıs’ta satın alma rehberleri', 'North Cyprus buying guides', 'Гиды по покупке на Северном Кипре'][k]}</h2><ul class="ticks">${KKTC_GUIDES.map((s) => { const P = BLOG_POSTS.find((x) => x.slug === s); const T2 = P && (P[lang] || P.en); return T2 ? `<li><a href="${url(lang, 'blog')}${s}/">${esc(T2.title)}</a></li>` : ''; }).join('')}</ul><p><a href="${intlUrl(lang)}">${['Tüm Kuzey Kıbrıs projeleri →', 'All North Cyprus projects →', 'Все проекты на Северном Кипре →'][k]}</a></p></section>`; };
 const AGENT_ILAN = new Map(); for (const l of ALL_LISTINGS) { const a = l.danisman?.ad || 'Ali Caner Can'; if (!AGENT_ILAN.has(a)) AGENT_ILAN.set(a, []); AGENT_ILAN.get(a).push(l); }
+for (const ad of EKIP_PROFIL.keys()) if (!AGENT_ILAN.has(ad)) AGENT_ILAN.set(ad, []);
 
 const VER = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/style.css')) + fs.readFileSync(path.join(ROOT, 'assets/app.js'))).digest('hex').slice(0, 8);
 const LANGS = ['tr', 'en', 'de', 'ru', 'fa', ...PACKS.map((p) => p.code)];
@@ -886,7 +898,7 @@ function fill(html, lang) {
   const nf = new Intl.NumberFormat(LOCALE[lang]);
   const stats = `<div class="stats"><div><b>1.000 m²</b><span>ACC Plaza</span></div><div><b>~50</b><span>${s('partners', lang)}</span></div><div><b>12</b><span>${s('langsSvc', lang)}</span></div><div><b>${fmtRating(lang)} ★</b><span>${t.gReviews(nf.format(SITE.google.reviews))}</span></div></div>`;
   const ph = (f, w) => (TEAM_LOCAL[f] ? rimg(TEAM_LOCAL[f], w, 75) : null);
-  const ilanLink = (ad) => { const n = (AGENT_ILAN.get(ad) || []).length; return n ? `<a class="milan" href="${url(lang, 'team', slugify(ad))}">${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'} →</a>` : ''; };
+  const ilanLink = (ad) => { const n = (AGENT_ILAN.get(ad) || []).length; const pf = EKIP_PROFIL.has(ad); return n || pf ? `<a class="milan" href="${url(lang, 'team', slugify(ad))}">${pf ? (GL(lang) === 'tr' ? 'Profil ve yorumlar' : 'Profile & reviews') + (n ? ` · ${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'}` : '') : `${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'}`} →</a>` : ''; };
   const team = `<div class="team">${TEAM.map((p) => { const u = ph(STAFF_PHOTOS[p.name], 320); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${esc(p.role.tr)} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(p.initials)}</span>`}<b>${p.link ? `<a href="${url(lang, p.link)}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.role[lang] || p.role.en)}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
   const partners = `<div class="team partners">${PARTNERS.map((p) => { const u = ph(p.photo, 320); const ini = p.name.split(' ').map((x) => x[0]).slice(0, 2).join(''); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${PARTNER_ROLE.tr} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(ini)}</span>`}<b>${esc(p.name)}</b><small>${esc((p.sworn ? SWORN_ROLE : PARTNER_ROLE)[lang])}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
   const langs = `<ul class="chips">${LANGS_SPOKEN[lang].map((l) => `<li>${l}</li>`).join('')}</ul>`;
@@ -1505,17 +1517,45 @@ function catNav(lang, ctx) {
   const subs = kat ? et.alt.map((a) => [altLab(a, lang), catUrl(lang, et, kat, a), LISTINGS.filter((l) => l.emlakTipi === et.k && l.kategori === kat && l.altTip === a).length]) : et.kategoriler.map((k) => [lab(KATEGORILER[k], lang), catUrl(lang, et, k), LISTINGS.filter((l) => l.emlakTipi === et.k && l.kategori === k).length]);
   return subs.length ? `<nav class="catnav" aria-label="${x.cats}">${subs.map(([n, u, c]) => `<a href="${u}">${esc(n)}${c ? ` <small>${c}</small>` : ''}</a>`).join('')}</nav>` : '';
 }
-// İş ortağı sayfası: ekibimiz/<ad>/ — o iş ortağının yayındaki tüm portföyleri ve iletişim bilgisi
+// İş ortağı sayfası: ekibimiz/<ad>/ — profil (onaylıysa), uzmanlık, portföyler, değerlendirme butonu ve onaylı Google yorumları
+const PROF_TR = { 'Lara': ['Lara', 'Лара'], 'Muratpaşa merkez': ['Central Muratpaşa', 'Центр Муратпаши'], 'Konyaaltı': ['Konyaaltı', 'Коньяалты'], 'Altıntaş': ['Altıntaş', 'Алтынташ'], 'Aksu': ['Aksu', 'Аксу'], 'Kundu': ['Kundu', 'Кунду'], 'Döşemealtı': ['Döşemealtı', 'Дёшемеалты'], 'Kepez': ['Kepez', 'Кепез'], 'Belek / Serik': ['Belek / Serik', 'Белек / Серик'], 'Kemer': ['Kemer', 'Кемер'], 'Alanya': ['Alanya', 'Аланья'], 'Kaş / Kalkan': ['Kaş / Kalkan', 'Каш / Калкан'], 'Kuzey Kıbrıs': ['North Cyprus', 'Северный Кипр'],
+  'Satılık daire': ['Apartments for sale', 'Квартиры на продажу'], 'Kiralık daire': ['Apartments for rent', 'Аренда квартир'], 'Villa': ['Villas', 'Виллы'], 'Arsa': ['Land', 'Земля'], 'Ticari / dükkân / ofis': ['Commercial / shops / offices', 'Коммерческая недвижимость'], 'Yeni projeler': ['New developments', 'Новостройки'], 'Yabancı alıcılar': ['Foreign buyers', 'Иностранные покупатели'], 'Yatırımlık konut': ['Investment property', 'Инвестиционная недвижимость'], 'Mülk yönetimi': ['Property management', 'Управление недвижимостью'] };
+const profLab = (v, lang) => (lang === 'tr' ? v : (PROF_TR[v] || [v, v])[lang === 'ru' ? 1 : 0]);
+const agStars = (n) => `<span class="ystars" aria-label="${n}/5">${'★'.repeat(n || 0)}${'☆'.repeat(5 - (n || 0))}</span>`;
+function agentReviewBtn(ad, lang, sm) {
+  const tr = lang === 'tr'; const ru = lang === 'ru';
+  return `<a class="btn ${sm ? 'sm ' : ''}revbtn" href="${YORUM_LINK}" target="_blank" rel="noopener" data-track="yorum">⭐ ${tr ? 'İş ortağımızı değerlendirin' : ru ? 'Оставить отзыв' : 'Leave a review'}</a>`;
+}
 function pageAgent(ad, list, lang) {
-  const t = T[lang]; const tr = GL(lang) === 'tr'; const d = list.find((l) => l.danisman)?.danisman || { ad, unvan: s('broker', lang), tel: SITE.phoneRaw, telText: SITE.phone, foto: SITE.brokerPhoto };
-  const title = tr ? `${ad} – Antalya Satılık ve Kiralık Portföyleri` : `${ad} – Property Listings in Antalya`;
-  const desc = tr ? `${ad}, ACC HOMES International Real Estate iş ortağı. ${list.length} güncel satılık ve kiralık portföy; fiyat, konum ve fotoğraflarıyla. Hemen iletişime geçin.` : `${ad}, partner at ACC HOMES International Real Estate. ${list.length} current listings in Antalya with photos and prices.`;
-  const wa = `https://wa.me/${String(d.tel).replace('+', '')}`;
+  const t = T[lang]; const tr = GL(lang) === 'tr'; const ru = lang === 'ru'; const tx = (a, b, c) => (lang === 'tr' ? a : ru ? c : b);
+  const P = EKIP_PROFIL.get(ad); const pf = P?.profil || null;
+  const d = list.find((l) => l.danisman)?.danisman || (P ? { ad, unvan: P.unvan, tel: P.telefon ? (P.telefon.startsWith('+') ? P.telefon : '+90' + P.telefon.replace(/\D/g, '').replace(/^0/, '')) : SITE.phoneRaw, foto: panelFoto(P.foto) } : { ad, unvan: s('broker', lang), tel: SITE.phoneRaw, telText: SITE.phone, foto: SITE.brokerPhoto });
+  const foto = d.foto || (P && panelFoto(P.foto));
+  const yorumlar = EKIP_YORUM.get(ad) || [];
+  const yil = pf?.baslangic ? new Date().getFullYear() - pf.baslangic : 0;
+  const bolge = (pf?.bolgeler || []).map((v) => profLab(v, lang)); const tur = (pf?.turler || []).map((v) => profLab(v, lang));
+  const title = pf ? tx(`${ad} – Antalya Gayrimenkul Uzmanı | ${bolge.slice(0, 2).join(', ') || 'ACC HOMES'}`, `${ad} – Antalya Real Estate Specialist`, `${ad} – специалист по недвижимости в Анталье`)
+    : (tr ? `${ad} – Antalya Satılık ve Kiralık Portföyleri` : `${ad} – Property Listings in Antalya`);
+  const desc = pf ? tx(`${ad}, ACC HOMES International Real Estate iş ortağı.${bolge.length ? ` ${bolge.slice(0, 3).join(', ')} bölgelerinde` : ''}${tur.length ? ` ${tur.slice(0, 2).join(' ve ').toLowerCase()} uzmanı.` : ''} ${list.length ? `${list.length} güncel portföy, müşteri` : 'Müşteri'} yorumları ve WhatsApp iletişimi.`, `${ad}, partner at ACC HOMES International Real Estate${bolge.length ? `, specialising in ${bolge.slice(0, 3).join(', ')}` : ''}. ${list.length ? `${list.length} listings, ` : ''}client reviews and WhatsApp contact.`, `${ad}, партнёр ACC HOMES International Real Estate${bolge.length ? `: ${bolge.slice(0, 3).join(', ')}` : ''}. ${list.length ? `${list.length} объектов, ` : ''}отзывы клиентов и WhatsApp.`)
+    : (tr ? `${ad}, ACC HOMES International Real Estate iş ortağı. ${list.length} güncel satılık ve kiralık portföy; fiyat, konum ve fotoğraflarıyla. Hemen iletişime geçin.` : `${ad}, partner at ACC HOMES International Real Estate. ${list.length} current listings in Antalya with photos and prices.`);
+  const wa = `https://wa.me/${String(d.tel).replace('+', '')}?text=${encodeURIComponent(tx(`Merhaba ${ad.split(' ')[0]}, ACC HOMES sitesindeki sayfanızdan yazıyorum.`, `Hello ${ad.split(' ')[0]}, I found your page on the ACC HOMES website.`, `Здравствуйте, ${ad.split(' ')[0]}! Пишу с вашей страницы на сайте ACC HOMES.`))}`;
+  const ig = pf?.instagram ? `<a class="btn ghost sm" href="https://www.instagram.com/${encodeURIComponent(pf.instagram)}/" target="_blank" rel="noopener nofollow">Instagram</a>` : '';
+  const kontak = pf ? `<div class="agbtns"><a class="wabtn sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>${ig}${agentReviewBtn(ad, lang, true)}</div>`
+    : `<a class="wabtn sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+  const ust = `<div class="box agent agentpage">${foto ? `<img src="${foto}" alt="${esc(ad)}">` : `<span class="mav">${esc(ad.split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span>`}<div><h1>${esc(ad)}</h1><small>${esc(d.unvan || '')} · ACC HOMES International Real Estate</small>${pf ? (yil > 0 ? `<small>${tx(`${yil} yıllık gayrimenkul deneyimi`, `${yil} years in real estate`, `${yil} лет в недвижимости`)}</small>` : '') : `<a href="tel:${d.tel}">${esc(d.telText || d.tel)}</a>`}</div>${kontak}</div>`;
+  const prof = pf ? `<div class="agprof">${pf.ozgecmis ? `<div><h2>${tx('Hakkımda', 'About me', 'Обо мне')}</h2>${(lang === 'tr' ? esc(pf.ozgecmis) : esc(pf.ozgecmis)).split(/\n+/).map((x) => `<p>${x}</p>`).join('')}${lang !== 'tr' ? `<p class="small muted">${tx('', 'Written in Turkish by the partner.', 'Текст написан партнёром на турецком языке.')}</p>` : ''}</div>` : ''}
+<div class="agtags">${bolge.length ? `<h3>${tx('Uzman olduğu bölgeler', 'Areas', 'Районы')}</h3><div class="chips">${bolge.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${tur.length ? `<h3>${tx('Uzmanlık alanları', 'Specialities', 'Специализация')}</h3><div class="chips">${tur.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${(pf.diller || []).length ? `<h3>${tx('Diller', 'Languages', 'Языки')}</h3><div class="chips">${pf.diller.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></div>` : '';
+  const yor = pf ? `<section class="agrev"><h2>${tx('Müşteri yorumları', 'Client reviews', 'Отзывы клиентов')}${yorumlar.length ? ` <small>(${yorumlar.length})</small>` : ''}</h2>
+${yorumlar.length ? `<div class="revgrid">${yorumlar.map((r) => `<figure class="box rev">${agStars(r.puan)}<blockquote>${esc(r.metin || '')}</blockquote><figcaption>${esc(r.yazar)}${r.tarih ? ` · ${esc(trTarih(r.tarih))}` : ''} · <a href="${SITE.google.mapsUrl}" target="_blank" rel="noopener">Google</a></figcaption></figure>`).join('')}</div>` : `<p>${tx(`${esc(ad.split(' ')[0])} ile çalıştınız mı? Deneyiminizi Google’da paylaşın; yorumunuzda adını belirtebilirsiniz.`, `Have you worked with ${esc(ad.split(' ')[0])}? Share your experience on Google and mention the name in your review.`, 'Работали с нами? Поделитесь впечатлениями в Google и укажите имя партнёра в отзыве.')}</p>`}
+<p>${agentReviewBtn(ad, lang)}</p><p class="small muted">${tx('Yorumlar ACC HOMES International Real Estate’in Google profilinde yayınlanır; burada bu iş ortağımızla çalışan müşterilerin yorumları gösterilir.', 'Reviews are published on the Google profile of ACC HOMES International Real Estate; shown here are reviews from clients who worked with this partner.', 'Отзывы публикуются в профиле ACC HOMES International Real Estate в Google; здесь показаны отзывы клиентов, работавших с этим партнёром.')}</p></section>` : '';
   const body = `<section class="wrap sec"><nav class="crumbs"><a href="${home(lang)}">${t.nav.home}</a> / <a href="${url(lang, 'team')}">${PAGES.team.nav[lang] || PAGES.team.nav.en}</a> / <span>${esc(ad)}</span></nav>
-<div class="box agent agentpage">${d.foto ? `<img src="${d.foto}" alt="${esc(ad)}">` : `<span class="mav">${esc(ad.split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span>`}<div><h1>${esc(ad)}</h1><small>${esc(d.unvan || '')} · ACC HOMES International Real Estate</small><a href="tel:${d.tel}">${esc(d.telText || d.tel)}</a></div><a class="wabtn sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div>
-<h2>${tr ? `${list.length} portföy` : `${list.length} listings`}</h2><div class="grid">${list.map((l) => card(l, lang)).join('')}</div></section>`;
+${ust}${prof}
+${list.length ? `<h2>${tr ? `${list.length} portföy` : `${list.length} listings`}</h2><div class="grid">${list.map((l) => card(l, lang)).join('')}</div>` : ''}${yor}</section>`;
+  const sch = { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: ad, worksFor: { '@type': 'RealEstateAgent', name: 'ACC HOMES International Real Estate', url: SITE.domain }, url: SITE.domain + url(lang, 'team', slugify(ad)) };
+  if (foto) sch.image = foto.startsWith('http') ? foto : SITE.domain + foto;
+  if (pf) { if (bolge.length) sch.areaServed = bolge; if ((pf.diller || []).length) sch.knowsLanguage = pf.diller; if (tur.length) sch.knowsAbout = tur; if (pf.instagram) sch.sameAs = [`https://www.instagram.com/${pf.instagram}/`]; } else sch.telephone = d.tel;
   write(path.join(url(lang, 'team', slugify(ad)), 'index.html'), layout({ lang, title: `${title} | ACC HOMES`, desc, canonical: url(lang, 'team', slugify(ad)), alternates: null, body,
-    schema: [{ '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: ad, worksFor: { '@type': 'RealEstateAgent', name: 'ACC HOMES International Real Estate' }, telephone: d.tel, url: SITE.domain + url(lang, 'team', slugify(ad)) }] }));
+    noindex: !pf && !list.length, schema: [sch] }));
 }
 function listPage(lang, ctx) {
   const t = T[lang]; const x = TXL(lang); const { et, kat, alt } = ctx;
@@ -1679,7 +1719,7 @@ ${l.tip !== 'Kiralık' ? `<h2>${L('costs')}</h2>${calcBlock(lang).replace('data-
 <table class="spec">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v && v.m2 ? `<span data-m2="${+v.m2}">${+v.m2} m²</span>` : esc(v)}</td></tr>`).join('')}</table>
 <div class="actions"><a class="btn" href="${wa}" target="_blank" rel="noopener">${t.wa}</a><a class="btn ghost" href="tel:${SITE.phoneRaw}">${t.call}</a></div>
 <a class="gline" href="${SITE.google.mapsUrl}" target="_blank" rel="noopener">${ICON_G}<b>${fmtRating(lang)}</b>${stars}<span>${t.gReviews(SITE.google.reviews)}</span></a></div>
-<div class="box agent">${ag.foto ? `<img src="${ag.foto}" alt="${esc(ag.ad)}">` : `<span class="mav">${esc(ag.ad.split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span>`}<div><b>${esc(ag.ad)}</b><small>${esc(ag.unvan || '')}</small><a href="tel:${ag.tel}">${esc(ag.telText || ag.tel)}</a></div><a class="wabtn sm" href="${agWa}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="box agent">${ag.foto ? `<img src="${ag.foto}" alt="${esc(ag.ad)}">` : `<span class="mav">${esc(ag.ad.split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span>`}<div><b>${EKIP_PROFIL.has(ag.ad) ? `<a href="${url(lang, 'team', slugify(ag.ad))}">${esc(ag.ad)}</a>` : esc(ag.ad)}</b><small>${esc(ag.unvan || '')}</small><a href="tel:${ag.tel}">${esc(ag.telText || ag.tel)}</a></div><a class="wabtn sm" href="${agWa}" target="_blank" rel="noopener">WhatsApp</a></div><p class="agrevline">${agentReviewBtn(ag.ad, lang, true)}</p>
 <form class="box form" name="gosterim-talep" method="POST" data-netlify="true" netlify-honeypot="bot" action="${url(lang, 'contact')}?ok=1"><h3>${L('viewing')}</h3>
 <input type="hidden" name="form-name" value="gosterim-talep"><input type="hidden" name="ilan" value="${esc(l.id)}"><p hidden><input name="bot"></p>
 <div class="seg"><label><input type="radio" name="tur" value="yerinde" checked> ${L('inPerson')}</label><label><input type="radio" name="tur" value="online"> ${L('online')}</label></div>

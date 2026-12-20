@@ -26,7 +26,7 @@ export const PARTNERS = [
   { name: 'Azize Bayındır', photo: '2026/09/azize-bayindir-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Emre Çakmak', photo: '2026/09/emre-cakmak-gayrimenkul-danismani-acc-homes-780x780.webp', langs: ['en', 'tr'] },
   { name: 'Evren Çolpa', photo: '2026/09/evren-colpa-gayrimenkul-danismani-acc-homes-780x780.webp', langs: ['en', 'tr'] },
-  { name: 'Fatoş Yazır', photo: '2026/09/fatma-yazir-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
+  { name: 'Fatma Yazır', photo: '2026/09/fatma-yazir-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Hazal Bacı', photo: '2026/09/hazal-baci-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Hedla Defne Turan', photo: '2026/09/hedla-turan-gayrimenkul-danismani-acc-homes-780x780.webp', langs: ['en', 'ru', 'tr'] },
   { name: 'İbrahim Serteser', photo: '2026/09/idrahim-serteser-gayrimenkul-danismani-acc-homes-780x780.webp', langs: ['en', 'tr'] },

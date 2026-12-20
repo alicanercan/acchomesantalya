@@ -73,7 +73,7 @@ const panelFoto = (u) => (!u ? '' : u.startsWith('/site-ekip/') ? u.replace('/si
 const ilanFoto = (u) => (/^https?:\/\//.test(u) && (process.env.SITE_HOST || 'netlify') !== 'turhost' ? `/.netlify/images?url=${encodeURIComponent(u)}&w=1600&fm=webp&q=78` : u);
 const trTarih = (d) => { const t = new Date(d); return isNaN(t) ? '' : `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}.${t.getFullYear()}`; };
 // Aynı kişinin paneldeki farklı yazımları sitede tek isimde birleşir (ilanlar, ekip sayfası, profil, yorumlar)
-const AD_ALIAS = { 'Fatma Yazır': 'Fatoş Yazır' };
+const AD_ALIAS = { 'Fatoş Yazır': 'Fatma Yazır' };
 const adNorm = (a) => AD_ALIAS[String(a || '').trim()] || String(a || '').trim();
 function panelDanisman(v) {
   if (!v.danisman) return null;

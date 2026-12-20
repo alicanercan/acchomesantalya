@@ -53,7 +53,7 @@ export const PARTNERS = [
   { name: 'Gülçin Öztorun', photo: 'local/gulcin-oztorun-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Mehtap İlknur Özyurt', photo: 'local/mehtap-ilknur-ozyurt-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Naciye Dertlioğlu', photo: 'local/naciye-dertlioglu-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
-  { name: 'Hande Han', photo: 'local/hande-han-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
+  { name: 'Hande Han Yeşil', photo: 'local/hande-han-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Fatmagül Özkanlı', photo: 'local/fatmagul-ozkanli-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Hande Işıl Akın', photo: 'local/hande-isil-akin-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Gonca Altıntaş', photo: 'local/gonca-altintas-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },

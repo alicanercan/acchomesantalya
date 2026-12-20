@@ -69,7 +69,8 @@ let LISTINGS = read('data/portfoy.json');
 // Panel ulaşılamazsa yalnız data/portfoy.json kullanılır; site hiçbir zaman boş kalmaz.
 const PANEL = { url: 'https://vqsocwdfmvpgdpxkcubz.supabase.co', key: 'sb_publishable_Fv0kalSrYIRLNjCoER1y2Q_31N9fJ_z' };
 const telYaz = (t) => { const d = String(t || '').replace(/\D/g, '').replace(/^90/, ''); return d.length === 10 ? `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}` : String(t || ''); };
-const panelFoto = (u) => (!u ? '' : u.startsWith('/site-ekip/') ? u.replace('/site-ekip/', '/ekip/') : u.startsWith('/site-img/') ? u.replace('/site-img/', '/img/') : u);
+// Panelin kısa yolları (netlify.toml yönlendirmeleri) sitedeki gerçek yollara çevrilir
+const panelFoto = (u) => (!u ? '' : u.startsWith('/site-ekip/') ? u.replace('/site-ekip/', '/ekip/') : u.startsWith('/site-kisi/') ? u.replace('/site-kisi/', '/img/ekip/kisi/') : u.startsWith('/site-img/') ? u.replace('/site-img/', '/img/') : u.startsWith('/site-sayfa/') ? u.replace('/site-sayfa/', '/') : u);
 const ilanFoto = (u) => (/^https?:\/\//.test(u) && (process.env.SITE_HOST || 'netlify') !== 'turhost' ? `/.netlify/images?url=${encodeURIComponent(u)}&w=1600&fm=webp&q=78` : u);
 const trTarih = (d) => { const t = new Date(d); return isNaN(t) ? '' : `${String(t.getDate()).padStart(2, '0')}.${String(t.getMonth() + 1).padStart(2, '0')}.${t.getFullYear()}`; };
 // Aynı kişinin paneldeki farklı yazımları sitede tek isimde birleşir (ilanlar, ekip sayfası, profil, yorumlar)
@@ -123,6 +124,9 @@ try {
   if (yr.ok) for (const r of await yr.json()) { r.ad = adNorm(r.ad); if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); }
   console.log(`Ekip profilleri: ${EKIP_PROFIL.size} profil, ${[...EKIP_YORUM.values()].flat().length} yorum`);
 } catch (e) { console.warn('Ekip profilleri okunamadı:', e.message); }
+// Panelde yüklenen güncel ekip fotoğrafları (ekip_vitrin): panelden yüklenen (Supabase) foto sitedeki eski fotoğrafın önüne geçer
+const VITRIN_FOTO = new Map();
+try { const r = await fetch(`${PANEL.url}/rest/v1/ekip_vitrin?select=ad,foto`, { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) }); if (r.ok) for (const x of await r.json()) if (x.ad && x.foto) VITRIN_FOTO.set(adNorm(x.ad), x.foto); } catch { /* panel erişilemezse eski fotoğraflar */ }
 if (process.env.EKIP_TEST && fs.existsSync(process.env.EKIP_TEST)) { const t = JSON.parse(fs.readFileSync(process.env.EKIP_TEST, 'utf8')); for (const r of t.profil || []) EKIP_PROFIL.set(r.ad, r); for (const r of t.yorum || []) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); } }
 if (DEMO) LISTINGS = read('data/demo.json');
 const KAT_OF = { 'Satılık': 'satilik', 'Kiralık': 'kiralik', 'Devren': 'devren' };
@@ -900,10 +904,10 @@ function fill(html, lang) {
   const t = T[lang];
   const nf = new Intl.NumberFormat(LOCALE[lang]);
   const stats = `<div class="stats"><div><b>1.000 m²</b><span>ACC Plaza</span></div><div><b>~50</b><span>${s('partners', lang)}</span></div><div><b>12</b><span>${s('langsSvc', lang)}</span></div><div><b>${fmtRating(lang)} ★</b><span>${t.gReviews(nf.format(SITE.google.reviews))}</span></div></div>`;
-  const ph = (f, w) => (TEAM_LOCAL[f] ? rimg(TEAM_LOCAL[f], w, 75) : null);
+  const ph = (f, w, ad) => { const v = ad && VITRIN_FOTO.get(ad); if (v && /^https:\/\/[^/]+\.supabase\.co\//.test(v)) return v; return TEAM_LOCAL[f] ? rimg(TEAM_LOCAL[f], w, 75) : (v && !/^https?:/.test(v) ? panelFoto(v) : null); };
   const ilanLink = (ad) => { const n = (AGENT_ILAN.get(ad) || []).length; const pf = EKIP_PROFIL.has(ad); return n || pf ? `<a class="milan" href="${url(lang, 'team', slugify(ad))}">${pf ? (GL(lang) === 'tr' ? 'Profil ve yorumlar' : 'Profile & reviews') + (n ? ` · ${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'}` : '') : `${n} ${GL(lang) === 'tr' ? 'ilan' : 'listings'}`} →</a>` : ''; };
-  const team = `<div class="team">${TEAM.map((p) => { const u = ph(STAFF_PHOTOS[p.name], 320); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${esc(p.role.tr)} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(p.initials)}</span>`}<b>${p.link ? `<a href="${url(lang, p.link)}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.role[lang] || p.role.en)}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
-  const partners = `<div class="team partners">${PARTNERS.map((p) => { const u = ph(p.photo, 320); const ini = p.name.split(' ').map((x) => x[0]).slice(0, 2).join(''); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${PARTNER_ROLE.tr} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(ini)}</span>`}<b>${esc(p.name)}</b><small>${esc((p.sworn ? SWORN_ROLE : PARTNER_ROLE)[lang])}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
+  const team = `<div class="team">${TEAM.map((p) => { const u = ph(STAFF_PHOTOS[p.name], 320, p.name); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${esc(p.role.tr)} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(p.initials)}</span>`}<b>${p.link ? `<a href="${url(lang, p.link)}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.role[lang] || p.role.en)}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
+  const partners = `<div class="team partners">${PARTNERS.map((p) => { const u = ph(p.photo, 320, p.name); const ini = p.name.split(' ').map((x) => x[0]).slice(0, 2).join(''); return `<div class="member">${u ? `<img src="${u}" alt="${esc(p.name)}, ${PARTNER_ROLE.tr} – ACC HOMES" loading="lazy" width="160" height="160">` : `<span class="mav">${esc(ini)}</span>`}<b>${esc(p.name)}</b><small>${esc((p.sworn ? SWORN_ROLE : PARTNER_ROLE)[lang])}</small>${ilanLink(p.name)}</div>`; }).join('')}</div>`;
   const langs = `<ul class="chips">${LANGS_SPOKEN[lang].map((l) => `<li>${l}</li>`).join('')}</ul>`;
   const waJoin = waLink(s('waJoin', lang));
   return html.replace(/\{\{URL:(\w+)\}\}/g, (_, k) => (k === 'list' || k === 'contact' || k === 'guide' ? url(lang, k) : url(lang, k)))
@@ -1533,7 +1537,7 @@ function pageAgent(ad, list, lang) {
   const t = T[lang]; const tr = GL(lang) === 'tr'; const ru = lang === 'ru'; const tx = (a, b, c) => (lang === 'tr' ? a : ru ? c : b);
   const P = EKIP_PROFIL.get(ad); const pf = P?.profil || null;
   const d = list.find((l) => l.danisman)?.danisman || (P ? { ad, unvan: P.unvan, tel: P.telefon ? (P.telefon.startsWith('+') ? P.telefon : '+90' + P.telefon.replace(/\D/g, '').replace(/^0/, '')) : SITE.phoneRaw, foto: panelFoto(P.foto) } : { ad, unvan: s('broker', lang), tel: SITE.phoneRaw, telText: SITE.phone, foto: SITE.brokerPhoto });
-  const foto = d.foto || (P && panelFoto(P.foto));
+  const vf = VITRIN_FOTO.get(ad); const foto = (vf && /^https:\/\/[^/]+\.supabase\.co\//.test(vf) ? vf : '') || d.foto || (P && panelFoto(P.foto)) || (vf ? panelFoto(vf) : '');
   const yorumlar = EKIP_YORUM.get(ad) || [];
   const yil = pf?.baslangic ? new Date().getFullYear() - pf.baslangic : 0;
   const bolge = (pf?.bolgeler || []).map((v) => profLab(v, lang)); const tur = (pf?.turler || []).map((v) => profLab(v, lang));

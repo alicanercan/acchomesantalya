@@ -10,24 +10,24 @@ export const POSTS6 = [
     slug: 'antalya-avm-rehberi', cat: 'bolge', date: '2026-11-20', icon: '🛍️',
     tr: {
       title: 'Antalya AVM Rehberi 2026: Alışveriş Merkezleri ve Yakın Semtler',
-      seo: 'Antalya AVM’ler Listesi ve İsimleri 2026, İlçe İlçe',
+      seo: 'Antalya AVM’ler Listesi 2026: 12 Alışveriş Merkezi, İlçe İlçe',
       desc: 'Antalya’daki AVM’lerin listesi ilçe ilçe: MarkAntalya, TerraCity, Mall of Antalya, ÖzdilekPark, 5M Migros, Erasta, Deepo, Laura, ShemAll; en büyük ve havalimanına en yakın AVM’ler.',
       html: `
 <p>Antalya’da ev seçerken alışverişe, sinemaya ve günlük ihtiyaçlara yakınlık, özellikle aileler için belirleyici ölçütlerden biri. Bu rehberde şehrin başlıca alışveriş merkezlerini konumlarıyla ve çevresindeki konut bölgeleriyle birlikte derledik. Sıralamayı, Google’da Antalya’dan yapılan aramalara göre belirledik.</p>
 <h2>Antalya AVM listesi (2026)</h2>
-<table><thead><tr><th>AVM</th><th>İlçe</th><th>Semt / konum</th></tr></thead><tbody>
-<tr><td>MarkAntalya</td><td>Muratpaşa</td><td>Tahılpazarı, şehir merkezi</td></tr>
-<tr><td>TerraCity</td><td>Muratpaşa</td><td>Fener, Tekelioğlu Caddesi</td></tr>
-<tr><td>Laura AVM</td><td>Muratpaşa</td><td>Lara, Tekelioğlu Caddesi</td></tr>
-<tr><td>ShemAll</td><td>Muratpaşa</td><td>Lara</td></tr>
-<tr><td>5M Migros</td><td>Konyaaltı</td><td>Arapsuyu, Atatürk Bulvarı</td></tr>
-<tr><td>Fenix Center</td><td>Konyaaltı</td><td>Liman</td></tr>
-<tr><td>ÖzdilekPark</td><td>Kepez</td><td>Fabrikalar</td></tr>
-<tr><td>Erasta</td><td>Kepez</td><td>Otogar ve Akdeniz Üniversitesi Hastanesi yakını</td></tr>
-<tr><td>Mall of Antalya</td><td>Kepez</td><td>Altınova Sinan, havalimanı yolu</td></tr>
-<tr><td>Deepo Outlet Center</td><td>Kepez</td><td>Altınova Sinan, havalimanı karşısı</td></tr>
-<tr><td>Agora Antalya ve IKEA</td><td>Kepez</td><td>Havalimanı yolu</td></tr>
-<tr><td>The Land of Legends Shopping Avenue</td><td>Serik</td><td>Kadriye, Belek</td></tr>
+<table><thead><tr><th>AVM</th><th>İlçe</th><th>Semt / konum</th><th>Harita</th></tr></thead><tbody>
+<tr><td>MarkAntalya</td><td>Muratpaşa</td><td>Tahılpazarı, şehir merkezi</td><td><a href="https://www.google.com/maps/search/?api=1&query=MarkAntalya+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>TerraCity</td><td>Muratpaşa</td><td>Fener, Tekelioğlu Caddesi</td><td><a href="https://www.google.com/maps/search/?api=1&query=TerraCity+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Laura AVM</td><td>Muratpaşa</td><td>Lara, Tekelioğlu Caddesi</td><td><a href="https://www.google.com/maps/search/?api=1&query=Laura+AVM+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>ShemAll</td><td>Muratpaşa</td><td>Lara</td><td><a href="https://www.google.com/maps/search/?api=1&query=ShemAll+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>5M Migros</td><td>Konyaaltı</td><td>Arapsuyu, Atatürk Bulvarı</td><td><a href="https://www.google.com/maps/search/?api=1&query=5M+Migros+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Fenix Center</td><td>Konyaaltı</td><td>Liman</td><td><a href="https://www.google.com/maps/search/?api=1&query=Fenix+Center+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>ÖzdilekPark</td><td>Kepez</td><td>Fabrikalar</td><td><a href="https://www.google.com/maps/search/?api=1&query=ÖzdilekPark+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Erasta</td><td>Kepez</td><td>Otogar ve Akdeniz Üniversitesi Hastanesi yakını</td><td><a href="https://www.google.com/maps/search/?api=1&query=Erasta+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Mall of Antalya</td><td>Kepez</td><td>Altınova Sinan, havalimanı yolu</td><td><a href="https://www.google.com/maps/search/?api=1&query=Mall+of+Antalya+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Deepo Outlet Center</td><td>Kepez</td><td>Altınova Sinan, havalimanı karşısı</td><td><a href="https://www.google.com/maps/search/?api=1&query=Deepo+Outlet+Center+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>Agora Antalya ve IKEA</td><td>Kepez</td><td>Havalimanı yolu</td><td><a href="https://www.google.com/maps/search/?api=1&query=Agora+Antalya+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
+<tr><td>The Land of Legends Shopping Avenue</td><td>Serik</td><td>Kadriye, Belek</td><td><a href="https://www.google.com/maps/search/?api=1&query=The+Land+of+Legends+Shopping+Avenue+Antalya" target="_blank" rel="noopener nofollow">Haritada aç</a></td></tr>
 </tbody></table>
 <p>Aşağıda her AVM’yi, çevresindeki konut bölgeleriyle birlikte ayrıntılı anlatıyoruz.</p>
 <h2>1. ÖzdilekPark Antalya (Kepez)</h2>
@@ -61,6 +61,8 @@ export const POSTS6 = [
 <h2>11. Laura AVM ve ShemAll (Muratpaşa, Lara)</h2>
 <p>Lara’da Tekelioğlu Caddesi aksında, TerraCity’nin yakınında yer alan Laura AVM ve ShemAll, daha sakin ve butik ölçekte alışveriş isteyenlerin tercihi. Market, mağaza ve kafe seçenekleriyle Lara ve Şirinyalı sakinlerinin günlük ihtiyaçlarına yakın.</p>
 <p><b>Çevresindeki konut bölgeleri:</b> ${A('sirinyali', 'Şirinyalı')}, ${A('fener', 'Fener')} ve ${A('lara-guzeloba', 'Lara ve Güzeloba')}.</p>
+<h2>Planlanan yeni AVM ve otel projeleri: Döşemealtı</h2>
+<p>Şehrin kuzeyinde, Döşemealtı Altınkale’de yaklaşık 90 mağazalı yeni bir AVM için ÇED süreci başladı; yakınında büyük bir otel ve spor kompleksi de yükseliyor. Bölgede ev ya da arsa düşünenler için projenin konumunu, büyüklüğünü ve çevresine etkisini ayrı bir yazıda anlattık: <a href="{{URL:blog}}dosemealti-avm-ve-otel-projeleri/">Döşemealtı AVM ve otel projeleri</a>.</p>
 <h2>Hangi bölgeye hangi AVM yakın</h2>
 <table><thead><tr><th>Bölge</th><th>Yakın AVM’ler</th></tr></thead><tbody>
 <tr><td>Konyaaltı (Liman, Hurma, Arapsuyu)</td><td>5M Migros, Fenix Center, Erasta</td></tr>
@@ -78,6 +80,8 @@ export const POSTS6 = [
         ['Havalimanına en yakın AVM’ler hangileri?', 'Deepo Outlet, Mall of Antalya ve Agora/IKEA, havalimanı yolu üzerinde birbirine yakın konumda.'],
         ['Konyaaltı’nda hangi AVM’ler var?', '5M Migros ve Liman Mahallesi’ndeki Fenix Center. Erasta da Konyaaltı’nın kuzeyine yakın.'],
         ['Lara’ya en yakın AVM hangisi?', 'Fener Mahallesi’ndeki TerraCity.'],
+        ['Bulunduğum yere en yakın AVM hangisi?', 'Konyaaltı’nda 5M Migros ve Fenix Center; şehir merkezinde MarkAntalya; Lara, Fener ve Şirinyalı’da TerraCity, Laura ve ShemAll; Kepez’de ÖzdilekPark ve Erasta; Döşemealtı’na en yakın Erasta; Altıntaş, Altınova ve Kundu’da Mall of Antalya, Deepo ve Agora/IKEA; Belek ve Kadriye’de The Land of Legends.'],
+        ['Antalya’da yeni AVM yapılıyor mu?', 'Döşemealtı Altınkale’de yaklaşık 90 mağazalı yeni bir AVM için ÇED süreci başladı; ayrıntılar Döşemealtı AVM ve otel projeleri yazımızda.'],
         ['Zara, MediaMarkt ve Decathlon Antalya’da hangi AVM’lerde?', 'Zara: TerraCity ve 5M Migros. MediaMarkt: MarkAntalya, TerraCity ve 5M Migros. Decathlon: Erasta ve TerraCity.'],
         ['Toplu taşımayla en kolay ulaşılan AVM hangisi?', 'Şehrin tam merkezindeki MarkAntalya; otobüs hatları ve raylı sistem burada kesişiyor.'],
       ],

@@ -306,7 +306,7 @@ export const POSTS4 = [
     },
     en: {
       title: 'COP31 Antalya: What the UN Climate Summit Leaves the City and Its Property Market',
-      seo: 'COP31 Antalya: What the Summit Means for Property', desc: 'COP31 runs 9–20 Nov 2026 at Antalya EXPO. New roads, congress infrastructure and energy-efficient buildings: what it means for Antalya property.',
+      seo: 'COP31 and Real Estate: What It Means for Antalya Homes', desc: 'Will COP31 affect where you live or what your home costs? What the Antalya climate summit means for construction, property prices and the areas around EXPO.',
       html: `
 <p>From 9 to 20 November 2026 Antalya is hosting the UN Climate Change Conference, COP31. Heads of state, negotiators, business, civil society and media from around the world are in the city for two weeks. What does that mean for anyone buying, selling or investing in Antalya property? Based on official sources, we separate what is concrete from what is expectation.</p>
 <h2>What and where is COP31?</h2>
@@ -349,6 +349,8 @@ export const POSTS4 = [
 </ol>`,
       faq: [
         ['When and where is COP31?', 'COP31 takes place from 9 to 20 November 2026 at the Antalya EXPO Center in Soğucaksu, Aksu. Türkiye hosts and holds the Presidency; Australia presides over the negotiations.'],
+        ['Will COP31 affect where I live or what my home costs?', 'Not directly. A two-week summit does not set house prices; interest rates, credit, inflation and supply and demand do. What lasts is the infrastructure built for it, mainly new roads and the airport–EXPO–Altıntaş–Kundu corridor, which can make those areas easier to live in and more visible to buyers over time.'],
+        ['What does COP31 mean for construction and real estate?', 'More attention to energy efficiency, insulation and climate-resilient building, plus congress and hotel infrastructure around Antalya EXPO and Belek. For buyers, it is worth checking a building’s energy certificate (EKB) and how close it is to the new transport links.'],
         ['Will COP31 raise house prices in Antalya?', 'A two-week event does not lift prices permanently on its own; rates, credit, inflation and supply and demand set prices. The lasting effect comes through new roads, congress infrastructure and the city’s international profile.'],
         ['Which areas are most affected?', 'The airport–EXPO–Altıntaş–Kundu corridor and the Belek hotel zone, where the new roads, the airport link and water infrastructure works are concentrated.'],
         ['Can I let my home short-term during congresses?', 'Letting a home for tourism requires a permit from the Ministry of Culture and Tourism and the consent of the other owners in the building. Unpermitted letting carries heavy fines.'],

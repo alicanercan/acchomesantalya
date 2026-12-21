@@ -23,6 +23,7 @@ export const POSTS5 = [
 <p><b>Konyaaltı:</b> Altınkum, Arapsuyu, Liman, Uncalı, Gürsu, Hurma, Sarısu ve Toros. Denize yakın, talebi güçlü bu mahallelerde parsel bazlı dönüşüm ve kat karşılığı apartman projeleri yoğun. Ayrıntılar için <a href="{{URL:areas}}konyaalti/">Konyaaltı rehberimiz</a>.</p>
 <p><b>Kepez:</b> Kepezaltı–Santral riskli alanı, Güneş Mahallesi ve Gülveren dönüşüm projeleri ilçedeki kamu eliyle yürütülen alan bazlı uygulamalar.</p>
 <p>Bir mahallenin listede olması her binanın riskli olduğu anlamına gelmez. Karar, binaya özel riskli yapı tespitiyle verilir.</p>
+<p>Yeşilbahçe, Şirinyalı, Fener, Bahçelievler, Varlık, Yıldız, Yüksekalan ve Arapsuyu için mahalle notları, müteahhit soruları ve destekler: <a href="{{URL:blog}}yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/">mahalle bazlı kentsel dönüşüm rehberimiz</a>.</p>
 <h2>Adım adım süreç</h2>
 <ol>
 <li><b>Riskli yapı tespiti:</b> Bakanlıkça lisanslandırılmış bir kuruluşa başvurulur. Kuruluş binadan karot (beton numunesi) alır, donatıyı tarar ve analiz yapar. Rapor idareye ve tapu müdürlüğüne bildirilir, tapuya şerh düşülür.</li>

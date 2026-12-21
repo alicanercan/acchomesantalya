@@ -989,6 +989,7 @@ const BLOG_COVERS = {
   'tapu-takyidati-nedir-serh-beyan-rehin-nasil-okunur': 'tapu-takyidat',
   'ataturk-antalya-ziyareti-6-mart-1930-osman-aga-bahcesi': 'osman-aga-bahce-kapisi',
   'antalya-kentsel-donusum-rehberi-muratpasa-konyaalti': 'antalya-kentsel-donusum-rehberi',
+  'yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum': 'kentsel-donusum-mahalleler',
   'cop31-antalya-iklim-zirvesi-gayrimenkul-etkisi': 'cop31-antalya-iklim-zirvesi',
   'topraktan-ve-lansman-fiyatiyla-daire-almak': 'topraktan-daire-almak',
   'antalyada-gayrimenkul-yatirimi-bolgeler-ve-stratejiler': 'antalya-gayrimenkul-yatirimi-bolgeler',

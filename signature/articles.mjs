@@ -6,12 +6,14 @@ const SAFE = { tr: `${MAIN}/blog/tapuda-guvenli-odeme-sistemi-2026/`, en: `${MAI
 const COST = { tr: `${MAIN}/araclar/tapu-harci-ve-alim-maliyeti/`, en: `${MAIN}/en/tools/title-deed-fee-and-buying-costs/`, ru: `${MAIN}/ru/kalkulyatory/poshlina-tapu-i-rashody/` };
 const ONLINE = { tr: `${MAIN}/online-gosterim-ve-tanisma-turu/`, en: `${MAIN}/en/online-viewing-and-inspection-trip/`, ru: `${MAIN}/ru/onlayn-prosmotr/` };
 const CIT = { tr: `${MAIN}/blog/gayrimenkul-ile-turk-vatandasligi-ve-ikamet-2026/`, en: `${MAIN}/en/blog/gayrimenkul-ile-turk-vatandasligi-ve-ikamet-2026/`, ru: `${MAIN}/ru/blog/gayrimenkul-ile-turk-vatandasligi-ve-ikamet-2026/` };
+const KD = { tr: `${MAIN}/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/`, en: `${MAIN}/en/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/`, ru: `${MAIN}/ru/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/` };
 const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 export const ARTSEG = {
   tapu: { tr: 'tapu-kaydi-nasil-kontrol-edilir', en: 'how-to-check-turkish-title-record', ru: 'kak-proverit-vypisku-iz-tapu' },
   escrow: { tr: 'antalya-guvenli-odeme-escrow', en: 'antalya-property-escrow-safe-payment', ru: 'eskrou-bezopasnaya-oplata-nedvizhimosti-antaliya' },
   remote: { tr: 'yabanci-alici-vekaletle-uzaktan-ev-alma', en: 'buy-property-in-antalya-remotely-power-of-attorney', ru: 'pokupka-nedvizhimosti-v-antalii-distancionno' },
+  donusum: { tr: 'kentsel-donusumde-dogru-muteahhit-ve-dogru-anlasma', en: 'urban-renewal-antalya-right-contractor-right-deal', ru: 'renovaciya-antaliya-pravilnyj-zastrojshhik' },
 };
 
 export const ARTS = {
@@ -186,6 +188,59 @@ export const ARTS = {
       faq: [
         ['Безопасно ли покупать, не приезжая?', 'Риск сильно снижается, если доверенность узкая, оплата проходит одновременно с переоформлением и тапу проверено заранее.'],
         ['Где оформить доверенность?', 'В консульстве Турции или у нотариуса в вашей стране; нужны апостиль и присяжный перевод.'],
+      ],
+    },
+  },
+  donusum: {
+    tr: {
+      title: 'Kentsel Dönüşümde Doğru Müteahhit ve Doğru Anlaşma | Ali Caner Can',
+      desc: 'Muratpaşa ve Konyaaltı’nda kentsel dönüşümde malikler için doğru müteahhit seçimi, teklif karşılaştırma ve imzadan önce sorulacak sorular. Broker Ali Caner Can anlatıyor.',
+      e: 'Malik rehberi · Kentsel dönüşüm', h1: 'Kentsel dönüşümde doğru müteahhidi nasıl buluyoruz',
+      lead: 'Bir apartman dönüşüme girdiğinde maliklerin en büyük kararı yıkım değil, müteahhit seçimidir. Yeşilbahçe’deki ofisimizden Gençlik’ten Arapsuyu’na kadar bu süreci maliklerle birlikte yürütüyoruz.',
+      secs: [
+        ['Önce bugünkü değeri biliyoruz', '<p>Pazarlığa girmeden önce dairenin ve arsa payının bugünkü piyasa değerini bölgedeki gerçek satış ve kira verisiyle çıkarıyoruz. Malik masaya bu rakamla oturduğunda teklifleri doğru okur.</p>'],
+        ['Firmayı belgeyle seçiyoruz', '<p>Yetki belgesi ve grubu, tamamlanmış ve iskânı alınmış projeler, mali güç. Eski müşterileriyle konuşmadan, binalarını gezmeden bir firmayı maliklere önermiyoruz.</p>'],
+        ['Teklifleri yan yana koyuyoruz', '<ul><li>Malike düşen <b>net</b> metrekare ve kat-cephe dağılımı</li><li>Teslim süresi ve gecikme cezası</li><li>Banka teminatı ya da tamamlama garantisi</li><li>Teknik şartname: asansör, yalıtım, ısıtma-soğutma, otopark</li><li>İnşaat süresince kira desteği</li></ul>'],
+        ['Mühendislik ve hukuk aynı masada', '<p>Ofisimizde inşaat, makine ve jeoloji mühendisleri, mimar ve iç mimarla çalışıyoruz; hukuk desteğimiz var. Zemin etüdünden asansör şartnamesine, malik kararından sözleşme metnine kadar konular tek yerde değerlendiriliyor.</p>'],
+        ['Mevzuat ve mahalle notları', '<p>Karar için artık üçte iki değil, hisseleri oranında salt çoğunluk yeterli; riskli yapı raporuna 15 gün içinde itiraz edilebiliyor; Yarısı Bizden yalnızca İstanbul’da geçerli. Mahalle mahalle notlar, destekler ve 7 adımlık süreç için ' + a(KD.tr, 'ACC HOMES kentsel dönüşüm rehberi') + '.</p><p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>'],
+      ],
+      faqT: 'Sık sorulan sorular',
+      faq: [
+        ['Kentsel dönüşümde müteahhit nasıl seçilir?', 'Yetki belgesi, iskânı alınmış tamamlanmış projeler, mali güç ve banka teminatı kontrol edilir; teklifler net metrekare, teslim süresi ve ceza maddeleriyle yan yana karşılaştırılır.'],
+        ['Dönüşüm kararı için kaç malik gerekir?', 'Hisseleri oranında paydaşların salt çoğunluğu; üçte iki kuralı 2023’te kaldırıldı.'],
+      ],
+    },
+    en: {
+      title: 'Urban Renewal in Antalya: The Right Contractor and the Right Deal | Ali Caner Can',
+      desc: 'How owners in Muratpaşa and Konyaaltı can choose the right contractor for urban renewal, compare offers and what to ask before signing. By broker Ali Caner Can.',
+      e: 'Owner’s guide · Urban renewal', h1: 'How we find the right contractor for urban renewal',
+      lead: 'When a building goes into urban renewal (kentsel dönüşüm), the owners’ biggest decision is not demolition but the choice of contractor. From our office in Yeşilbahçe we run this process with owners from Gençlik to Arapsuyu.',
+      secs: [
+        ['We start with today’s value', '<p>Before any negotiation we establish the market value of the flat and its land share from real sales and rent data in the neighbourhood, so owners can read offers correctly.</p>'],
+        ['We choose firms on evidence', '<p>Licence class, completed projects with occupancy permits and financial strength. We do not recommend a firm before talking to its past clients and visiting its buildings.</p>'],
+        ['We put offers side by side', '<ul><li><b>Net</b> area per owner and floor and facade allocation</li><li>Delivery time and delay penalties</li><li>Bank or completion guarantee</li><li>Technical specification: lift, insulation, heating and cooling, parking</li><li>Rent support during construction</li></ul>'],
+        ['Engineering and legal at one table', '<p>Our office works with civil, mechanical and geological engineers, an architect and an interior architect, with legal support.</p>'],
+        ['Rules and neighbourhood notes', '<p>A simple majority of owners by share is now enough; objections to a risk report must be filed within 15 days; the Yarısı Bizden campaign applies only in Istanbul. Full details: ' + a(KD.en, 'ACC HOMES urban renewal guide') + '.</p><p><small>General information, not legal advice.</small></p>'],
+      ],
+      faqT: 'Frequently asked questions',
+      faq: [
+        ['How do I choose a contractor for urban renewal?', 'Check the licence, completed projects with occupancy permits, financial strength and bank guarantees, and compare offers on net area, delivery time and penalties.'],
+      ],
+    },
+    ru: {
+      title: 'Реновация в Анталии: правильный застройщик и выгодная сделка | Али Джанер Джан',
+      desc: 'Как собственникам в Муратпаше и Коньяалты выбрать застройщика при реновации, сравнить предложения и что спросить до подписания. Рассказывает брокер Али Джанер Джан.',
+      e: 'Гид для собственников · Реновация', h1: 'Как мы находим правильного застройщика при реновации',
+      lead: 'Когда дом идёт под реновацию (кентсель дёнюшюм), главное решение собственников — не снос, а выбор застройщика. Из офиса в Ешильбахче мы ведём этот процесс вместе с собственниками от Генчлика до Арапсую.',
+      secs: [
+        ['Сначала — текущая стоимость', '<p>До переговоров мы определяем рыночную стоимость квартиры и доли участка по реальным сделкам и аренде в районе.</p>'],
+        ['Выбираем по документам', '<p>Лицензия, завершённые объекты с разрешением на ввод, финансовая устойчивость, отзывы прежних клиентов.</p>'],
+        ['Сравниваем предложения', '<ul><li>Чистая площадь и распределение этажей</li><li>Сроки и штрафы</li><li>Банковская гарантия</li><li>Техническая спецификация</li><li>Помощь с арендой на время стройки</li></ul>'],
+        ['Подробности', '<p>Решение принимается простым большинством по долям; возражение на отчёт — в течение 15 дней. Подробно: ' + a(KD.ru, 'руководство ACC HOMES по реновации') + '.</p><p><small>Материал носит информационный характер.</small></p>'],
+      ],
+      faqT: 'Частые вопросы',
+      faq: [
+        ['Сколько собственников должно согласиться?', 'Простое большинство пропорционально долям; правило двух третей отменено в 2023 году.'],
       ],
     },
   },

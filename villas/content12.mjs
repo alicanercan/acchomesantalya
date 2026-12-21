@@ -11,6 +11,8 @@ export const SEG12 = {
 export const OSELL = [
   { k: 'dosemealti', reg: 'dosemealti', n: { tr: 'Döşemealtı', en: 'Döşemealtı', ru: 'Дёшемеалты' }, loc: 'Döşemealtı’nda',
     p: { tr: 'Döşemealtı bugün Antalya’da villa talebinin en yoğun olduğu bölge. Altınkale, Yeşilbayır, Odabaşı ve çevresinde havuzlu müstakil villalar ve villa projeleri için yerli ve yabancı alıcılarla düzenli görüşüyoruz. Antalle Concept Houses’ın satışını da biz yürütüyoruz.', en: 'Döşemealtı is where villa demand in Antalya is strongest today. We speak regularly with local and international buyers for detached pool villas and villa projects in Altınkale, Yeşilbayır, Odabaşı and nearby. We also run the sales of Antalle Concept Houses.', ru: 'Сегодня Дёшемеалты — район с самым высоким спросом на виллы в Анталии. Мы постоянно работаем с местными и иностранными покупателями отдельных вилл с бассейном и проектов в Алтынкале, Ешильбайыре, Одабашы. Также ведём продажи Antalle Concept Houses.' } },
+  { k: 'kepez-duaci', reg: 'kepez-duaci', n: { tr: 'Kepez Duacı', en: 'Kepez Duacı', ru: 'Кепез Дуаджи' }, loc: 'Kepez Duacı’da',
+    p: { tr: 'Duacı, Kepez’in villa bölgesi: şehir merkezine ve Döşemealtı’na yakın, bahçeli ve havuzlu müstakil villalar. Döşemealtı’ndaki villa çalışmamızın hemen yanı başında; Duacı’daki villanızı yerinde görüp bölgedeki satılan ve satıştaki villalarla karşılaştırarak yazılı fiyat aralığı hazırlıyoruz.', en: 'Duacı is the villa area of Kepez: detached villas with gardens and pools, close to the city centre and Döşemealtı. It sits right next to our villa work in Döşemealtı; we see your villa in Duacı and prepare a written price range from sold and active villas in the area.', ru: 'Дуаджи — район вилл в Кепезе: отдельные виллы с садом и бассейном рядом с центром города и Дёшемеалты. Это соседний район с нашей работой по виллам в Дёшемеалты: осматриваем вашу виллу в Дуаджи и готовим письменный диапазон цены по проданным и выставленным виллам района.' } },
   { k: 'konyaalti', reg: 'konyaalti', n: { tr: 'Konyaaltı', en: 'Konyaaltı', ru: 'Коньяалты' }, loc: 'Konyaaltı’nda',
     p: { tr: 'Konyaaltı’nda Mollayusuf, Hurma, Sarısu, Liman, Doyran ve Geyikbayırı’ndaki villalar için çalışıyoruz. Denize ve şehre yakın villalar az olduğundan doğru fiyat ve doğru sunum belirleyici; Mollayusuf ve Hurma gibi yerleşik mahallelerde alıcı daha seçici.', en: 'We work with villas in Konyaaltı’s Mollayusuf, Hurma, Sarısu, Liman, Doyran and Geyikbayırı. Villas close to the sea and the city are few, so the right price and presentation decide the sale; buyers are more selective in established areas like Mollayusuf and Hurma.', ru: 'Работаем с виллами в Коньяалты: Моллаюсуф, Хурма, Сарысу, Лиман, Дойран и Гейикбайыры. Вилл у моря и города мало, поэтому решают правильная цена и подача; в Моллаюсуфе и Хурме покупатели особенно требовательны.' } },
   { k: 'lara', reg: 'lara-kundu', n: { tr: 'Lara', en: 'Lara', ru: 'Лара' }, loc: 'Lara’da',
@@ -24,7 +26,7 @@ export const OSELL = [
 ];
 
 // Kiraya verme: genel + bölge (/villami-kiraya-ver/<k>/)
-export const OLET = ['dosemealti', 'kemer', 'konyaalti', 'belek'];
+export const OLET = ['dosemealti', 'kepez-duaci', 'kemer', 'konyaalti', 'belek'];
 
 export const U12 = {
   tr: {

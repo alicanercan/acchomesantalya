@@ -75,6 +75,8 @@ export const POSTS19 = [
 <li><b>Çevre:</b> Projenin yanında imar planında bir okul alanı ayrılmış durumda.</li>
 </ul>
 <p>Altınkale’de AVM, otel ve spor tesisleri planlanırken bölgede bitmiş, tapusu hazır ve planlı büyüyen bir proje seçeneği bulunuyor. Antalle’yi görmek, örnek villayı gezmek ya da ${AREA('Döşemealtı’ndaki')} diğer seçenekleri (örneğin Yeniköy’deki ${NOX('Nox Apt')}) değerlendirmek için ${WA('bize WhatsApp’tan yazın →')}</p>
+<h2>Döşemealtı’nda villanız ya da eviniz var mı?</h2>
+<p>Altınkale’deki ofisimizde Döşemealtı ve Kepez Duacı’daki villa sahipleriyle yüz yüze görüşüyoruz. Satmak ya da kiraya vermek istediğiniz mülkü yerinde görüp bölgedeki emsallerle yazılı fiyat ya da kira aralığı hazırlıyoruz; ev sahibinden kiralama komisyonu almıyoruz. <a href="{{URL:emlakci_dosemealti}}">Döşemealtı emlak ofisi →</a> · <a href="https://accvillas.com/villami-sat/dosemealti/" target="_blank" rel="noopener">Döşemealtı’nda villamı satmak istiyorum →</a> · <a href="https://accvillas.com/villami-kiraya-ver/dosemealti/" target="_blank" rel="noopener">Villamı kiraya vermek istiyorum →</a> · <a href="https://accvillas.com/villami-sat/kepez-duaci/" target="_blank" rel="noopener">Kepez Duacı villa sahipleri →</a></p>
 <p class="srcs">Bu yazı bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Projelerle ilgili bilgiler resmi kurumların ve yerel basının yayımladığı kadardır.</p>
 <h2>Kaynaklar</h2>
 ${SRC}`,

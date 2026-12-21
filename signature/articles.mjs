@@ -202,7 +202,7 @@ export const ARTS = {
         ['Firmayı belgeyle seçiyoruz', '<p>Yetki belgesi ve grubu, tamamlanmış ve iskânı alınmış projeler, mali güç. Eski müşterileriyle konuşmadan, binalarını gezmeden bir firmayı maliklere önermiyoruz.</p>'],
         ['Teklifleri yan yana koyuyoruz', '<ul><li>Malike düşen <b>net</b> metrekare ve kat-cephe dağılımı</li><li>Teslim süresi ve gecikme cezası</li><li>Banka teminatı ya da tamamlama garantisi</li><li>Teknik şartname: asansör, yalıtım, ısıtma-soğutma, otopark</li><li>İnşaat süresince kira desteği</li></ul>'],
         ['Mühendislik ve hukuk aynı masada', '<p>Ofisimizde inşaat, makine ve jeoloji mühendisleri, mimar ve iç mimarla çalışıyoruz; hukuk desteğimiz var. Zemin etüdünden asansör şartnamesine, malik kararından sözleşme metnine kadar konular tek yerde değerlendiriliyor.</p>'],
-        ['Mevzuat ve mahalle notları', '<p>Karar için artık üçte iki değil, hisseleri oranında salt çoğunluk yeterli; riskli yapı raporuna 15 gün içinde itiraz edilebiliyor; Yarısı Bizden yalnızca İstanbul’da geçerli. Mahalle mahalle notlar, destekler ve 7 adımlık süreç için ' + a(KD.tr, 'ACC HOMES kentsel dönüşüm rehberi') + '.</p><p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>'],
+        ['Mevzuat ve mahalle notları', '<p>Karar için artık üçte iki değil, hisseleri oranında salt çoğunluk yeterli; riskli yapı raporuna 15 gün içinde itiraz edilebiliyor; Yarısı Bizden yalnızca İstanbul’da geçerli. Mahalle mahalle notlar, destekler ve 7 adımlık süreç için ' + a(KD.tr, 'ACC HOMES kentsel dönüşüm rehberi') + '. Binanız için müteahhit ve anlaşma desteği: ' + a(`${MAIN}/kentsel-donusum/`, 'ACC HOMES kentsel dönüşüm hizmeti') + '.</p><p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>'],
       ],
       faqT: 'Sık sorulan sorular',
       faq: [
@@ -220,7 +220,7 @@ export const ARTS = {
         ['We choose firms on evidence', '<p>Licence class, completed projects with occupancy permits and financial strength. We do not recommend a firm before talking to its past clients and visiting its buildings.</p>'],
         ['We put offers side by side', '<ul><li><b>Net</b> area per owner and floor and facade allocation</li><li>Delivery time and delay penalties</li><li>Bank or completion guarantee</li><li>Technical specification: lift, insulation, heating and cooling, parking</li><li>Rent support during construction</li></ul>'],
         ['Engineering and legal at one table', '<p>Our office works with civil, mechanical and geological engineers, an architect and an interior architect, with legal support.</p>'],
-        ['Rules and neighbourhood notes', '<p>A simple majority of owners by share is now enough; objections to a risk report must be filed within 15 days; the Yarısı Bizden campaign applies only in Istanbul. Full details: ' + a(KD.en, 'ACC HOMES urban renewal guide') + '.</p><p><small>General information, not legal advice.</small></p>'],
+        ['Rules and neighbourhood notes', '<p>A simple majority of owners by share is now enough; objections to a risk report must be filed within 15 days; the Yarısı Bizden campaign applies only in Istanbul. Full details: ' + a(KD.en, 'ACC HOMES urban renewal guide') + '. Developer and deal support for your building: ' + a(`${MAIN}/en/urban-renewal-antalya/`, 'ACC HOMES urban renewal service') + '.</p><p><small>General information, not legal advice.</small></p>'],
       ],
       faqT: 'Frequently asked questions',
       faq: [
@@ -236,7 +236,7 @@ export const ARTS = {
         ['Сначала — текущая стоимость', '<p>До переговоров мы определяем рыночную стоимость квартиры и доли участка по реальным сделкам и аренде в районе.</p>'],
         ['Выбираем по документам', '<p>Лицензия, завершённые объекты с разрешением на ввод, финансовая устойчивость, отзывы прежних клиентов.</p>'],
         ['Сравниваем предложения', '<ul><li>Чистая площадь и распределение этажей</li><li>Сроки и штрафы</li><li>Банковская гарантия</li><li>Техническая спецификация</li><li>Помощь с арендой на время стройки</li></ul>'],
-        ['Подробности', '<p>Решение принимается простым большинством по долям; возражение на отчёт — в течение 15 дней. Подробно: ' + a(KD.ru, 'руководство ACC HOMES по реновации') + '.</p><p><small>Материал носит информационный характер.</small></p>'],
+        ['Подробности', '<p>Решение принимается простым большинством по долям; возражение на отчёт — в течение 15 дней. Подробно: ' + a(KD.ru, 'руководство ACC HOMES по реновации') + '. Подбор застройщика и договор: ' + a(`${MAIN}/ru/renovatsiya-antalya/`, 'услуга реновации ACC HOMES') + '.</p><p><small>Материал носит информационный характер.</small></p>'],
       ],
       faqT: 'Частые вопросы',
       faq: [

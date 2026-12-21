@@ -240,7 +240,7 @@ export const PAGES = {
 <div><h3>Proje pazarlaması</h3><p>Müteahhit ve inşaat firmalarına satış ve pazarlama stratejisi, ekip kurulumu, CRM, fiyatlama ve pazara giriş danışmanlığı. Capital İnşaat, Antalle Concept Houses ve Prime Lara bu çalışmaların örnekleridir.</p></div>
 <div><h3>Uluslararası yatırım</h3><p>Yabancı yatırımcılara kendi dilinde, kurumsal standartta hizmet. Rus, Ukraynalı ve Avrupalı alıcılara satışlar; Danube Properties ile Dubai yatırım fırsatları.</p></div>
 <div><h3>Veriye dayalı fiyatlama</h3><p>Her fiyat önerisi emsal, bölge ve piyasa verisine dayanır. Mülk sahibine gerçekçi ve savunulabilir bir fiyat sunulur.</p></div>
-<div><h3>Kat karşılığı ve kentsel dönüşüm</h3><p>Arsa sahibi ile müteahhidi doğru şartlarla buluşturur, süreci baştan sona takip eder.</p></div>
+<div><h3>Kat karşılığı ve kentsel dönüşüm</h3><p>Arsa sahibi ile müteahhidi doğru şartlarla buluşturur, süreci baştan sona takip eder.</p><p><a href="{{URL:donusum}}">Kentsel dönüşüm hizmetimiz →</a></p></div>
 <div><h3>Ekip ve mentorluk</h3><p>Mühendislik, havacılık, finans, hukuk ve kurumsal yönetim gibi farklı geçmişlerden gelen iş ortaklarıyla omuz omuza çalışır; ofis içi mentorluk ve saha eğitimi verir.</p></div>
 </div>
 <h2>Değerleri</h2>
@@ -287,7 +287,7 @@ export const PAGES = {
 <div><h3>Project marketing</h3><p>Sales and marketing strategy, team building, CRM, pricing and market-entry advice for developers. Capital İnşaat, Antalle Concept Houses and Prime Lara are examples.</p></div>
 <div><h3>International investment</h3><p>Service for foreign investors in their own language, to corporate standards: sales to Russian, Ukrainian and European buyers, and Dubai opportunities with Danube Properties.</p></div>
 <div><h3>Data-driven pricing</h3><p>Every price recommendation is backed by comparables and local market data, so owners get a realistic, defensible price.</p></div>
-<div><h3>Land-for-flats and urban renewal</h3><p>Brings landowners and developers together on fair terms and follows the process from start to finish.</p></div>
+<div><h3>Land-for-flats and urban renewal</h3><p>Brings landowners and developers together on fair terms and follows the process from start to finish.</p><p><a href="{{URL:donusum}}">Our urban renewal service →</a></p></div>
 <div><h3>Team and mentoring</h3><p>Works shoulder to shoulder with partners from engineering, aviation, finance, law and corporate backgrounds, with in-office mentoring and field training.</p></div>
 </div>
 <h2>Values</h2>

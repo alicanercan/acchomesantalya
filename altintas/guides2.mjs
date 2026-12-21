@@ -8,6 +8,7 @@ export const G2SEG = {
   g_kiralikev: { tr: 'altintas-kiralik-ev', en: 'houses-for-rent-altintas', ru: 'arenda-zhilya-altyntash' },
   g_projeler: { tr: 'altintas-yeni-projeler-2026', en: 'new-projects-altintas-2026', ru: 'novye-proekty-altyntash-2026' },
   g_gayrimenkul: { tr: 'altintas-gayrimenkul-rehberi', en: 'real-estate-in-altintas', ru: 'nedvizhimost-v-altyntashe' },
+  g_donusum: { tr: 'kentsel-donusum-ve-altintas', en: 'urban-renewal-and-altintas', ru: 'renovaciya-i-altyntash' },
 };
 
 export const G2 = {
@@ -231,6 +232,52 @@ export const G2 = {
         ['В каком округе находится Алтынташ?', 'В округе Аксу, между аэропортом и побережьем Лары.'],
         ['Может ли иностранец купить недвижимость в Алтынташе?', 'Во многих частях — да; некоторые зоны закрыты. Мы проверяем каждый объект заранее.'],
         ['Вы говорите по-русски?', 'Да, сайт на русском, а команда ACC HOMES работает на 12 языках.'],
+      ],
+    },
+  },
+g_donusum: {
+    list: 'rent',
+    tr: {
+      title: 'Kentsel Dönüşüm ve Altıntaş: İnşaat Süresince Ev ya da Yeni Daire',
+      desc: 'Muratpaşa ve Konyaaltı’nda binası kentsel dönüşüme giren malikler için Altıntaş: inşaat süresince kiralık ev ya da beklemeden yeni bir siteye geçmek. ACC HOMES Altıntaş.',
+      e: 'Kentsel dönüşüm · Altıntaş', h1: 'Kentsel dönüşümde Altıntaş seçeneği',
+      lead: 'Antalya merkezinde binası dönüşüme giren aileler için iki soru öne çıkıyor: İnşaat sürerken nerede oturacağız, yoksa beklemeden yeni bir eve mi geçelim? Altıntaş ikisine de cevap veren bir bölge.',
+      secs: [
+        ['İnşaat süresince Altıntaş’ta oturmak', '<p>Dönüşüm süresince devlet malike 18 aya kadar kira yardımı ödüyor. Altıntaş, Lara’ya, havalimanına ve merkeze yakınlığı, yeni ve havuzlu site stoku ile bu dönem için tercih edilen bölgelerden. Aşağıdaki güncel kiralık ilanlarımıza bakabilir, aradığınız ev için WhatsApp’tan yazabilirsiniz.</p>'],
+        ['Beklemeden yeni bir eve geçmek', '<p>Bazı malikler dönüşümün bitmesini beklemek yerine dairelerinin ve arsa paylarının bugünkü değerini değerlendirip Altıntaş’ta yeni bir siteye geçmeyi tercih ediyor. Önce dairenizin bugünkü değerini bölge verisiyle çıkarıyor, ardından aynı bütçeyle Altıntaş’ta alınabilecek daireleri birlikte inceliyoruz.</p>'],
+        ['Dönüşüm sürecinde bilmeniz gerekenler', '<ul><li>Dönüşüm kararı hisseleri oranında salt çoğunlukla alınıyor; üçte iki kuralı 2023’te kaldırıldı.</li><li>Riskli yapı raporuna 15 gün içinde itiraz edilebiliyor.</li><li>“Yarısı Bizden” kampanyası yalnızca İstanbul’da geçerli.</li></ul><p>Mahalle mahalle ayrıntılar ve müteahhit seçimi için: <a href="https://acchomesantalya.com/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/">Yeşilbahçe, Şirinyalı, Fener ve çevresinde kentsel dönüşüm rehberi</a>.</p><p><small>Genel bilgilendirmedir; hukuki görüş yerine geçmez.</small></p>'],
+      ],
+      faq: [
+        ['Kentsel dönüşümde kira yardımı ne kadar süre ödenir?', 'Riskli yapıdaki malike 18 aya kadar aylık ödenir; tutarı il grubuna göre belirlenir, güncel tutarı İl Müdürlüğü’nden teyit edin.'],
+        ['Dönüşüm sürecinde Altıntaş’ta kiralık ev bulabilir miyim?', 'Evet. Güncel kiralık ilanlar bu sayfada; aradığınız özellikleri WhatsApp’tan yazarsanız yeni gelen evleri size iletiriz.'],
+      ],
+    },
+    en: {
+      title: 'Urban Renewal and Altıntaş: A Home During Construction or a New Flat',
+      desc: 'For owners in Muratpaşa and Konyaaltı whose building is going into urban renewal: rent in Altıntaş during construction, or move to a new development without waiting.',
+      e: 'Urban renewal · Altıntaş', h1: 'Altıntaş as an urban renewal option',
+      lead: 'When a building in central Antalya goes into urban renewal (kentsel dönüşüm), families ask two questions: where do we live during construction, or should we move to a new home now? Altıntaş answers both.',
+      secs: [
+        ['Living in Altıntaş during construction', '<p>Owners receive state rent assistance for up to 18 months. Close to Lara, the airport and the city, with new gated developments with pools, Altıntaş is a popular choice for this period. See our current rentals below.</p>'],
+        ['Moving to a new home without waiting', '<p>Some owners use the current value of their flat and land share to move straight into a new development in Altıntaş. We value your flat first, then look at what the same budget buys in Altıntaş.</p>'],
+        ['Good to know', '<p>Renewal decisions are taken by a simple majority of owners by share; objections to a risk report must be filed within 15 days; the Yarısı Bizden campaign applies only in Istanbul. More: <a href="https://acchomesantalya.com/en/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/">urban renewal guide</a>.</p>'],
+      ],
+      faq: [
+        ['Can I rent in Altıntaş during urban renewal?', 'Yes. Current rentals are on this page; message us on WhatsApp with what you need.'],
+      ],
+    },
+    ru: {
+      title: 'Реновация и Алтынташ: жильё на время стройки или новая квартира',
+      desc: 'Для собственников в Муратпаше и Коньяалты, чей дом идёт под реновацию: аренда в Алтынташе на время стройки или переезд в новый комплекс без ожидания.',
+      e: 'Реновация · Алтынташ', h1: 'Алтынташ при реновации',
+      lead: 'Когда дом в центре Анталии идёт под реновацию, семьи решают: где жить во время стройки или переехать сразу? Алтынташ подходит для обоих вариантов.',
+      secs: [
+        ['Жить в Алтынташе во время стройки', '<p>Собственник получает помощь с арендой до 18 месяцев. Алтынташ рядом с Ларой и аэропортом, здесь много новых комплексов с бассейнами. Актуальные объявления об аренде — ниже.</p>'],
+        ['Переезд без ожидания', '<p>Оценим вашу квартиру и долю участка и подберём квартиру в Алтынташе в том же бюджете.</p>'],
+        ['Важно знать', '<p>Решение принимается простым большинством по долям; возражение — в течение 15 дней. Подробнее: <a href="https://acchomesantalya.com/ru/blog/yesilbahce-sirinyali-fener-bahcelievler-kentsel-donusum/">руководство по реновации</a>.</p>'],
+      ],
+      faq: [
+        ['Можно ли снять жильё в Алтынташе на время реновации?', 'Да, актуальные объявления на этой странице; напишите нам в WhatsApp.'],
       ],
     },
   },

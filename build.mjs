@@ -863,7 +863,7 @@ function trustStrip(lang) {
 
 function trustBand(lang) {
   const shot = fs.existsSync(path.join(ROOT, 'static/img/google-isletme.webp'));
-  return `<div class="aiband"><div class="aitext"><div class="ailogos"><span>ChatGPT</span><span>Gemini</span><span>Claude</span><span>Copilot</span></div><h3>🤖 ${sT(TRUST.aiTitle, lang)}</h3><p>${esc(sT(TRUST.aiText, lang))}</p><p class="aireal">✓ ${esc(sT(TRUST.real, lang))}</p></div>${shot ? `<a class="aishot" href="${SITE.google.mapsUrl}" target="_blank" rel="noopener"><img src="/img/google-isletme.webp" alt="ACC HOMES Google İşletme Profili" loading="lazy"></a>` : ''}</div>`;
+  return `<div class="aiband"><div class="aitext"><div class="ailogos"><span>ChatGPT</span></div><h3>🤖 ${sT(TRUST.aiTitle, lang)}</h3><p>${esc(sT(TRUST.aiText, lang))}</p><p class="aireal">✓ ${esc(sT(TRUST.real, lang))}</p></div>${shot ? `<a class="aishot" href="${SITE.google.mapsUrl}" target="_blank" rel="noopener"><img src="/img/google-isletme.webp" alt="ACC HOMES Google İşletme Profili" loading="lazy"></a>` : ''}</div>`;
 }
 function reviewsBlock(lang) {
   const t = T[lang];

@@ -2050,6 +2050,7 @@ const HUMAN_OK = /^\/((?:de|fa|ar|ru|pl|es|fr|nl|sv|zh)|de\/(bewertungen|kontakt
     let h2 = altRe ? h.replace(altRe, '') : h;
     // Panelden gelen Almanca ilan metinlerindeki eski ofis adresi (Caner: 1488 Sokak hiçbir yerde kalmamalı)
     h2 = h2.replace(/B[üu]ro ?1 ?: ?Şirinyalı Mah[^<\\]{0,12}1488[^<\\]*?Antalya/gi, 'Büro 1: ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Bulvarı No:36/B, Muratpaşa/Antalya');
+    h2 = h2.replace(/Büro: ?(?:<br>|\\n|\n)?\s*Şirinyalı(?: Mah\.?|-Viertel,?) 1488[\s\S]{0,40}?Muratpaşa ?\/ ?Antalya/g, 'Büro: ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Bulvarı No:36/B, Muratpaşa/Antalya');
     if (FALLBACK.has(u) && !h2.includes('name="robots"')) h2 = h2.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"');
     if (h2 !== h) fs.writeFileSync(f, h2);
   }

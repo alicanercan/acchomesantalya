@@ -2019,7 +2019,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 { const r = applyTM(OUT, LANGS.filter((l) => !['tr', 'en'].includes(l))); console.log('çeviri belleği:', r.n, 'parça,', r.pages, 'sayfa'); }
 const FALLBACK = new Set();
 // Elle çevrilip kontrol edilmiş ama içeriği çoğunlukla özgün dildeki yorumlar, adres ve isimlerden oluşan sayfalar (kelime benzerliği yanıltıcı)
-const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil)|ru\/(otzyvy|kontakty)|pl\/(opinie|kontakt)|es\/(opiniones|contacto)|fr\/(avis|contact)|nl\/(beoordelingen|contact)|sv\/(omdomen|kontakt)|zh\/(pingjia|lianxi)|en\/(reviews|contact))\/$/;
+const HUMAN_OK = /^\/((?:de|fa|ar|ru|pl|es|fr|nl|sv|zh)|de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|ar\/(araa|ittasil)|ru\/(otzyvy|kontakty)|pl\/(opinie|kontakt)|es\/(opiniones|contacto)|fr\/(avis|contact)|nl\/(beoordelingen|contact)|sv\/(omdomen|kontakt)|zh\/(pingjia|lianxi)|en\/(reviews|contact))\/$/;
 {
   const words = (h) => { const m = h.match(/<main[\s\S]*?<\/main>/); const t = (m ? m[0] : h).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '); return new Set(t.match(/[\p{L}\p{N}]{5,}/gu) || []); };
   const fileOf = (u) => path.join(OUT, u, 'index.html');
@@ -2048,6 +2048,8 @@ const HUMAN_OK = /^\/(de\/(bewertungen|kontakt)|fa\/(nazarat|tamas|darbare-ma)|a
   for (const f of walk(OUT)) {
     let h = fs.readFileSync(f, 'utf8'); const u = '/' + path.relative(OUT, path.dirname(f)).split(path.sep).join('/') + '/';
     let h2 = altRe ? h.replace(altRe, '') : h;
+    // Panelden gelen Almanca ilan metinlerindeki eski ofis adresi (Caner: 1488 Sokak hiçbir yerde kalmamalı)
+    h2 = h2.replace(/B[üu]ro ?1 ?: ?Şirinyalı Mah[^<\\]{0,12}1488[^<\\]*?Antalya/gi, 'Büro 1: ACC Plaza, Yeşilbahçe Mah. Portakal Çiçeği Bulvarı No:36/B, Muratpaşa/Antalya');
     if (FALLBACK.has(u) && !h2.includes('name="robots"')) h2 = h2.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"');
     if (h2 !== h) fs.writeFileSync(f, h2);
   }

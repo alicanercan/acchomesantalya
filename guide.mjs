@@ -148,7 +148,7 @@ export const GUIDES = [
 <h2>Temel şartlar</h2>
 <ul class="ticks">
 <li>Konut niteliğinde taşınmaz ve konutun gerçekten ikamet amacıyla kullanılması</li>
-<li>Güncel düzenlemeye göre taşınmazın değerinin en az <b>200.000 ABD Doları</b> veya Türk lirası karşılığı olması (değer resmî değerleme raporuna göre esas alınır)</li>
+<li>Güncel düzenlemeye göre taşınmazın değerinin en az <b>200.000 ABD Doları</b> veya Türk lirası karşılığı olması (16 Ekim 2023 ve sonrasındaki alımlarda tapudaki satış bedeli ve tapu günündeki Merkez Bankası döviz satış kuru esas alınır; güncel uygulamayı alımdan önce il göç idaresinden teyit edin)</li>
 <li>Geçerli pasaport, sağlık sigortası, adres kaydı ve Göç İdaresi’nin istediği diğer belgeler</li>
 </ul>
 <p>Başvurular Göç İdaresi’nin e-ikamet sistemi üzerinden yapılır. Eş ve 18 yaş altı çocuklar başvuruya eklenebilir.</p>
@@ -161,7 +161,7 @@ export const GUIDES = [
 <h2>Key requirements</h2>
 <ul class="ticks">
 <li>A residential property that you genuinely use as your home</li>
-<li>Under current rules, a property value of at least <b>USD 200,000</b> or the Turkish lira equivalent, based on the official valuation report</li>
+<li>Under current rules, a property value of at least <b>USD 200,000</b> or the Turkish lira equivalent (for purchases on or after 16 October 2023, based on the sale price on the title deed and that day’s Central Bank selling rate; confirm current practice with the provincial migration office before buying)</li>
 <li>Valid passport, health insurance, address registration and other documents requested by the Presidency of Migration Management</li>
 </ul>
 <p>Applications start on the e-ikamet system. Spouses and children under 18 can be added.</p>

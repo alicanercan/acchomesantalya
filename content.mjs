@@ -25,7 +25,7 @@ export const PLAZA = {
     sub: 'Yüzlerce Mutlu Referans, Sınırları Aşan Global Hizmet Anlayışı',
     body: [
       'Muratpaşa, Yeşilbahçe’nin kalbinde yer alan 1.000 m²’lik yeni genel merkezimiz ACC Plaza’da, gayrimenkul yatırımına ve lüks yaşama yepyeni bir standart getiriyoruz. Bizler sadece bir emlak ofisi değil; bölgenin en seçkin yetkili projelerini, global yatırım fırsatlarını ve profesyonel mülk yönetimini tek çatı altında buluşturan uluslararası bir yatırım üssüyüz.',
-      'Alanında uzman 50 profesyonel iş ortağımız ve 10 farklı dilde sunduğumuz kesintisiz hizmet ağımızla, dünyanın neresinde olursanız olun yatırım süreçlerinizi sıfır hata ve maksimum güvenle yönetiyoruz. Sektördeki gücümüzü yüzlerce başarılı referansımızdan alıyor, Antalya’nın en kurumsal emlak deneyimini yaşamanız için sizleri ACC Plaza’da kahve içmeye davet ediyoruz.',
+      'Alanında uzman 50 profesyonel iş ortağımız ve 12 farklı dilde sunduğumuz kesintisiz hizmet ağımızla, dünyanın neresinde olursanız olun yatırım süreçlerinizi sıfır hata ve maksimum güvenle yönetiyoruz. Sektördeki gücümüzü yüzlerce başarılı referansımızdan alıyor, Antalya’nın en kurumsal emlak deneyimini yaşamanız için sizleri ACC Plaza’da kahve içmeye davet ediyoruz.',
     ],
     badges: [
       ['🏢', '1.000 m² Genel Merkez', 'Muratpaşa Yeşilbahçe’de modern ve teknolojik çalışma alanı'],

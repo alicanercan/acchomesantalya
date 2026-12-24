@@ -28,7 +28,7 @@ export const RENGI_TR = [
     desc: 'Rengi Antalya Premium, Döşemealtı (Antalya), Karaarslan İnşaat: 11 blok, 488 daire, 3 havuz, hamam, sauna, spor sahaları. 1+1 70 m² 6.000.000 TL’den, 5+1 222 m² 22.500.000 TL (liste).',
     badges: [['💰', '6.000.000 TL’den', '1+1 · güncel liste fiyatı'], ['🏢', '11 blok · 488 daire', '42 ticari ünite'], ['🌳', '36.515 m² peyzaj', '45.210 m² arsanın %80’i'], ['📐', '1+1’den 5+1’e', '70–222 m² brüt · 330 cm tavan']],
     badgeNote: NOTE_P,
-    seoTitle: 'Rengi Antalya Premium Döşemealtı | Satılık Daire',
+    seoTitle: 'Rengi Antalya Premium Satılık Daire Fiyatları | Döşemealtı',
     faq: [
       ['Rengi Antalya Premium nerede?', 'Antalya Döşemealtı ilçesi Çıplaklı Mahallesi’ndedir. Kuzey Çevre Yolu, yeni otogar, hipodrom, raylı sistem ve Antalya Bilim Üniversitesi yakınındadır; tramvay, otobüs ve minibüs duraklarına yürüme mesafesindedir.'],
       ['Projeyi kim yapıyor?', 'Karaarslan İnşaat. Aynı bölgedeki ilk Rengi Antalya projesi 426 daire ve 12 dükkânla tamamlanmıştır; Premium bunun ikinci etabıdır.'],

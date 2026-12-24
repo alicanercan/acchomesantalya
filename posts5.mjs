@@ -6,7 +6,7 @@ export const POSTS5 = [
     slug: 'antalya-kentsel-donusum-rehberi-muratpasa-konyaalti', cat: 'donusum', date: '2026-11-18', icon: '🏗️',
     tr: {
       title: 'Antalya Kentsel Dönüşüm Rehberi 2026: Muratpaşa ve Konyaaltı’nda Süreç, Hesap ve Firma Seçimi',
-      seo: 'Antalya Kentsel Dönüşüm 2026: Süreç, Hesap ve Firmalar',
+      seo: 'Antalya Kentsel Dönüşüm 2026: Bölgeler, Kira Yardımı, Süreç',
       desc: 'Antalya’da kentsel dönüşüm: salt çoğunluk kuralı, kat karşılığı oran hesabı, zemin ve deprem kontrolleri, firma seçimi; Muratpaşa ve Konyaaltı mahalleleri.',
       html: `
 <p>Antalya’nın merkez mahallelerinde binaların önemli bir kısmı eski yönetmeliklere göre yapıldı. Bugün Bahçelievler’den Fener’e, Yeşilbahçe’den Konyaaltı Altınkum’a kadar pek çok apartmanda aynı sorular konuşuluyor: Binamız riskli mi? Kaç kişinin imzası yeter? Müteahhit bize kaç metrekare verir? Hangi firmaya güvenebiliriz?</p>

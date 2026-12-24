@@ -884,7 +884,7 @@ export const PROJECTS = [
     desc: 'Metro Nirvana, Altıntaş (Aksu, Antalya), Metro Mühendislik: 237 daire, havuz, spa, akıllı ev, VRF klima. 1+1 6.500.000 TL, 2+1 10.750.000 TL, 3+1 14.000.000 TL’den.',
     badges: [['💰', '6.500.000 TL’den', '1+1 · 2+1 10.750.000 TL · 3+1 14.000.000 TL'], ['🔑', 'İskânlı, Kat Mülkiyetli', 'yaşam başladı · 237 daire'], ['🏠', 'Akıllı Ev ve VRF Klima', 'yerden ısıtma, parmak izli kilit']],
     badgeNote: 'Proje bilgileri Metro Mühendislik’in proje sayfasından, fiyatlar geliştiricinin Aralık 2026’da ilettiği başlangıç fiyatlarından alınmıştır. Dış ve iç mekân fotoğrafları projenin kendisine aittir. Fiyatlar kat, cephe ve daire tipine göre değişir; güncel stok için ACC HOMES’a danışın.',
-    seoTitle: 'Metro Nirvana Altıntaş | Satılık 1+1, 2+1, 3+1 Daireler',
+    seoTitle: 'Metro Nirvana Satılık Daire Fiyatları | Altıntaş, Antalya',
     faq: [
       ['Metro Nirvana nerede?', 'Metro Nirvana, Antalya Aksu ilçesi Altıntaş’ta, Kardeş Kentler Caddesi üzerindedir. Antalya Havalimanı (dış hatlar) yaklaşık 8,5 km ve 14 dakika, Lara Plajı 8,8 km, Düden Şelalesi 8 km, Deepo Outlet 8,5 km, TerraCity 9,9 km, Kaleiçi 16 km mesafededir.'],
       ['Metro Nirvana’yı kim yaptı?', 'Proje, kamu ve özel sektörde projeleri bulunan Metro Mühendislik’indir; mimarı Hasan Çerçiler’dir.'],

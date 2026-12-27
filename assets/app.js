@@ -397,12 +397,24 @@ var shown=false,last;
       else if (img) { var sp = document.createElement('span'); sp.className = 'mav'; sp.textContent = d.ad.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join(''); img.replaceWith(sp); }
       Array.prototype.forEach.call(kutu.querySelectorAll('a[href*="wa.me/"]'), wa);
     }
+    // İlan açıklamasındaki ilan sahibi adı da paylaşan iş ortağının adıyla değişir; ilan sahibinin yorum butonu gizlenir
+    var desc = document.querySelector('.desc[data-ag]'); var eski = desc && desc.getAttribute('data-ag');
+    if (desc && eski && eski !== d.ad) { var w = document.createTreeWalker(desc, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (n.nodeValue.indexOf(eski) > -1) n.nodeValue = n.nodeValue.split(eski).join(d.ad); }
+    var rv = document.querySelector('.agrevline'); if (rv && eski !== d.ad) rv.style.display = 'none';
+    // Formlardan gelen talepte paylaşan iş ortağı da görünsün
+    Array.prototype.forEach.call(document.querySelectorAll('form.form[name]'), function (f) { if (f.querySelector('input[name="paylasan"]')) return; var h = document.createElement('input'); h.type = 'hidden'; h.name = 'paylasan'; h.value = d.ad; f.appendChild(h); });
     if (akt) { Array.prototype.forEach.call(akt.querySelectorAll('a[href*="wa.me/"]'), wa); Array.prototype.forEach.call(akt.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute('href', 'tel:' + tel); }); }
   };
   var onb = null; try { onb = JSON.parse(sessionStorage.getItem('acc_g_v') || 'null'); } catch (e) {}
   if (onb && onb.id === id) { uygula(onb.d); return; }
-  fetch('https://vqsocwdfmvpgdpxkcubz.supabase.co/rest/v1/rpc/site_paylasan', { method: 'POST', headers: { apikey: 'sb_publishable_Fv0kalSrYIRLNjCoER1y2Q_31N9fJ_z', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id }) })
+  var kaydet = function (d) { try { sessionStorage.setItem('acc_g_v', JSON.stringify({ id: id, d: d })); } catch (e) {} uygula(d); };
+  // Önce sitedeki statik ekip kartları (panel erişimi gerekmez), bulunamazsa panelden
+  fetch('/ekip-kart.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (k) {
+    if (k && k[id]) return kaydet(k[id]);
+    panelden();
+  });
+  function panelden() { fetch('https://vqsocwdfmvpgdpxkcubz.supabase.co/rest/v1/rpc/site_paylasan', { method: 'POST', headers: { apikey: 'sb_publishable_Fv0kalSrYIRLNjCoER1y2Q_31N9fJ_z', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id }) })
     .then(function (r) { return r.ok ? r.json() : []; })
-    .then(function (rows) { var d = rows && rows[0]; if (!d) return; try { sessionStorage.setItem('acc_g_v', JSON.stringify({ id: id, d: d })); } catch (e) {} uygula(d); })
-    .catch(function () {});
+    .then(function (rows) { var d = rows && rows[0]; if (d) kaydet(d); })
+    .catch(function () {}); }
 })();

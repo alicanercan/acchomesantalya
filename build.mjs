@@ -129,7 +129,9 @@ try {
 } catch (e) { console.warn('Ekip profilleri okunamadı:', e.message); }
 // Panelde yüklenen güncel ekip fotoğrafları (ekip_vitrin): panelden yüklenen (Supabase) foto sitedeki eski fotoğrafın önüne geçer
 const VITRIN_FOTO = new Map();
-try { const r = await fetch(`${PANEL.url}/rest/v1/ekip_vitrin?select=ad,foto`, { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) }); if (r.ok) for (const x of await r.json()) if (x.ad && x.foto) VITRIN_FOTO.set(adNorm(x.ad), x.foto); } catch { /* panel erişilemezse eski fotoğraflar */ }
+// Paylaşan iş ortağı kartları (?g=<profil id>): site içinde statik JSON — ziyaretçinin ağı panele erişemese de çalışsın (27.12.2026)
+const PAYLASAN_KART = {};
+try { const r = await fetch(`${PANEL.url}/rest/v1/ekip_vitrin?select=ad,unvan,telefon,foto,profil_id`, { headers: { apikey: PANEL.key }, signal: AbortSignal.timeout(20000) }); if (r.ok) for (const x of await r.json()) { if (x.ad && x.foto) VITRIN_FOTO.set(adNorm(x.ad), x.foto); if (x.profil_id && x.telefon) PAYLASAN_KART[x.profil_id] = { ad: adNorm(x.ad), unvan: x.unvan || 'Gayrimenkul Profesyoneli', telefon: x.telefon, foto: x.foto || '' }; } } catch { /* panel erişilemezse eski fotoğraflar */ }
 if (process.env.EKIP_TEST && fs.existsSync(process.env.EKIP_TEST)) { const t = JSON.parse(fs.readFileSync(process.env.EKIP_TEST, 'utf8')); for (const r of t.profil || []) EKIP_PROFIL.set(r.ad, r); for (const r of t.yorum || []) { if (!EKIP_YORUM.has(r.ad)) EKIP_YORUM.set(r.ad, []); EKIP_YORUM.get(r.ad).push(r); } }
 if (DEMO) LISTINGS = read('data/demo.json');
 const KAT_OF = { 'Satılık': 'satilik', 'Kiralık': 'kiralik', 'Devren': 'devren' };
@@ -1720,7 +1722,7 @@ function pageListing(l, lang) {
 <div class="ltools"><span class="ref">${L('ref')}: <b>${esc(l.id)}</b></span><a href="https://wa.me/?text=${encodeURIComponent(title + ' ' + pageUrl)}" target="_blank" rel="noopener">${L('shareWa')}</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="${pageUrl}">${L('copy')}</button><button type="button" onclick="window.print()">${L('print')}</button><a href="${waLink(L('reportMsg') + l.id)}" target="_blank" rel="noopener">${L('report')}</a></div>
 <h1>${esc(title)}</h1><p class="loc">${esc([l.proje, l.mahalle, l.ilce].filter(Boolean).join(' · '))}</p>${(l.etiketler || []).filter((k) => TAGS[k]).length ? `<div class="ltags big">${l.etiketler.filter((k) => TAGS[k]).map((k) => `<span class="lt-${k}">${tagLabel(k, lang)}</span>`).join('')}</div>` : ''}
 ${reasons.length ? `<div class="reasons">${reasons.map((r) => `<span>✓ ${esc(r)}</span>`).join('')}</div>` : ''}
-<h2>${F.desc}</h2><div class="desc">${esc(pick(l.aciklama, lang)).split(/\n+/).map((p) => `<p>${p}</p>`).join('')}</div>
+<h2>${F.desc}</h2><div class="desc" data-ag="${esc(ag.ad)}">${esc(pick(l.aciklama, lang)).split(/\n+/).map((p) => `<p>${p}</p>`).join('')}</div>
 ${plan ? `<h2>${L('floorPlan')}</h2><div class="fplan">${plan.map(([h, items]) => `<div><h3>${esc(h)}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
 ${feats.length ? `<h2>${l.plan ? L('highlights') : F.features}</h2><ul class="chips">${feats.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
 ${dist.length ? `<h2>${L('distances')}</h2><ul class="chips">${dist.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>` : ''}
@@ -1931,6 +1933,7 @@ if (HOST === 'turhost') {
   }
   const fallback = `# Kalkan ilan ve olmayan alt sayfalar (13.12.2026)\n${FALL.join('\n')}\nRewriteCond $1 !^(img|r|assets|media|wp-content|wp-includes)(/|$)\nRewriteCond %{DOCUMENT_ROOT}/$1/index.html -f\nRewriteRule ^(.+?)/[^/]+/?$ /$1/ [R=301,L,NE]`;
   const host = SITE.domain.replace(/^https?:\/\//, '');
+  fs.writeFileSync(path.join(OUT, 'ekip-kart.json'), JSON.stringify(PAYLASAN_KART));
   fs.writeFileSync(path.join(OUT, '.htaccess'), `# ACC HOMES — yeni site (otomatik üretilir, elle değiştirmeyin)
 Options -Indexes
 DirectoryIndex index.html index.php

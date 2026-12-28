@@ -6,6 +6,581 @@ export const NEWS_UI = {
   ru: { name: 'ACC NEWS', title: 'ACC NEWS: еженедельный обзор недвижимости', lead: 'Еженедельный обзор рынка недвижимости Анталии и Турции: ставки, ипотека, статистика продаж, градостроительство и торги — с источниками и комментарием ACC HOMES.', metaTitle: 'ACC NEWS: еженедельный обзор недвижимости Анталии и Турции | ACC HOMES', issues: 'Выпуски', read: 'Читать выпуск', cta: 'Станьте партнёром ACC HOMES', all: 'Все выпуски', rss: 'RSS' },
 };
 export const NEWS = [
+  { date: '2026-12-28', ...{
+ "tr": {
+  "metaTitle": "ACC NEWS 28 Aralık 2026: İmar, Konut Beklentisi, Tapu",
+  "desc": "İmar yönetmeliğinde teras ve cam balkon kuralları değişti, konut fiyat beklentisi %28,8 ile yılın en düşüğünde. 1 Ocak'ta vergi değerleri %27,83 artıyor.",
+  "h1": "ACC NEWS — Haftalık Emlak Gündemi",
+  "dl": "28 Aralık 2026 · Hazırlayan: Ali Caner Can, Broker",
+  "intro": "Yılın son haftasında üç başlık öne çıkıyor: imar yönetmeliğindeki değişiklik, hanehalkının konut fiyatlarına dair beklentisinin gerilemesi ve 1 Ocak'ta başlayan yeni emlak vergisi değerleri. Antalya'da ise Muratpaşa'nın beş mahallesini ilgilendiren plan değişikliği askıda.",
+  "sections": [
+   {
+    "title": "Haftanın 3 kritik gelişmesi",
+    "items": [
+     {
+      "h": "İmar yönetmeliği değişti: teras, cam balkon ve ruhsatta yeni kurallar",
+      "p": "24 Aralık'ta Resmî Gazete'de yayımlanan değişiklikle, tek bağımsız bölümlü müstakil konutlarda çatı terasına idarenin izniyle cam sistem kurulabilecek. Bu sistem terasın en fazla %40'ını kaplayabilecek ve kapalı bir oda oluşturamayacak. Cam balkon ve pergola gibi ruhsatsız yapılabilen işler can güvenliği, binayla uyum, mevzuata uygunluk ve kullanım amacının korunması şartlarına bağlandı. Mimar ve mühendislere mesleki sorumluluk sigortası zorunluluğu 1 Ocak 2028'de başlıyor.",
+      "src": [
+       "Resmî Gazete",
+       "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+      ]
+     },
+     {
+      "h": "Konut fiyat artış beklentisi yılın en düşük seviyesinde",
+      "p": "TCMB'nin 23 Aralık'ta yayımladığı Hanehalkı Beklenti Anketi'ne göre 12 ay sonrası için beklenen konut fiyat artışı Kasım'daki %30,10'dan %28,80'e indi. Bu oran Ocak'ta %39,2'ydi. Aynı ankette enflasyon beklentisi %43,37; yani haneler konut fiyatlarının enflasyonun yaklaşık 14,6 puan gerisinde kalmasını bekliyor.",
+      "src": [
+       "Bloomberg HT",
+       "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+      ]
+     },
+     {
+      "h": "1 Ocak'ta emlak vergi değerleri %27,83 artıyor",
+      "p": "2026 yeniden değerleme oranı 24 Kasım'da Resmî Gazete'de %27,83 olarak ilan edildi. 7566 sayılı Kanun'la yapılan değişiklik sonrası vergi değerleri artık bu oranın yarısı kadar değil, tamamı kadar artıyor. Tapu harcı vergi değerinden düşük olmayan beyan üzerinden hesaplandığı için 2026 değerleriyle devir için son iş günü 31 Aralık.",
+      "src": [
+       "Dünya",
+       "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Antalya ve bölge",
+    "items": [
+     {
+      "p": "Büyükşehir Meclisi'nin onayladığı 14 plan konusu 30 günlük askıya çıktı. Muratpaşa'nın Yıldız, Güvenlik, Soğuksu, Bayındır ve Meltem mahallelerinde konut alanları 1/25.000 ölçekli nazım planda Ticaret+Turizm+Konut alanına çevriliyor. Konyaaltı Bahtılı ve Çakırlar'daki köy yerleşik alanı planları da mahkeme kararları doğrultusunda yeniden hazırlandı. Kesin uygulama için 1/1000 ölçekli planlar beklenmeli.",
+      "src": [
+       "Antalya Ekspres",
+       "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+      ]
+     },
+     {
+      "p": "İMO Antalya Şubesi, Büyükşehir'in Deprem Master Planı'na dayanarak beş merkez ilçede incelenen yaklaşık 56 bin binanın 17.581'inin öncelikli risk sınıfında olduğunu açıkladı. Bu binaların büyük bölümü Muratpaşa ve Kepez'de.",
+      "src": [
+       "Akdeniz Gerçek",
+       "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+      ]
+     },
+     {
+      "p": "GİGDER'in TÜİK verisinden derlemesine göre Kasım'da yabancıya en çok konut satılan ilçe 456 satışla Alanya oldu; ikinci sıradaki İstanbul Esenyurt'ta bu sayı 182.",
+      "src": [
+       "EmlakDream",
+       "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "İhale ve fırsatlar",
+    "items": [
+     {
+      "p": "TOKİ, Korkuteli'deki 42 ve Manavgat Karaöz'deki 32 konut için belirleme kurasını 28 Aralık'ta yapıyor; sözleşmeler 4–8 Ocak'ta imzalanacak.",
+      "src": [
+       "Güncel Antalya",
+       "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+      ]
+     },
+     {
+      "p": "SGK'nın 27 ilde 229 taşınmazlık satış ilanında Antalya da var. Listenin en değerli üçüncü taşınmazı Serik'teki konut imarlı arsa: tahmini bedel 330,96 milyon TL. Antalya grubunda başvurular 5–11 Ocak, elektronik açık artırma 13–14 Ocak'ta; teminat tahmini bedelin %5'i.",
+      "src": [
+       "Endeks24",
+       "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+      ]
+     },
+     {
+      "p": "Antalya Valiliği, Konyaaltı Hükümet Konağı yapım ihalesini 29 Ocak 2027 saat 10.00'da EKAP üzerinden yapacak; iş süresi 480 gün.",
+      "src": [
+       "Antalya Körfez",
+       "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+      ]
+     }
+    ]
+   }
+  ],
+  "calTitle": "Takvim (28 Aralık – 11 Ocak)",
+  "cal": [
+   [
+    "28 Ara, 10.30 ve 11.00",
+    "TOKİ Korkuteli ve Manavgat Karaöz kuraları"
+   ],
+   [
+    "30 Ara, 11.00",
+    "Muratpaşa vakıf taşınmazı ihalesi"
+   ],
+   [
+    "30 Ara, 12.30",
+    "Manavgat Belediyesi kiralama ihaleleri"
+   ],
+   [
+    "31 Ara",
+    "2026 vergi değeriyle tapu devri için son iş günü"
+   ],
+   [
+    "1 Oca",
+    "Emlak vergi değerleri %27,83 artıyor; imar yönetmeliğinin bazı hükümleri yürürlükte"
+   ],
+   [
+    "4 Oca, 10.00",
+    "TÜİK Aralık enflasyonu ve Ocak kira artış üst sınırı"
+   ],
+   [
+    "4–8 Oca",
+    "TOKİ Korkuteli ve Karaöz sözleşmeleri"
+   ],
+   [
+    "5–11 Oca",
+    "SGK Antalya taşınmazları için başvuru"
+   ],
+   [
+    "7 Oca",
+    "Serik Belediyesi kiralama ihalesi"
+   ]
+  ],
+  "viewTitle": "ACC yorumu",
+  "view": "Haneler konut fiyatlarının enflasyondan yaklaşık 15 puan az artmasını beklerken devlet emlak vergi değerlerini %27,83 artırıyor. Bu iki veri yan yana konduğunda 2027'de alım-satımın maliyeti, evin değerinden daha hızlı artabilir. Bu nedenle satıcıya ilk fiyatı beklentiyle değil, mahalledeki emsal satışlarla belirlemesini öneriyoruz; alıcıya da toplam maliyeti harç, vergi ve kredi masrafıyla birlikte hesaplamasını. Yeni imar kuralları villa ve müstakil ev sahiplerine bir imkân tanıyor, ama izinsiz kapatılmış bir teras satışta hâlâ en sık karşılaştığımız sorunlardan biri. Biz satıştan önce tapu, proje ve yerindeki durumun birbiriyle uyumunu kontrol ediyoruz.",
+  "srcTitle": "Kaynaklar",
+  "sources": [
+   [
+    "Resmî Gazete",
+    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+   ],
+   [
+    "BirGün",
+    "https://www.birgun.net/haber/imar-yonetmeliginde-degisiklik-ev-sahiplerini-ilgilendiren-kararlar-resmi-gazete-de-753786"
+   ],
+   [
+    "TCMB",
+    "https://tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/egilim+anketleri/hanehalki+beklenti+anketi"
+   ],
+   [
+    "Bloomberg HT",
+    "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+   ],
+   [
+    "Dünya",
+    "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+   ],
+   [
+    "Alomaliye",
+    "https://www.alomaliye.com/?p=194666"
+   ],
+   [
+    "Antalya Ekspres",
+    "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+   ],
+   [
+    "Akdeniz Gerçek",
+    "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+   ],
+   [
+    "EmlakDream",
+    "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+   ],
+   [
+    "Güncel Antalya",
+    "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+   ],
+   [
+    "Türkgün",
+    "https://www.turkgun.com/ekonomi/sgkdan-arsa-almak-isteyenlere-firsat-440-bin-tlden-basliyor-basvurular-ocakta-alinacak/428711"
+   ],
+   [
+    "Endeks24",
+    "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+   ],
+   [
+    "Antalya Körfez",
+    "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+   ],
+   [
+    "Milli Gazete",
+    "https://www.milligazete.com.tr/2027-ocak-ayi-kira-artisi-kac-tl-olacak-15-bin-ve-20-bin-tl-icin-zamli-kira-hesabi"
+   ]
+  ],
+  "note": "Bu sayfa bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Haberler kaynaklarından özetlenmiştir."
+ },
+ "en": {
+  "metaTitle": "ACC NEWS 28 Dec 2026: Zoning, Price Outlook, Title Fees",
+  "desc": "New zoning rules for roof terraces and glazed balconies, house price expectations at a 2026 low, and a 27.83% rise in tax values from 1 January.",
+  "h1": "ACC NEWS — Weekly Real Estate Briefing",
+  "dl": "28 December 2026 · By Ali Caner Can, Broker",
+  "intro": "Three stories stand out in the last week of the year: a revised national zoning regulation, households expecting slower house price growth, and new property tax values that apply from 1 January. In Antalya, a plan change affecting five Muratpaşa neighbourhoods is open for objections.",
+  "sections": [
+   {
+    "title": "This week's 3 key developments",
+    "items": [
+     {
+      "h": "Zoning regulation revised: new rules for terraces, glazed balconies and permits",
+      "p": "Under an amendment published in the Official Gazette on 24 December, owners of single-unit detached houses may now fit a glass system on a roof terrace with the municipality's permission. It may cover no more than 40% of the terrace and must not create an enclosed room. Work that needs no permit, such as glazed balconies and pergolas, now has to meet four conditions: safety, visual fit with the building, compliance with current rules and no change of use. Compulsory professional liability insurance for architects and engineers starts on 1 January 2028.",
+      "src": [
+       "Official Gazette",
+       "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+      ]
+     },
+     {
+      "h": "House price expectations at their lowest this year",
+      "p": "The Central Bank's Household Expectations Survey, released on 23 December, shows expected house price growth over the next 12 months easing from 30.10% in November to 28.80%. In January it stood at 39.2%. The same survey puts expected inflation at 43.37%, so households expect house prices to lag inflation by about 14.6 points.",
+      "src": [
+       "Bloomberg HT",
+       "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+      ]
+     },
+     {
+      "h": "Property tax values rise 27.83% on 1 January",
+      "p": "The 2026 revaluation rate was set at 27.83% in the Official Gazette on 24 November. Since Law No. 7566, tax values rise by the full rate rather than half of it. Title deed fees are charged on a declared price that cannot be below the tax value, so 31 December is the last working day to transfer at 2026 values.",
+      "src": [
+       "Dünya",
+       "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Antalya and the region",
+    "items": [
+     {
+      "p": "Fourteen plan changes approved by the Metropolitan Council are on public display for 30 days. In Yıldız, Güvenlik, Soğuksu, Bayındır and Meltem in Muratpaşa, residential land becomes mixed commercial, tourism and residential use in the 1:25,000 master plan. Village settlement plans for Bahtılı and Çakırlar in Konyaaltı were redrawn following court rulings. Detailed 1:1,000 plans are still needed before building rights are final.",
+      "src": [
+       "Antalya Ekspres",
+       "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+      ]
+     },
+     {
+      "p": "The Antalya branch of the Chamber of Civil Engineers, citing the city's Earthquake Master Plan, said 17,581 of about 56,000 buildings surveyed in five central districts fall into the priority risk class. Most of them are in Muratpaşa and Kepez.",
+      "src": [
+       "Akdeniz Gerçek",
+       "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+      ]
+     },
+     {
+      "p": "According to GİGDER's compilation of TurkStat data, Alanya was the district with the most home sales to foreigners in November, at 456. Istanbul's Esenyurt came second with 182.",
+      "src": [
+       "EmlakDream",
+       "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tenders and opportunities",
+    "items": [
+     {
+      "p": "TOKİ, the state housing agency, holds its allocation draw on 28 December for 42 homes in Korkuteli and 32 in Karaöz, Manavgat. Contracts will be signed on 4–8 January.",
+      "src": [
+       "Güncel Antalya",
+       "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+      ]
+     },
+     {
+      "p": "The Social Security Institution (SGK) is selling 229 properties in 27 provinces, including Antalya. The third most valuable lot on the list is a residential-zoned plot in Serik, estimated at TRY 330.96 million. For the Antalya group, applications run from 5 to 11 January and the online auction is on 13–14 January; the deposit is 5% of the estimated value.",
+      "src": [
+       "Endeks24",
+       "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+      ]
+     },
+     {
+      "p": "Antalya Governorship will tender the construction of the new Konyaaltı government building on 29 January 2027 at 10:00 via the EKAP system; the contract period is 480 days.",
+      "src": [
+       "Antalya Körfez",
+       "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+      ]
+     }
+    ]
+   }
+  ],
+  "calTitle": "Calendar (28 December – 11 January)",
+  "cal": [
+   [
+    "28 Dec, 10:30 and 11:00",
+    "TOKİ draws for Korkuteli and Karaöz"
+   ],
+   [
+    "30 Dec, 11:00",
+    "Muratpaşa foundation property tender"
+   ],
+   [
+    "30 Dec, 12:30",
+    "Manavgat Municipality lease tenders"
+   ],
+   [
+    "31 Dec",
+    "Last working day to transfer title at 2026 tax values"
+   ],
+   [
+    "1 Jan",
+    "Property tax values rise 27.83%; further zoning rules take effect"
+   ],
+   [
+    "4 Jan, 10:00",
+    "December inflation and the January rent-increase cap"
+   ],
+   [
+    "4–8 Jan",
+    "TOKİ contract signing for Korkuteli and Karaöz"
+   ],
+   [
+    "5–11 Jan",
+    "Applications for SGK's Antalya properties"
+   ],
+   [
+    "7 Jan",
+    "Serik Municipality lease tender"
+   ]
+  ],
+  "viewTitle": "ACC view",
+  "view": "Households expect house prices to rise about 15 points less than inflation, while the state is lifting property tax values by 27.83%. Put together, the cost of buying and selling in 2027 may grow faster than the value of the home itself. We therefore advise sellers to set the asking price from comparable sales in the neighbourhood, not from expectations, and buyers to work out the full cost including fees, tax and loan charges. The new zoning rules give villa and detached-house owners more room, but an unauthorised terrace enclosure is still one of the most common problems we see at sale. Before any listing, we check that the title deed, the approved plans and the property on site match.",
+  "srcTitle": "Sources",
+  "sources": [
+   [
+    "Official Gazette",
+    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+   ],
+   [
+    "BirGün",
+    "https://www.birgun.net/haber/imar-yonetmeliginde-degisiklik-ev-sahiplerini-ilgilendiren-kararlar-resmi-gazete-de-753786"
+   ],
+   [
+    "Central Bank of Türkiye",
+    "https://tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/egilim+anketleri/hanehalki+beklenti+anketi"
+   ],
+   [
+    "Bloomberg HT",
+    "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+   ],
+   [
+    "Dünya",
+    "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+   ],
+   [
+    "Alomaliye",
+    "https://www.alomaliye.com/?p=194666"
+   ],
+   [
+    "Antalya Ekspres",
+    "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+   ],
+   [
+    "Akdeniz Gerçek",
+    "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+   ],
+   [
+    "EmlakDream",
+    "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+   ],
+   [
+    "Güncel Antalya",
+    "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+   ],
+   [
+    "Türkgün",
+    "https://www.turkgun.com/ekonomi/sgkdan-arsa-almak-isteyenlere-firsat-440-bin-tlden-basliyor-basvurular-ocakta-alinacak/428711"
+   ],
+   [
+    "Endeks24",
+    "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+   ],
+   [
+    "Antalya Körfez",
+    "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+   ],
+   [
+    "Milli Gazete",
+    "https://www.milligazete.com.tr/2027-ocak-ayi-kira-artisi-kac-tl-olacak-15-bin-ve-20-bin-tl-icin-zamli-kira-hesabi"
+   ]
+  ],
+  "note": "This page is for information only and is not investment advice. News items are summarised from their sources."
+ },
+ "ru": {
+  "metaTitle": "ACC NEWS 28.12.2026: застройка, ожидания, налог",
+  "desc": "Новые правила для террас и остекления балконов, ожидания роста цен на жильё на минимуме года, рост кадастровой стоимости на 27,83% с 1 января.",
+  "h1": "ACC NEWS — недельный обзор рынка недвижимости",
+  "dl": "28 декабря 2026 · Автор: Али Джанер Джан, брокер",
+  "intro": "В последнюю неделю года важны три темы: поправки в регламент застройки, снижение ожиданий роста цен на жильё и новая налоговая стоимость недвижимости с 1 января. В Анталии на общественное обсуждение вынесено изменение плана, которое касается пяти районов Муратпаши.",
+  "sections": [
+   {
+    "title": "3 главных события недели",
+    "items": [
+     {
+      "h": "Изменён регламент застройки: террасы, остекление балконов и разрешения",
+      "p": "Согласно поправкам, опубликованным в «Официальной газете» 24 декабря, владельцы отдельно стоящих домов с одной независимой секцией могут с разрешения муниципалитета установить стеклянную систему на крыше-террасе. Она может занимать не более 40% террасы и не должна образовывать закрытую комнату. Работы без разрешения, например остекление балконов и перголы, теперь допускаются при четырёх условиях: безопасность, соответствие облику здания, соблюдение действующих норм и сохранение назначения помещения. Обязательное страхование профессиональной ответственности архитекторов и инженеров вводится с 1 января 2028 года.",
+      "src": [
+       "Resmî Gazete",
+       "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+      ]
+     },
+     {
+      "h": "Ожидания роста цен на жильё — на минимуме года",
+      "p": "По опросу ожиданий домохозяйств, который ЦБ Турции опубликовал 23 декабря, ожидаемый рост цен на жильё за 12 месяцев снизился с 30,10% в ноябре до 28,80%. В январе он составлял 39,2%. Ожидаемая инфляция в том же опросе — 43,37%, то есть домохозяйства считают, что цены на жильё отстанут от инфляции примерно на 14,6 пункта.",
+      "src": [
+       "Bloomberg HT",
+       "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+      ]
+     },
+     {
+      "h": "С 1 января налоговая стоимость недвижимости растёт на 27,83%",
+      "p": "Коэффициент переоценки на 2026 год — 27,83% — объявлен в «Официальной газете» 24 ноября. После принятия закона № 7566 налоговая стоимость увеличивается на полный коэффициент, а не на его половину. Пошлина за переоформление тапу считается с заявленной цены, которая не может быть ниже налоговой стоимости, поэтому 31 декабря — последний рабочий день для сделки по значениям 2026 года.",
+      "src": [
+       "Dünya",
+       "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Анталия и регион",
+    "items": [
+     {
+      "p": "14 изменений планов, одобренных городским советом, вынесены на 30-дневное обсуждение. В районах Йылдыз, Гювенлик, Соуксу, Байындыр и Мелтем (Муратпаша) жилые зоны в генеральном плане масштаба 1:25 000 переводятся в смешанные торгово-туристическо-жилые. Планы сельской застройки в Бахтылы и Чакырларе (Коньяалты) пересмотрены по решениям суда. Окончательные права на строительство определят детальные планы 1:1 000.",
+      "src": [
+       "Antalya Ekspres",
+       "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+      ]
+     },
+     {
+      "p": "Анталийское отделение Палаты инженеров-строителей со ссылкой на городской сейсмический мастер-план сообщило, что из примерно 56 тысяч зданий, обследованных в пяти центральных районах, 17 581 относятся к классу приоритетного риска. Большинство из них в Муратпаше и Кепезе.",
+      "src": [
+       "Akdeniz Gerçek",
+       "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+      ]
+     },
+     {
+      "p": "По данным TÜİK, обобщённым ассоциацией GİGDER, в ноябре больше всего жилья иностранцам продано в Аланье — 456 сделок. На втором месте стамбульский Эсеньюрт со 182.",
+      "src": [
+       "EmlakDream",
+       "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Торги и возможности",
+    "items": [
+     {
+      "p": "Госагентство TOKİ 28 декабря проводит жеребьёвку по 42 квартирам в Коркутели и 32 в Караёзе (Манавгат). Договоры подпишут 4–8 января.",
+      "src": [
+       "Güncel Antalya",
+       "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+      ]
+     },
+     {
+      "p": "Фонд социального страхования (SGK) продаёт 229 объектов в 27 провинциях, в том числе в Анталии. Третий по стоимости лот в списке — участок под жилую застройку в Серике с оценкой 330,96 млн лир. Для анталийской группы заявки принимаются 5–11 января, электронный аукцион — 13–14 января; задаток — 5% оценочной стоимости.",
+      "src": [
+       "Endeks24",
+       "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+      ]
+     },
+     {
+      "p": "Губернаторство Анталии проведёт торги на строительство нового административного здания в Коньяалты 29 января 2027 года в 10:00 через систему EKAP; срок работ — 480 дней.",
+      "src": [
+       "Antalya Körfez",
+       "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+      ]
+     }
+    ]
+   }
+  ],
+  "calTitle": "Календарь (28 декабря – 11 января)",
+  "cal": [
+   [
+    "28 дек., 10:30 и 11:00",
+    "Жеребьёвки TOKİ в Коркутели и Караёзе"
+   ],
+   [
+    "30 дек., 11:00",
+    "Торги по объекту вакуфов в Муратпаше"
+   ],
+   [
+    "30 дек., 12:30",
+    "Торги муниципалитета Манавгата по аренде"
+   ],
+   [
+    "31 дек.",
+    "Последний рабочий день для сделок по налоговой стоимости 2026 года"
+   ],
+   [
+    "1 янв.",
+    "Налоговая стоимость растёт на 27,83%; вступает в силу часть норм регламента застройки"
+   ],
+   [
+    "4 янв., 10:00",
+    "Инфляция за декабрь и предельный рост аренды на январь"
+   ],
+   [
+    "4–8 янв.",
+    "Подписание договоров TOKİ в Коркутели и Караёзе"
+   ],
+   [
+    "5–11 янв.",
+    "Приём заявок на объекты SGK в Анталии"
+   ],
+   [
+    "7 янв.",
+    "Торги муниципалитета Серика по аренде"
+   ]
+  ],
+  "viewTitle": "Мнение ACC",
+  "view": "Домохозяйства ждут, что цены на жильё вырастут примерно на 15 пунктов меньше инфляции, а государство повышает налоговую стоимость недвижимости на 27,83%. Если сложить эти цифры, в 2027 году расходы на сделку могут расти быстрее, чем стоимость самого жилья. Поэтому продавцам мы советуем определять стартовую цену по сопоставимым сделкам в районе, а не по ожиданиям, а покупателям — считать полную стоимость с пошлинами, налогами и расходами по кредиту. Новые правила дают владельцам вилл и частных домов больше возможностей, но самовольно застеклённая терраса по-прежнему одна из самых частых проблем при продаже. Перед выставлением объекта мы проверяем, совпадают ли тапу, утверждённый проект и фактическое состояние.",
+  "srcTitle": "Источники",
+  "sources": [
+   [
+    "Resmî Gazete",
+    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-2.htm"
+   ],
+   [
+    "BirGün",
+    "https://www.birgun.net/haber/imar-yonetmeliginde-degisiklik-ev-sahiplerini-ilgilendiren-kararlar-resmi-gazete-de-753786"
+   ],
+   [
+    "ЦБ Турции",
+    "https://tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/egilim+anketleri/hanehalki+beklenti+anketi"
+   ],
+   [
+    "Bloomberg HT",
+    "https://www.bloomberght.com/hanehalki-beklentisi-3798573"
+   ],
+   [
+    "Dünya",
+    "https://www.dunya.com/sektorler/emlak/emlak-vergisine-zamli-tarife-2027de-basliyor-haberi-849015"
+   ],
+   [
+    "Alomaliye",
+    "https://www.alomaliye.com/?p=194666"
+   ],
+   [
+    "Antalya Ekspres",
+    "https://www.antalyaekspres.com.tr/antalyada-imar-plan-degisiklikleri-askiya-cikarildi"
+   ],
+   [
+    "Akdeniz Gerçek",
+    "https://www.akdenizgercek.com.tr/antalya/antalyada-17-bin-581-bina-risk-altinda-imodan-kritik-uyari/392111"
+   ],
+   [
+    "EmlakDream",
+    "https://www.emlakdream.com/yabanciya-konut-satisinda-alanya-ilk-sirada-istanbuldan-4-ilce-listede/"
+   ],
+   [
+    "Güncel Antalya",
+    "https://guncelantalya.com/toki-antalyada-yeni-kura-tarihlerini-acikladi-2-ilcede-gozler-28-aralikta"
+   ],
+   [
+    "Türkgün",
+    "https://www.turkgun.com/ekonomi/sgkdan-arsa-almak-isteyenlere-firsat-440-bin-tlden-basliyor-basvurular-ocakta-alinacak/428711"
+   ],
+   [
+    "Endeks24",
+    "https://www.endeks24.com/sgk-dan-ocakta-arsa-ve-dukk-n-satisi-229-tasinmaz-acik-artirmaya-cikiyor"
+   ],
+   [
+    "Antalya Körfez",
+    "https://www.antalyakorfez.com/konyaaltina-yeni-hukumet-konagi-yapilacak-ihale-tarihi-belli-oldu"
+   ],
+   [
+    "Milli Gazete",
+    "https://www.milligazete.com.tr/2027-ocak-ayi-kira-artisi-kac-tl-olacak-15-bin-ve-20-bin-tl-icin-zamli-kira-hesabi"
+   ]
+  ],
+  "note": "Материал носит информационный характер и не является инвестиционной рекомендацией."
+ }
+} },
   { date: '2026-12-21', ...{
  "tr": {
   "metaTitle": "ACC NEWS 21 Aralık 2026: Konut Satışı, Fiyat, Müteahhit",

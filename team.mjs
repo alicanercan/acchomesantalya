@@ -65,6 +65,7 @@ export const PARTNERS = [
   { name: 'Safiye Tezcan', photo: '2026/09/safiye-tezcan-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Murat Baş', photo: 'local/murat-bas-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
   { name: 'Mehmet Ateş', photo: 'local/mehmet-ates-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
+  { name: 'Emir Basat', photo: 'local/emir-basat-gayrimenkul-danismani-acc-homes-780x780.webp', langs: [] },
 ];
 PARTNERS.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
 

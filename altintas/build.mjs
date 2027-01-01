@@ -31,6 +31,7 @@ for (const L of LAND) {
 import { callPop, newsBand } from '../callpop.mjs';
 import { featL, valL, missingFeat } from './feat-i18n.mjs';
 import { fotoAyna } from '../foto-ayna.mjs';
+import { DANKET_PATH, DANKET_UI, danketBody, danketPop } from './anket.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -366,11 +367,11 @@ function header(lang, alt, cur) {
 function footer(lang) {
   const t = T[lang];
   return `${newsBand({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'home') + '?bulten=1' })}${popBand(lang)}<footer class="ft"><div class="wrap fg"><div><a class="acclogo flogo" href="${url(lang, 'home')}" aria-label="ACC ALTINTAŞ"><img src="/acc-kirmizi.svg" alt="ACC" width="62" height="44"><span class="lg-v">ALTINTAŞ</span></a><p class="muted">${t.foot}</p></div>
-<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a>${Object.keys(GUIDES2).map((k) => `<a href="${url(lang, k)}">${GUIDES2[k][lang].h1}</a>`).join('')}${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'lux')}">${ALUX.h1[lang]}</a></div>
+<div><p class="fh">${t.brand}</p>${navKeys.map((k) => `<a href="${url(lang, k)}">${t.nav[k]}</a>`).join('')}<a href="${url(lang, 'ermenek')}">${t.nav.ermenek}</a><a href="${url(lang, 'kemeragzi')}">${t.nav.kemeragzi}</a><a href="${DANKET_PATH[lang]}">${DANKET_UI[lang].popT}</a>${Object.keys(GUIDES2).map((k) => `<a href="${url(lang, k)}">${GUIDES2[k][lang].h1}</a>`).join('')}${['agent', 'buy', 'landlord', 'offplan'].map((k) => `<a href="${url(lang, k)}">${LP[k][lang].e}</a>`).join('')}<a href="${url(lang, 'lux')}">${ALUX.h1[lang]}</a></div>
 <div><p class="fh">${t.other}</p><a href="${MAIN}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC HOMES</a><a href="${VILLAS}${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">ACC VILLAS</a><a href="https://alicanercan.com${lang === 'tr' ? '/' : `/${lang}/`}" target="_blank" rel="noopener">Ali Caner Can</a><a href="${t.guideUrl}" target="_blank" rel="noopener">${t.guide}</a></div>
 <div><p class="fh">${t.nav.contact}</p><a href="tel:${PHONE.raw}">${PHONE.text}</a><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="wrap fb"><span>© ${new Date().getFullYear()} ACC HOMES International Real Estate · ${trustLine(lang)} · <a href="${TOOL_PATH.hub[lang]}">${{ tr: 'Hesaplama araçları', en: 'Property calculators', ru: 'Калькуляторы' }[lang]}</a></span><a href="${KVKK[lang]}" target="_blank" rel="noopener">${t.privacy}</a></div></footer>
-${callPop({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'contact') + '?ok=1' })}<div class="dock"><a class="d-call" href="tel:${PHONE.raw}">${ICO.ph} ${t.call}</a><a class="d-wa" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa} WhatsApp</a></div>
+${callPop({ lang, site: 'altintassatilikdaire.com', kvkk: KVKK[lang], next: url(lang, 'contact') + '?ok=1' })}${danketPop(lang)}<div class="dock"><a class="d-call" href="tel:${PHONE.raw}">${ICO.ph} ${t.call}</a><a class="d-wa" href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener">${ICO.wa} WhatsApp</a></div>
 <script>(()=>{const b=document.querySelector('.burger'),p=document.querySelector('.mpanel');b&&b.addEventListener('click',()=>{const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.gf').forEach(g=>{const bs=[...g.querySelectorAll('button')],cs=[...g.nextElementSibling.querySelectorAll('.lc')];bs.forEach(x=>x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));cs.forEach(c=>c.hidden=!(x.dataset.f==='*'||c.dataset.a===x.dataset.f))})});
 if(/[?&]ok=1/.test(location.search))document.querySelectorAll('.okmsg').forEach(m=>{m.hidden=false;m.scrollIntoView({block:'center'})});
@@ -601,7 +602,7 @@ fs.copyFileSync(path.join(HERE, 'style.css'), path.join(OUT, 'style.css'));
 for (const f of ['favicon.ico', 'favicon-32.png', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(ROOT, 'villas/static', f), path.join(OUT, f));
 if (fs.existsSync(path.join(HERE, 'static'))) fs.cpSync(path.join(HERE, 'static'), OUT, { recursive: true });
 const php = fs.readFileSync(path.join(ROOT, 'server/form.php'), 'utf8')
-  .replace("'bulten'];", "'bulten', 'altintas-talep'];")
+  .replace("'bulten'];", "'bulten', 'altintas-talep', 'daire-anket'];")
   .replace("'From: ACC HOMES Web <'", "'From: ACC HOMES Altintas <'")
   .replace("$spam ? false : @mail(", "$spam ? false : function_exists('mail') && @mail(")
   .replace("$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';", "$ip = $_SERVER['REMOTE_ADDR'] ?? '';")
@@ -643,6 +644,17 @@ ${sim.length ? `<section class="sec bg2"><div class="wrap"><h2>${d.sim}</h2><div
 }
 { const miss = missingFeat(AREA.filter((x) => x.own).flatMap((x) => x.row.ozellikler || [])); if (miss.length) console.warn('EN/RU çevirisi olmayan özellikler:', miss.join(', ')); }
 console.log(`İlan sayfaları: ${AREA.filter((x) => x.own).length} ilan × 3 dil`);
+
+// Hayalindeki daire anketi (01.01.2027)
+for (const lang of LANGS) {
+  const alt = DANKET_PATH; const canon = DANKET_PATH[lang];
+  const pr = (l) => Math.round((l.fiyat || 0) * (l.para === 'TL' || !l.para ? 1 : (RATES[CUR[l.para]] || 0)));
+  const LS = SALE.filter((l) => !/villa|arsa|dükkan|dükkân|işyeri/i.test(String(l.altTip || ''))).map((l) => { const fo = featOf(l); return { p: pr(l), o: parseInt(l.oda) || 0, s: fo.site ? 1 : 0, h: fo.pool ? 1 : 0, k: fo.park ? 1 : 0, g: fo.sec ? 1 : 0, z: l.row && l.row.yas != null && l.row.yas !== '' ? 1 : 0, c: card(l, lang) }; });
+  const PJ = [...T[lang].proj, ...ARSO_PROJ(lang)].filter(([n]) => !/Prime Lara/.test(n)).map(([n, , slug]) => ({ n, u: PROJ_URL(lang, slug) }));
+  const U = DANKET_UI[lang];
+  write(canon.slice(1), enSpan(`${head({ lang, title: U.title, desc: U.desc, canon, alt, ld: [] })}<body>${header(lang, alt, null)}<main>${danketBody(lang, { listings: LS, projects: PJ, kvkk: KVKK[lang], phoneWa: PHONE.wa, listUrl: url(lang, 'sale'), usd: RATES.USD })}</main>${footer(lang)}${gaBanner(lang, KVKK[lang])}${hitScript()}</body></html>`));
+  sitemap.push([canon, alt]);
+}
 
 // 404, sitemap, robots, .htaccess
 fs.writeFileSync(path.join(OUT, '404.html'), `${head({ lang: 'tr', title: 'Sayfa bulunamadı | Altıntaş Satılık Daire', desc: '', canon: '/404', alt: { tr: '/', en: '/en/', ru: '/ru/' }, ld: [] }).replace('index,follow,max-image-preview:large', 'noindex')}<body>${header('tr', { tr: '/', en: '/en/', ru: '/ru/' }, '')}<main><section class="phero"><div class="wrap"><h1>Sayfa bulunamadı</h1><p class="lead">Aradığınız sayfa taşınmış olabilir. Altıntaş’taki güncel ilanlara göz atın.</p><div class="ctas"><a class="btn" href="/satilik-daireler/">Satılık daireler →</a><a class="btn ghost" href="/">Ana sayfa</a></div></div></section></main>${footer('tr')}${gaBanner(typeof lang === 'string' ? lang : 'tr', KVKK[typeof lang === 'string' ? lang : 'tr'])}${hitScript()}</body></html>`);

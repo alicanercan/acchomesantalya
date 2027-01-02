@@ -613,3 +613,9 @@ body{overflow-x:clip}
 .hub .htbl{width:100%;border-collapse:collapse;font-size:.95rem}.hub .htbl th,.hub .htbl td{padding:9px 10px;border-bottom:1px solid #e6e2dc;text-align:left;vertical-align:top}.hub .htbl th{font-weight:600}.hub p{line-height:1.65;max-width:860px}.rmkt{margin-top:10px}
 
 .sgal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}@media (max-width:700px){.sgal{grid-template-columns:repeat(2,1fr)}}
+/* 02.01.2027: orta genişlikte (1180–1440px) "Ücretsiz değerleme" butonu alt satıra düşüyordu; değerleme zaten "Villa Sahiplerine" menüsünde */
+@media (min-width:861px){.hb{flex-wrap:nowrap!important}}
+@media (min-width:861px){.hcta{display:none!important}.mnav{flex-wrap:nowrap!important;white-space:nowrap}}
+@media (min-width:861px) and (max-width:1320px){.mnav{gap:14px!important}.mnav .dd>button,.mnav .mhl{font-size:15px!important}}
+@media (max-width:1100px){.twa,.tad{display:none!important}}
+.mnav .mdd:nth-last-child(-n+2) .mpanel{left:auto!important;right:0!important;transform:translate(0,8px)}.mnav .mdd:nth-last-child(-n+2):hover .mpanel,.mnav .mdd:nth-last-child(-n+2).open .mpanel{transform:translate(0,0)}
